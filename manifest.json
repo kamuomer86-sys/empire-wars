@@ -1,0 +1,32 @@
+{
+  "id": "/empire-wars/",
+  "name": "EMPİRE WARS",
+  "short_name": "EMPİRE WARS",
+  "description": "EMPİRE WARS Strategy Game",
+  "start_url": "/empire-wars/",
+  "scope": "/empire-wars/",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#050d15",
+  "theme_color": "#050d15",
+  "icons": [
+    {
+      "src": "launchericon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

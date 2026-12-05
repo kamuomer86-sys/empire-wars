@@ -411,3 +411,58 @@ a[href*="tiiny.host"] {
   height: auto !important;
   max-height: none !important;
 }
+/* شريط النسبة المئوية عمودي رفيع على يسار الشاشة */
+#bottom-bar {
+  position: fixed !important;
+  left: 10px !important;
+  right: auto !important;
+  top: 50% !important;
+  bottom: auto !important;
+  transform: translateY(-50%) !important;
+  width: 44px !important;
+  height: 230px !important;
+  flex-direction: column-reverse !important;
+  padding: 6px 4px !important;
+  gap: 6px !important;
+  border-radius: 12px !important;
+  z-index: 80 !important;
+}
+
+#bottom-bar .bar-side-btn {
+  width: 34px !important;
+  height: 28px !important;
+  font-size: 14px !important;
+  padding: 0 !important;
+  flex-shrink: 0 !important;
+}
+
+#slider-track {
+  width: 34px !important;
+  height: 100% !important;
+  flex: 1 !important;
+  position: relative !important;
+  overflow: hidden !important;
+  border-radius: 6px !important;
+}
+
+#slider-fill {
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+}
+
+#slider-text {
+  position: absolute !important;
+  inset: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  writing-mode: vertical-rl !important;
+  transform: rotate(180deg) !important;
+  font-size: 11px !important;
+  font-weight: bold !important;
+  white-space: nowrap !important;
+  pointer-events: none !important;
+}

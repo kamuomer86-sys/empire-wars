@@ -389,14 +389,31 @@ a[href*="tiiny.host"] {
 #diplo-bar {
   bottom: 105px !important;
 }
-/* دعم الوضع العرضي والعمودي معاً مع تفعيل التمرير باللمس */
+
+  }
+}
+  #screen-menu::-webkit-scrollbar {
+    width: 6px;
+  }
+  #screen-menu::-webkit-scrollbar-thumb {
+    background: #38bdf8;
+    border-radius: 4px;
+  }
+/* دعم الوضع العرضي والعمودي معاً مع تفعيل التمرير وشريط التمرير */
 @media (orientation: landscape) and (max-height: 600px) {
+  html, body {
+    overflow-y: auto !important;
+    touch-action: pan-y !important;
+    height: auto !important;
+    min-height: 100vh;
+  }
   #screen-menu {
+    position: relative !important;
     display: block !important;
     overflow-y: auto !important;
     touch-action: pan-y !important;
-    -webkit-overflow-scrolling: touch;
-    height: 100vh;
+    height: auto !important;
+    min-height: 100vh;
     padding: 12px 10px 40px 10px;
   }
   .menu-box {
@@ -417,11 +434,11 @@ a[href*="tiiny.host"] {
     padding: 10px;
     margin-top: 8px;
   }
-}
-  #screen-menu::-webkit-scrollbar {
+  ::-webkit-scrollbar {
     width: 6px;
   }
-  #screen-menu::-webkit-scrollbar-thumb {
+  ::-webkit-scrollbar-thumb {
     background: #38bdf8;
     border-radius: 4px;
   }
+}

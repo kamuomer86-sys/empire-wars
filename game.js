@@ -1921,3 +1921,5 @@ document.getElementById('btn-exit')?.addEventListener('click', () => {
 document.getElementById('btn-go-lobby')?.addEventListener('click', () => {
   document.querySelectorAll('.overlay').forEach(el => el.classList.remove('hidden'));
 });
+document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', refreshFlagIcons));
+refreshFlagIcons();

@@ -389,38 +389,24 @@ a[href*="tiiny.host"] {
 #diplo-bar {
   bottom: 105px !important;
 }
-
-  }
-}
-  #screen-menu::-webkit-scrollbar {
-    width: 6px;
-  }
-  #screen-menu::-webkit-scrollbar-thumb {
-    background: #38bdf8;
-    border-radius: 4px;
-  }
-/* دعم الوضع العرضي والعمودي معاً مع تفعيل التمرير وشريط التمرير */
+/* السحب المباشر في أي مكان بالشاشة في الوضع العرضي */
 @media (orientation: landscape) and (max-height: 600px) {
-  html, body {
-    overflow-y: auto !important;
-    touch-action: pan-y !important;
-    height: auto !important;
-    min-height: 100vh;
-  }
   #screen-menu {
-    position: relative !important;
+    position: fixed !important;
+    inset: 0 !important;
     display: block !important;
     overflow-y: auto !important;
-    touch-action: pan-y !important;
-    height: auto !important;
-    min-height: 100vh;
-    padding: 12px 10px 40px 10px;
+    scrollbar-width: none;
+    padding: 12px 10px 60px 10px !important;
+    z-index: 1000;
+  }
+  #screen-menu::-webkit-scrollbar {
+    display: none;
   }
   .menu-box {
     max-width: 650px;
     padding: 12px 16px;
     margin: 0 auto;
-    touch-action: pan-y !important;
   }
   .game-title {
     font-size: 22px;
@@ -433,12 +419,5 @@ a[href*="tiiny.host"] {
   .btn-primary {
     padding: 10px;
     margin-top: 8px;
-  }
-  ::-webkit-scrollbar {
-    width: 6px;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: #38bdf8;
-    border-radius: 4px;
   }
 }

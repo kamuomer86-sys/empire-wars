@@ -1927,19 +1927,33 @@ try {
   });
   setTimeout(translateFlagBtn, 50);
 } catch (e) {}
-// === تفعيل السحب العمودي لشريط النسبة المئوية على اليسار ===
+// === السحب العمودي الصحيح (من الأسفل للأعلى) + الشفافية التلقائية بعد 3 ثوانٍ ===
 try {
+  const bBar = document.getElementById('bottom-bar');
+  let fadeTimer = null;
+  const wakeBar = () => {
+    if (!bBar) return;
+    bBar.classList.add('bar-active');
+    clearTimeout(fadeTimer);
+    fadeTimer = setTimeout(() => bBar.classList.remove('bar-active'), 3000);
+  };
+
+  if (bBar) {
+    bBar.addEventListener('touchstart', wakeBar, { passive: true });
+    bBar.addEventListener('click', wakeBar);
+  }
+
   const vTrack = document.getElementById('slider-track');
   if (vTrack) {
     const cleanTrack = vTrack.cloneNode(true);
     vTrack.parentNode.replaceChild(cleanTrack, vTrack);
 
     const updateVerticalSlider = (clientY) => {
+      wakeBar();
       const rect = cleanTrack.getBoundingClientRect();
-      const ratio = 1 - ((clientY - rect.top) / rect.height);
+      // حساب النسبة من الأسفل (0%) إلى الأعلى (100%)
+      const ratio = (rect.bottom - clientY) / rect.height;
       attackPercent = Math.max(1, Math.min(100, Math.round(ratio * 100)));
-      const fill = document.getElementById('slider-fill');
-      if (fill) { fill.style.width = '100%'; fill.style.height = attackPercent + '%'; }
       updateUI();
     };
 
@@ -1952,6 +1966,12 @@ try {
   updateUI = function() {
     origUpdateUI();
     const fill = document.getElementById('slider-fill');
-    if (fill) { fill.style.width = '100%'; fill.style.height = attackPercent + '%'; }
+    if (fill) {
+      fill.style.top = 'auto';
+      fill.style.bottom = '0px';
+      fill.style.width = '100%';
+      fill.style.height = attackPercent + '%';
+    }
   };
+  updateUI();
 } catch (err) {}

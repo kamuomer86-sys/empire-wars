@@ -1895,8 +1895,34 @@ document.querySelectorAll('[data-lang]').forEach(btn => {
     newTrack.addEventListener('click', (e) => updateFromTouch(e.clientX));
   }
 })();
-document.addEventListener('touchmove', function(e) {
-  if (e.target.closest('#screen-menu')) {
-    e.stopImmediatePropagation();
-  }
-}, true);
+// السحب الفوري في أي مكان بالشاشة لتحريك القائمة الرئيسية للأعلى والأسفل
+(function() {
+  const menu = document.getElementById('screen-menu');
+  if (!menu) return;
+  let startY = 0, startScroll = 0, isDragging = false;
+
+  menu.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) return;
+    startY = e.touches[0].clientY;
+    startScroll = menu.scrollTop;
+    isDragging = false;
+  }, { passive: true });
+
+  menu.addEventListener('touchmove', (e) => {
+    if (e.touches.length !== 1) return;
+    const dy = startY - e.touches[0].clientY;
+    if (Math.abs(dy) > 4) {
+      isDragging = true;
+      menu.scrollTop = startScroll + dy;
+      e.preventDefault();
+    }
+  }, { passive: false });
+
+  menu.addEventListener('click', (e) => {
+    if (isDragging) {
+      e.stopPropagation();
+      e.preventDefault();
+      isDragging = false;
+    }
+  }, true);
+})();

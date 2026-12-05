@@ -418,3 +418,10 @@ a[href*="tiiny.host"] {
     margin-top: 8px;
   }
 }
+  #screen-menu::-webkit-scrollbar {
+    width: 6px;
+  }
+  #screen-menu::-webkit-scrollbar-thumb {
+    background: #38bdf8;
+    border-radius: 4px;
+  }

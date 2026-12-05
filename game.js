@@ -1895,3 +1895,35 @@ document.querySelectorAll('[data-lang]').forEach(btn => {
     newTrack.addEventListener('click', (e) => updateFromTouch(e.clientX));
   }
 })();
+// === إصلاح التمرير بالوضع الأفقي + دخول المعركة + ترجمة زر العلم بأمان ===
+try {
+  const menuEl = document.querySelector('.overlay, #lobby-screen, #lobby');
+  if (menuEl) {
+    menuEl.addEventListener('touchmove', (e) => e.stopPropagation(), { passive: true });
+  }
+
+  document.getElementById('btn-play')?.addEventListener('click', () => {
+    document.querySelectorAll('.overlay').forEach(el => el.classList.add('hidden'));
+  });
+  document.getElementById('btn-exit')?.addEventListener('click', () => {
+    document.querySelectorAll('.overlay').forEach(el => el.classList.remove('hidden'));
+  });
+  document.getElementById('btn-go-lobby')?.addEventListener('click', () => {
+    document.querySelectorAll('.overlay').forEach(el => el.classList.remove('hidden'));
+  });
+
+  const translateFlagBtn = () => {
+    const span = document.querySelector('#lobby-flag-btn span');
+    if (!span) return;
+    const lang = (typeof getLangCode === 'function' ? getLangCode() : 'ar');
+    const hasFlag = !!localStorage.getItem('tp_player_flag');
+    if (lang === 'tr') span.textContent = hasFlag ? 'Bayrağı Değiştir' : 'Ülke Bayrağı Seç';
+    else if (lang === 'en') span.textContent = hasFlag ? 'Change Flag' : 'Choose Country Flag';
+    else span.textContent = hasFlag ? 'تغيير العلم' : 'اختر علم الدولة';
+  };
+
+  document.querySelectorAll('[data-lang]').forEach(btn => {
+    btn.addEventListener('click', () => setTimeout(translateFlagBtn, 30));
+  });
+  setTimeout(translateFlagBtn, 50);
+} catch (e) {}

@@ -389,29 +389,31 @@ a[href*="tiiny.host"] {
 #diplo-bar {
   bottom: 105px !important;
 }
-/* السحب المباشر في أي مكان بالشاشة في الوضع العرضي */
-@media (orientation: landscape) and (max-height: 600px) {
-  #screen-menu {
-    position: fixed !important;
-    inset: 0 !important;
-    display: block !important;
-    overflow-y: auto !important;
-    scrollbar-width: none;
-    padding: 12px 10px 60px 10px !important;
-    z-index: 1000;
-  }
-  #screen-menu::-webkit-scrollbar {
-    display: none;
-  }
-  .menu-box {
-    max-width: 650px;
-    padding: 12px 16px;
-    margin: 0 auto;
-  }
-  .game-title {
-    font-size: 22px;
-    margin-bottom: 6px;
-  }
+/* السماح بالتمرير باللمس داخل القائمة الرئيسية وتجاوز إعدادات اللعبة */
+#screen-menu {
+  position: fixed !important;
+  inset: 0 !important;
+  display: block !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  touch-action: pan-y !important;
+  z-index: 9999 !important;
+  padding: 15px 10px 80px 10px !important;
+}
+
+#screen-menu * {
+  touch-action: pan-y !important;
+}
+
+.menu-box {
+  max-width: 650px;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  padding: 12px 16px;
+  margin: 0 auto;
+}
+
   .color-picker, .mode-grid, .map-grid {
     gap: 5px;
     margin-bottom: 6px;

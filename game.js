@@ -1927,3 +1927,31 @@ try {
   });
   setTimeout(translateFlagBtn, 50);
 } catch (e) {}
+// === تفعيل السحب العمودي لشريط النسبة المئوية على اليسار ===
+try {
+  const vTrack = document.getElementById('slider-track');
+  if (vTrack) {
+    const cleanTrack = vTrack.cloneNode(true);
+    vTrack.parentNode.replaceChild(cleanTrack, vTrack);
+
+    const updateVerticalSlider = (clientY) => {
+      const rect = cleanTrack.getBoundingClientRect();
+      const ratio = 1 - ((clientY - rect.top) / rect.height);
+      attackPercent = Math.max(1, Math.min(100, Math.round(ratio * 100)));
+      const fill = document.getElementById('slider-fill');
+      if (fill) { fill.style.width = '100%'; fill.style.height = attackPercent + '%'; }
+      updateUI();
+    };
+
+    cleanTrack.addEventListener('touchstart', (e) => { e.stopPropagation(); updateVerticalSlider(e.touches[0].clientY); }, { passive: true });
+    cleanTrack.addEventListener('touchmove', (e) => { e.stopPropagation(); updateVerticalSlider(e.touches[0].clientY); }, { passive: true });
+    cleanTrack.addEventListener('click', (e) => { e.stopPropagation(); updateVerticalSlider(e.clientY); });
+  }
+
+  const origUpdateUI = updateUI;
+  updateUI = function() {
+    origUpdateUI();
+    const fill = document.getElementById('slider-fill');
+    if (fill) { fill.style.width = '100%'; fill.style.height = attackPercent + '%'; }
+  };
+} catch (err) {}

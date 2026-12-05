@@ -1902,3 +1902,13 @@ if (realMenu) {
     e.stopPropagation();
   }, { passive: true });
 }
+// إخفاء القائمة الحقيقية (.overlay) عند دخول المعركة وإظهارها عند العودة للوبي
+document.getElementById('btn-play')?.addEventListener('click', () => {
+  document.querySelectorAll('.overlay').forEach(el => el.classList.add('hidden'));
+});
+document.getElementById('btn-exit')?.addEventListener('click', () => {
+  document.querySelectorAll('.overlay').forEach(el => el.classList.remove('hidden'));
+});
+document.getElementById('btn-go-lobby')?.addEventListener('click', () => {
+  document.querySelectorAll('.overlay').forEach(el => el.classList.remove('hidden'));
+});

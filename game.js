@@ -1895,3 +1895,10 @@ document.querySelectorAll('[data-lang]').forEach(btn => {
     newTrack.addEventListener('click', (e) => updateFromTouch(e.clientX));
   }
 })();
+// السماح بالتمرير داخل القائمة الرئيسية ومنع أي كود آخر من إيقافه
+const menuScreen = document.getElementById('screen-menu');
+if (menuScreen) {
+  menuScreen.addEventListener('touchmove', function(e) {
+    e.stopPropagation();
+  }, { passive: true });
+}

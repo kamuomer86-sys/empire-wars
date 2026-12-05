@@ -1895,34 +1895,46 @@ document.querySelectorAll('[data-lang]').forEach(btn => {
     newTrack.addEventListener('click', (e) => updateFromTouch(e.clientX));
   }
 })();
-// السحب الفوري في أي مكان بالشاشة لتحريك القائمة الرئيسية للأعلى والأسفل
+// تحريك القائمة الرئيسية فوراً مع حركة الإصبع في الوضع العرضي
 (function() {
   const menu = document.getElementById('screen-menu');
-  if (!menu) return;
-  let startY = 0, startScroll = 0, isDragging = false;
+  const box = menu ? menu.querySelector('.menu-box') : null;
+  if (!menu || !box) return;
 
-  menu.addEventListener('touchstart', (e) => {
-    if (e.touches.length !== 1) return;
+  let startY = 0, currentY = 0, baseY = 0, isDragging = false;
+
+  document.addEventListener('touchstart', (e) => {
+    if (menu.style.display === 'none' || e.touches.length !== 1) return;
     startY = e.touches[0].clientY;
-    startScroll = menu.scrollTop;
+    baseY = currentY;
     isDragging = false;
-  }, { passive: true });
+    box.style.transition = 'none';
+  }, { passive: true, capture: true });
 
-  menu.addEventListener('touchmove', (e) => {
-    if (e.touches.length !== 1) return;
-    const dy = startY - e.touches[0].clientY;
-    if (Math.abs(dy) > 4) {
+  document.addEventListener('touchmove', (e) => {
+    if (menu.style.display === 'none' || e.touches.length !== 1) return;
+    const dy = e.touches[0].clientY - startY;
+    if (Math.abs(dy) > 5) {
       isDragging = true;
-      menu.scrollTop = startScroll + dy;
-      e.preventDefault();
+      const maxScroll = Math.max(0, box.offsetHeight - window.innerHeight + 60);
+      currentY = Math.max(-maxScroll, Math.min(0, baseY + dy));
+      box.style.transform = `translateY(${currentY}px)`;
+      e.stopImmediatePropagation();
     }
-  }, { passive: false });
+  }, { passive: true, capture: true });
 
-  menu.addEventListener('click', (e) => {
+  document.addEventListener('click', (e) => {
     if (isDragging) {
-      e.stopPropagation();
+      e.stopImmediatePropagation();
       e.preventDefault();
       isDragging = false;
     }
   }, true);
+
+  window.addEventListener('resize', () => {
+    if (window.innerHeight > window.innerWidth) {
+      currentY = 0;
+      box.style.transform = 'translateY(0px)';
+    }
+  });
 })();

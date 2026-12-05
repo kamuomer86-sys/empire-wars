@@ -6,7 +6,7 @@
   "start_url": "/empire-wars/",
   "scope": "/empire-wars/",
   "display": "fullscreen",
-  "orientation": "landscape",
+    "orientation": "any",
   "background_color": "#050d15",
   "theme_color": "#050d15",
   "icons": [

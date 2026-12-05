@@ -487,3 +487,39 @@ a[href*="tiiny.host"] {
   right: 12px !important;
   top: 68px !important;
 }
+/* جعل رسالة اختيار الموقع شريطاً علوياً أنيقاً لا يغطي الخريطة */
+#spawn-msg {
+  top: 12px !important;
+  bottom: auto !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: auto !important;
+  max-width: 90vw !important;
+  padding: 8px 14px !important;
+  border-radius: 999px !important;
+  background: rgba(8, 22, 36, 0.85) !important;
+  backdrop-filter: blur(6px) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6) !important;
+}
+
+#spawn-msg.hidden {
+  display: none !important;
+}
+
+#txt-spawn {
+  font-size: 13px !important;
+  white-space: nowrap !important;
+}
+
+#btn-start-now {
+  margin-top: 0 !important;
+  width: auto !important;
+  padding: 6px 14px !important;
+  font-size: 13px !important;
+  border-radius: 999px !important;
+  white-space: nowrap !important;
+}

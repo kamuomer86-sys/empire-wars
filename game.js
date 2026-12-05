@@ -1895,3 +1895,8 @@ document.querySelectorAll('[data-lang]').forEach(btn => {
     newTrack.addEventListener('click', (e) => updateFromTouch(e.clientX));
   }
 })();
+document.addEventListener('touchmove', function(e) {
+  if (e.target.closest('#screen-menu')) {
+    e.stopImmediatePropagation();
+  }
+}, true);

@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.empirewars.twa",
+        "sha256_cert_fingerprints": ["6D:76:CC:28:ED:9F:2B:7F:DC:7B:94:F9:EE:39:D6:C8:76:FC:DC:03:87:EA:CB:3D:7D:77:8C:DD:2B:54:3F:FA"]
+      }
+    }]

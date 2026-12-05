@@ -1975,3 +1975,186 @@ try {
   };
   updateUI();
 } catch (err) {}
+// === نظام الرتب الأسبوعي وعرض أبطال الأسبوع الماضي لجميع اللاعبين ===
+try {
+  (function setupWeeklyChampions() {
+    const DB_URL = (ONLINE_CONFIG && ONLINE_CONFIG.databaseURL ? ONLINE_CONFIG.databaseURL : 'https://firebaseio.com').replace(/\/$/, '');
+
+    // حساب معرف الأسبوع الحالي والأسبوع الماضي بتوقيت UTC
+    function getWeekKeys() {
+      const now = new Date();
+      const getKey = (d) => {
+        const date = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
+        const dayNum = date.getUTCDay() || 7;
+        date.setUTCDate(date.getUTCDate() + 4 - dayNum);
+        const yearStart = new Date(Date.UTC(date.getUTCFullYear(), 0, 1));
+        const weekNo = Math.ceil((((date - yearStart) / 86400000) + 1) / 7);
+        return `${date.getUTCFullYear()}_W${String(weekNo).padStart(2, '0')}`;
+      };
+      const prev = new Date(now.getTime() - 7 * 86400000);
+      return { current: getKey(now), last: getKey(prev) };
+    }
+
+    // معرف فريد لكل لاعب محفوظ على جهازه
+    let uid = localStorage.getItem('ew_player_uid');
+    if (!uid) {
+      uid = 'u_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+      localStorage.setItem('ew_player_uid', uid);
+    }
+
+    const TITLES = {
+      ar: {
+        header: '🏆 أبطال الأسبوع الماضي',
+        curBtn: '📊 ترتيب هذا الأسبوع',
+        empty: 'لا يوجد أبطال مسجلون للأسبوع الماضي بعد — كن أولهم!',
+        pts: 'نقطة',
+        ranks: ['🥇 الإمبراطور الأعلى', '🥈 السلطان الفاتح', '🥉 القائد المارشال']
+      },
+      tr: {
+        header: '🏆 Geçen Haftanın Şampiyonları',
+        curBtn: '📊 Bu Haftanın Sıralaması',
+        empty: 'Geçen hafta için kayıtlı şampiyon yok — ilk sen ol!',
+        pts: 'Puan',
+        ranks: ['🥇 Yüce İmparator', '🥈 Büyük Fatih', '🥉 Savaş Mareşali']
+      },
+      en: {
+        header: '🏆 Last Week Champions',
+        curBtn: '📊 This Week Ranking',
+        empty: 'No champions recorded for last week yet — be the first!',
+        pts: 'pts',
+        ranks: ['🥇 Supreme Emperor', '🥈 Grand Conqueror', '🥉 War Marshal']
+      }
+    };
+
+    let showingLastWeek = true;
+    let cachedLast = [], cachedCurrent = [];
+
+    // إنشاء صندوق عرض الأبطال في اللوبي أسفل زر الدخول
+    const playBtn = document.getElementById('btn-play');
+    if (playBtn && playBtn.parentElement && !document.getElementById('weekly-champions-box')) {
+      const box = document.createElement('div');
+      box.id = 'weekly-champions-box';
+      box.style.cssText = 'margin-top:14px;padding:10px;background:rgba(6,18,30,0.92);border:1.5px solid #f1c40f;border-radius:10px;text-align:center;';
+
+      const topRow = document.createElement('div');
+      topRow.style.cssText = 'display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px;';
+
+      const titleEl = document.createElement('div');
+      titleEl.id = 'wc-title';
+      titleEl.style.cssText = 'color:#f1c40f;font-weight:900;font-size:13px;';
+
+      const toggleBtn = document.createElement('button');
+      toggleBtn.id = 'wc-toggle';
+      toggleBtn.type = 'button';
+      toggleBtn.style.cssText = 'padding:4px 8px;background:#0f2940;color:#38bdf8;border:1px solid #38bdf8;border-radius:6px;font-size:11px;font-weight:bold;cursor:pointer;';
+      toggleBtn.addEventListener('click', () => {
+        showingLastWeek = !showingLastWeek;
+        renderChampionsList();
+      });
+
+      topRow.append(titleEl, toggleBtn);
+      const listEl = document.createElement('div');
+      listEl.id = 'wc-list';
+      listEl.style.cssText = 'display:flex;flex-direction:column;gap:6px;';
+
+      box.append(topRow, listEl);
+      playBtn.parentElement.appendChild(box);
+    }
+
+    function renderChampionsList() {
+      const lang = typeof getLangCode === 'function' ? getLangCode() : 'ar';
+      const dict = TITLES[lang] || TITLES.en;
+      const titleEl = document.getElementById('wc-title');
+      const toggleBtn = document.getElementById('wc-toggle');
+      const listEl = document.getElementById('wc-list');
+      if (!listEl) return;
+
+      if (titleEl) titleEl.textContent = showingLastWeek ? dict.header : dict.curBtn;
+      if (toggleBtn) toggleBtn.textContent = showingLastWeek ? dict.curBtn : dict.header;
+
+      const items = (showingLastWeek ? cachedLast : cachedCurrent).slice(0, 3);
+      listEl.innerHTML = '';
+
+      if (items.length === 0) {
+        const emptyDiv = document.createElement('div');
+        emptyDiv.style.cssText = 'color:#94a3b8;font-size:12px;padding:6px;';
+        emptyDiv.textContent = dict.empty;
+        listEl.appendChild(emptyDiv);
+        return;
+      }
+
+      const borderColors = ['#f1c40f', '#cbd5e1', '#d97706'];
+      items.forEach((p, i) => {
+        const row = document.createElement('div');
+        row.style.cssText = `display:flex;justify-content:space-between;align-items:center;padding:6px 8px;background:#0b2236;border-left:3px solid ${borderColors[i]};border-radius:6px;font-size:12px;`;
+
+        const left = document.createElement('div');
+        left.style.cssText = 'display:flex;align-items:center;gap:6px;overflow:hidden;';
+        if (p.flag && typeof getFlagDataUrl === 'function' && FLAGS_DATA[p.flag]) {
+          const img = document.createElement('img');
+          img.src = getFlagDataUrl(p.flag);
+          img.style.cssText = 'width:20px;height:13px;border-radius:2px;flex-shrink:0;';
+          left.appendChild(img);
+        }
+        const info = document.createElement('div');
+        info.style.cssText = 'text-align:start;line-height:1.25;';
+        info.innerHTML = `<div style="color:#fff;font-weight:bold;">${(p.name || 'Player').slice(0, 14)}</div><div style="color:${borderColors[i]};font-size:10px;">${dict.ranks[i]}</div>`;
+        left.appendChild(info);
+
+        const right = document.createElement('div');
+        right.style.cssText = 'color:#55efc4;font-weight:bold;font-family:monospace;white-space:nowrap;';
+        right.textContent = `${p.score || 0} ${dict.pts}`;
+
+        row.append(left, right);
+        listEl.appendChild(row);
+      });
+    }
+
+    async function loadChampionsData() {
+      const weeks = getWeekKeys();
+      try {
+        const [resLast, resCur] = await Promise.all([
+          fetch(`${DB_URL}/weekly_ranks/${weeks.last}.json`),
+          fetch(`${DB_URL}/weekly_ranks/${weeks.current}.json`)
+        ]);
+        const dataLast = await resLast.json();
+        const dataCur = await resCur.json();
+        cachedLast = dataLast ? Object.values(dataLast).sort((a, b) => (b.score || 0) - (a.score || 0)) : [];
+        cachedCurrent = dataCur ? Object.values(dataCur).sort((a, b) => (b.score || 0) - (a.score || 0)) : [];
+      } catch (e) {}
+      renderChampionsList();
+    }
+
+    async function submitWinScore() {
+      const weeks = getWeekKeys();
+      const diffPoints = { easy: 10, medium: 25, hard: 50, vhard: 100, extreme: 200 };
+      const earned = diffPoints[difficulty] || 15;
+      try {
+        const url = `${DB_URL}/weekly_ranks/${weeks.current}/${uid}.json`;
+        const res = await fetch(url);
+        const existing = await res.json();
+        const newScore = ((existing && existing.score) ? existing.score : 0) + earned;
+        await fetch(url, {
+          method: 'PUT',
+          body: JSON.stringify({
+            name: playerName || 'user',
+            flag: playerFlag || '',
+            score: newScore,
+            updatedAt: Date.now()
+          })
+        });
+        loadChampionsData();
+      } catch (e) {}
+    }
+
+    // ربط تسجيل النقاط تلقائياً عند الفوز في نهاية المعركة
+    const origEndGame = endGame;
+    endGame = function(isWin) {
+      origEndGame(isWin);
+      if (isWin) submitWinScore();
+    };
+
+    document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setTimeout(renderChampionsList, 40)));
+    loadChampionsData();
+  })();
+} catch (err) {}

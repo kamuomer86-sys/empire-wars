@@ -110,6 +110,8 @@ Object.keys(FLAGS_DATA).forEach(code => {
   renderFlagToCanvas(c, code);
   FLAG_IMGS[code] = c;
 });
+
+
 function refreshFlagIcons() {
   const code = localStorage.getItem('tp_player_flag') || '';
   const url = getFlagDataUrl(code);
@@ -126,8 +128,6 @@ function refreshFlagIcons() {
       : '🏳️';
   }
 }
-
-
 // === الجزء 1 (ب): واجهة اللوبي والأزرار الأساسية ===
 (function buildMissingUI() {
   const savedName = localStorage.getItem('tp_player_name') || 'user';
@@ -1895,34 +1895,3 @@ document.querySelectorAll('[data-lang]').forEach(btn => {
     newTrack.addEventListener('click', (e) => updateFromTouch(e.clientX));
   }
 })();
-// السماح بالتمرير داخل القائمة الرئيسية الحقيقية
-const realMenu = document.querySelector('.overlay, #lobby-screen, #lobby');
-if (realMenu) {
-  realMenu.addEventListener('touchmove', function(e) {
-    e.stopPropagation();
-  }, { passive: true });
-}
-// إخفاء القائمة الحقيقية (.overlay) عند دخول المعركة وترجمة زر العلم بأمان
-try {
-  document.getElementById('btn-play')?.addEventListener('click', () => {
-    document.querySelectorAll('.overlay').forEach(el => el.classList.add('hidden'));
-  });
-  document.getElementById('btn-exit')?.addEventListener('click', () => {
-    document.querySelectorAll('.overlay').forEach(el => el.classList.remove('hidden'));
-  });
-  document.getElementById('btn-go-lobby')?.addEventListener('click', () => {
-    document.querySelectorAll('.overlay').forEach(el => el.classList.remove('hidden'));
-  });
-
-  const updateFlagBtnLang = () => {
-    const span = document.querySelector('#lobby-flag-btn span');
-    if (!span) return;
-    const lang = document.documentElement.lang || localStorage.getItem('tp_lang') || 'ar';
-    const hasFlag = !!localStorage.getItem('tp_player_flag');
-    if (lang.startsWith('tr')) span.textContent = hasFlag ? 'Bayrağı Değiştir' : 'Ülke Bayrağı Seç';
-    else if (lang.startsWith('en')) span.textContent = hasFlag ? 'Change Flag' : 'Choose Country Flag';
-    else span.textContent = hasFlag ? 'تغيير العلم' : 'اختر علم الدولة';
-  };
-  document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setTimeout(updateFlagBtnLang, 50)));
-  setTimeout(updateFlagBtnLang, 100);
-} catch (err) {}

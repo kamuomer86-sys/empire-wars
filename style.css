@@ -587,3 +587,85 @@ body::after {
   background-size: 100% 100%, 40px 40px, 40px 40px !important;
   background-position: center center, center center, center center !important;
 }
+/* تحويل قائمة التفاعل إلى أيقونات دائرية عائمة وشريط إشارات سريع مثل اللعبة الأصلية */
+#diplo-bar {
+  bottom: 74px !important;
+  width: auto !important;
+  max-width: 94vw !important;
+  padding: 6px 10px !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+}
+
+#diplo-bar.hidden {
+  display: none !important;
+}
+
+#diplo-bar > div:first-child {
+  background: rgba(6, 18, 30, 0.85) !important;
+  padding: 3px 10px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(56, 189, 248, 0.5) !important;
+  margin-bottom: 8px !important;
+}
+
+.ew-circle-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 14px !important;
+}
+
+.ew-circle-btn {
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 50% !important;
+  border: 2.5px solid #fff !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 22px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65) !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+  transition: transform 0.12s ease !important;
+}
+
+.ew-circle-btn:active {
+  transform: scale(0.9) !important;
+}
+
+.ew-quick-strip {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  background: rgba(15, 23, 42, 0.9) !important;
+  padding: 5px 8px !important;
+  border-radius: 999px !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.35) !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.75) !important;
+  overflow-x: auto !important;
+  max-width: 92vw !important;
+}
+
+.ew-strip-item {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 50% !important;
+  border: 1.5px solid #fff !important;
+  background: #1e293b !important;
+  color: #fff !important;
+  font-size: 16px !important;
+  font-weight: 900 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  padding: 0 !important;
+  cursor: pointer !important;
+}

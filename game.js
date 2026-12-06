@@ -2158,3 +2158,123 @@ try {
     loadChampionsData();
   })();
 } catch (err) {}
+// === ترجمة جميع نصوص المعركة الداخلية وقائمة التفاعل للتركية والإنجليزية والعربية ===
+try {
+  (function translateBattleTexts() {
+    const DICT = {
+      ar: {
+        searching: (s, c) => `جاري البحث عن لاعبين أونلاين... (${s}s)${c > 0 ? ` | تم العثور على ${c} لاعب!` : ''}`,
+        aiIdle: '👑 ذكاء البطل (90ث)',
+        aiRun: (s) => `👑 البطل (${s}ث)`,
+        myLand: (n) => `🏳️ بلدي (${n})`,
+        tabFlags: '🏳️ الأعلام',
+        tabFaces: '😀 تعابير الوجه',
+        emptyLand: '🏜️ أرض فارغة (اضغط ثانية للهجوم)',
+        atkBtn: (p) => `⚔️ هجوم (${p}%)`,
+        enemyTitle: (n) => `⚔️ العدو: ${n}`,
+        allyBtn: '🤝 إرسال طلب تحالف',
+        sigBtn: '🔥 قائمة إشارات',
+        friendTitle: (n) => `🤝 صديق / حليف: ${n}`,
+        supBtn: (p) => `💰 إرسال دعم (${p}%)`,
+        breakBtn: (p) => `⚔️ هجوم وإلغاء التحالف (${p}%)`,
+        allyOk: '🤝 تم التحالف',
+        allyNo: '❌ رفض التحالف',
+        allyBreak: '💔 إلغاء التحالف!',
+        lowTroops: '⚠️ جنود غير كافين'
+      },
+      tr: {
+        searching: (s, c) => `Çevrimiçi oyuncu aranıyor... (${s}s)${c > 0 ? ` | ${c} oyuncu bulundu!` : ''}`,
+        aiIdle: '👑 Şampiyon AI (90s)',
+        aiRun: (s) => `👑 Şampiyon (${s}s)`,
+        myLand: (n) => `🏳️ Ülkem (${n})`,
+        tabFlags: '🏳️ Bayraklar',
+        tabFaces: '😀 İfadeler',
+        emptyLand: '🏜️ Boş Arazi (Saldırmak için tekrar dokun)',
+        atkBtn: (p) => `⚔️ Saldır (${p}%)`,
+        enemyTitle: (n) => `⚔️ Düşman: ${n}`,
+        allyBtn: '🤝 İttifak Teklifi Gönder',
+        sigBtn: '🔥 İşaretler',
+        friendTitle: (n) => `🤝 Müttefik: ${n}`,
+        supBtn: (p) => `💰 Destek Gönder (${p}%)`,
+        breakBtn: (p) => `⚔️ İttifakı Boz ve Saldır (${p}%)`,
+        allyOk: '🤝 İttifak Kuruldu',
+        allyNo: '❌ İttifak Reddedildi',
+        allyBreak: '💔 İttifak Bozuldu!',
+        lowTroops: '⚠️ Yetersiz Asker'
+      },
+      en: {
+        searching: (s, c) => `Searching online players... (${s}s)${c > 0 ? ` | Found ${c} player(s)!` : ''}`,
+        aiIdle: '👑 Champion AI (90s)',
+        aiRun: (s) => `👑 Champion (${s}s)`,
+        myLand: (n) => `🏳️ My Land (${n})`,
+        tabFlags: '🏳️ Flags',
+        tabFaces: '😀 Emotes',
+        emptyLand: '🏜️ Empty Land (Tap again to attack)',
+        atkBtn: (p) => `⚔️ Attack (${p}%)`,
+        enemyTitle: (n) => `⚔️ Enemy: ${n}`,
+        allyBtn: '🤝 Send Alliance Request',
+        sigBtn: '🔥 Signals',
+        friendTitle: (n) => `🤝 Ally: ${n}`,
+        supBtn: (p) => `💰 Send Support (${p}%)`,
+        breakBtn: (p) => `⚔️ Break Alliance & Attack (${p}%)`,
+        allyOk: '🤝 Allied',
+        allyNo: '❌ Alliance Rejected',
+        allyBreak: '💔 Alliance Broken!',
+        lowTroops: '⚠️ Not Enough Troops'
+      }
+    };
+
+    const L = () => DICT[typeof getLangCode === 'function' ? getLangCode() : 'ar'] || DICT.en;
+
+    // 1. ترجمة زر البوت الأوتوماتيكي تلقائياً كل لحظة
+    setInterval(() => {
+      const btn = document.getElementById('btn-autopilot');
+      if (!btn || btn.style.display === 'none') return;
+      const m = btn.textContent.match(/\((\d+)/);
+      const sec = m ? parseInt(m[1], 10) : 90;
+      if (btn.style.background.includes('39, 174, 96') || btn.style.background === '#27ae60') {
+        btn.textContent = L().aiRun(sec);
+      } else {
+        btn.textContent = L().aiIdle;
+      }
+    }, 300);
+
+    // 2. مراقب ذكي يترجم رسالة البحث وقائمة التفاعل فور ظهورها باللغة المختارة
+    const observer = new MutationObserver(() => {
+      const d = L();
+      const sTxt = document.getElementById('txt-spawn');
+      if (sTxt && sTxt.textContent.includes('جاري البحث')) {
+        const secM = sTxt.textContent.match(/\((\d+)s\)/);
+        const cntM = sTxt.textContent.match(/على\s+(\d+)/);
+        sTxt.textContent = d.searching(secM ? secM[1] : '10', cntM ? parseInt(cntM[1], 10) : 0);
+      }
+
+      const dBar = document.getElementById('diplo-bar');
+      if (dBar && !dBar.classList.contains('hidden')) {
+        // تثبيت اتجاه القائمة ليكون مرتباً دائماً
+        dBar.style.display = 'block';
+        const dName = document.getElementById('diplo-target-name');
+        if (dName) {
+          const raw = dName.textContent;
+          if (raw.includes('بلدي')) dName.textContent = d.myLand(raw.replace(/^.*?\(|\)$/g, ''));
+          else if (raw.includes('أرض فارغة')) dName.textContent = d.emptyLand;
+          else if (raw.includes('العدو:')) dName.textContent = d.enemyTitle(raw.split(':')[1]?.trim() || '');
+          else if (raw.includes('صديق / حليف:')) dName.textContent = d.friendTitle(raw.split(':')[1]?.trim() || '');
+        }
+
+        dBar.querySelectorAll('button').forEach(b => {
+          const txt = b.textContent;
+          if (txt.includes('الأعلام')) b.textContent = d.tabFlags;
+          else if (txt.includes('تعابير الوجه')) b.textContent = d.tabFaces;
+          else if (txt.includes('إلغاء التحالف')) b.textContent = d.breakBtn(attackPercent);
+          else if (txt.includes('هجوم')) b.textContent = d.atkBtn(attackPercent);
+          else if (txt.includes('طلب تحالف')) b.textContent = d.allyBtn;
+          else if (txt.includes('قائمة إشارات')) b.textContent = d.sigBtn;
+          else if (txt.includes('إرسال دعم')) b.textContent = d.supBtn(attackPercent);
+        });
+      }
+    });
+
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+  })();
+} catch (err) {}

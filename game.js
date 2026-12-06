@@ -2156,44 +2156,46 @@ try {
     loadChampionsData();
   })();
 } catch (err) {}
-// === تثبيت الترجمة الفورية بدون وميض عربي أو ثقل ===
+// === اعتراض النصوص قبل رسمها لمنع أي وميض عربي نهائياً (0ms) ===
 try {
-  setInterval(() => {
+  const translateString = (val) => {
     const lang = typeof getLangCode === 'function' ? getLangCode() : 'ar';
-    if (lang === 'ar') return;
+    if (lang === 'ar' || typeof val !== 'string') return val;
 
-    const sTxt = document.getElementById('txt-spawn');
-    if (sTxt && sTxt.textContent.includes('جاري البحث')) {
-      const sec = (sTxt.textContent.match(/\((\d+)s\)/) || [])[1] || '10';
-      const cnt = (sTxt.textContent.match(/على\s+(\d+)/) || [])[1] || '0';
-      const target = lang === 'tr'
+    if (val.includes('جاري البحث')) {
+      const sec = (val.match(/\((\d+)s\)/) || [])[1] || '10';
+      const cnt = (val.match(/على\s+(\d+)/) || [])[1] || '0';
+      return lang === 'tr'
         ? `Çevrimiçi oyuncu aranıyor... (${sec}s) | ${cnt} oyuncu`
         : `Searching online players... (${sec}s) | ${cnt} player(s)`;
-      if (sTxt.textContent !== target) sTxt.textContent = target;
     }
+    if (val.includes('ذكاء البطل')) {
+      return lang === 'tr' ? '👑 Şampiyon AI (90s)' : '👑 Champion AI (90s)';
+    }
+    if (val.includes('البطل (')) {
+      const s = (val.match(/\((\d+)/) || [])[1] || '90';
+      return lang === 'tr' ? `👑 Şampiyon (${s}s)` : `👑 Champion (${s}s)`;
+    }
+    if (val.includes('بلدي')) {
+      return (lang === 'tr' ? '🏳️ Ülkem ' : '🏳️ My Land ') + (val.match(/\(.*\)/) || [''])[0];
+    }
+    if (val.includes('أرض فارغة')) {
+      return lang === 'tr' ? '🏜️ Boş Arazi' : '🏜️ Empty Land';
+    }
+    if (val.includes('العدو:')) {
+      return (lang === 'tr' ? '⚔️ Düşman: ' : '⚔️ Enemy: ') + (val.split(':')[1] || '').trim();
+    }
+    if (val.includes('صديق / حليف:')) {
+      return (lang === 'tr' ? '🤝 Müttefik: ' : '🤝 Ally: ') + (val.split(':')[1] || '').trim();
+    }
+    return val;
+  };
 
-    const aiBtn = document.getElementById('btn-autopilot');
-    if (aiBtn) {
-      const t = aiBtn.textContent;
-      let next = t;
-      if (t.includes('ذكاء البطل')) {
-        next = lang === 'tr' ? '👑 Şampiyon AI (90s)' : '👑 Champion AI (90s)';
-      } else if (t.includes('البطل (')) {
-        const s = (t.match(/\((\d+)/) || [])[1] || '90';
-        next = lang === 'tr' ? `👑 Şampiyon (${s}s)` : `👑 Champion (${s}s)`;
-      }
-      if (t !== next) aiBtn.textContent = next;
-    }
-
-    const dName = document.getElementById('diplo-target-name');
-    if (dName) {
-      const r = dName.textContent;
-      let nextName = r;
-      if (r.includes('بلدي')) nextName = (lang === 'tr' ? '🏳️ Ülkem ' : '🏳️ My Land ') + (r.match(/\(.*\)/) || [''])[0];
-      else if (r.includes('أرض فارغة')) nextName = lang === 'tr' ? '🏜️ Boş Arazi' : '🏜️ Empty Land';
-      else if (r.includes('العدو:')) nextName = (lang === 'tr' ? '⚔️ Düşman: ' : '⚔️ Enemy: ') + (r.split(':')[1] || '').trim();
-      else if (r.includes('صديق / حليف:')) nextName = (lang === 'tr' ? '🤝 Müttefik: ' : '🤝 Ally: ') + (r.split(':')[1] || '').trim();
-      if (r !== nextName) dName.textContent = nextName;
-    }
-  }, 80);
+  const desc = Object.getOwnPropertyDescriptor(Node.prototype, 'textContent');
+  if (desc && desc.set) {
+    Object.defineProperty(Node.prototype, 'textContent', {
+      get: desc.get,
+      set: function(v) { desc.set.call(this, translateString(v)); }
+    });
+  }
 } catch (e) {}

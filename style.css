@@ -587,7 +587,7 @@ body::after {
   background-size: 100% 100%, 40px 40px, 40px 40px !important;
   background-position: center center, center center, center center !important;
 }
-/* دوائر عائمة بأيقونات كبيرة واضحة بدون أي كتابة بداخلها */
+/* دوائر عائمة بأيقونات فقط بدون أي كتابة (حتى تبويبا الأعلام والتعابير) */
 #diplo-bar {
   bottom: 70px !important;
   width: auto !important;
@@ -622,22 +622,16 @@ body::after {
   flex-wrap: wrap !important;
   justify-content: center !important;
   align-items: center !important;
-  gap: 12px !important;
+  gap: 14px !important;
   width: auto !important;
   max-width: 92vw !important;
 }
 
-/* تحويل أزرار الإجراءات (الأحمر، الأخضر، البرتقالي، الأزرق الفاتح) إلى دوائر بأيقونة كبيرة فقط */
-#diplo-dynamic-body button[style*="e74c3c"],
-#diplo-dynamic-body button[style*="231, 76, 60"],
-#diplo-dynamic-body button[style*="2ecc71"],
-#diplo-dynamic-body button[style*="46, 204, 113"],
-#diplo-dynamic-body button[style*="f39c12"],
-#diplo-dynamic-body button[style*="243, 156, 18"],
-#diplo-dynamic-body button[style*="3498db"],
-#diplo-dynamic-body button[style*="52, 152, 219"] {
+/* تحويل كل أزرار القائمة الرئيسية إلى دوائر عائمة بدون كتابة */
+#diplo-dynamic-body button:not([data-flag]):not([data-emote]) {
   width: 50px !important;
   height: 50px !important;
+  min-width: 50px !important;
   border-radius: 50% !important;
   border: 2.5px solid #ffffff !important;
   padding: 0 !important;
@@ -651,66 +645,34 @@ body::after {
   overflow: hidden !important;
 }
 
-#diplo-dynamic-body button[style*="e74c3c"] *,
-#diplo-dynamic-body button[style*="231, 76, 60"] *,
-#diplo-dynamic-body button[style*="2ecc71"] *,
-#diplo-dynamic-body button[style*="46, 204, 113"] *,
-#diplo-dynamic-body button[style*="f39c12"] *,
-#diplo-dynamic-body button[style*="243, 156, 18"] *,
-#diplo-dynamic-body button[style*="3498db"] *,
-#diplo-dynamic-body button[style*="52, 152, 219"] * {
+#diplo-dynamic-body button:not([data-flag]):not([data-emote]) * {
   display: none !important;
 }
 
-/* الأيقونات الكبيرة داخل كل دائرة */
+/* الأيقونات الكبيرة داخل كل دائرة حسب وظيفتها */
+#diplo-dynamic-body button[data-action="attack"]::after,
 #diplo-dynamic-body button[style*="e74c3c"]::after,
-#diplo-dynamic-body button[style*="231, 76, 60"]::after {
-  content: "⚔️" !important;
-  font-size: 24px !important;
-  line-height: 1 !important;
-  color: #ffffff !important;
-}
+#diplo-dynamic-body button[style*="231, 76, 60"]::after { content: "⚔️" !important; font-size: 24px !important; line-height: 1 !important; color: #fff !important; }
 
+#diplo-dynamic-body button[data-action="ally"]::after,
 #diplo-dynamic-body button[style*="2ecc71"]::after,
-#diplo-dynamic-body button[style*="46, 204, 113"]::after {
-  content: "🤝" !important;
-  font-size: 24px !important;
-  line-height: 1 !important;
-  color: #ffffff !important;
-}
+#diplo-dynamic-body button[style*="46, 204, 113"]::after { content: "🤝" !important; font-size: 24px !important; line-height: 1 !important; color: #fff !important; }
 
+#diplo-dynamic-body button[data-action="support"]::after,
 #diplo-dynamic-body button[style*="f39c12"]::after,
-#diplo-dynamic-body button[style*="243, 156, 18"]::after {
-  content: "💰" !important;
-  font-size: 24px !important;
-  line-height: 1 !important;
-  color: #ffffff !important;
-}
+#diplo-dynamic-body button[style*="243, 156, 18"]::after { content: "💰" !important; font-size: 24px !important; line-height: 1 !important; color: #fff !important; }
 
+#diplo-dynamic-body button[data-action="signals"]::after,
 #diplo-dynamic-body button[style*="3498db"]::after,
-#diplo-dynamic-body button[style*="52, 152, 219"]::after {
-  content: "😊" !important;
-  font-size: 24px !important;
-  line-height: 1 !important;
-  color: #ffffff !important;
-}
+#diplo-dynamic-body button[style*="52, 152, 219"]::after { content: "😊" !important; font-size: 24px !important; line-height: 1 !important; color: #fff !important; }
 
-/* تبويبا الأعلام والتعابير يظهران كأزرار واضحة بدون قص الكلمات */
-#diplo-dynamic-body button[style*="2980b9"],
-#diplo-dynamic-body button[style*="41, 128, 185"],
-#diplo-dynamic-body button[style*="1e293b"],
-#diplo-dynamic-body button[style*="30, 41, 59"] {
-  width: auto !important;
-  height: auto !important;
-  padding: 6px 14px !important;
-  border-radius: 999px !important;
-  font-size: 13px !important;
-  line-height: 1.2 !important;
-  color: #ffffff !important;
-}
+/* تبويب الأعلام (🏳️) وتبويب التعابير (😊) كدوائر برمز فقط بدون أي كلمة */
+#diplo-dynamic-body button[data-tab="flags"]::after { content: "🏳️" !important; font-size: 23px !important; line-height: 1 !important; color: #fff !important; }
+#diplo-dynamic-body button[data-tab="emotes"]::after { content: "😊" !important; font-size: 23px !important; line-height: 1 !important; color: #fff !important; }
 
-/* دوائر شبكة الإيموجي والأعلام الصغيرة */
-#diplo-dynamic-body div[style*="grid"] button {
+/* دوائر شبكة الأعلام والإيموجي الصغيرة */
+#diplo-dynamic-body button[data-flag],
+#diplo-dynamic-body button[data-emote] {
   width: 38px !important;
   height: 38px !important;
   border-radius: 50% !important;

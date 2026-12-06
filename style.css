@@ -560,3 +560,18 @@ a[href*="tiiny.host"] {
   font-size: 11.5px !important;
   border-radius: 5px !important;
 }
+/* خلفية أيقونة الجزر والتاج للقائمة الرئيسية بشكل شفاف وأنيق */
+.overlay, #lobby-screen, #lobby {
+  background:
+    linear-gradient(rgba(4, 13, 23, 0.72), rgba(4, 13, 23, 0.85)),
+    url('icon-512.png') center center / cover no-repeat !important;
+}
+
+.overlay .tactical-panel,
+.overlay .lobby-card,
+#lobby-screen .tactical-panel,
+#lobby-screen .lobby-card {
+  background: rgba(8, 22, 36, 0.72) !important;
+  backdrop-filter: blur(8px) !important;
+  border: 1.5px solid rgba(56, 189, 248, 0.5) !important;
+}

@@ -573,13 +573,17 @@ a[href*="tiiny.host"] {
   backdrop-filter: blur(3px) !important;
   border: 1.5px solid rgba(56, 189, 248, 0.45) !important;
 }
-/* شبكة رادار تكتيكية خفيفة وتدرج بحري عميق لساحة المعركة */
-body, #game-container {
-  background-color: #030b14 !important;
+/* شبكة رادار تكتيكية واضحة وأنيقة فوق مساحة البحر دون حجب الخريطة أو اللمس */
+body::after {
+  content: "" !important;
+  position: fixed !important;
+  inset: 0 !important;
+  pointer-events: none !important;
+  z-index: 5 !important;
   background-image:
-    radial-gradient(circle at 50% 50%, rgba(14, 58, 92, 0.38) 0%, rgba(3, 11, 20, 0.96) 80%),
-    linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(56, 189, 248, 0.06) 1px, transparent 1px) !important;
-  background-size: 100% 100%, 36px 36px, 36px 36px !important;
+    radial-gradient(circle at 50% 50%, transparent 45%, rgba(2, 8, 16, 0.75) 100%),
+    linear-gradient(rgba(56, 189, 248, 0.13) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.13) 1px, transparent 1px) !important;
+  background-size: 100% 100%, 40px 40px, 40px 40px !important;
   background-position: center center, center center, center center !important;
 }

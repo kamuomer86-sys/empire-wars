@@ -2322,13 +2322,14 @@ try {
   }
   fixAllLangSync();
 } catch (err) {}
-// === نظام الأيقونات الدائرية العائمة + طلب المساعدة (HELP / 💰) فوق الاسم ===
+// === نظام الأيقونات الدائرية العائمة (محمي ضد التجمّد والحلقة اللانهائية) ===
 try {
   (function setupFloatingActionCircles() {
-    window.ewHelpFlags = window.ewHelpFlags || {}; // تخزين حالة طلب المساعدة فوق أسماء اللاعبين
+    window.ewHelpFlags = window.ewHelpFlags || {};
     let expandedMore = false;
+    let isTransforming = false;
 
-    // رسم شارة طلب المساعدة (💰 HELP) فوق اسم اللاعب الذي طلب الدعم
+    // رسم شارة طلب المساعدة (💰) فوق اسم اللاعب الذي طلب الدعم
     setInterval(() => {
       try {
         const cvs = document.getElementById('game-canvas');
@@ -2355,9 +2356,10 @@ try {
           }
         });
       } catch (e) {}
-    }, 60);
+    }, 100);
 
     function transformDiploToCircles() {
+      if (isTransforming) return;
       const body = document.getElementById('diplo-dynamic-body');
       const title = document.getElementById('diplo-target-name');
       if (!body || !title) return;
@@ -2365,81 +2367,83 @@ try {
       const origBtns = Array.from(body.querySelectorAll('button:not(.ew-circle-btn):not(.ew-strip-item)'));
       if (origBtns.length === 0) return;
 
-      // إخفاء الأزرار المستطيلة القديمة مع إبقائها قابلة للنقر برمجياً
-      const oldBox = document.createElement('div');
-      oldBox.style.display = 'none';
-      origBtns.forEach(b => oldBox.appendChild(b));
+      isTransforming = true;
+      try {
+        const oldBox = document.createElement('div');
+        oldBox.style.display = 'none';
+        origBtns.forEach(b => oldBox.appendChild(b));
 
-      const findOrig = (kw) => origBtns.find(b => b.textContent.includes(kw));
-      const atkBtn = findOrig('هجوم') || findOrig('Saldır') || findOrig('Attack');
-      const allyBtn = findOrig('تحالف') || findOrig('İttifak') || findOrig('Alliance');
-      const supBtn = findOrig('دعم') || findOrig('Destek') || findOrig('Support');
-      const sigBtn = findOrig('إشارات') || findOrig('İşaretler') || findOrig('Signals');
-      const flagTab = findOrig('الأعلام') || findOrig('Bayraklar') || findOrig('Flags');
+        const findOrig = (kw) => origBtns.find(b => b.textContent.includes(kw));
+        const atkBtn = findOrig('هجوم') || findOrig('Saldır') || findOrig('Attack');
+        const allyBtn = findOrig('تحالف') || findOrig('İttifak') || findOrig('Alliance');
+        const supBtn = findOrig('دعم') || findOrig('Destek') || findOrig('Support');
+        const sigBtn = findOrig('إشارات') || findOrig('İşaretler') || findOrig('Signals');
+        const flagTab = findOrig('الأعلام') || findOrig('Bayraklar') || findOrig('Flags');
 
-      const tText = title.textContent;
-      const isMyLand = tText.includes('بلدي') || tText.includes('Ülkem') || tText.includes('My Land');
-      const isAlly = tText.includes('حليف') || tText.includes('Müttefik') || tText.includes('Ally');
+        const tText = title.textContent;
+        const isMyLand = tText.includes('بلدي') || tText.includes('Ülkem') || tText.includes('My Land');
+        const isAlly = tText.includes('حليف') || tText.includes('Müttefik') || tText.includes('Ally');
 
-      body.innerHTML = '';
-      body.appendChild(oldBox);
+        body.innerHTML = '';
+        body.appendChild(oldBox);
 
-      const makeCircle = (icon, bg, onClick) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'ew-circle-btn';
-        btn.style.background = bg;
-        btn.textContent = icon;
-        btn.onclick = (e) => { e.stopPropagation(); onClick(); };
-        return btn;
-      };
+        const makeCircle = (icon, bg, onClick) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'ew-circle-btn';
+          btn.style.background = bg;
+          btn.textContent = icon;
+          btn.onclick = (e) => { e.stopPropagation(); onClick(); };
+          return btn;
+        };
 
-      const row = document.createElement('div');
-      row.className = 'ew-circle-row';
+        const row = document.createElement('div');
+        row.className = 'ew-circle-row';
 
-      if (isMyLand && !expandedMore) {
-        // شريط الإشارات السريع عند الضغط على أرضك (HELP + كيس النقود + الإيموجي + MORE)
-        const strip = document.createElement('div');
-        strip.className = 'ew-quick-strip';
-        const quickItems = [
-          { txt: 'HELP', bg: '#111827', fs: '9px', fn: () => { if (typeof playerNation !== 'undefined' && playerNation) window.ewHelpFlags[playerNation.id] = true; document.getElementById('btn-close-diplo')?.click(); } },
-          { txt: '💰', bg: '#ca8a04', fs: '16px', fn: () => { if (typeof playerNation !== 'undefined' && playerNation) window.ewHelpFlags[playerNation.id] = true; document.getElementById('btn-close-diplo')?.click(); } },
-          { txt: '😊', bg: '#2563eb', fs: '17px', fn: () => { origBtns[2]?.click(); } },
-          { txt: '🤝', bg: '#16a34a', fs: '16px', fn: () => { origBtns[3]?.click(); } },
-          { txt: '⬆️', bg: '#0284c7', fs: '16px', fn: () => { origBtns[4]?.click(); } },
-          { txt: '⬇️', bg: '#0284c7', fs: '16px', fn: () => { origBtns[5]?.click(); } },
-          { txt: '👍', bg: '#334155', fs: '16px', fn: () => { origBtns[6]?.click(); } },
-          { txt: 'MORE', bg: '#15803d', fs: '9px', fn: () => { expandedMore = true; oldBox.style.display = 'block'; strip.remove(); } }
-        ];
-        quickItems.forEach(item => {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'ew-strip-item';
-          b.style.background = item.bg;
-          b.style.fontSize = item.fs;
-          b.textContent = item.txt;
-          b.onclick = (e) => { e.stopPropagation(); item.fn(); };
-          strip.appendChild(b);
-        });
-        body.appendChild(strip);
-      } else {
-        expandedMore = false;
-        if (supBtn) {
-          // صديق / حليف: دائرة كيس النقود لإرسال المساعدة (وتزيل علامة المساعدة من فوق اسمه) + دائرة السيف
-          row.appendChild(makeCircle('💰', '#22c55e', () => {
-            if (typeof selectedTargetNation !== 'undefined' && selectedTargetNation) delete window.ewHelpFlags[selectedTargetNation.id];
-            supBtn.click();
-          }));
+        if (isMyLand && !expandedMore) {
+          const strip = document.createElement('div');
+          strip.className = 'ew-quick-strip';
+          const quickItems = [
+            { txt: 'HELP', bg: '#111827', fs: '9px', fn: () => { if (typeof playerNation !== 'undefined' && playerNation) window.ewHelpFlags[playerNation.id] = true; document.getElementById('btn-close-diplo')?.click(); } },
+            { txt: '💰', bg: '#ca8a04', fs: '16px', fn: () => { if (typeof playerNation !== 'undefined' && playerNation) window.ewHelpFlags[playerNation.id] = true; document.getElementById('btn-close-diplo')?.click(); } },
+            { txt: '😊', bg: '#2563eb', fs: '17px', fn: () => { origBtns[2]?.click(); } },
+            { txt: '🤝', bg: '#16a34a', fs: '16px', fn: () => { origBtns[3]?.click(); } },
+            { txt: '⬆️', bg: '#0284c7', fs: '16px', fn: () => { origBtns[4]?.click(); } },
+            { txt: '⬇️', bg: '#0284c7', fs: '16px', fn: () => { origBtns[5]?.click(); } },
+            { txt: '👍', bg: '#334155', fs: '16px', fn: () => { origBtns[6]?.click(); } },
+            { txt: 'MORE', bg: '#15803d', fs: '9px', fn: () => { expandedMore = true; oldBox.style.display = 'block'; strip.remove(); } }
+          ];
+          quickItems.forEach(item => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'ew-strip-item';
+            b.style.background = item.bg;
+            b.style.fontSize = item.fs;
+            b.textContent = item.txt;
+            b.onclick = (e) => { e.stopPropagation(); item.fn(); };
+            strip.appendChild(b);
+          });
+          body.appendChild(strip);
+        } else {
+          expandedMore = false;
+          if (supBtn) {
+            row.appendChild(makeCircle('💰', '#22c55e', () => {
+              if (typeof selectedTargetNation !== 'undefined' && selectedTargetNation) delete window.ewHelpFlags[selectedTargetNation.id];
+              supBtn.click();
+            }));
+          }
+          if (atkBtn) row.appendChild(makeCircle('⚔️', isAlly ? '#ef4444' : '#22c55e', () => atkBtn.click()));
+          if (allyBtn) row.appendChild(makeCircle('🤝', '#16a34a', () => allyBtn.click()));
+          if (sigBtn || flagTab) {
+            row.appendChild(makeCircle('😊', '#eab308', () => {
+              if (sigBtn) sigBtn.click();
+              else { oldBox.style.display = 'block'; row.remove(); }
+            }));
+          }
+          body.appendChild(row);
         }
-        if (atkBtn) row.appendChild(makeCircle('⚔️', isAlly ? '#ef4444' : '#22c55e', () => atkBtn.click()));
-        if (allyBtn) row.appendChild(makeCircle('🤝', '#16a34a', () => allyBtn.click()));
-        if (sigBtn || flagTab) {
-          row.appendChild(makeCircle('😊', '#eab308', () => {
-            if (sigBtn) sigBtn.click();
-            else { oldBox.style.display = 'block'; row.remove(); }
-          }));
-        }
-        body.appendChild(row);
+      } finally {
+        setTimeout(() => { isTransforming = false; }, 50);
       }
     }
 
@@ -2447,7 +2451,7 @@ try {
     if (dBar) {
       new MutationObserver(() => {
         if (!dBar.classList.contains('hidden')) transformDiploToCircles();
-      }).observe(dBar, { attributes: true, childList: true, subtree: true });
+      }).observe(dBar, { attributes: true, attributeFilter: ['class'], childList: true });
     }
   })();
 } catch (err) {}

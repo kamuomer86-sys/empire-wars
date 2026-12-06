@@ -2100,3 +2100,59 @@ try {
         info.style.cssText = 'text-align:start;line-height:1.25;';
         info.innerHTML = `<div style="color:#fff;font-weight:bold;">${(p.name || 'Player').slice(0, 14)}</div><div style="color:${borderColors[i]};font-size:10px;">${dict.ranks[i]}</div>`;
         left.appendChild(info);
+        const right = document.createElement('div');
+        right.style.cssText = 'color:#55efc4;font-weight:bold;font-family:monospace;white-space:nowrap;';
+        right.textContent = `${p.score || 0} ${dict.pts}`;
+
+        row.append(left, right);
+        listEl.appendChild(row);
+      });
+    }
+
+    async function loadChampionsData() {
+      const weeks = getWeekKeys();
+      try {
+        const [resLast, resCur] = await Promise.all([
+          fetch(`${DB_URL}/weekly_ranks/${weeks.last}.json`),
+          fetch(`${DB_URL}/weekly_ranks/${weeks.current}.json`)
+        ]);
+        const dataLast = await resLast.json();
+        const dataCur = await resCur.json();
+        cachedLast = dataLast ? Object.values(dataLast).sort((a, b) => (b.score || 0) - (a.score || 0)) : [];
+        cachedCurrent = dataCur ? Object.values(dataCur).sort((a, b) => (b.score || 0) - (a.score || 0)) : [];
+      } catch (e) {}
+      renderChampionsList();
+    }
+
+    async function submitWinScore() {
+      const weeks = getWeekKeys();
+      const diffPoints = { easy: 10, medium: 25, hard: 50, vhard: 100, extreme: 200 };
+      const earned = diffPoints[difficulty] || 15;
+      try {
+        const url = `${DB_URL}/weekly_ranks/${weeks.current}/${uid}.json`;
+        const res = await fetch(url);
+        const existing = await res.json();
+        const newScore = ((existing && existing.score) ? existing.score : 0) + earned;
+        await fetch(url, {
+          method: 'PUT',
+          body: JSON.stringify({
+            name: playerName || 'user',
+            flag: playerFlag || '',
+            score: newScore,
+            updatedAt: Date.now()
+          })
+        });
+        loadChampionsData();
+      } catch (e) {}
+    }
+
+    const origEndGame = endGame;
+    endGame = function(isWin) {
+      origEndGame(isWin);
+      if (isWin) submitWinScore();
+    };
+
+    document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setTimeout(renderChampionsList, 40)));
+    loadChampionsData();
+  })();
+} catch (err) {}

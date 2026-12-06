@@ -2278,3 +2278,47 @@ try {
     observer.observe(document.body, { childList: true, subtree: true, characterData: true });
   })();
 } catch (err) {}
+// === منع وميض زر البوت الأوتوماتيكي + تثبيت ترجمة زر العلم بعد انتهاء المعركة ===
+try {
+  const fixAllLangSync = () => {
+    const lang = typeof getLangCode === 'function' ? getLangCode() : 'ar';
+
+    // 1. تثبيت ترجمة زر العلم عند كل تحديث
+    const flagSpan = document.querySelector('#lobby-flag-btn span');
+    if (flagSpan) {
+      const hasFlag = !!localStorage.getItem('tp_player_flag');
+      if (lang === 'tr') flagSpan.textContent = hasFlag ? 'Bayrağı Değiştir' : 'Ülke Bayrağı Seç';
+      else if (lang === 'en') flagSpan.textContent = hasFlag ? 'Change Flag' : 'Choose Country Flag';
+      else flagSpan.textContent = hasFlag ? 'تغيير العلم' : 'اختر علم الدولة';
+    }
+
+    // 2. ترجمة فورية لزر البوت الأوتوماتيكي فور تغيّر نصه
+    const aiBtn = document.getElementById('btn-autopilot');
+    if (aiBtn) {
+      const txt = aiBtn.textContent;
+      if (txt.includes('ذكاء البطل')) {
+        aiBtn.textContent = lang === 'tr' ? '👑 Şampiyon AI (90s)' : (lang === 'en' ? '👑 Champion AI (90s)' : txt);
+      } else if (txt.includes('البطل (')) {
+        const m = txt.match(/\((\d+)/);
+        const s = m ? m[1] : '90';
+        aiBtn.textContent = lang === 'tr' ? `👑 Şampiyon (${s}s)` : (lang === 'en' ? `👑 Champion (${s}s)` : txt);
+      }
+    }
+  };
+
+  // ربط الترجمة بدالة refreshFlagIcons الأصلية لمنع عودة النص العربي نهائياً
+  if (typeof refreshFlagIcons === 'function') {
+    const origRefresh = refreshFlagIcons;
+    refreshFlagIcons = function() {
+      origRefresh();
+      fixAllLangSync();
+    };
+  }
+
+  // مراقبة زر البوت فور تغيّر أي حرف فيه لمنع الوميض تماماً
+  const aiBtnEl = document.getElementById('btn-autopilot');
+  if (aiBtnEl) {
+    new MutationObserver(fixAllLangSync).observe(aiBtnEl, { childList: true, characterData: true, subtree: true });
+  }
+  fixAllLangSync();
+} catch (err) {}

@@ -2156,42 +2156,44 @@ try {
     loadChampionsData();
   })();
 } catch (err) {}
-// === ترجمة خفيفة وسريعة لنصوص المعركة بدون أي مراقبات ثقيلة ===
+// === تثبيت الترجمة الفورية بدون وميض عربي أو ثقل ===
 try {
   setInterval(() => {
     const lang = typeof getLangCode === 'function' ? getLangCode() : 'ar';
     if (lang === 'ar') return;
 
-    // 1. ترجمة رسالة البحث عن لاعبين
     const sTxt = document.getElementById('txt-spawn');
     if (sTxt && sTxt.textContent.includes('جاري البحث')) {
       const sec = (sTxt.textContent.match(/\((\d+)s\)/) || [])[1] || '10';
       const cnt = (sTxt.textContent.match(/على\s+(\d+)/) || [])[1] || '0';
-      sTxt.textContent = lang === 'tr'
+      const target = lang === 'tr'
         ? `Çevrimiçi oyuncu aranıyor... (${sec}s) | ${cnt} oyuncu`
         : `Searching online players... (${sec}s) | ${cnt} player(s)`;
+      if (sTxt.textContent !== target) sTxt.textContent = target;
     }
 
-    // 2. ترجمة زر البوت الأوتوماتيكي
     const aiBtn = document.getElementById('btn-autopilot');
     if (aiBtn) {
       const t = aiBtn.textContent;
+      let next = t;
       if (t.includes('ذكاء البطل')) {
-        aiBtn.textContent = lang === 'tr' ? '👑 Şampiyon AI (90s)' : '👑 Champion AI (90s)';
+        next = lang === 'tr' ? '👑 Şampiyon AI (90s)' : '👑 Champion AI (90s)';
       } else if (t.includes('البطل (')) {
         const s = (t.match(/\((\d+)/) || [])[1] || '90';
-        aiBtn.textContent = lang === 'tr' ? `👑 Şampiyon (${s}s)` : `👑 Champion (${s}s)`;
+        next = lang === 'tr' ? `👑 Şampiyon (${s}s)` : `👑 Champion (${s}s)`;
       }
+      if (t !== next) aiBtn.textContent = next;
     }
 
-    // 3. ترجمة عنوان قائمة التفاعل (بلدي / العدو / صديق / أرض فارغة)
     const dName = document.getElementById('diplo-target-name');
     if (dName) {
       const r = dName.textContent;
-      if (r.includes('بلدي')) dName.textContent = (lang === 'tr' ? '🏳️ Ülkem ' : '🏳️ My Land ') + (r.match(/\(.*\)/) || [''])[0];
-      else if (r.includes('أرض فارغة')) dName.textContent = lang === 'tr' ? '🏜️ Boş Arazi' : '🏜️ Empty Land';
-      else if (r.includes('العدو:')) dName.textContent = (lang === 'tr' ? '⚔️ Düşman: ' : '⚔️ Enemy: ') + (r.split(':')[1] || '').trim();
-      else if (r.includes('صديق / حليف:')) dName.textContent = (lang === 'tr' ? '🤝 Müttefik: ' : '🤝 Ally: ') + (r.split(':')[1] || '').trim();
+      let nextName = r;
+      if (r.includes('بلدي')) nextName = (lang === 'tr' ? '🏳️ Ülkem ' : '🏳️ My Land ') + (r.match(/\(.*\)/) || [''])[0];
+      else if (r.includes('أرض فارغة')) nextName = lang === 'tr' ? '🏜️ Boş Arazi' : '🏜️ Empty Land';
+      else if (r.includes('العدو:')) nextName = (lang === 'tr' ? '⚔️ Düşman: ' : '⚔️ Enemy: ') + (r.split(':')[1] || '').trim();
+      else if (r.includes('صديق / حليف:')) nextName = (lang === 'tr' ? '🤝 Müttefik: ' : '🤝 Ally: ') + (r.split(':')[1] || '').trim();
+      if (r !== nextName) dName.textContent = nextName;
     }
-  }, 450);
+  }, 80);
 } catch (e) {}

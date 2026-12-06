@@ -2194,3 +2194,27 @@ try {
     });
   }
 } catch (e) {}
+// === ترجمة زر البوت من اللحظة الأولى + وسم أزرار الدوائر بدقة ===
+try {
+  const initFixes = () => {
+    const lang = typeof getLangCode === 'function' ? getLangCode() : 'ar';
+    const aiBtn = document.getElementById('btn-autopilot');
+    if (aiBtn && lang !== 'ar' && aiBtn.textContent.includes('ذكاء البطل')) {
+      aiBtn.textContent = lang === 'tr' ? '👑 Şampiyon AI (90s)' : '👑 Champion AI (90s)';
+    }
+
+    // وسم أي زر داخل قائمة التفاعل حسب نصه أو وظيفته ليأخذ الدائرة والرمز الصحيح فوراً
+    document.querySelectorAll('#diplo-dynamic-body button').forEach(b => {
+      const txt = (b.textContent || '') + (b.getAttribute('onclick') || '');
+      if (txt.includes('هجوم') || txt.includes('Attack') || txt.includes('Saldır')) b.setAttribute('data-action', 'attack');
+      else if (txt.includes('تحالف') || txt.includes('Alliance') || txt.includes('İttifak')) b.setAttribute('data-action', 'ally');
+      else if (txt.includes('دعم') || txt.includes('Support') || txt.includes('Destek')) b.setAttribute('data-action', 'support');
+      else if (txt.includes('إشارات') || txt.includes('Signals') || txt.includes('İşaretler')) b.setAttribute('data-action', 'signals');
+      else if (txt.includes('الأعلام') || txt.includes('Bayraklar') || txt.includes('Flags')) b.setAttribute('data-tab', 'flags');
+      else if (txt.includes('تعابير') || txt.includes('İfadeler') || txt.includes('Emotes')) b.setAttribute('data-tab', 'emotes');
+    });
+  };
+  document.addEventListener('click', () => setTimeout(initFixes, 10), true);
+  document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setTimeout(initFixes, 30)));
+  initFixes();
+} catch (e) {}

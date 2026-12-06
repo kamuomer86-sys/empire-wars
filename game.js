@@ -2239,20 +2239,20 @@ try {
       }
     }, 300);
 
-    // 2. مراقب ذكي يترجم رسالة البحث وقائمة التفاعل فور ظهورها باللغة المختارة
-    const observer = new MutationObserver(() => {
-      const d = L();
-      const sTxt = document.getElementById('txt-spawn');
-      if (sTxt && sTxt.textContent.includes('جاري البحث')) {
-        const secM = sTxt.textContent.match(/\((\d+)s\)/);
-        const cntM = sTxt.textContent.match(/على\s+(\d+)/);
-        sTxt.textContent = d.searching(secM ? secM[1] : '10', cntM ? parseInt(cntM[1], 10) : 0);
-      }
+        // 2. مراقب آمن لرسالة البحث وقائمة التفاعل بدون تجميد
+    let isTranslatingText = false;
+    const safeObserver = new MutationObserver(() => {
+      if (isTranslatingText) return;
+      isTranslatingText = true;
+      try {
+        const d = L();
+        const sTxt = document.getElementById('txt-spawn');
+        if (sTxt && sTxt.textContent.includes('جاري البحث')) {
+          const secM = sTxt.textContent.match(/\((\d+)s\)/);
+          const cntM = sTxt.textContent.match(/على\s+(\d+)/);
+          sTxt.textContent = d.searching(secM ? secM[1] : '10', cntM ? parseInt(cntM[1], 10) : 0);
+        }
 
-      const dBar = document.getElementById('diplo-bar');
-      if (dBar && !dBar.classList.contains('hidden')) {
-        // تثبيت اتجاه القائمة ليكون مرتباً دائماً
-        dBar.style.display = 'block';
         const dName = document.getElementById('diplo-target-name');
         if (dName) {
           const raw = dName.textContent;
@@ -2261,23 +2261,18 @@ try {
           else if (raw.includes('العدو:')) dName.textContent = d.enemyTitle(raw.split(':')[1]?.trim() || '');
           else if (raw.includes('صديق / حليف:')) dName.textContent = d.friendTitle(raw.split(':')[1]?.trim() || '');
         }
-
-        dBar.querySelectorAll('button').forEach(b => {
-          const txt = b.textContent;
-          if (txt.includes('الأعلام')) b.textContent = d.tabFlags;
-          else if (txt.includes('تعابير الوجه')) b.textContent = d.tabFaces;
-          else if (txt.includes('إلغاء التحالف')) b.textContent = d.breakBtn(attackPercent);
-          else if (txt.includes('هجوم')) b.textContent = d.atkBtn(attackPercent);
-          else if (txt.includes('طلب تحالف')) b.textContent = d.allyBtn;
-          else if (txt.includes('قائمة إشارات')) b.textContent = d.sigBtn;
-          else if (txt.includes('إرسال دعم')) b.textContent = d.supBtn(attackPercent);
-        });
+      } finally {
+        setTimeout(() => { isTranslatingText = false; }, 120);
       }
     });
 
-    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+    const spawnBox = document.getElementById('txt-spawn');
+    if (spawnBox) safeObserver.observe(spawnBox, { childList: true, characterData: true, subtree: true });
+    const dNameBox = document.getElementById('diplo-target-name');
+    if (dNameBox) safeObserver.observe(dNameBox, { childList: true, characterData: true, subtree: true });
   })();
 } catch (err) {}
+
 // === منع وميض زر البوت الأوتوماتيكي + تثبيت ترجمة زر العلم بعد انتهاء المعركة ===
 try {
   const fixAllLangSync = () => {

@@ -2162,6 +2162,11 @@ try {
     const lang = typeof getLangCode === 'function' ? getLangCode() : 'ar';
     if (lang === 'ar' || typeof val !== 'string') return val;
 
+    if (val.includes('تغيير العلم')) return lang === 'tr' ? 'Bayrağı Değiştir' : 'Change Flag';
+    if (val.includes('اختر علم الدولة')) return lang === 'tr' ? 'Ülke Bayrağı Seç' : 'Choose Country Flag';
+    if (val.includes('الأعلام')) return lang === 'tr' ? '🏳️ Bayraklar' : '🏳️ Flags';
+    if (val.includes('تعابير الوجه')) return lang === 'tr' ? '😊 İfadeler' : '😊 Emotes';
+
     if (val.includes('جاري البحث')) {
       const sec = (val.match(/\((\d+)s\)/) || [])[1] || '10';
       const cnt = (val.match(/على\s+(\d+)/) || [])[1] || '0';
@@ -2169,25 +2174,15 @@ try {
         ? `Çevrimiçi oyuncu aranıyor... (${sec}s) | ${cnt} oyuncu`
         : `Searching online players... (${sec}s) | ${cnt} player(s)`;
     }
-    if (val.includes('ذكاء البطل')) {
-      return lang === 'tr' ? '👑 Şampiyon AI (90s)' : '👑 Champion AI (90s)';
-    }
+    if (val.includes('ذكاء البطل')) return lang === 'tr' ? '👑 Şampiyon AI (90s)' : '👑 Champion AI (90s)';
     if (val.includes('البطل (')) {
       const s = (val.match(/\((\d+)/) || [])[1] || '90';
       return lang === 'tr' ? `👑 Şampiyon (${s}s)` : `👑 Champion (${s}s)`;
     }
-    if (val.includes('بلدي')) {
-      return (lang === 'tr' ? '🏳️ Ülkem ' : '🏳️ My Land ') + (val.match(/\(.*\)/) || [''])[0];
-    }
-    if (val.includes('أرض فارغة')) {
-      return lang === 'tr' ? '🏜️ Boş Arazi' : '🏜️ Empty Land';
-    }
-    if (val.includes('العدو:')) {
-      return (lang === 'tr' ? '⚔️ Düşman: ' : '⚔️ Enemy: ') + (val.split(':')[1] || '').trim();
-    }
-    if (val.includes('صديق / حليف:')) {
-      return (lang === 'tr' ? '🤝 Müttefik: ' : '🤝 Ally: ') + (val.split(':')[1] || '').trim();
-    }
+    if (val.includes('بلدي')) return (lang === 'tr' ? '🏳️ Ülkem ' : '🏳️ My Land ') + (val.match(/\(.*\)/) || [''])[0];
+    if (val.includes('أرض فارغة')) return lang === 'tr' ? '🏜️ Boş Arazi' : '🏜️ Empty Land';
+    if (val.includes('العدو:')) return (lang === 'tr' ? '⚔️ Düşman: ' : '⚔️ Enemy: ') + (val.split(':')[1] || '').trim();
+    if (val.includes('صديق / حليف:')) return (lang === 'tr' ? '🤝 Müttefik: ' : '🤝 Ally: ') + (val.split(':')[1] || '').trim();
     return val;
   };
 

@@ -669,3 +669,88 @@ body::after {
   padding: 0 !important;
   cursor: pointer !important;
 }
+/* دوائر عائمة بأيقونات ذكية حسب لون كل زر (CSS فقط - آمن وسريع 100%) */
+#diplo-bar {
+  bottom: 70px !important;
+  width: auto !important;
+  max-width: 92vw !important;
+  padding: 6px 10px !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+}
+
+#diplo-bar.hidden {
+  display: none !important;
+}
+
+#diplo-bar > div:first-child {
+  background: rgba(6, 18, 30, 0.85) !important;
+  padding: 3px 12px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(56, 189, 248, 0.55) !important;
+  margin-bottom: 8px !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.6) !important;
+}
+
+#diplo-dynamic-body {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 14px !important;
+  overflow: visible !important;
+}
+
+#diplo-dynamic-body > button {
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 50% !important;
+  border: 2.5px solid #ffffff !important;
+  padding: 0 !important;
+  font-size: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7) !important;
+}
+
+/* الزر البرتقالي (دعم) -> كيس نقود 💰 */
+#diplo-dynamic-body > button[style*="f39c12"]::after,
+#diplo-dynamic-body > button[style*="e67e22"]::after,
+#diplo-dynamic-body > button[style*="243, 156, 18"]::after,
+#diplo-dynamic-body > button[style*="230, 126, 34"]::after {
+  content: "💰" !important;
+  font-size: 22px !important;
+}
+
+/* الزر الأحمر (هجوم) -> سيفين ⚔️ */
+#diplo-dynamic-body > button[style*="e74c3c"]::after,
+#diplo-dynamic-body > button[style*="c0392b"]::after,
+#diplo-dynamic-body > button[style*="231, 76, 60"]::after,
+#diplo-dynamic-body > button[style*="192, 57, 43"]::after {
+  content: "⚔️" !important;
+  font-size: 22px !important;
+}
+
+/* الزر الأخضر (تحالف) -> مصافحة 🤝 */
+#diplo-dynamic-body > button[style*="2ecc71"]::after,
+#diplo-dynamic-body > button[style*="27ae60"]::after,
+#diplo-dynamic-body > button[style*="46, 204, 113"]::after,
+#diplo-dynamic-body > button[style*="39, 174, 96"]::after {
+  content: "🤝" !important;
+  font-size: 22px !important;
+}
+
+/* الزر الأزرق (الإشارات) -> سمايل يبتسم 😊 */
+#diplo-dynamic-body > button[style*="3498db"]::after,
+#diplo-dynamic-body > button[style*="2980b9"]::after,
+#diplo-dynamic-body > button[style*="52, 152, 219"]::after,
+#diplo-dynamic-body > button[style*="41, 128, 185"]::after {
+  content: "😊" !important;
+  font-size: 22px !important;
+}

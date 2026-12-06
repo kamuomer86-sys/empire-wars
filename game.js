@@ -2156,3 +2156,42 @@ try {
     loadChampionsData();
   })();
 } catch (err) {}
+// === ترجمة خفيفة وسريعة لنصوص المعركة بدون أي مراقبات ثقيلة ===
+try {
+  setInterval(() => {
+    const lang = typeof getLangCode === 'function' ? getLangCode() : 'ar';
+    if (lang === 'ar') return;
+
+    // 1. ترجمة رسالة البحث عن لاعبين
+    const sTxt = document.getElementById('txt-spawn');
+    if (sTxt && sTxt.textContent.includes('جاري البحث')) {
+      const sec = (sTxt.textContent.match(/\((\d+)s\)/) || [])[1] || '10';
+      const cnt = (sTxt.textContent.match(/على\s+(\d+)/) || [])[1] || '0';
+      sTxt.textContent = lang === 'tr'
+        ? `Çevrimiçi oyuncu aranıyor... (${sec}s) | ${cnt} oyuncu`
+        : `Searching online players... (${sec}s) | ${cnt} player(s)`;
+    }
+
+    // 2. ترجمة زر البوت الأوتوماتيكي
+    const aiBtn = document.getElementById('btn-autopilot');
+    if (aiBtn) {
+      const t = aiBtn.textContent;
+      if (t.includes('ذكاء البطل')) {
+        aiBtn.textContent = lang === 'tr' ? '👑 Şampiyon AI (90s)' : '👑 Champion AI (90s)';
+      } else if (t.includes('البطل (')) {
+        const s = (t.match(/\((\d+)/) || [])[1] || '90';
+        aiBtn.textContent = lang === 'tr' ? `👑 Şampiyon (${s}s)` : `👑 Champion (${s}s)`;
+      }
+    }
+
+    // 3. ترجمة عنوان قائمة التفاعل (بلدي / العدو / صديق / أرض فارغة)
+    const dName = document.getElementById('diplo-target-name');
+    if (dName) {
+      const r = dName.textContent;
+      if (r.includes('بلدي')) dName.textContent = (lang === 'tr' ? '🏳️ Ülkem ' : '🏳️ My Land ') + (r.match(/\(.*\)/) || [''])[0];
+      else if (r.includes('أرض فارغة')) dName.textContent = lang === 'tr' ? '🏜️ Boş Arazi' : '🏜️ Empty Land';
+      else if (r.includes('العدو:')) dName.textContent = (lang === 'tr' ? '⚔️ Düşman: ' : '⚔️ Enemy: ') + (r.split(':')[1] || '').trim();
+      else if (r.includes('صديق / حليف:')) dName.textContent = (lang === 'tr' ? '🤝 Müttefik: ' : '🤝 Ally: ') + (r.split(':')[1] || '').trim();
+    }
+  }, 450);
+} catch (e) {}

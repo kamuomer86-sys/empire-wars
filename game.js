@@ -2310,13 +2310,6 @@ try {
     };
   }
 
-  // مراقبة زر البوت فور تغيّر أي حرف فيه لمنع الوميض تماماً
-  const aiBtnEl = document.getElementById('btn-autopilot');
-  if (aiBtnEl) {
-    new MutationObserver(fixAllLangSync).observe(aiBtnEl, { childList: true, characterData: true, subtree: true });
-  }
-  fixAllLangSync();
-} catch (err) {}
 // === دوائر عائمة خفيفة وسريعة عند لمس الخريطة فقط (بدون أي مؤقتات في الخلفية) ===
 try {
   const dBody = document.getElementById('diplo-dynamic-body');

@@ -786,15 +786,14 @@ function executeAttackAt(tx, ty) {
     player.troops -= sendAmount;
     ships.push({ ownerId: 1, color: player.color, troops: sendAmount, x: naval.coast.x, y: naval.coast.y, tx: naval.landing.x, ty: naval.landing.y });
   }
-}
-
 function buildSignalsGrid(targetX, targetY) {
   const grid = document.createElement('div');
-  grid.style.cssText = 'display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:6px;';
+  grid.className = 'circle-sub-grid hidden-grid';
   ['🔥', '⚔️', '🛡️', '🏹', '💣', '💥', '⬆️', '⬇️', '⬅️', '➡️', '🎯', '🆘'].forEach(sig => {
     const sb = document.createElement('button');
+    sb.className = 'circle-item-btn';
     sb.textContent = sig;
-    sb.style.cssText = 'background:#0f2940;border:1px solid #1e4d6b;border-radius:6px;padding:6px;font-size:18px;';
+    sb.style.background = '#0f2940';
     sb.addEventListener('click', () => {
       spawnEmote(targetX, targetY, sig);
       document.getElementById('diplo-bar').classList.add('hidden');
@@ -815,18 +814,22 @@ function openContextMenu(mode, tx, ty, targetId) {
   dBar.classList.remove('hidden');
 
   if (mode === 'SELF') {
-    dName.textContent = `🏳️ بلدي (${player.name})`;
+    dName.textContent = `🏳️ (${player.name})`;
     const tabs = document.createElement('div');
-    tabs.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;';
-    const tFlags = document.createElement('button'); tFlags.textContent = '🏳️ الأعلام';
-    const tFaces = document.createElement('button'); tFaces.textContent = '😀 تعابير الوجه';
-    tFlags.style.cssText = 'padding:6px;background:#0284c7;color:#fff;border:none;border-radius:6px;font-weight:bold;font-size:12px;';
-    tFaces.style.cssText = 'padding:6px;background:#0f2940;color:#fff;border:1px solid #1e4d6b;border-radius:6px;font-weight:bold;font-size:12px;';
+    const tFlags = document.createElement('button');
+    tFlags.className = 'circle-main-btn'; tFlags.textContent = '🏳️';
+    tFlags.style.background = '#0284c7';
+
+    const tFaces = document.createElement('button');
+    tFaces.className = 'circle-main-btn'; tFaces.textContent = '😊';
+    tFaces.style.background = '#0f2940';
 
     const pFlags = document.createElement('div');
-    pFlags.style.cssText = 'display:grid;grid-template-columns:repeat(6,1fr);gap:6px;';
-    const clr = document.createElement('button'); clr.textContent = '🧹';
-    clr.style.cssText = 'background:#334155;border:1px solid #64748b;border-radius:6px;padding:6px;';
+    pFlags.className = 'circle-sub-grid';
+
+    const clr = document.createElement('button');
+    clr.className = 'circle-item-btn'; clr.textContent = '🧹';
+    clr.style.background = '#334155';
     clr.addEventListener('click', () => {
       playerFlag = ''; localStorage.removeItem('tp_player_flag'); player.flag = '';
       refreshFlagIcons(); updateUI(); dBar.classList.add('hidden');
@@ -835,8 +838,9 @@ function openContextMenu(mode, tx, ty, targetId) {
 
     Object.keys(FLAGS_SVG).forEach(code => {
       const fb = document.createElement('button');
-      fb.style.cssText = 'background:#0f2940;border:1px solid #1e4d6b;border-radius:6px;padding:5px;display:flex;align-items:center;justify-content:center;';
-      fb.innerHTML = `<img src="${getFlagDataUrl(code)}" style="width:24px;height:16px;border-radius:2px;">`;
+      fb.className = 'circle-item-btn';
+      fb.style.background = '#0f2940';
+      fb.innerHTML = `<img src="${getFlagDataUrl(code)}">`;
       fb.addEventListener('click', () => {
         playerFlag = code; localStorage.setItem('tp_player_flag', code); player.flag = code;
         refreshFlagIcons(); updateUI(); dBar.classList.add('hidden');
@@ -845,10 +849,11 @@ function openContextMenu(mode, tx, ty, targetId) {
     });
 
     const pFaces = document.createElement('div');
-    pFaces.style.cssText = 'display:none;grid-template-columns:repeat(6,1fr);gap:6px;';
+    pFaces.className = 'circle-sub-grid hidden-grid';
     ['😀', '😂', '😎', '😡', '😭', '😱', '🤔', '🥳', '😈', '💀', '👑', '❤️'].forEach(em => {
-      const eb = document.createElement('button'); eb.textContent = em;
-      eb.style.cssText = 'background:#0f2940;border:1px solid #1e4d6b;border-radius:6px;padding:6px;font-size:18px;';
+      const eb = document.createElement('button');
+      eb.className = 'circle-item-btn'; eb.textContent = em;
+      eb.style.background = '#0f2940';
       eb.addEventListener('click', () => {
         spawnEmote(player.centerX, player.centerY, em);
         dBar.classList.add('hidden');
@@ -858,28 +863,31 @@ function openContextMenu(mode, tx, ty, targetId) {
 
     tFlags.addEventListener('click', () => {
       tFlags.style.background = '#0284c7'; tFaces.style.background = '#0f2940';
-      pFlags.style.display = 'grid'; pFaces.style.display = 'none';
+      pFlags.classList.remove('hidden-grid'); pFaces.classList.add('hidden-grid');
     });
     tFaces.addEventListener('click', () => {
       tFaces.style.background = '#0284c7'; tFlags.style.background = '#0f2940';
-      pFaces.style.display = 'grid'; pFlags.style.display = 'none';
+      pFaces.classList.remove('hidden-grid'); pFlags.classList.add('hidden-grid');
     });
 
     tabs.append(tFlags, tFaces);
     body.append(tabs, pFlags, pFaces);
     return;
   }
+
   if (mode === 'EMPTY') {
-    dName.textContent = '🏜️ أرض فارغة (اضغط ثانية للهجوم المباشر)';
+    dName.textContent = `🏜️ (${attackPercent}%)`;
+    const row = document.createElement('div');
     const bAtk = document.createElement('button');
-    bAtk.textContent = `⚔️ هجوم (${attackPercent}%)`;
-    bAtk.style.cssText = 'width:100%;padding:10px;background:#dc2626;color:#fff;border:none;border-radius:6px;font-weight:bold;font-size:14px;';
+    bAtk.className = 'circle-main-btn'; bAtk.textContent = '⚔️';
+    bAtk.style.background = '#dc2626';
     bAtk.addEventListener('click', () => {
       executeAttackAt(tx, ty);
       dBar.classList.add('hidden');
       lastTapInfo.ownerId = -1;
     });
-    body.appendChild(bAtk);
+    row.appendChild(bAtk);
+    body.appendChild(row);
     return;
   }
 
@@ -887,13 +895,12 @@ function openContextMenu(mode, tx, ty, targetId) {
   if (!target) return;
 
   if (mode === 'ENEMY') {
-    dName.textContent = `⚔️ العدو: ${target.name}`;
-    const list = document.createElement('div');
-    list.style.cssText = 'display:flex;flex-direction:column;gap:6px;';
+    dName.textContent = `⚔️ ${target.name}`;
+    const row = document.createElement('div');
 
     const bAtk = document.createElement('button');
-    bAtk.textContent = `1️⃣ ⚔️ هجوم (${attackPercent}%)`;
-    bAtk.style.cssText = 'padding:9px;background:#dc2626;color:#fff;border:none;border-radius:6px;font-weight:bold;font-size:13px;';
+    bAtk.className = 'circle-main-btn'; bAtk.textContent = '⚔️';
+    bAtk.style.background = '#dc2626';
     bAtk.addEventListener('click', () => {
       executeAttackAt(tx, ty);
       dBar.classList.add('hidden');
@@ -901,40 +908,36 @@ function openContextMenu(mode, tx, ty, targetId) {
     });
 
     const bAlly = document.createElement('button');
-    bAlly.textContent = '2️⃣ 🤝 إرسال طلب تحالف';
-    bAlly.style.cssText = 'padding:9px;background:#16a34a;color:#fff;border:none;border-radius:6px;font-weight:bold;font-size:13px;';
+    bAlly.className = 'circle-main-btn'; bAlly.textContent = '🤝';
+    bAlly.style.background = '#16a34a';
     bAlly.addEventListener('click', () => {
       if ((player.troops / (target.troops + 1)) >= 0.65 && Math.random() < 0.75) {
         player.allies.add(target.id); target.allies.add(1);
-        spawnEmote(target.centerX, target.centerY, '🤝 تم التحالف');
+        spawnEmote(target.centerX, target.centerY, '🤝');
       } else {
-        spawnEmote(target.centerX, target.centerY, '❌ رفض التحالف');
+        spawnEmote(target.centerX, target.centerY, '❌');
       }
       dBar.classList.add('hidden');
     });
 
     const bSig = document.createElement('button');
-    bSig.textContent = '3️⃣ 🔥 قائمة إشارات';
-    bSig.style.cssText = 'padding:9px;background:#0284c7;color:#fff;border:none;border-radius:6px;font-weight:bold;font-size:13px;';
+    bSig.className = 'circle-main-btn'; bSig.textContent = '😊';
+    bSig.style.background = '#0284c7';
     const sigBox = buildSignalsGrid(target.centerX, target.centerY);
-    sigBox.style.display = 'none';
-    bSig.addEventListener('click', () => {
-      sigBox.style.display = sigBox.style.display === 'none' ? 'grid' : 'none';
-    });
+    bSig.addEventListener('click', () => sigBox.classList.toggle('hidden-grid'));
 
-    list.append(bAtk, bAlly, bSig, sigBox);
-    body.appendChild(list);
+    row.append(bAtk, bAlly, bSig);
+    body.append(row, sigBox);
     return;
   }
 
   if (mode === 'FRIEND') {
-    dName.textContent = `🤝 صديق / حليف: ${target.name}`;
-    const list = document.createElement('div');
-    list.style.cssText = 'display:flex;flex-direction:column;gap:6px;';
+    dName.textContent = `🤝 ${target.name}`;
+    const row = document.createElement('div');
 
     const bSup = document.createElement('button');
-    bSup.textContent = `1️⃣ 💰 إرسال دعم (${attackPercent}%)`;
-    bSup.style.cssText = 'padding:9px;background:#d97706;color:#fff;border:none;border-radius:6px;font-weight:bold;font-size:13px;';
+    bSup.className = 'circle-main-btn'; bSup.textContent = '💰';
+    bSup.style.background = '#d97706';
     bSup.addEventListener('click', () => {
       const gift = Math.floor(player.troops * (attackPercent / 100));
       if (gift >= 5 && player.troops > gift) {
@@ -942,37 +945,35 @@ function openContextMenu(mode, tx, ty, targetId) {
         spawnEmote(target.centerX, target.centerY, `💰+${gift}`);
         updateUI();
       } else {
-        spawnEmote(player.centerX, player.centerY, '⚠️ جنود غير كافين');
+        spawnEmote(player.centerX, player.centerY, '⚠️');
       }
       dBar.classList.add('hidden');
     });
 
     const bSig = document.createElement('button');
-    bSig.textContent = '2️⃣ 🔥 قائمة إشارات';
-    bSig.style.cssText = 'padding:9px;background:#0284c7;color:#fff;border:none;border-radius:6px;font-weight:bold;font-size:13px;';
+    bSig.className = 'circle-main-btn'; bSig.textContent = '😊';
+    bSig.style.background = '#0284c7';
     const sigBox = buildSignalsGrid(target.centerX, target.centerY);
-    sigBox.style.display = 'none';
-    bSig.addEventListener('click', () => {
-      sigBox.style.display = sigBox.style.display === 'none' ? 'grid' : 'none';
-    });
+    bSig.addEventListener('click', () => sigBox.classList.toggle('hidden-grid'));
 
-      if (target.teamId !== player.teamId) {
+    row.append(bSup, bSig);
+
+    if (target.teamId !== player.teamId) {
       const bBreak = document.createElement('button');
-      bBreak.textContent = `3️⃣ ⚔️ هجوم وإلغاء التحالف (${attackPercent}%)`;
-      bBreak.style.cssText = 'padding:9px;background:#dc2626;color:#fff;border:none;border-radius:6px;font-weight:bold;font-size:13px;';
+      bBreak.className = 'circle-main-btn'; bBreak.textContent = '💔';
+      bBreak.style.background = '#dc2626';
       bBreak.addEventListener('click', () => {
         executeAttackAt(tx, ty);
         dBar.classList.add('hidden');
         lastTapInfo.ownerId = -1;
       });
-      list.append(bSup, bSig, sigBox, bBreak);
-    } else {
-      list.append(bSup, bSig, sigBox);
+      row.appendChild(bBreak);
     }
 
-    body.appendChild(list);
+    body.append(row, sigBox);
   }
 }
+
 function handleMapTap(tx, ty) {
   const player = factionMap.get(1);
   if (!player || player.tiles === 0) return;

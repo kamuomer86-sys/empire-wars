@@ -793,6 +793,7 @@ function executeAttackAt(tx, ty) {
     player.troops -= sendAmount;
     ships.push({ ownerId: 1, color: player.color, troops: sendAmount, x: naval.coast.x, y: naval.coast.y, tx: naval.landing.x, ty: naval.landing.y });
   }
+  }
 function buildSignalsGrid(targetX, targetY) {
   const grid = document.createElement('div');
   grid.className = 'circle-sub-grid hidden-grid';
@@ -978,6 +979,7 @@ function openContextMenu(mode, tx, ty, targetId) {
     }
 
     body.append(row, sigBox);
+    }
   }
 
 function handleMapTap(tx, ty) {

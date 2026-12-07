@@ -977,7 +977,6 @@ function openContextMenu(mode, tx, ty, targetId) {
 
     body.append(row, sigBox);
   }
-}
 
 function handleMapTap(tx, ty) {
   const player = factionMap.get(1);

@@ -1,3 +1,5 @@
+window.onerror = function(msg, url, line) { alert("خطأ في سطر " + line + ": " + msg); };
+
 // === الجزء 1 (أ): مكتبة الأعلام SVG وتحديث الأيقونات ===
 const ONLINE_CONFIG = {
   enabled: true,

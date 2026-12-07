@@ -348,6 +348,7 @@ function applyLanguage() {
   setTxt('lbl-ctrl', dict.ctrl); setTxt('lbl-enem', dict.enem);
   setTxt('txt-spawn', dict.spawn); setTxt('btn-start-now', dict.startNow);
   setTxt('btn-go-lobby', dict.lobby);
+    refreshFlagIcons();
 }
 
 const DIFFICULTY_CFG = {

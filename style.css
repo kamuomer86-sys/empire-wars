@@ -587,12 +587,14 @@ body::after {
   background-size: 100% 100%, 40px 40px, 40px 40px !important;
   background-position: center center, center center, center center !important;
 }
-/* دوائر عائمة بأيقونات فقط بدون أي كتابة (حتى تبويبا الأعلام والتعابير) */
+/* === دوائر عائمة مضبوطة 100% بالأيقونات والأعلام === */
 #diplo-bar {
-  bottom: 70px !important;
-  width: auto !important;
-  max-width: 94vw !important;
-  padding: 6px 10px !important;
+  bottom: 68px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: 94vw !important;
+  max-width: 360px !important;
+  padding: 6px !important;
   background: transparent !important;
   backdrop-filter: none !important;
   border: none !important;
@@ -602,84 +604,85 @@ body::after {
   align-items: center !important;
 }
 
-#diplo-bar.hidden {
-  display: none !important;
-}
+#diplo-bar.hidden { display: none !important; }
 
 #diplo-bar > div:first-child {
-  background: rgba(6, 18, 30, 0.88) !important;
-  padding: 3px 12px !important;
+  background: rgba(6, 18, 30, 0.9) !important;
+  padding: 4px 12px !important;
   border-radius: 999px !important;
-  border: 1px solid rgba(56, 189, 248, 0.55) !important;
+  border: 1px solid rgba(56, 189, 248, 0.6) !important;
   margin-bottom: 8px !important;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.6) !important;
+  gap: 8px !important;
 }
 
-#diplo-dynamic-body,
+#diplo-dynamic-body {
+  width: 100% !important;
+  max-height: 165px !important;
+  overflow-y: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+}
+
+/* صف الأزرار الرئيسية الدائرية */
 #diplo-dynamic-body > div:first-child {
   display: flex !important;
   flex-direction: row !important;
   flex-wrap: wrap !important;
   justify-content: center !important;
-  align-items: center !important;
-  gap: 14px !important;
-  width: auto !important;
-  max-width: 92vw !important;
+  gap: 12px !important;
+  width: 100% !important;
 }
 
-/* تحويل كل أزرار القائمة الرئيسية إلى دوائر عائمة بدون كتابة */
-#diplo-dynamic-body button:not([data-flag]):not([data-emote]) {
-  width: 50px !important;
-  height: 50px !important;
-  min-width: 50px !important;
+/* الأزرار الرئيسية (هجوم، تحالف، دعم، إشارات، تبويب الأعلام، تبويب التعابير) */
+#diplo-dynamic-body button.circle-main-btn {
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
   border-radius: 50% !important;
-  border: 2.5px solid #ffffff !important;
+  border: 2px solid #ffffff !important;
   padding: 0 !important;
-  font-size: 0 !important;
-  line-height: 0 !important;
-  color: transparent !important;
+  font-size: 22px !important;
+  line-height: 1 !important;
+  color: #ffffff !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.75) !important;
-  overflow: hidden !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.75) !important;
 }
 
-#diplo-dynamic-body button:not([data-flag]):not([data-emote]) * {
+/* شبكة الأعلام والإيموجي الدائرية */
+.circle-sub-grid {
+  display: grid !important;
+  grid-template-columns: repeat(6, 1fr) !important;
+  gap: 8px !important;
+  margin-top: 8px !important;
+  padding: 6px !important;
+  background: rgba(6, 18, 30, 0.85) !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(56, 189, 248, 0.4) !important;
+}
+
+.circle-sub-grid.hidden-grid {
   display: none !important;
 }
 
-/* الأيقونات الكبيرة داخل كل دائرة حسب وظيفتها */
-#diplo-dynamic-body button[data-action="attack"]::after,
-#diplo-dynamic-body button[style*="e74c3c"]::after,
-#diplo-dynamic-body button[style*="231, 76, 60"]::after { content: "⚔️" !important; font-size: 24px !important; line-height: 1 !important; color: #fff !important; }
-
-#diplo-dynamic-body button[data-action="ally"]::after,
-#diplo-dynamic-body button[style*="2ecc71"]::after,
-#diplo-dynamic-body button[style*="46, 204, 113"]::after { content: "🤝" !important; font-size: 24px !important; line-height: 1 !important; color: #fff !important; }
-
-#diplo-dynamic-body button[data-action="support"]::after,
-#diplo-dynamic-body button[style*="f39c12"]::after,
-#diplo-dynamic-body button[style*="243, 156, 18"]::after { content: "💰" !important; font-size: 24px !important; line-height: 1 !important; color: #fff !important; }
-
-#diplo-dynamic-body button[data-action="signals"]::after,
-#diplo-dynamic-body button[style*="3498db"]::after,
-#diplo-dynamic-body button[style*="52, 152, 219"]::after { content: "😊" !important; font-size: 24px !important; line-height: 1 !important; color: #fff !important; }
-
-/* تبويب الأعلام (🏳️) وتبويب التعابير (😊) كدوائر برمز فقط بدون أي كلمة */
-#diplo-dynamic-body button[data-tab="flags"]::after { content: "🏳️" !important; font-size: 23px !important; line-height: 1 !important; color: #fff !important; }
-#diplo-dynamic-body button[data-tab="emotes"]::after { content: "😊" !important; font-size: 23px !important; line-height: 1 !important; color: #fff !important; }
-
-/* دوائر شبكة الأعلام والإيموجي الصغيرة */
-#diplo-dynamic-body button[data-flag],
-#diplo-dynamic-body button[data-emote] {
+#diplo-dynamic-body button.circle-item-btn {
   width: 38px !important;
   height: 38px !important;
   border-radius: 50% !important;
-  border: 1.5px solid rgba(255, 255, 255, 0.7) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.75) !important;
   padding: 0 !important;
   font-size: 18px !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
+  overflow: hidden !important;
+}
+
+#diplo-dynamic-body button.circle-item-btn img {
+  width: 24px !important;
+  height: 16px !important;
+  border-radius: 2px !important;
+  display: block !important;
 }

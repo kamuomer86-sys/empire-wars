@@ -651,16 +651,29 @@ body::after {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.75) !important;
 }
 
-/* شبكة الأعلام والإيموجي الدائرية */
+/* شريط أفقي واحد للدوائر قابل للسحب بالإصبع يميناً ويساراً بدون قص */
 .circle-sub-grid {
-  display: grid !important;
-  grid-template-columns: repeat(6, 1fr) !important;
-  gap: 8px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 10px !important;
   margin-top: 8px !important;
-  padding: 6px !important;
-  background: rgba(6, 18, 30, 0.85) !important;
-  border-radius: 14px !important;
-  border: 1px solid rgba(56, 189, 248, 0.4) !important;
+  padding: 8px 12px !important;
+  width: 92vw !important;
+  max-width: 360px !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  touch-action: pan-x !important;
+  scrollbar-width: none !important;
+  background: rgba(6, 18, 30, 0.88) !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(56, 189, 248, 0.45) !important;
+}
+
+.circle-sub-grid::-webkit-scrollbar {
+  display: none !important;
 }
 
 .circle-sub-grid.hidden-grid {
@@ -668,21 +681,25 @@ body::after {
 }
 
 #diplo-dynamic-body button.circle-item-btn {
-  width: 38px !important;
-  height: 38px !important;
+  width: 42px !important;
+  height: 42px !important;
+  min-width: 42px !important;
+  flex-shrink: 0 !important;
   border-radius: 50% !important;
-  border: 1.5px solid rgba(255, 255, 255, 0.75) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.8) !important;
   padding: 0 !important;
-  font-size: 18px !important;
+  font-size: 20px !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   overflow: hidden !important;
+  touch-action: pan-x !important;
 }
 
 #diplo-dynamic-body button.circle-item-btn img {
-  width: 24px !important;
-  height: 16px !important;
+  width: 26px !important;
+  height: 17px !important;
   border-radius: 2px !important;
   display: block !important;
+  pointer-events: none !important;
 }

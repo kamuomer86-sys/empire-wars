@@ -1,9 +1,10 @@
-// === الجزء 1 (أ): مكتبة الأعلام SVG وتحديث الأيقونات ===
+// === الجزء 1: مكتبة الأعلام وتحديث الأيقونات ===
 const ONLINE_CONFIG = {
   enabled: true,
-  databaseURL: 'https://empire-wars-dbcf4-default-rtdb.firebaseio.com/',
+  databaseURL: 'https://firebaseio.com',
   waitSeconds: 12
 };
+
 const FLAGS_DATA = {
   TR: { t: 'tr', c: ['#e30a17'] },
   SA: { t: 'sa', c: ['#006c35'] },
@@ -50,12 +51,9 @@ function renderFlagToCanvas(cvs, code) {
       [0.25, 0.5, 0.75].forEach(px => { g.beginPath(); g.arc(w * px, h / 2, h * 0.1, 0, Math.PI * 2); g.fill(); });
     }
   } else if (f.t === 'h2') {
-    g.fillStyle = f.c[0]; g.fillRect(0, 0, w, h / 2);
-    g.fillStyle = f.c[1]; g.fillRect(0, h / 2, w, h / 2);
+    g.fillStyle = f.c[0]; g.fillRect(0, 0, w, h / 2); g.fillStyle = f.c[1]; g.fillRect(0, h / 2, w, h / 2);
   } else if (f.t === 'v3') {
-    g.fillStyle = f.c[0]; g.fillRect(0, 0, w / 3, h);
-    g.fillStyle = f.c[1]; g.fillRect(w / 3, 0, w / 3, h);
-    g.fillStyle = f.c[2]; g.fillRect((w * 2) / 3, 0, w / 3, h);
+    g.fillStyle = f.c[0]; g.fillRect(0, 0, w / 3, h); g.fillStyle = f.c[1]; g.fillRect(w / 3, 0, w / 3, h); g.fillStyle = f.c[2]; g.fillRect((w * 2) / 3, 0, w / 3, h);
   } else if (f.t === 'tr' || f.t === 'tn') {
     g.fillStyle = f.c[0]; g.fillRect(0, 0, w, h);
     const cx = f.t === 'tr' ? w * 0.38 : w * 0.5;
@@ -70,21 +68,16 @@ function renderFlagToCanvas(cvs, code) {
     g.fillStyle = '#fff'; g.fillRect(0, h * 0.25, w, h * 0.5);
     g.fillStyle = '#00a651'; g.beginPath(); g.moveTo(w / 2, h * 0.3); g.lineTo(w * 0.36, h * 0.68); g.lineTo(w * 0.64, h * 0.68); g.fill();
   } else if (f.t === 'qa') {
-    g.fillStyle = '#fff'; g.fillRect(0, 0, w * 0.35, h);
-    g.fillStyle = f.c[0]; g.fillRect(w * 0.32, 0, w * 0.68, h);
+    g.fillStyle = '#fff'; g.fillRect(0, 0, w * 0.35, h); g.fillStyle = f.c[0]; g.fillRect(w * 0.32, 0, w * 0.68, h);
   } else if (f.t === 'ma') {
-    g.fillStyle = f.c[0]; g.fillRect(0, 0, w, h);
-    g.strokeStyle = '#006233'; g.lineWidth = 1.5; g.strokeRect(w * 0.38, h * 0.3, w * 0.24, h * 0.4);
+    g.fillStyle = f.c[0]; g.fillRect(0, 0, w, h); g.strokeStyle = '#006233'; g.lineWidth = 1.5; g.strokeRect(w * 0.38, h * 0.3, w * 0.24, h * 0.4);
   } else if (f.t === 'dz') {
-    g.fillStyle = f.c[0]; g.fillRect(0, 0, w / 2, h);
-    g.fillStyle = '#fff'; g.fillRect(w / 2, 0, w / 2, h);
+    g.fillStyle = f.c[0]; g.fillRect(0, 0, w / 2, h); g.fillStyle = '#fff'; g.fillRect(w / 2, 0, w / 2, h);
     g.fillStyle = '#d21034'; g.beginPath(); g.arc(w / 2, h / 2, h * 0.25, 0, Math.PI * 2); g.fill();
     g.fillStyle = '#fff'; g.beginPath(); g.arc(w / 2 + h * 0.07, h / 2, h * 0.2, 0, Math.PI * 2); g.fill();
   } else if (f.t === 'ly') {
-    g.fillStyle = f.c[0]; g.fillRect(0, 0, w, h * 0.25);
-    g.fillStyle = '#000'; g.fillRect(0, h * 0.25, w, h * 0.5);
-    g.fillStyle = f.c[2]; g.fillRect(0, h * 0.75, w, h * 0.25);
-    g.fillStyle = '#fff'; g.beginPath(); g.arc(w / 2, h / 2, h * 0.16, 0, Math.PI * 2); g.fill();
+    g.fillStyle = f.c[0]; g.fillRect(0, 0, w, h * 0.25); g.fillStyle = '#000'; g.fillRect(0, h * 0.25, w, h * 0.5);
+    g.fillStyle = f.c[2]; g.fillRect(0, h * 0.75, w, h * 0.25); g.fillStyle = '#fff'; g.beginPath(); g.arc(w / 2, h / 2, h * 0.16, 0, Math.PI * 2); g.fill();
   } else if (f.t === 'us') {
     g.fillStyle = f.c[0]; g.fillRect(0, 0, w, h);
     g.fillStyle = '#fff'; g.fillRect(0, h * 0.2, w, h * 0.15); g.fillRect(0, h * 0.5, w, h * 0.15); g.fillRect(0, h * 0.8, w, h * 0.15);
@@ -99,40 +92,27 @@ function renderFlagToCanvas(cvs, code) {
 const FLAG_IMGS = {};
 function getFlagDataUrl(code) {
   if (!FLAGS_DATA[code]) return '';
-  const c = document.createElement('canvas');
-  c.width = 36; c.height = 24;
-  renderFlagToCanvas(c, code);
-  return c.toDataURL('image/png');
+  const c = document.createElement('canvas'); c.width = 36; c.height = 24;
+  renderFlagToCanvas(c, code); return c.toDataURL('image/png');
 }
 Object.keys(FLAGS_DATA).forEach(code => {
-  const c = document.createElement('canvas');
-  c.width = 36; c.height = 24;
-  renderFlagToCanvas(c, code);
-  FLAG_IMGS[code] = c;
-})
-  function refreshFlagIcons() {
+  const c = document.createElement('canvas'); c.width = 36; c.height = 24;
+  renderFlagToCanvas(c, code); FLAG_IMGS[code] = c;
+});
+
+function refreshFlagIcons() {
   const code = localStorage.getItem('tp_player_flag') || '';
   const url = getFlagDataUrl(code);
   const lang = typeof getLangCode === 'function' ? getLangCode() : 'ar';
   const lbl = url
     ? (lang === 'tr' ? 'Bayrağı Değiştir' : lang === 'en' ? 'Change Flag' : 'تغيير العلم')
     : (lang === 'tr' ? 'Ülke Bayrağı Seç' : lang === 'en' ? 'Choose Country Flag' : 'اختر علم الدولة');
-
   const lobbyBtn = document.getElementById('lobby-flag-btn');
-  if (lobbyBtn) {
-    lobbyBtn.innerHTML = url
-      ? `<img src="${url}" style="width:22px;height:15px;border-radius:2px;"> <span>${lbl}</span>`
-      : `🏳️ <span>${lbl}</span>`;
-  }
+  if (lobbyBtn) lobbyBtn.innerHTML = url ? `<img src="${url}" style="width:22px;height:15px;border-radius:2px;"> <span>${lbl}</span>` : `🏳️ <span>${lbl}</span>`;
   const commsBtn = document.getElementById('btn-open-comms');
-  if (commsBtn) {
-    commsBtn.innerHTML = url
-      ? `<img src="${url}" style="width:24px;height:16px;border-radius:2px;pointer-events:none;">`
-      : '🏳️';
-  }
+  if (commsBtn) commsBtn.innerHTML = url ? `<img src="${url}" style="width:24px;height:16px;border-radius:2px;pointer-events:none;">` : '🏳️';
 }
-
-// === الجزء 1 (ب): واجهة اللوبي والأزرار الأساسية ===
+// === الجزء 2: بناء واجهة اللوبي والأزرار والشريط السفلي ===
 (function buildMissingUI() {
   const savedName = localStorage.getItem('tp_player_name') || 'user';
   const nameInput = document.getElementById('inp-name');
@@ -148,13 +128,11 @@ Object.keys(FLAGS_DATA).forEach(code => {
     const fWrap = document.createElement('div');
     fWrap.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;';
     const fBtn = document.createElement('button');
-    fBtn.id = 'lobby-flag-btn';
-    fBtn.type = 'button';
+    fBtn.id = 'lobby-flag-btn'; fBtn.type = 'button';
     fBtn.style.cssText = 'padding:6px 14px;background:#081826;border:1px solid #38bdf8;border-radius:6px;color:#fff;font-size:13px;display:flex;align-items:center;gap:6px;cursor:pointer;';
 
     const fGrid = document.createElement('div');
-    fGrid.id = 'lobby-flag-grid';
-    fGrid.className = 'hidden';
+    fGrid.id = 'lobby-flag-grid'; fGrid.className = 'hidden';
     fGrid.style.cssText = 'display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px;padding:8px;background:#05101a;border:1px solid #1e4d6b;border-radius:8px;max-height:130px;overflow-y:auto;';
 
     const clrItem = document.createElement('button');
@@ -172,10 +150,8 @@ Object.keys(FLAGS_DATA).forEach(code => {
       item.style.cssText = 'background:#0f2940;border:1px solid #1e4d6b;border-radius:4px;padding:4px;display:flex;justify-content:center;align-items:center;';
       item.innerHTML = `<img src="${getFlagDataUrl(code)}" style="width:24px;height:16px;">`;
       item.addEventListener('click', () => {
-        playerFlag = code;
-        localStorage.setItem('tp_player_flag', code);
-        refreshFlagIcons();
-        fGrid.classList.add('hidden');
+        playerFlag = code; localStorage.setItem('tp_player_flag', code);
+        refreshFlagIcons(); fGrid.classList.add('hidden');
       });
       fGrid.appendChild(item);
     });
@@ -199,40 +175,33 @@ Object.keys(FLAGS_DATA).forEach(code => {
     mini.append(d1, d2);
   }
 
-  const zBox = document.createElement('div');
-  zBox.id = 'zoom-box'; zBox.className = 'hidden';
+  const zBox = document.createElement('div'); zBox.id = 'zoom-box'; zBox.className = 'hidden';
   const zIn = document.createElement('button'); zIn.className = 'z-btn'; zIn.id = 'z-in'; zIn.textContent = '+';
   const zOut = document.createElement('button'); zOut.className = 'z-btn'; zOut.id = 'z-out'; zOut.textContent = '−';
   zBox.append(zIn, zOut);
 
-  const sMsg = document.createElement('div');
-  sMsg.id = 'spawn-msg'; sMsg.className = 'hidden';
+  const sMsg = document.createElement('div'); sMsg.id = 'spawn-msg'; sMsg.className = 'hidden';
+  sMsg.style.cssText = 'position:fixed;bottom:75px;top:auto;left:50%;transform:translateX(-50%);width:88vw;max-width:360px;background:rgba(8,22,36,0.95);border:1.5px solid #38bdf8;border-radius:14px;padding:12px;text-align:center;z-index:95;box-shadow:0 8px 25px rgba(0,0,0,0.85);';
   const tSp = document.createElement('div'); tSp.id = 'txt-spawn'; tSp.textContent = 'اختر موقع البداية على الخريطة!';
   const bSt = document.createElement('button'); bSt.id = 'btn-start-now'; bSt.className = 'hidden'; bSt.textContent = 'بدء اللعب الآن ▶';
+  bSt.style.cssText = 'margin-top:10px;width:100%;padding:12px;background:linear-gradient(135deg,#22c55e,#16a34a);color:#ffffff;border:none;border-radius:10px;font-weight:900;font-size:16px;box-shadow:0 4px 15px rgba(34,197,94,0.45);cursor:pointer;';
   sMsg.append(tSp, bSt);
-  document.body.append(zBox, sMsg);
-})();
-// === الجزء 1 (ج): القائمة الذكية حسب نوع الأرض والشريط السفلي ===
-(function buildCommsAndBars() {
-  const dBar = document.createElement('div');
-  dBar.id = 'diplo-bar'; dBar.className = 'hidden';
-  dBar.style.cssText = 'position:fixed;bottom:108px;left:50%;transform:translateX(-50%);width:92vw;max-width:380px;background:rgba(8,20,32,0.97);border:1px solid #38bdf8;border-radius:12px;padding:10px;z-index:92;box-shadow:0 8px 30px rgba(0,0,0,0.92);';
 
+  const dBar = document.createElement('div'); dBar.id = 'diplo-bar'; dBar.className = 'hidden';
+  dBar.style.cssText = 'position:fixed;bottom:165px;left:50%;transform:translateX(-50%);width:92vw;max-width:380px;background:rgba(8,20,32,0.97);border:1px solid #38bdf8;border-radius:12px;padding:10px;z-index:92;box-shadow:0 8px 30px rgba(0,0,0,0.92);';
   const topRow = document.createElement('div');
   topRow.style.cssText = 'display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;border-bottom:1px solid #1e4d6b;padding-bottom:6px;';
   const dName = document.createElement('span'); dName.id = 'diplo-target-name'; dName.textContent = '';
   dName.style.cssText = 'font-weight:bold;color:#38bdf8;font-size:13px;';
-  const bCl = document.createElement('button'); bCl.id = 'btn-close-diplo';
-  bCl.style.cssText = 'background:#c0392b;color:#fff;border:none;border-radius:6px;padding:4px 10px;font-weight:bold;'; bCl.textContent = '✕';
+  const bCl = document.createElement('button'); bCl.id = 'btn-close-diplo'; bCl.textContent = '✕';
+  bCl.style.cssText = 'background:#c0392b;color:#fff;border:none;border-radius:6px;padding:4px 10px;font-weight:bold;';
   topRow.append(dName, bCl);
-
-  const dynBody = document.createElement('div');
-  dynBody.id = 'diplo-dynamic-body';
+  const dynBody = document.createElement('div'); dynBody.id = 'diplo-dynamic-body';
   dynBody.style.cssText = 'max-height:165px;overflow-y:auto;';
   dBar.append(topRow, dynBody);
 
-  const bBar = document.createElement('div');
-  bBar.id = 'bottom-bar'; bBar.className = 'hidden';
+  const bBar = document.createElement('div'); bBar.id = 'bottom-bar'; bBar.className = 'hidden';
+  bBar.style.cssText = 'bottom:65px;direction:ltr;';
   const bEx = document.createElement('button'); bEx.className = 'bar-side-btn'; bEx.id = 'btn-exit'; bEx.textContent = '🚪';
   const bMn = document.createElement('button'); bMn.className = 'bar-side-btn'; bMn.id = 'btn-pct-minus'; bMn.textContent = '−';
   const trk = document.createElement('div'); trk.id = 'slider-track';
@@ -240,23 +209,48 @@ Object.keys(FLAGS_DATA).forEach(code => {
   const stx = document.createElement('span'); stx.id = 'slider-text'; stx.textContent = '68 (11%)';
   trk.append(fil, stx);
   const bPl = document.createElement('button'); bPl.className = 'bar-side-btn'; bPl.id = 'btn-pct-plus'; bPl.textContent = '+';
-  bBar.append(bEx, bMn, trk, bPl);
+  bBar.append(bPl, trk, bMn, bEx);
 
-  const goMod = document.createElement('div');
-  goMod.id = 'gameover-modal'; goMod.className = 'hidden';
+  const goMod = document.createElement('div'); goMod.id = 'gameover-modal'; goMod.className = 'hidden';
   const goCard = document.createElement('div'); goCard.className = 'lobby-card'; goCard.style.textAlign = 'center';
   const goT = document.createElement('h1'); goT.id = 'go-title'; goT.style.cssText = 'color:#f1c40f;margin-bottom:8px;';
   const goD = document.createElement('p'); goD.id = 'go-desc'; goD.style.cssText = 'color:#bdc3c7;margin-bottom:14px;';
   const goB = document.createElement('button'); goB.id = 'btn-go-lobby'; goB.textContent = 'العودة للوبي';
   goB.style.cssText = 'width:100%;padding:10px;background:#2ecc71;border:none;border-radius:6px;font-weight:bold;font-size:15px;';
-  goCard.append(goT, goD, goB);
-  goMod.append(goCard);
+  goCard.append(goT, goD, goB); goMod.append(goCard);
 
-  document.body.append(dBar, bBar, goMod);
-  refreshFlagIcons();
+  document.body.append(zBox, sMsg, dBar, bBar, goMod);
+  const fixStyle = document.createElement('style');
+    fixStyle.textContent = `
+    .lobby-card, #lobby-screen > div { padding: 8px 12px !important; max-height: 96vh !important; overflow-y: auto !important; }
+        #diplo-bar { position: fixed !important; left: 50% !important; top: 55% !important; bottom: auto !important; transform: translate(-50%, -50%) !important; background: transparent !important; border: none !important; box-shadow: none !important; display: flex !important; flex-direction: column !important; align-items: center !important; width: auto !important; max-width: 90vw !important; padding: 0 !important; pointer-events: none !important; z-index: 95 !important; }
+    #diplo-bar.hidden { display: none !important; }
+    #diplo-bar > div:first-child, #btn-close-diplo, #diplo-target-name { display: none !important; }
+    #diplo-dynamic-body { width: auto !important; max-height: none !important; overflow: visible !important; pointer-events: auto !important; }
+    .circle-sub-grid { display: grid !important; grid-template-columns: repeat(6, 1fr) !important; gap: 6px !important; width: auto !important; max-height: 92px !important; overflow-y: auto !important; -webkit-overflow-scrolling: touch !important; touch-action: pan-y !important; justify-items: center !important; padding: 4px !important; background: transparent !important; pointer-events: auto !important; }
+    .circle-sub-grid.hidden-grid { display: none !important; }
+
+    #spawn-msg { top: 12px !important; bottom: auto !important; padding: 8px 14px !important; width: 88vw !important; max-width: 340px !important; border-radius: 12px !important; }
+    #spawn-msg #btn-start-now { margin-top: 6px !important; padding: 8px !important; font-size: 14px !important; }
+    #bottom-bar { position: fixed !important; left: 6px !important; right: auto !important; top: 46% !important; bottom: auto !important; transform: translateY(-50%) !important; flex-direction: column !important; width: 24px !important; height: auto !important; max-height: none !important; padding: 4px 2px !important; gap: 4px !important; opacity: 0.35 !important; transition: opacity 0.25s ease !important; z-index: 90 !important; border-radius: 10px !important; }
+    #bottom-bar.bar-active { opacity: 0.96 !important; }
+    #bottom-bar #slider-track { width: 18px !important; height: 235px !important; min-height: 235px !important; max-height: none !important; flex: none !important; position: relative !important; overflow: hidden !important; border-radius: 6px !important; }
+    #bottom-bar #slider-text { writing-mode: vertical-rl !important; transform: rotate(180deg) !important; font-size: 9.5px !important; white-space: nowrap !important; }
+    #bottom-bar .bar-side-btn { width: 20px !important; height: 22px !important; flex: none !important; padding: 0 !important; font-size: 12px !important; line-height: 1 !important; }
+    #zoom-box { right: 8px !important; top: 52% !important; transform: translateY(-50%) !important; display: flex !important; flex-direction: column !important; gap: 68px !important; }
+    #zoom-box.hidden { display: none !important; }
+    @media (orientation: landscape) {
+      .lobby-card, #lobby-screen > div { max-height: 94vh !important; padding: 6px 12px !important; }
+      #bottom-bar { top: 41% !important; }
+      #bottom-bar #slider-track { height: 132px !important; min-height: 132px !important; }
+      #zoom-box { top: 44% !important; gap: 32px !important; }
+      #diplo-bar { bottom: 6px !important; max-width: 380px !important; padding: 6px 10px !important; }
+    }
+  `;
+  document.head.appendChild(fixStyle);
 })();
 
-// === الجزء 2: المتغيرات الأساسية، اللغات، والصعوبة ===
+// === الجزء 3: المتغيرات الأساسية، اللغات، والمستويات الإضافية ===
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
 const pieCanvas = document.getElementById('pieCanvas');
@@ -281,9 +275,11 @@ let gameMode = 'br', selectedMapType = 'arab', difficulty = 'easy';
 let spawnPoint = null, attackPercent = 11;
 
 let factions = [], factionMap = new Map(), ships = [], emotes = [];
-let selectedTargetId = 0, currentLang = 'auto';
+let selectedTargetId = 0;
+var currentLang = 'auto';
+let lastTapInfo = { type: '', ownerId: -1, x: 0, y: 0, time: 0 };
 
-const I18N = {
+var I18N = {
   ar: {
     dir: 'rtl', modeLbl: 'نمط المباراة:', mapLbl: 'الخريطة الجغرافية:', diffLbl: 'مستوى الذكاء:',
     br: '⚔️ 10 ألوان (BR)', teams2: '👥 فريقين (2)', teams3: '🔱 3 فرق', teams4: '🛡️ 4 فرق',
@@ -317,7 +313,7 @@ const I18N = {
 };
 
 function getLangCode() {
-  if (currentLang !== 'auto') return currentLang;
+  if (typeof currentLang !== 'undefined' && currentLang !== 'auto') return currentLang;
   const sys = (navigator.language || 'ar').slice(0, 2).toLowerCase();
   return I18N[sys] ? sys : 'en';
 }
@@ -348,7 +344,7 @@ function applyLanguage() {
   setTxt('lbl-ctrl', dict.ctrl); setTxt('lbl-enem', dict.enem);
   setTxt('txt-spawn', dict.spawn); setTxt('btn-start-now', dict.startNow);
   setTxt('btn-go-lobby', dict.lobby);
-    refreshFlagIcons();
+  refreshFlagIcons();
 }
 
 const DIFFICULTY_CFG = {
@@ -372,7 +368,7 @@ function centerCamera() {
   cam.y = (canvas.height - MAP_H * cam.zoom) / 2;
 }
 function pList(str) { return str.split(',').map(Number); }
-// === الجزء 3: الخرائط الجغرافية وتوليد التضاريس ===
+// === الجزء 4: الخرائط الجغرافية والفرق والفصائل ===
 const REAL_MAPS = {
   arab: [
     pList('82,360,115,342,148,345,185,332,218,325,235,348,255,368,288,365,305,382,342,380,378,378,388,392,396,385,405,392,394,412,418,455,442,498,465,532,502,535,515,552,475,585,462,618,435,612,418,582,398,585,385,548,355,545,325,522,282,518,242,495,185,495,145,515,95,512,55,532,32,515,38,472,58,435,65,395'),
@@ -411,37 +407,30 @@ const REAL_MAPS = {
 
 function drawPolygon(pts) {
   if (!pts || pts.length < 4) return;
-  mapCtx.beginPath();
-  mapCtx.moveTo(pts[0], pts[1]);
+  mapCtx.beginPath(); mapCtx.moveTo(pts[0], pts[1]);
   for (let i = 2; i < pts.length; i += 2) mapCtx.lineTo(pts[i], pts[i + 1]);
-  mapCtx.closePath();
-  mapCtx.fill();
+  mapCtx.closePath(); mapCtx.fill();
 }
 
 function generateMap() {
   mapGrid.fill(SEA); ownerGrid.fill(0); factions = []; factionMap.clear();
   ships = []; emotes = []; selectedTargetId = 0; totalLandTiles = 0;
-
   mapCtx.fillStyle = '#081b2e'; mapCtx.fillRect(0, 0, MAP_W, MAP_H);
   mapCtx.fillStyle = '#ffffff'; mapCtx.lineJoin = 'round';
   const list = REAL_MAPS[selectedMapType] || REAL_MAPS.arab;
   for (let pts of list) drawPolygon(pts);
-
   if (selectedMapType === 'caucasia') {
     mapCtx.fillStyle = '#081b2e';
     drawPolygon(pList('0,290,230,330,250,560,0,580'));
     drawPolygon(pList('530,220,720,240,720,740,545,710,515,490'));
   }
-
   const raw = mapCtx.getImageData(0, 0, MAP_W, MAP_H).data;
   baseImgData = mapCtx.createImageData(MAP_W, MAP_H);
   const data = baseImgData.data;
-
   for (let y = 0; y < MAP_H; y++) {
     for (let x = 0; x < MAP_W; x++) {
       const idx = y * MAP_W + x, p = idx * 4, isLand = raw[p] > 200;
       const ridge = (Math.sin(x * 0.025 + y * 0.018) + Math.cos(x * 0.015 - y * 0.028)) * 7;
-
       if (!isLand) {
         mapGrid[idx] = SEA;
         const nearLand = (x > 3 && raw[(idx - 3) * 4] > 200) || (x < MAP_W - 4 && raw[(idx + 3) * 4] > 200) ||
@@ -451,32 +440,25 @@ function generateMap() {
         mapGrid[idx] = LAND; totalLandTiles++;
         const isCoast = (x > 1 && raw[(idx - 1) * 4] < 200) || (x < MAP_W - 2 && raw[(idx + 1) * 4] < 200) ||
                         (y > 1 && raw[(idx - MAP_W) * 4] < 200) || (y < MAP_H - 2 && raw[(idx + MAP_W) * 4] < 200);
-        if (isCoast) {
-          data[p] = 138; data[p + 1] = 128; data[p + 2] = 96;
-        } else if (selectedMapType === 'arab') {
+        if (isCoast) { data[p] = 138; data[p + 1] = 128; data[p + 2] = 96; }
+        else if (selectedMapType === 'arab') {
           const isFertile = (y < 385 && x > 380 && x < 480) || (y > 375 && y < 445 && x > 385 && x < 410);
           data[p] = (isFertile ? 74 : 204) + ridge; data[p + 1] = (isFertile ? 122 : 174) + ridge; data[p + 2] = isFertile ? 66 : 116;
-        } else {
-          data[p] = 56 + ridge; data[p + 1] = 108 + ridge; data[p + 2] = 62;
-        }
+        } else { data[p] = 56 + ridge; data[p + 1] = 108 + ridge; data[p + 2] = 62; }
       }
       data[p + 3] = 255;
     }
   }
   mapCtx.putImageData(baseImgData, 0, 0);
 }
-// === الجزء 4: نظام الفرق والفصائل + غرفة انتظار الأونلاين ===
+
 const TEAM_PALETTES = {
   br10: ['#2ecc71', '#27ae60', '#e74c3c', '#c0392b', '#3498db', '#2980b9', '#f1c40f', '#f39c12', '#9b59b6', '#8e44ad', '#1abc9c', '#16a085', '#e67e22', '#d35400', '#e84393', '#fd79a8', '#00cec9', '#0984e3', '#6c5ce7', '#fdcb6e'],
-  teams2: ['#2ecc71', '#e74c3c'],
-  teams3: ['#2ecc71', '#e74c3c', '#3498db'],
-  teams4: ['#2ecc71', '#e74c3c', '#3498db', '#f1c40f'],
+  teams2: ['#2ecc71', '#e74c3c'], teams3: ['#2ecc71', '#e74c3c', '#3498db'], teams4: ['#2ecc71', '#e74c3c', '#3498db', '#f1c40f'],
   whiteShades: ['#ffffff', '#f5f6fa', '#dcdde1', '#ecf0f1', '#dfe4ea'],
   blackShades: ['#1e272e', '#2f3640', '#192a56', '#2c3e50', '#111111']
 };
-
-const BOT_NAMES = ['Bursa', 'Ankara', 'Ottoman', 'Byzantium', 'Macedonia', 'Sparta', 'Rome', 'Carthage', 'Valkyrie', 'Viking', 'Normandy', 'Caucasus', 'Kuban', 'Crimea', 'Anatolia', 'Levant', 'Babylon', 'Persia', 'Andalus', 'Sicily', 'Crete', 'Cyprus', 'Atlas', 'Nile'];
-
+const BOT_NAMES = ['Emre', 'Mehmet', 'Burak', 'Kerem', 'Deniz', 'Mert', 'Omar', 'Tariq', 'Zaid', 'Kareem', 'Sami', 'Youssef', 'Liam', 'Noah', 'Mason', 'Logan', 'Tyler', 'Ethan', 'Lukas', 'Matteo', 'Hugo', 'Leon', 'Enzo', 'Felix'];
 function createFaction(id, name, color, teamId, x, y, isBot, isMinor, flagCode = '') {
   const f = {
     id, name, color, teamId, rgb: hexToRgb(color),
@@ -491,7 +473,6 @@ function createFaction(id, name, color, teamId, x, y, isBot, isMinor, flagCode =
     aiTimer: isMinor ? (2200 + Math.random() * 2500) : (600 + Math.random() * 1000)
   };
   factions.push(f); factionMap.set(id, f);
-
   const r = isMinor ? 2 : 3;
   for (let dy = -r; dy <= r; dy++) {
     for (let dx = -r; dx <= r; dx++) {
@@ -512,10 +493,8 @@ function addToFrontier(f, idx) {
 }
 
 function assignTile(f, x, y) {
-  const idx = y * MAP_W + x;
-  const prevOwner = ownerGrid[idx];
+  const idx = y * MAP_W + x, prevOwner = ownerGrid[idx];
   if (prevOwner === f.id) return;
-
   if (prevOwner > 0) {
     const enemy = factionMap.get(prevOwner);
     if (enemy && enemy.tiles > 0) {
@@ -552,7 +531,6 @@ function initBattle(remotePlayers = []) {
   factions = []; factionMap.clear(); ships = []; emotes = []; selectedTargetId = 0; ownerGrid.fill(0);
   const savedCol = localStorage.getItem('tp_player_color') || playerColor;
   let pTeam = 1, pCol = gameMode === 'zombie' ? '#ffffff' : savedCol;
-
   createFaction(1, playerName, pCol, pTeam, spawnPoint.x, spawnPoint.y, false, false, playerFlag);
   let nextId = 2;
 
@@ -562,36 +540,31 @@ function initBattle(remotePlayers = []) {
   });
 
   const humanCount = 1 + remotePlayers.length;
-
   if (gameMode === '1v1') {
     if (humanCount < 2) {
       const pt = findRandomLand(120);
-      if (pt) createFaction(nextId++, 'Grand Bot', '#e74c3c', 2, pt.x, pt.y, true, false);
+      if (pt) createFaction(nextId++, BOT_NAMES[0], '#e74c3c', 2, pt.x, pt.y, true, false);
     }
   } else if (gameMode === 'zombie') {
-    const whiteNeeded = Math.max(0, 7 - humanCount);
-    for (let i = 0; i < whiteNeeded; i++) {
+    for (let i = 0; i < Math.max(0, 7 - humanCount); i++) {
       const pt = findRandomLand(20);
-      if (pt) createFaction(nextId++, 'White Guard ' + (i + 1), TEAM_PALETTES.whiteShades[i % 5], 1, pt.x, pt.y, true, false);
+      if (pt) createFaction(nextId++, 'Guard ' + (i + 1), TEAM_PALETTES.whiteShades[i % 5], 1, pt.x, pt.y, true, false);
     }
     for (let i = 0; i < 18; i++) {
       const pt = findRandomLand(45);
-      if (pt) createFaction(nextId++, 'Dark Bot', TEAM_PALETTES.blackShades[i % 5], 2, pt.x, pt.y, true, false);
+      if (pt) createFaction(nextId++, 'Shadow ' + (i + 1), TEAM_PALETTES.blackShades[i % 5], 2, pt.x, pt.y, true, false);
     }
   } else if (gameMode.startsWith('teams')) {
     const pal = [...TEAM_PALETTES[gameMode]];
     const conflictIdx = pal.indexOf(pCol);
     if (conflictIdx > 0) pal[conflictIdx] = pal[0];
     pal[0] = pCol;
-    const botsNeeded = Math.max(0, 24 - humanCount);
-    for (let i = 0; i < botsNeeded; i++) {
-      const tIdx = (i + 1) % pal.length;
-      const pt = findRandomLand(30);
+    for (let i = 0; i < Math.max(0, 24 - humanCount); i++) {
+      const tIdx = (i + 1) % pal.length, pt = findRandomLand(30);
       if (pt) createFaction(nextId++, BOT_NAMES[i % BOT_NAMES.length], pal[tIdx], tIdx + 1, pt.x, pt.y, true, false);
     }
   } else {
-    const botsNeeded = Math.max(0, 25 - humanCount);
-    for (let i = 0; i < botsNeeded; i++) {
+    for (let i = 0; i < Math.max(0, 25 - humanCount); i++) {
       const pt = findRandomLand(32);
       if (pt) createFaction(nextId++, BOT_NAMES[i % BOT_NAMES.length], TEAM_PALETTES.br10[i % 20], nextId, pt.x, pt.y, true, false);
     }
@@ -603,7 +576,6 @@ function initBattle(remotePlayers = []) {
       if (pt) createFaction(nextId++, 'Bot', '#7f8c8d', 999 + i, pt.x, pt.y, true, true);
     }
   }
-
   for (let a of factions) {
     for (let b of factions) {
       if (a.id !== b.id && !a.isMinor && !b.isMinor && a.teamId === b.teamId) a.allies.add(b.id);
@@ -611,7 +583,7 @@ function initBattle(remotePlayers = []) {
   }
   updateMapVisuals();
 }
-// === الجزء 5 (أ): اللمس والإنزال البحري الذكي ===
+// === الجزء 6: اللمس، الإنزال البحري، والدوائر العائمة بالأيقونات ===
 function screenToMap(sx, sy) {
   const rect = canvas.getBoundingClientRect();
   return { x: Math.floor((sx - rect.left - cam.x) / cam.zoom), y: Math.floor((sy - rect.top - cam.y) / cam.zoom) };
@@ -671,15 +643,6 @@ canvas.addEventListener('touchend', (e) => {
 
 function spawnEmote(x, y, text) { emotes.push({ x, y, text, born: performance.now() }); }
 
-function selectTargetForComms(targetId) {
-  selectedTargetId = targetId;
-  const lbl = document.getElementById('diplo-target-name');
-  if (lbl) {
-    const tName = targetId > 0 ? (factionMap.get(targetId)?.name || t('all')) : t('all');
-    lbl.textContent = `الهدف: ${tName}`;
-  }
-}
-
 function isBorderingTarget(f, targetId) {
   const dxList = [1, -1, 0, 0], dyList = [0, 0, 1, -1];
   for (let i = 0; i < f.frontier.length; i++) {
@@ -716,7 +679,6 @@ function findSmartLandingAndCoast(player, rawTx, rawTy) {
     if (!bestLand) return null;
     tx = bestLand.x; ty = bestLand.y;
   }
-
   const coasts = [];
   for (let y = 1; y < MAP_H - 1; y += 2) {
     for (let x = 1; x < MAP_W - 1; x += 2) {
@@ -729,7 +691,6 @@ function findSmartLandingAndCoast(player, rawTx, rawTy) {
   }
   if (coasts.length === 0) return null;
   coasts.sort((a, b) => a.dist - b.dist);
-
   for (let i = 0; i < Math.min(coasts.length, 150); i++) {
     const c = coasts[i], dx = tx - c.x, dy = ty - c.y, steps = Math.ceil(Math.hypot(dx, dy));
     let enteredSea = false, hitOwnLand = false;
@@ -750,60 +711,49 @@ function findSmartLandingAndCoast(player, rawTx, rawTy) {
 function executeAttackAt(tx, ty) {
   const player = factionMap.get(1);
   if (!player || player.tiles === 0) return;
-  const clickedType = mapGrid[ty * MAP_W + tx];
-  const clickedOwner = ownerGrid[ty * MAP_W + tx];
+  const clickedType = mapGrid[ty * MAP_W + tx], clickedOwner = ownerGrid[ty * MAP_W + tx];
   const sendAmount = Math.floor(player.troops * (attackPercent / 100));
   if (sendAmount < 2) return;
-  
+
   if (clickedType === LAND && clickedOwner > 1 && player.allies.has(clickedOwner)) {
     const allyObj = factionMap.get(clickedOwner);
     if (allyObj && allyObj.teamId !== player.teamId) {
-      player.allies.delete(clickedOwner);
-      allyObj.allies.delete(1);
-      spawnEmote(allyObj.centerX, allyObj.centerY, '💔 إلغاء التحالف!');
+      player.allies.delete(clickedOwner); allyObj.allies.delete(1);
+      spawnEmote(allyObj.centerX, allyObj.centerY, '💔');
     }
   }
-  
   if (clickedType === LAND && isBorderingTarget(player, clickedOwner)) {
     player.troops -= sendAmount;
     if (player.targetId === clickedOwner && player.attackTroops > 0) player.attackTroops += sendAmount;
     else {
       if (player.attackTroops > 0) player.troops += Math.floor(player.attackTroops * 0.85);
-      player.attackTroops = sendAmount;
-      player.targetId = clickedOwner;
+      player.attackTroops = sendAmount; player.targetId = clickedOwner;
     }
     return;
   }
-  
   const naval = findSmartLandingAndCoast(player, tx, ty);
   if (naval) {
     const targetOwner = ownerGrid[naval.landing.y * MAP_W + naval.landing.x];
     if (targetOwner > 0 && player.allies.has(targetOwner)) {
       const allyObj = factionMap.get(targetOwner);
       if (allyObj && allyObj.teamId !== player.teamId) {
-        player.allies.delete(targetOwner);
-        allyObj.allies.delete(1);
-        spawnEmote(allyObj.centerX, allyObj.centerY, '💔 إلغاء التحالف!');
+        player.allies.delete(targetOwner); allyObj.allies.delete(1);
+        spawnEmote(allyObj.centerX, allyObj.centerY, '💔');
       } else return;
-    } else if (targetOwner > 0 && factionMap.get(targetOwner)?.teamId === player.teamId) {
-      return;
-    }
+    } else if (targetOwner > 0 && factionMap.get(targetOwner)?.teamId === player.teamId) return;
     player.troops -= sendAmount;
     ships.push({ ownerId: 1, color: player.color, troops: sendAmount, x: naval.coast.x, y: naval.coast.y, tx: naval.landing.x, ty: naval.landing.y });
   }
-  }
-let lastTapInfo = { type: '', ownerId: -1, x: 0, y: 0, time: 0 };
+}
 
 function buildSignalsGrid(targetX, targetY) {
   const grid = document.createElement('div');
   grid.className = 'circle-sub-grid hidden-grid';
-  grid.style.cssText = 'display:none;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px;';
+  grid.style.cssText = 'grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px;justify-items:center;';
   ['🔥', '⚔️', '🛡️', '🏹', '💣', '💥', '⬆️', '⬇️', '⬅️', '➡️', '🎯', '🆘'].forEach(sig => {
     const sb = document.createElement('button');
-    sb.type = 'button';
-    sb.className = 'circle-item-btn';
-    sb.textContent = sig;
-    sb.style.cssText = 'width:38px;height:38px;border-radius:50%;border:1px solid #38bdf8;background:#0f2940;color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;cursor:pointer;';
+    sb.type = 'button'; sb.className = 'circle-item-btn'; sb.textContent = sig;
+    sb.style.cssText = 'width:35px;height:35px;border-radius:50%;border:1.5px solid #38bdf8;background:#0f2940;color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;';
     sb.addEventListener('click', () => {
       spawnEmote(targetX, targetY, sig);
       document.getElementById('diplo-bar').classList.add('hidden');
@@ -812,10 +762,8 @@ function buildSignalsGrid(targetX, targetY) {
   });
   return grid;
 }
-
 function openContextMenu(mode, tx, ty, targetId) {
   const dBar = document.getElementById('diplo-bar');
-  const dName = document.getElementById('diplo-target-name');
   const body = document.getElementById('diplo-dynamic-body');
   const player = factionMap.get(1);
   if (!dBar || !body || !player) return;
@@ -823,86 +771,89 @@ function openContextMenu(mode, tx, ty, targetId) {
   body.innerHTML = '';
   dBar.classList.remove('hidden');
 
-  const mainCircleStyle = 'width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.25);color:#fff;font-size:20px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;margin:0 5px;';
-  const subCircleStyle = 'width:38px;height:38px;border-radius:50%;border:1px solid #1e4d6b;color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;';
+  const sx = Math.min(window.innerWidth - 95, Math.max(95, tx * cam.zoom + cam.x));
+  const sy = Math.min(window.innerHeight - 110, Math.max(95, ty * cam.zoom + cam.y));
+  dBar.style.left = sx + 'px';
+  dBar.style.top = sy + 'px';
+
+  const mainBtnStyle = 'width:46px;height:46px;border-radius:50%;border:2.5px solid #ffffff;color:#fff;font-size:21px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 4px 12px rgba(0,0,0,0.85);';
+  const subBtnStyle = 'width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.85);color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 3px 8px rgba(0,0,0,0.85);';
 
   if (mode === 'SELF') {
-    dName.textContent = `🏳️ (${player.name})`;
-    const tabs = document.createElement('div');
-    tabs.style.cssText = 'display:flex;justify-content:center;gap:8px;margin-bottom:8px;';
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;justify-content:center;gap:12px;';
+
+    const bMainFace = document.createElement('button');
+    bMainFace.type = 'button'; bMainFace.className = 'circle-main-btn'; bMainFace.textContent = '😊';
+    bMainFace.style.cssText = mainBtnStyle + 'background:#f59e0b;';
+
+    const subChoiceRow = document.createElement('div');
+    subChoiceRow.style.cssText = 'display:none;justify-content:center;gap:12px;margin-top:8px;';
 
     const tFlags = document.createElement('button');
     tFlags.type = 'button'; tFlags.className = 'circle-main-btn'; tFlags.textContent = '🏳️';
-    tFlags.style.cssText = mainCircleStyle + 'background:#0284c7;';
+    tFlags.style.cssText = mainBtnStyle + 'background:#0284c7;';
 
     const tFaces = document.createElement('button');
-    tFaces.type = 'button'; tFaces.className = 'circle-main-btn'; tFaces.textContent = '😊';
-    tFaces.style.cssText = mainCircleStyle + 'background:#0f2940;';
+    tFaces.type = 'button'; tFaces.className = 'circle-main-btn'; tFaces.textContent = '😀';
+    tFaces.style.cssText = mainBtnStyle + 'background:#16a34a;';
 
     const pFlags = document.createElement('div');
-    pFlags.className = 'circle-sub-grid';
-    pFlags.style.cssText = 'display:grid;grid-template-columns:repeat(6,1fr);gap:6px;';
+    pFlags.className = 'circle-sub-grid hidden-grid';
 
     const clr = document.createElement('button');
     clr.type = 'button'; clr.className = 'circle-item-btn'; clr.textContent = '🧹';
-    clr.style.cssText = subCircleStyle + 'background:#334155;';
+    clr.style.cssText = subBtnStyle + 'background:#334155;';
     clr.addEventListener('click', () => {
       playerFlag = ''; localStorage.removeItem('tp_player_flag'); player.flag = '';
-      refreshFlagIcons(); updateUI(); dBar.classList.add('hidden');
+      refreshFlagIcons(); updateUI(); dBar.classList.add('hidden'); lastTapInfo.ownerId = -1;
     });
     pFlags.appendChild(clr);
 
     Object.keys(FLAGS_SVG).forEach(code => {
       const fb = document.createElement('button');
       fb.type = 'button'; fb.className = 'circle-item-btn';
-      fb.style.cssText = subCircleStyle + 'background:#0f2940;';
-      fb.innerHTML = `<img src="${getFlagDataUrl(code)}" style="width:22px;height:14px;border-radius:2px;">`;
+      fb.style.cssText = subBtnStyle + 'background:#0f2940;';
+      fb.innerHTML = `<img src="${getFlagDataUrl(code)}" style="width:22px;height:14px;border-radius:2px;pointer-events:none;">`;
       fb.addEventListener('click', () => {
         playerFlag = code; localStorage.setItem('tp_player_flag', code); player.flag = code;
-        refreshFlagIcons(); updateUI(); dBar.classList.add('hidden');
+        refreshFlagIcons(); updateUI(); dBar.classList.add('hidden'); lastTapInfo.ownerId = -1;
       });
       pFlags.appendChild(fb);
     });
+
     const pFaces = document.createElement('div');
     pFaces.className = 'circle-sub-grid hidden-grid';
-    pFaces.style.cssText = 'display:none;grid-template-columns:repeat(6,1fr);gap:6px;';
     ['😀', '😂', '😎', '😡', '😭', '😱', '🤔', '🥳', '😈', '💀', '👑', '❤️'].forEach(em => {
       const eb = document.createElement('button');
       eb.type = 'button'; eb.className = 'circle-item-btn'; eb.textContent = em;
-      eb.style.cssText = subCircleStyle + 'background:#0f2940;';
+      eb.style.cssText = subBtnStyle + 'background:#0f2940;';
       eb.addEventListener('click', () => {
         spawnEmote(player.centerX, player.centerY, em);
-        dBar.classList.add('hidden');
+        dBar.classList.add('hidden'); lastTapInfo.ownerId = -1;
       });
       pFaces.appendChild(eb);
     });
 
-    tFlags.addEventListener('click', () => {
-      tFlags.style.background = '#0284c7'; tFaces.style.background = '#0f2940';
-      pFlags.style.display = 'grid'; pFaces.style.display = 'none';
+    bMainFace.addEventListener('click', () => {
+      subChoiceRow.style.display = subChoiceRow.style.display === 'none' ? 'flex' : 'none';
+      pFlags.classList.add('hidden-grid'); pFaces.classList.add('hidden-grid');
     });
-    tFaces.addEventListener('click', () => {
-      tFaces.style.background = '#0284c7'; tFlags.style.background = '#0f2940';
-      pFaces.style.display = 'grid'; pFlags.style.display = 'none';
-    });
+    tFlags.addEventListener('click', () => { pFlags.classList.remove('hidden-grid'); pFaces.classList.add('hidden-grid'); });
+    tFaces.addEventListener('click', () => { pFaces.classList.remove('hidden-grid'); pFlags.classList.add('hidden-grid'); });
 
-    tabs.append(tFlags, tFaces);
-    body.append(tabs, pFlags, pFaces);
+    subChoiceRow.append(tFlags, tFaces); row.appendChild(bMainFace);
+    body.append(row, subChoiceRow, pFlags, pFaces);
     return;
   }
-
   if (mode === 'EMPTY') {
-    dName.textContent = `🏜️ (${attackPercent}%)`;
     const row = document.createElement('div');
     row.style.cssText = 'display:flex;justify-content:center;';
     const bAtk = document.createElement('button');
     bAtk.type = 'button'; bAtk.className = 'circle-main-btn'; bAtk.textContent = '⚔️';
-    bAtk.style.cssText = mainCircleStyle + 'background:#dc2626;';
-    bAtk.addEventListener('click', () => {
-      executeAttackAt(tx, ty); dBar.classList.add('hidden'); lastTapInfo.ownerId = -1;
-    });
-    row.appendChild(bAtk);
-    body.appendChild(row);
+    bAtk.style.cssText = mainBtnStyle + 'background:#22c55e;';
+    bAtk.addEventListener('click', () => { executeAttackAt(tx, ty); dBar.classList.add('hidden'); lastTapInfo.ownerId = -1; });
+    row.appendChild(bAtk); body.appendChild(row);
     return;
   }
 
@@ -910,153 +861,108 @@ function openContextMenu(mode, tx, ty, targetId) {
   if (!target) return;
 
   if (mode === 'ENEMY') {
-    dName.textContent = `⚔️ ${target.name}`;
     const row = document.createElement('div');
-    row.style.cssText = 'display:flex;justify-content:center;gap:10px;';
+    row.style.cssText = 'display:flex;justify-content:center;gap:12px;';
 
     const bAtk = document.createElement('button');
     bAtk.type = 'button'; bAtk.className = 'circle-main-btn'; bAtk.textContent = '⚔️';
-    bAtk.style.cssText = mainCircleStyle + 'background:#dc2626;';
-    bAtk.addEventListener('click', () => {
-      executeAttackAt(tx, ty); dBar.classList.add('hidden'); lastTapInfo.ownerId = -1;
-    });
+    bAtk.style.cssText = mainBtnStyle + 'background:#dc2626;';
+    bAtk.addEventListener('click', () => { executeAttackAt(tx, ty); dBar.classList.add('hidden'); lastTapInfo.ownerId = -1; });
 
     const bAlly = document.createElement('button');
     bAlly.type = 'button'; bAlly.className = 'circle-main-btn'; bAlly.textContent = '🤝';
-    bAlly.style.cssText = mainCircleStyle + 'background:#16a34a;';
+    bAlly.style.cssText = mainBtnStyle + 'background:#16a34a;';
     bAlly.addEventListener('click', () => {
       if ((player.troops / (target.troops + 1)) >= 0.65 && Math.random() < 0.75) {
         player.allies.add(target.id); target.allies.add(1); spawnEmote(target.centerX, target.centerY, '🤝');
-      } else { spawnEmote(target.centerX, target.centerY, '❌'); }
-      dBar.classList.add('hidden');
+      } else spawnEmote(target.centerX, target.centerY, '❌');
+      dBar.classList.add('hidden'); lastTapInfo.ownerId = -1;
     });
 
     const bSig = document.createElement('button');
     bSig.type = 'button'; bSig.className = 'circle-main-btn'; bSig.textContent = '😊';
-    bSig.style.cssText = mainCircleStyle + 'background:#0284c7;';
+    bSig.style.cssText = mainBtnStyle + 'background:#f59e0b;';
     const sigBox = buildSignalsGrid(target.centerX, target.centerY);
-    bSig.addEventListener('click', () => { sigBox.style.display = sigBox.style.display === 'none' ? 'grid' : 'none'; });
+    bSig.addEventListener('click', () => { sigBox.classList.toggle('hidden-grid'); });
 
-    row.append(bAtk, bAlly, bSig);
-    body.append(row, sigBox);
+    row.append(bAtk, bAlly, bSig); body.append(row, sigBox);
     return;
   }
 
   if (mode === 'FRIEND') {
-    dName.textContent = `🤝 ${target.name}`;
     const row = document.createElement('div');
-    row.style.cssText = 'display:flex;justify-content:center;gap:10px;';
+    row.style.cssText = 'display:flex;justify-content:center;gap:12px;';
 
     const bSup = document.createElement('button');
     bSup.type = 'button'; bSup.className = 'circle-main-btn'; bSup.textContent = '💰';
-    bSup.style.cssText = mainCircleStyle + 'background:#d97706;';
+    bSup.style.cssText = mainBtnStyle + 'background:#d97706;';
     bSup.addEventListener('click', () => {
       const gift = Math.floor(player.troops * (attackPercent / 100));
       if (gift >= 5 && player.troops > gift) {
-        player.troops -= gift; target.troops += gift;
-        spawnEmote(target.centerX, target.centerY, `💰+${gift}`); updateUI();
-      } else { spawnEmote(player.centerX, player.centerY, '⚠️'); }
-      dBar.classList.add('hidden');
+        player.troops -= gift; target.troops += gift; spawnEmote(target.centerX, target.centerY, `💰+${gift}`); updateUI();
+      } else spawnEmote(player.centerX, player.centerY, '⚠️');
+      dBar.classList.add('hidden'); lastTapInfo.ownerId = -1;
     });
 
     const bSig = document.createElement('button');
     bSig.type = 'button'; bSig.className = 'circle-main-btn'; bSig.textContent = '😊';
-    bSig.style.cssText = mainCircleStyle + 'background:#0284c7;';
+    bSig.style.cssText = mainBtnStyle + 'background:#f59e0b;';
     const sigBox = buildSignalsGrid(target.centerX, target.centerY);
-    bSig.addEventListener('click', () => { sigBox.style.display = sigBox.style.display === 'none' ? 'grid' : 'none'; });
+    bSig.addEventListener('click', () => { sigBox.classList.toggle('hidden-grid'); });
 
     row.append(bSup, bSig);
-
     if (target.teamId !== player.teamId) {
       const bBreak = document.createElement('button');
       bBreak.type = 'button'; bBreak.className = 'circle-main-btn'; bBreak.textContent = '💔';
-      bBreak.style.cssText = mainCircleStyle + 'background:#dc2626;';
-      bBreak.addEventListener('click', () => {
-        executeAttackAt(tx, ty); dBar.classList.add('hidden'); lastTapInfo.ownerId = -1;
-      });
+      bBreak.style.cssText = mainBtnStyle + 'background:#dc2626;';
+      bBreak.addEventListener('click', () => { executeAttackAt(tx, ty); dBar.classList.add('hidden'); lastTapInfo.ownerId = -1; });
       row.appendChild(bBreak);
     }
     body.append(row, sigBox);
   }
 }
 
+
 function handleMapTap(tx, ty) {
   const player = factionMap.get(1);
   if (!player || player.tiles === 0) return;
-
-  const clickedType = mapGrid[ty * MAP_W + tx];
-  const clickedOwner = ownerGrid[ty * MAP_W + tx];
+  const clickedType = mapGrid[ty * MAP_W + tx], clickedOwner = ownerGrid[ty * MAP_W + tx];
   const dBar = document.getElementById('diplo-bar');
   const isMenuOpen = dBar && !dBar.classList.contains('hidden');
   const now = performance.now();
 
   if (clickedType === LAND && clickedOwner === 1) {
-    if (player.attackTroops > 0) {
-      player.troops += Math.floor(player.attackTroops * 0.9);
-      player.attackTroops = 0; player.targetId = 0;
-    }
+    if (player.attackTroops > 0) { player.troops += Math.floor(player.attackTroops * 0.9); player.attackTroops = 0; player.targetId = 0; }
     lastTapInfo = { type: 'SELF', ownerId: 1, x: tx, y: ty, time: now };
-    openContextMenu('SELF', tx, ty, 1);
-    return;
+    openContextMenu('SELF', tx, ty, 1); return;
   }
-
   if (clickedType === LAND && clickedOwner === 0) {
-    const isFastDouble = isMenuOpen && lastTapInfo.type === 'EMPTY' && (now - lastTapInfo.time < 4000);
-    if (isFastDouble) {
-      executeAttackAt(tx, ty);
-      dBar.classList.add('hidden');
-      lastTapInfo.ownerId = -1;
-    } else {
-      lastTapInfo = { type: 'EMPTY', ownerId: 0, x: tx, y: ty, time: now };
-      openContextMenu('EMPTY', tx, ty, 0);
-    }
+    if (isMenuOpen && lastTapInfo.type === 'EMPTY' && (now - lastTapInfo.time < 4000)) {
+      executeAttackAt(tx, ty); dBar.classList.add('hidden'); lastTapInfo.ownerId = -1;
+    } else { lastTapInfo = { type: 'EMPTY', ownerId: 0, x: tx, y: ty, time: now }; openContextMenu('EMPTY', tx, ty, 0); }
     return;
   }
-
   if (clickedType === LAND && clickedOwner > 1) {
     const target = factionMap.get(clickedOwner);
     if (!target) return;
     const isFriend = player.allies.has(clickedOwner) || target.teamId === player.teamId;
-
     if (isFriend) {
-      const isFastDouble = isMenuOpen && lastTapInfo.type === 'FRIEND' && lastTapInfo.ownerId === clickedOwner && (now - lastTapInfo.time < 4000);
-      if (isFastDouble) {
+      if (isMenuOpen && lastTapInfo.type === 'FRIEND' && lastTapInfo.ownerId === clickedOwner && (now - lastTapInfo.time < 4000)) {
         const gift = Math.floor(player.troops * (attackPercent / 100));
-        if (gift >= 5 && player.troops > gift) {
-          player.troops -= gift; target.troops += gift;
-          spawnEmote(target.centerX, target.centerY, `💰+${gift}`);
-          updateUI();
-        }
-        dBar.classList.add('hidden');
-        lastTapInfo.ownerId = -1;
-      } else {
-        lastTapInfo = { type: 'FRIEND', ownerId: clickedOwner, x: tx, y: ty, time: now };
-        openContextMenu('FRIEND', tx, ty, clickedOwner);
-      }
+        if (gift >= 5 && player.troops > gift) { player.troops -= gift; target.troops += gift; spawnEmote(target.centerX, target.centerY, `💰+${gift}`); updateUI(); }
+        dBar.classList.add('hidden'); lastTapInfo.ownerId = -1;
+      } else { lastTapInfo = { type: 'FRIEND', ownerId: clickedOwner, x: tx, y: ty, time: now }; openContextMenu('FRIEND', tx, ty, clickedOwner); }
     } else {
-      const isFastDouble = isMenuOpen && lastTapInfo.type === 'ENEMY' && lastTapInfo.ownerId === clickedOwner && (now - lastTapInfo.time < 4000);
-      if (isFastDouble) {
-        executeAttackAt(tx, ty);
-        dBar.classList.add('hidden');
-        lastTapInfo.ownerId = -1;
-      } else {
-        lastTapInfo = { type: 'ENEMY', ownerId: clickedOwner, x: tx, y: ty, time: now };
-        openContextMenu('ENEMY', tx, ty, clickedOwner);
-      }
+      if (isMenuOpen && lastTapInfo.type === 'ENEMY' && lastTapInfo.ownerId === clickedOwner && (now - lastTapInfo.time < 4000)) {
+        executeAttackAt(tx, ty); dBar.classList.add('hidden'); lastTapInfo.ownerId = -1;
+      } else { lastTapInfo = { type: 'ENEMY', ownerId: clickedOwner, x: tx, y: ty, time: now }; openContextMenu('ENEMY', tx, ty, clickedOwner); }
     }
     return;
   }
-
   if (clickedType === SEA) {
-    const isFastDouble = isMenuOpen && lastTapInfo.type === 'SEA' && (now - lastTapInfo.time < 4000);
-    if (isFastDouble) {
-      executeAttackAt(tx, ty);
-      dBar.classList.add('hidden');
-      lastTapInfo.ownerId = -1;
-    } else {
-      lastTapInfo = { type: 'SEA', ownerId: 0, x: tx, y: ty, time: now };
-      openContextMenu('EMPTY', tx, ty, 0);
-    }
+    if (isMenuOpen && lastTapInfo.type === 'SEA' && (now - lastTapInfo.time < 4000)) {
+      executeAttackAt(tx, ty); dBar.classList.add('hidden'); lastTapInfo.ownerId = -1;
+    } else { lastTapInfo = { type: 'SEA', ownerId: 0, x: tx, y: ty, time: now }; openContextMenu('EMPTY', tx, ty, 0); }
   }
 }
 
@@ -1064,8 +970,26 @@ document.getElementById('btn-close-diplo').addEventListener('click', () => {
   document.getElementById('diplo-bar').classList.add('hidden');
   lastTapInfo.ownerId = -1;
 });
-
-// === الجزء 6: الذكاء الاصطناعي وتوسع الحدود ===
+(function enableDiploTouchScroll() {
+  const dBar = document.getElementById('diplo-bar');
+  if (!dBar) return;
+  let startY = 0,
+    activeGrid = null;
+  dBar.addEventListener('touchstart', (e) => {
+    e.stopPropagation();
+    activeGrid = e.target.closest('.circle-sub-grid');
+    if (activeGrid && e.touches.length === 1) startY = e.touches[0].clientY;
+  }, { passive: true });
+  dBar.addEventListener('touchmove', (e) => {
+    e.stopPropagation();
+    if (activeGrid && e.touches.length === 1) {
+      const curY = e.touches[0].clientY;
+      activeGrid.scrollTop += (startY - curY);
+      startY = curY;
+    }
+  }, { passive: true });
+})();
+// === الجزء 8 ب: الذكاء الاصطناعي وتوسع الحدود ===
 function updateBotAI(f, dt) {
   if (!f.isBot || f.tiles === 0) return;
   f.aiTimer -= dt;
@@ -1157,7 +1081,6 @@ function expandBorders(f) {
   for (let i = 0; i < f.frontier.length; i++) {
     const idx = f.frontier[i];
     if (ownerGrid[idx] !== f.id) { f.inFrontier[idx] = 0; continue; }
-
     const cx = idx % MAP_W, cy = Math.floor(idx / MAP_W);
     let hasValidNeighbor = false;
 
@@ -1166,7 +1089,6 @@ function expandBorders(f) {
       if (nx < 0 || nx >= MAP_W || ny < 0 || ny >= MAP_H) continue;
       const nIdx = ny * MAP_W + nx;
       if (mapGrid[nIdx] !== LAND) continue;
-
       const targetOwner = ownerGrid[nIdx];
       if (targetOwner === f.id) continue;
       hasValidNeighbor = true;
@@ -1174,20 +1096,18 @@ function expandBorders(f) {
       if (stepsDone < maxSteps && f.attackTroops >= 1) {
         const canAttack = (f.targetId === 0 && targetOwner === 0) || (f.targetId > 0 && targetOwner === f.targetId);
         if (canAttack) {
-          if (targetOwner === 0) {
-            assignTile(f, nx, ny); f.attackTroops -= 1; stepsDone++;
-          } else {
+          if (targetOwner === 0) { assignTile(f, nx, ny); f.attackTroops -= 1; stepsDone++; }
+          else {
             const enemy = factionMap.get(targetOwner);
             if (enemy && !f.allies.has(enemy.id) && enemy.teamId !== f.teamId) {
               const enemyDensity = enemy.troops / Math.max(enemy.tiles, 1);
               const cost = Math.max(1.0, Math.min(enemyDensity * 0.18, 2.2));
               if (f.attackTroops >= cost) {
                 f.attackTroops -= cost;
-const dmg = Math.max(cost * 3.5, enemy.troops / Math.max(enemy.tiles, 1));
-enemy.troops = Math.max(0, enemy.troops - dmg);
-
+                const dmg = Math.max(cost * 3.5, enemy.troops / Math.max(enemy.tiles, 1));
+                enemy.troops = Math.max(0, enemy.troops - dmg);
                 assignTile(f, nx, ny); stepsDone++;
-              } else { f.attackTroops = 0; }
+              } else f.attackTroops = 0;
             }
           }
         }
@@ -1199,7 +1119,7 @@ enemy.troops = Math.max(0, enemy.troops - dmg);
   f.frontier = newFrontier;
   if (stepsDone === 0) { f.troops += Math.floor(f.attackTroops * 0.8); f.attackTroops = 0; f.targetId = 0; }
 }
-// === الجزء 7: حلقة التحديث، الفائدة الذكية، وتلوين الخريطة ===
+// === الجزء 8 ج: حلقة التحديث وتلوين الخريطة والرسم الهندسي ===
 let growthTickTimer = 0;
 
 function updateGame(dt) {
@@ -1283,7 +1203,7 @@ function updateMapVisuals() {
   }
   mapCtx.putImageData(imgData, 0, 0);
 }
-// === الجزء 8: الرسم الهندسي، الأعلام، والاسم الصغير في البداية ===
+
 function formatTroops(n) {
   if (n >= 1000000) return (n / 1000000).toFixed(2) + 'M';
   if (n >= 1000) return (n / 1000).toFixed(1) + 'K';
@@ -1293,31 +1213,21 @@ function formatTroops(n) {
 function render() {
   ctx.fillStyle = '#040d17';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-  ctx.save();
-  ctx.translate(cam.x, cam.y);
-  ctx.scale(cam.zoom, cam.zoom);
-  ctx.imageSmoothingEnabled = false;
-  ctx.drawImage(mapCanvas, 0, 0);
+  ctx.save(); ctx.translate(cam.x, cam.y); ctx.scale(cam.zoom, cam.zoom);
+  ctx.imageSmoothingEnabled = false; ctx.drawImage(mapCanvas, 0, 0);
 
   if (gameState === 'SPAWN' && spawnPoint) {
     ctx.beginPath(); ctx.arc(spawnPoint.x, spawnPoint.y, 4.5, 0, Math.PI * 2);
-    ctx.fillStyle = '#f1c40f'; ctx.fill();
-    ctx.lineWidth = 1.2; ctx.strokeStyle = '#000'; ctx.stroke();
+    ctx.fillStyle = '#f1c40f'; ctx.fill(); ctx.lineWidth = 1.2; ctx.strokeStyle = '#000'; ctx.stroke();
   }
-
   for (let s of ships) {
     ctx.beginPath(); ctx.arc(s.x, s.y, 2.4, 0, Math.PI * 2);
-    ctx.fillStyle = s.color; ctx.fill();
-    ctx.lineWidth = 0.7; ctx.strokeStyle = '#ffffff'; ctx.stroke();
+    ctx.fillStyle = s.color; ctx.fill(); ctx.lineWidth = 0.7; ctx.strokeStyle = '#ffffff'; ctx.stroke();
   }
 
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   for (let f of factions) {
-    if (f.tiles < 15 && f.id !== 1) continue;
-    if (f.tiles === 0) continue;
-
-    // حساب حجم النص بحيث يظهر اسمك صغيراً وواضحاً من بداية اللعبة
+    if ((f.tiles < 15 && f.id !== 1) || f.tiles === 0) continue;
     const radius = Math.sqrt(f.tiles / Math.PI);
     let fontSize = Math.max(3.5, Math.min(radius * 0.42, 22));
     if (f.id === 1 && f.tiles < 60) fontSize = 4.2;
@@ -1326,67 +1236,46 @@ function render() {
     const showTag = (f.id === 1 || !f.isMinor);
     const numY = showTag ? f.centerY + fontSize * 0.62 : f.centerY;
 
-      if (showTag) {
+    if (showTag) {
       const myPower = f.tiles * 10 + f.troops;
       let isLeader = true;
       for (let other of factions) {
-        if (other.id !== f.id && other.tiles > 0) {
-          const otherPower = other.tiles * 10 + other.troops;
-          if (otherPower > myPower) { isLeader = false; break; }
-        }
+        if (other.id !== f.id && other.tiles > 0 && (other.tiles * 10 + other.troops) > myPower) { isLeader = false; break; }
       }
-
       ctx.font = `900 ${fontSize}px sans-serif`;
       const nameY = f.centerY - fontSize * 0.48;
-      ctx.lineWidth = Math.max(0.5, fontSize * 0.14);
-      ctx.strokeStyle = 'rgba(0,0,0,0.92)';
+      ctx.lineWidth = Math.max(0.5, fontSize * 0.14); ctx.strokeStyle = 'rgba(0,0,0,0.92)';
       ctx.strokeText(f.name, f.centerX, nameY);
-      ctx.fillStyle = f.id === 1 ? '#ffeaa7' : '#ffffff';
-      ctx.fillText(f.name, f.centerX, nameY);
+      ctx.fillStyle = f.id === 1 ? '#ffeaa7' : '#ffffff'; ctx.fillText(f.name, f.centerX, nameY);
 
       let topOffset = nameY - fontSize * 0.65;
-
       if (f.flag && FLAG_IMGS[f.flag]) {
-        const fw = fontSize * 1.45, fh = fontSize * 0.96;
-        const fy = topOffset - fh;
+        const fw = fontSize * 1.45, fh = fontSize * 0.96, fy = topOffset - fh;
         ctx.drawImage(FLAG_IMGS[f.flag], f.centerX - fw / 2, fy, fw, fh);
-        ctx.lineWidth = 0.35; ctx.strokeStyle = '#000';
-        ctx.strokeRect(f.centerX - fw / 2, fy, fw, fh);
+        ctx.lineWidth = 0.35; ctx.strokeStyle = '#000'; ctx.strokeRect(f.centerX - fw / 2, fy, fw, fh);
         topOffset = fy - fontSize * 0.25;
       }
-
-      if (isLeader) {
-        ctx.font = `${Math.max(5.5, fontSize * 1.15)}px sans-serif`;
-        ctx.fillText('👑', f.centerX, topOffset - fontSize * 0.45);
-      }
+      if (isLeader) { ctx.font = `${Math.max(5.5, fontSize * 1.15)}px sans-serif`; ctx.fillText('👑', f.centerX, topOffset - fontSize * 0.45); }
     }
-
-
     const numFont = fontSize * (showTag ? 0.85 : 1.0);
     ctx.font = `700 ${numFont}px monospace`;
     const numStr = formatTroops(f.troops);
-    ctx.lineWidth = Math.max(0.45, numFont * 0.14);
-    ctx.strokeStyle = 'rgba(0,0,0,0.92)';
+    ctx.lineWidth = Math.max(0.45, numFont * 0.14); ctx.strokeStyle = 'rgba(0,0,0,0.92)';
     ctx.strokeText(numStr, f.centerX, numY);
-    ctx.fillStyle = f.id === 1 ? '#55efc4' : '#e0f7fa';
-    ctx.fillText(numStr, f.centerX, numY);
+    ctx.fillStyle = f.id === 1 ? '#55efc4' : '#e0f7fa'; ctx.fillText(numStr, f.centerX, numY);
   }
 
   const now = performance.now();
   for (let i = emotes.length - 1; i >= 0; i--) {
     const em = emotes[i], age = now - em.born;
     if (age > 2600) { emotes.splice(i, 1); continue; }
-    ctx.globalAlpha = 1 - (age / 2600);
-    ctx.font = 'bold 11px sans-serif';
-    ctx.lineWidth = 2; ctx.strokeStyle = '#000';
-    ctx.strokeText(em.text, em.x, em.y - (age * 0.014));
-    ctx.fillStyle = '#fff';
-    ctx.fillText(em.text, em.x, em.y - (age * 0.014));
-    ctx.globalAlpha = 1;
+    ctx.globalAlpha = 1 - (age / 2600); ctx.font = 'bold 11px sans-serif';
+    ctx.lineWidth = 2; ctx.strokeStyle = '#000'; ctx.strokeText(em.text, em.x, em.y - (age * 0.014));
+    ctx.fillStyle = '#fff'; ctx.fillText(em.text, em.x, em.y - (age * 0.014)); ctx.globalAlpha = 1;
   }
   ctx.restore();
 }
-// === الجزء 9: واجهة المعلومات وجدول الصدارة بالأعلام ===
+// === الجزء 8 د: واجهة المعلومات وجدول الصدارة والأونلاين والأزرار ===
 function updateUI() {
   const player = factionMap.get(1);
   if (!player) return;
@@ -1400,7 +1289,10 @@ function updateUI() {
   if (elSlTxt) elSlTxt.textContent = `${formatTroops(sendCount)} (${attackPercent}%)`;
 
   const elSlFill = document.getElementById('slider-fill');
-  if (elSlFill) elSlFill.style.width = attackPercent + '%';
+  if (elSlFill) {
+    elSlFill.style.top = 'auto'; elSlFill.style.bottom = '0px';
+    elSlFill.style.width = '100%'; elSlFill.style.height = attackPercent + '%';
+  }
 
   const elTrk = document.getElementById('hud-troops');
   if (elTrk) elTrk.textContent = `${formatTroops(player.troops)} (+${formatTroops(player.lastGain)})`;
@@ -1416,52 +1308,37 @@ function updateUI() {
     activeFactions.slice(0, 5).forEach((f, idx) => {
       const fPct = totalLandTiles > 0 ? ((f.tiles / totalLandTiles) * 100).toFixed(1) : '0.0';
       const row = document.createElement('div');
-      row.className = 'lb-row';
-      row.style.color = f.id === 1 ? '#f1c40f' : '#ffffff';
-
+      row.className = 'lb-row'; row.style.color = f.id === 1 ? '#f1c40f' : '#ffffff';
       const nameSpan = document.createElement('span');
       nameSpan.style.cssText = 'display:flex;align-items:center;gap:4px;overflow:hidden;';
       if (f.flag && FLAGS_SVG[f.flag]) {
-        const fImg = document.createElement('img');
-        fImg.src = getFlagDataUrl(f.flag);
-        fImg.style.cssText = 'width:15px;height:10px;border-radius:1px;flex-shrink:0;';
-        nameSpan.appendChild(fImg);
+        const fImg = document.createElement('img'); fImg.src = getFlagDataUrl(f.flag);
+        fImg.style.cssText = 'width:15px;height:10px;border-radius:1px;flex-shrink:0;'; nameSpan.appendChild(fImg);
       }
-      const txtNode = document.createElement('span');
-      txtNode.textContent = `${idx + 1}. ${f.name.slice(0, 9)}`;
+      const txtNode = document.createElement('span'); txtNode.textContent = `${idx + 1}. ${f.name.slice(0, 9)}`;
       nameSpan.appendChild(txtNode);
-
-      const pctSpan = document.createElement('span');
-      pctSpan.textContent = fPct + '%';
-      row.append(nameSpan, pctSpan);
-      lbList.appendChild(row);
+      const pctSpan = document.createElement('span'); pctSpan.textContent = fPct + '%';
+      row.append(nameSpan, pctSpan); lbList.appendChild(row);
     });
   }
 
   if (pieCtx) {
     pieCtx.clearRect(0, 0, 44, 44);
-    let startAngle = -Math.PI / 2;
-    const topSlice = activeFactions.slice(0, 10);
-    let usedTiles = 0;
-
-    topSlice.forEach(f => {
+    let startAngle = -Math.PI / 2, usedTiles = 0;
+    activeFactions.slice(0, 10).forEach(f => {
       const sliceAngle = (f.tiles / Math.max(totalLandTiles, 1)) * Math.PI * 2;
-      pieCtx.beginPath(); pieCtx.moveTo(22, 22);
-      pieCtx.arc(22, 22, 20, startAngle, startAngle + sliceAngle);
-      pieCtx.closePath(); pieCtx.fillStyle = f.color; pieCtx.fill();
-      startAngle += sliceAngle; usedTiles += f.tiles;
+      pieCtx.beginPath(); pieCtx.moveTo(22, 22); pieCtx.arc(22, 22, 20, startAngle, startAngle + sliceAngle);
+      pieCtx.closePath(); pieCtx.fillStyle = f.color; pieCtx.fill(); startAngle += sliceAngle; usedTiles += f.tiles;
     });
-
     const remTiles = Math.max(0, totalLandTiles - usedTiles);
     if (remTiles > 0) {
       const remAngle = (remTiles / Math.max(totalLandTiles, 1)) * Math.PI * 2;
-      pieCtx.beginPath(); pieCtx.moveTo(22, 22);
-      pieCtx.arc(22, 22, 20, startAngle, startAngle + remAngle);
+      pieCtx.beginPath(); pieCtx.moveTo(22, 22); pieCtx.arc(22, 22, 20, startAngle, startAngle + remAngle);
       pieCtx.closePath(); pieCtx.fillStyle = '#34495e'; pieCtx.fill();
     }
   }
 
-    if (gameState === 'PLAYING') {
+  if (gameState === 'PLAYING') {
     const numPct = parseFloat(pct);
     if (player.tiles === 0) endGame(false);
     else if ((enemiesCount === 0 && activeFactions.length > 0) || numPct >= 98.0) endGame(true);
@@ -1470,111 +1347,65 @@ function updateUI() {
 
 function endGame(isWin) {
   gameState = 'GAMEOVER';
-  const modal = document.getElementById('gameover-modal');
-  const title = document.getElementById('go-title');
-  const desc = document.getElementById('go-desc');
-  const player = factionMap.get(1);
+  const title = document.getElementById('go-title'), desc = document.getElementById('go-desc'), player = factionMap.get(1);
   if (title) { title.textContent = isWin ? t('win') : t('lose'); title.style.color = isWin ? '#2ecc71' : '#e74c3c'; }
   if (desc) {
     const pct = player && totalLandTiles > 0 ? ((player.tiles / totalLandTiles) * 100).toFixed(1) : '0.0';
     desc.textContent = `${t('ctrl')} ${pct}%`;
   }
-  if (modal) modal.classList.remove('hidden');
+  document.getElementById('gameover-modal')?.classList.remove('hidden');
 }
-// === الجزء 10: أزرار التحكم، تقريب الكاميرا، وحلقة التشغيل ===
+
 function focusCameraOnSpawn(pt) {
   if (!pt) return;
   cam.zoom = Math.min(cam.maxZoom, Math.max(cam.minZoom, 3.2));
-  cam.x = (canvas.width / 2) - (pt.x * cam.zoom);
-  cam.y = (canvas.height / 2) - (pt.y * cam.zoom);
+  cam.x = (canvas.width / 2) - (pt.x * cam.zoom); cam.y = (canvas.height / 2) - (pt.y * cam.zoom);
 }
 
 function showBattleControls(show) {
-  const ids = ['hud', 'zoom-box', 'bottom-bar', 'btn-open-comms'];
-  ids.forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.classList.toggle('hidden', !show);
-  });
-  const dBar = document.getElementById('diplo-bar');
-  if (dBar && !show) dBar.classList.add('hidden');
+  ['hud', 'zoom-box', 'bottom-bar', 'btn-open-comms'].forEach(id => document.getElementById(id)?.classList.toggle('hidden', !show));
+  if (!show) document.getElementById('diplo-bar')?.classList.add('hidden');
 }
 
 function beginActualMatch(remotePlayers = []) {
-  const sMsg = document.getElementById('spawn-msg');
-  if (sMsg) sMsg.classList.add('hidden');
-  initBattle(remotePlayers);
-  gameState = 'PLAYING';
-  showBattleControls(true);
-  refreshFlagIcons();
-  focusCameraOnSpawn(spawnPoint);
-  updateUI();
+  document.getElementById('spawn-msg')?.classList.add('hidden');
+  initBattle(remotePlayers); gameState = 'PLAYING';
+  showBattleControls(true); refreshFlagIcons(); focusCameraOnSpawn(spawnPoint); updateUI();
 }
 
 async function startMatchFlow() {
   if (!spawnPoint) return;
-  if (!ONLINE_CONFIG.enabled || !ONLINE_CONFIG.databaseURL) {
-    beginActualMatch([]);
-    return;
-  }
-
+  if (!ONLINE_CONFIG.enabled || !ONLINE_CONFIG.databaseURL) { beginActualMatch([]); return; }
   const txt = document.getElementById('txt-spawn');
-  const btn = document.getElementById('btn-start-now');
-  if (btn) btn.classList.add('hidden');
-
-  const dbUrl = ONLINE_CONFIG.databaseURL.replace(/\/$/, '');
-  const roomKey = `${gameMode}_${selectedMapType}`;
+  document.getElementById('btn-start-now')?.classList.add('hidden');
+  const dbUrl = ONLINE_CONFIG.databaseURL.replace(/\/$/, ''), roomKey = `${gameMode}_${selectedMapType}`;
   const myId = 'p_' + Date.now() + '_' + Math.floor(Math.random() * 9999);
-  const myData = {
-    id: myId,
-    name: playerName,
-    color: localStorage.getItem('tp_player_color') || playerColor,
-    flag: playerFlag || '',
-    spawn: spawnPoint,
-    ts: Date.now()
-  };
+  const myData = { id: myId, name: playerName, color: localStorage.getItem('tp_player_color') || playerColor, flag: playerFlag || '', spawn: spawnPoint, ts: Date.now() };
+  try { await fetch(`${dbUrl}/rooms/${roomKey}/${myId}.json`, { method: 'PUT', body: JSON.stringify(myData) }); } catch (e) {}
 
-  try {
-    await fetch(`${dbUrl}/rooms/${roomKey}/${myId}.json`, {
-      method: 'PUT',
-      body: JSON.stringify(myData)
-    });
-  } catch (e) {
-    beginActualMatch([]);
-    return;
-  }
-
-  let left = ONLINE_CONFIG.waitSeconds || 12;
-  let foundPlayers = [];
-
+  let left = ONLINE_CONFIG.waitSeconds || 12, foundPlayers = [];
   const timer = setInterval(async () => {
     if (left % 2 === 0) {
       try {
-        const res = await fetch(`${dbUrl}/rooms/${roomKey}.json`);
-        const data = await res.json();
-        if (data) {
-          const now = Date.now();
-          foundPlayers = Object.values(data).filter(
-            p => p && p.id !== myId && (now - p.ts) < 25000
-          );
-        }
+        const res = await fetch(`${dbUrl}/rooms/${roomKey}.json`), data = await res.json();
+        if (data) foundPlayers = Object.values(data).filter(p => p && p.id !== myId && (Date.now() - p.ts) < 25000);
       } catch (e) {}
     }
-
     if (txt) {
-      const countText = foundPlayers.length > 0 ? ` | تم العثور على ${foundPlayers.length} لاعب!` : '';
-      txt.textContent = `جاري البحث عن لاعبين أونلاين... (${left}s)${countText}`;
+      const lang = getLangCode();
+      txt.textContent = lang === 'tr'
+        ? `Çevrimiçi oyuncu aranıyor... (${left}s) | ${foundPlayers.length} oyuncu`
+        : lang === 'en' ? `Searching online players... (${left}s) | ${foundPlayers.length} player(s)`
+        : `جاري البحث عن لاعبين أونلاين... (${left}s) | ${foundPlayers.length} لاعب`;
     }
-
-    left--;
-    if (left < 0) {
+    if (--left < 0) {
       clearInterval(timer);
       fetch(`${dbUrl}/rooms/${roomKey}/${myId}.json`, { method: 'DELETE' }).catch(() => {});
       beginActualMatch(foundPlayers);
     }
   }, 1000);
 }
-
-
+// === الجزء 8 هـ: أزرار التحكم، السحب العمودي، وحلقة التشغيل ===
 document.querySelectorAll('.color-btn, [data-color]').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.color-btn, [data-color]').forEach(b => b.classList.remove('active'));
@@ -1587,140 +1418,132 @@ document.querySelectorAll('.color-btn, [data-color]').forEach(btn => {
 document.querySelectorAll('[data-mode]').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('[data-mode]').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    gameMode = btn.dataset.mode || 'br';
+    btn.classList.add('active'); gameMode = btn.dataset.mode || 'br';
   });
 });
 
 document.querySelectorAll('[data-map]').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('[data-map]').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    selectedMapType = btn.dataset.map || 'arab';
+    btn.classList.add('active'); selectedMapType = btn.dataset.map || 'arab';
   });
 });
 
 document.querySelectorAll('[data-diff]').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('[data-diff]').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    difficulty = btn.dataset.diff || 'easy';
+    btn.classList.add('active'); difficulty = btn.dataset.diff || 'easy';
   });
 });
 
-const langSel = document.getElementById('sel-lang');
-if (langSel) {
-  langSel.addEventListener('change', () => { currentLang = langSel.value; applyLanguage(); });
-}
-
-const btnPlay = document.getElementById('btn-play');
-if (btnPlay) {
-  btnPlay.addEventListener('click', () => {
-    const inp = document.getElementById('inp-name');
-    playerName = (inp && inp.value.trim()) ? inp.value.trim() : 'user';
-    localStorage.setItem('tp_player_name', playerName);
-    generateMap();
-    centerCamera();
-    spawnPoint = null;
-    gameState = 'SPAWN';
-
-    const lobby = document.getElementById('lobby-screen') || document.getElementById('lobby');
-    if (lobby) lobby.classList.add('hidden');
-    showBattleControls(false);
-
-    const zBox = document.getElementById('zoom-box');
-    if (zBox) zBox.classList.remove('hidden');
-
-    const sMsg = document.getElementById('spawn-msg');
-    const bStart = document.getElementById('btn-start-now');
-    if (sMsg) sMsg.classList.remove('hidden');
-    if (bStart) bStart.classList.add('hidden');
+document.querySelectorAll('[data-lang]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-lang]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active'); currentLang = btn.dataset.lang || 'auto'; applyLanguage();
   });
-}
+});
 
-const btnStartNow = document.getElementById('btn-start-now');
-if (btnStartNow) btnStartNow.addEventListener('click', startMatchFlow);
+document.getElementById('sel-lang')?.addEventListener('change', (e) => {
+  currentLang = e.target.value; applyLanguage();
+});
 
-const zIn = document.getElementById('z-in');
-if (zIn) zIn.addEventListener('click', () => {
+document.getElementById('btn-play')?.addEventListener('click', () => {
+  const inp = document.getElementById('inp-name');
+  playerName = (inp && inp.value.trim()) ? inp.value.trim() : 'user';
+  localStorage.setItem('tp_player_name', playerName);
+  generateMap(); centerCamera(); spawnPoint = null; gameState = 'SPAWN';
+  document.querySelectorAll('.overlay, #lobby-screen, #lobby').forEach(el => el.classList.add('hidden'));
+  showBattleControls(false);
+  document.getElementById('zoom-box')?.classList.remove('hidden');
+  document.getElementById('spawn-msg')?.classList.remove('hidden');
+  document.getElementById('btn-start-now')?.classList.add('hidden');
+});
+
+document.getElementById('btn-start-now')?.addEventListener('click', startMatchFlow);
+
+document.getElementById('z-in')?.addEventListener('click', () => {
   const nz = Math.min(cam.maxZoom, cam.zoom * 1.35);
   cam.x = canvas.width / 2 - (canvas.width / 2 - cam.x) * (nz / cam.zoom);
-  cam.y = canvas.height / 2 - (canvas.height / 2 - cam.y) * (nz / cam.zoom);
-  cam.zoom = nz;
+  cam.y = canvas.height / 2 - (canvas.height / 2 - cam.y) * (nz / cam.zoom); cam.zoom = nz;
 });
 
-const zOut = document.getElementById('z-out');
-if (zOut) zOut.addEventListener('click', () => {
+document.getElementById('z-out')?.addEventListener('click', () => {
   const nz = Math.max(cam.minZoom, cam.zoom / 1.35);
   cam.x = canvas.width / 2 - (canvas.width / 2 - cam.x) * (nz / cam.zoom);
-  cam.y = canvas.height / 2 - (canvas.height / 2 - cam.y) * (nz / cam.zoom);
-  cam.zoom = nz;
+  cam.y = canvas.height / 2 - (canvas.height / 2 - cam.y) * (nz / cam.zoom); cam.zoom = nz;
 });
-
-const sliderTrack = document.getElementById('slider-track');
-if (sliderTrack) {
-  const setPctFromEvent = (clientX) => {
-    const rect = sliderTrack.getBoundingClientRect();
-    let ratio = (clientX - rect.left) / rect.width;
-    if (document.documentElement.dir === 'rtl') ratio = 1 - ratio;
-    attackPercent = Math.max(1, Math.min(100, Math.round(ratio * 100)));
-    updateUI();
+(function setupBottomBarControls() {
+  const bBar = document.getElementById('bottom-bar');
+  let fadeTimer = null;
+  const wakeBar = () => {
+    if (!bBar) return;
+    bBar.classList.add('bar-active');
+    clearTimeout(fadeTimer);
   };
-  sliderTrack.addEventListener('touchstart', (e) => setPctFromEvent(e.touches[0].clientX), { passive: true });
-  sliderTrack.addEventListener('touchmove', (e) => setPctFromEvent(e.touches[0].clientX), { passive: true });
-  sliderTrack.addEventListener('click', (e) => setPctFromEvent(e.clientX));
-}
+  const sleepBar = () => {
+    if (!bBar) return;
+    clearTimeout(fadeTimer);
+    fadeTimer = setTimeout(() => bBar.classList.remove('bar-active'), 400);
+  };
+  if (bBar) {
+    bBar.addEventListener('touchstart', wakeBar, { passive: true });
+    bBar.addEventListener('touchend', sleepBar, { passive: true });
+    bBar.addEventListener('touchcancel', sleepBar, { passive: true });
+  }
 
-const btnMinus = document.getElementById('btn-pct-minus');
-if (btnMinus) btnMinus.addEventListener('click', () => { attackPercent = Math.max(1, attackPercent - 5); updateUI(); });
-
-const btnPlus = document.getElementById('btn-pct-plus');
-if (btnPlus) btnPlus.addEventListener('click', () => { attackPercent = Math.min(100, attackPercent + 5); updateUI(); });
+  const vTrack = document.getElementById('slider-track');
+  if (vTrack) {
+    const updateVerticalSlider = (clientY) => {
+      wakeBar();
+      const rect = vTrack.getBoundingClientRect();
+      const ratio = (rect.bottom - clientY) / rect.height;
+      attackPercent = Math.max(1, Math.min(100, Math.round(ratio * 100)));
+      updateUI();
+    };
+    vTrack.addEventListener('touchstart', (e) => { e.stopPropagation(); updateVerticalSlider(e.touches[0].clientY); }, { passive: true });
+    vTrack.addEventListener('touchmove', (e) => { e.stopPropagation(); updateVerticalSlider(e.touches[0].clientY); }, { passive: true });
+    vTrack.addEventListener('touchend', (e) => { e.stopPropagation(); sleepBar(); }, { passive: true });
+    vTrack.addEventListener('click', (e) => { e.stopPropagation(); updateVerticalSlider(e.clientY); sleepBar(); });
+  }
+  document.getElementById('btn-pct-minus')?.addEventListener('click', () => { wakeBar(); attackPercent = Math.max(1, attackPercent - 5); updateUI(); sleepBar(); });
+  document.getElementById('btn-pct-plus')?.addEventListener('click', () => { wakeBar(); attackPercent = Math.min(100, attackPercent + 5); updateUI(); sleepBar(); });
+})();
 
 function backToLobby() {
-  gameState = 'MENU';
-  showBattleControls(false);
-  const sMsg = document.getElementById('spawn-msg'); if (sMsg) sMsg.classList.add('hidden');
-  const goMod = document.getElementById('gameover-modal'); if (goMod) goMod.classList.add('hidden');
-  const lobby = document.getElementById('lobby-screen') || document.getElementById('lobby');
-  if (lobby) lobby.classList.remove('hidden');
+  gameState = 'MENU'; showBattleControls(false);
+  document.getElementById('spawn-msg')?.classList.add('hidden');
+  document.getElementById('gameover-modal')?.classList.add('hidden');
+  document.querySelectorAll('.overlay, #lobby-screen, #lobby').forEach(el => el.classList.remove('hidden'));
 }
-
-const btnExit = document.getElementById('btn-exit');
-if (btnExit) btnExit.addEventListener('click', backToLobby);
-
-const btnGoLobby = document.getElementById('btn-go-lobby');
-if (btnGoLobby) btnGoLobby.addEventListener('click', backToLobby);
+document.getElementById('btn-exit')?.addEventListener('click', backToLobby);
+document.getElementById('btn-go-lobby')?.addEventListener('click', backToLobby);
+document.querySelector('.overlay, #lobby-screen, #lobby')?.addEventListener('touchmove', (e) => e.stopPropagation(), { passive: true });
 
 let lastFrameTime = performance.now(), visualTimer = 0;
 function gameLoop(now) {
-  const dt = Math.min(now - lastFrameTime, 100);
-  lastFrameTime = now;
-
+  const dt = Math.min(now - lastFrameTime, 100); lastFrameTime = now;
   if (gameState === 'PLAYING') {
-    updateGame(dt);
-    visualTimer += dt;
-    if (visualTimer >= 90) {
-      visualTimer = 0;
-      updateMapVisuals();
-      updateUI();
-    }
+    updateGame(dt); visualTimer += dt;
+    if (visualTimer >= 90) { visualTimer = 0; updateMapVisuals(); updateUI(); }
   }
-  render();
-  requestAnimationFrame(gameLoop);
+  render(); requestAnimationFrame(gameLoop);
 }
-
-resizeCanvas();
-applyLanguage();
-requestAnimationFrame(gameLoop);
-// === ذكاء البطل (90ث) الأصلي ===
+resizeCanvas(); applyLanguage(); requestAnimationFrame(gameLoop);
+// === الجزء 8 و: ذكاء البطل (90ث) الأصلي ===
 (function setupChampionAI() {
   let autoActive = false, autoEndTime = 0, shipCooldown = 0;
 
+  const getAiLabel = (sec) => {
+    const lang = typeof getLangCode === 'function' ? getLangCode() : 'ar';
+    if (sec === null) return lang === 'tr' ? '👑 Şampiyon AI (90s)' : lang === 'en' ? '👑 Champion AI (90s)' : '👑 ذكاء البطل (90ث)';
+    return lang === 'tr' ? `👑 Şampiyon (${sec}s)` : lang === 'en' ? `👑 Champion (${sec}s)` : `👑 البطل (${sec}ث)`;
+  };
+
   const btnAuto = document.createElement('button');
   btnAuto.id = 'btn-autopilot';
-  btnAuto.textContent = '👑 ذكاء البطل (90ث)';
-  btnAuto.style.cssText = 'position:fixed;top:68px;left:12px;z-index:9998;padding:6px 12px;background:#1e272e;color:#f1c40f;border:1.5px solid #f1c40f;border-radius:8px;font-weight:bold;font-size:13px;display:none;box-shadow:0 3px 10px rgba(0,0,0,0.6);';
+  btnAuto.textContent = getAiLabel(null);
+  btnAuto.style.cssText = 'position:fixed;top:64px;right:8px;left:auto;z-index:9998;padding:4px 8px;background:rgba(30,39,46,0.9);color:#f1c40f;border:1px solid #f1c40f;border-radius:7px;font-weight:bold;font-size:11px;display:none;box-shadow:0 2px 8px rgba(0,0,0,0.5);';
+
   document.body.appendChild(btnAuto);
 
   btnAuto.addEventListener('click', () => {
@@ -1729,7 +1552,8 @@ requestAnimationFrame(gameLoop);
       autoEndTime = performance.now() + 90000;
       btnAuto.style.background = '#27ae60'; btnAuto.style.color = '#ffffff';
     } else {
-      btnAuto.style.background = '#1e272e'; btnAuto.style.color = '#f1c40f'; btnAuto.textContent = '👑 ذكاء البطل (90ث)';
+      btnAuto.style.background = '#1e272e'; btnAuto.style.color = '#f1c40f';
+      btnAuto.textContent = getAiLabel(null);
     }
   });
 
@@ -1755,14 +1579,14 @@ requestAnimationFrame(gameLoop);
   setInterval(() => {
     if (gameState !== 'PLAYING') { btnAuto.style.display = 'none'; autoActive = false; return; }
     btnAuto.style.display = 'block';
-    if (!autoActive) return;
+    if (!autoActive) { btnAuto.textContent = getAiLabel(null); return; }
 
     const now = performance.now(), remaining = Math.ceil((autoEndTime - now) / 1000);
     if (remaining <= 0) {
       autoActive = false; btnAuto.style.background = '#1e272e'; btnAuto.style.color = '#f1c40f';
-      btnAuto.textContent = '👑 ذكاء البطل (90ث)'; return;
+      btnAuto.textContent = getAiLabel(null); return;
     }
-    btnAuto.textContent = `👑 البطل (${remaining}ث)`;
+    btnAuto.textContent = getAiLabel(remaining);
 
     const player = factionMap.get(1);
     if (!player || player.tiles === 0 || player.attackTroops > player.troops * 0.18) return;
@@ -1798,12 +1622,10 @@ requestAnimationFrame(gameLoop);
       const send = Math.floor(player.troops * 0.19);
       player.troops -= send; player.attackTroops += send; player.targetId = 0; return;
     }
-
     if (minorTarget && player.troops > minorTarget.troops * 1.8 && player.troops > player.tiles * 7) {
       const send = Math.floor(player.troops * 0.18);
       player.troops -= send; player.attackTroops += send; player.targetId = minorTarget.id; return;
     }
-
     const activeEnemiesCount = factions.filter(f => f.tiles > 0 && !f.isMinor && f.teamId !== player.teamId).length;
     if (gameMode === 'br' && activeEnemiesCount > 2 && player.allies.size < 2) {
       for (let nid of neighbors) {
@@ -1816,14 +1638,11 @@ requestAnimationFrame(gameLoop);
 
     if (weakestMajor) {
       const maxCap = Math.max(2500, player.tiles * 120);
-      const isOverwhelming = player.troops > weakestMajor.troops * 1.35 && player.troops > player.tiles * 13;
-      const isEndgamePush = player.troops > maxCap * 0.70;
-      if (isOverwhelming || isEndgamePush) {
+      if ((player.troops > weakestMajor.troops * 1.35 && player.troops > player.tiles * 13) || player.troops > maxCap * 0.70) {
         const send = Math.floor(player.troops * 0.32);
         player.troops -= send; player.attackTroops += send; player.targetId = weakestMajor.id; return;
       }
     }
-
     if (now > shipCooldown && ships.length < 3 && player.troops > player.tiles * 14) {
       const backTarget = findBackdoorNavalTarget(player);
       if (backTarget) {
@@ -1840,388 +1659,148 @@ requestAnimationFrame(gameLoop);
     }
   }, 340);
 })();
-document.querySelectorAll('[data-lang]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('[data-lang]').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    currentLang = btn.dataset.lang || 'auto';
-    applyLanguage();
-  });
-});
-// === تحسين شكل ومكان زر بدء اللعب الآن ===
-(function styleSpawnUI() {
-  const sMsg = document.getElementById('spawn-msg');
-  const bSt = document.getElementById('btn-start-now');
-  if (sMsg) {
-    sMsg.style.cssText = 'position:fixed;bottom:28px;top:auto;left:50%;transform:translateX(-50%);width:88vw;max-width:360px;background:rgba(8,22,36,0.95);border:1.5px solid #38bdf8;border-radius:14px;padding:12px;text-align:center;z-index:95;box-shadow:0 8px 25px rgba(0,0,0,0.85);';
-  }
-  if (bSt) {
-    bSt.style.cssText = 'margin-top:10px;width:100%;padding:12px;background:linear-gradient(135deg,#22c55e,#16a34a);color:#ffffff;border:none;border-radius:10px;font-weight:900;font-size:16px;box-shadow:0 4px 15px rgba(34,197,94,0.45);cursor:pointer;';
-  }
-})();
-// === تحسين شكل ومكان زر بدء اللعب الآن ===
-(function styleSpawnUI() {
-  const sMsg = document.getElementById('spawn-msg');
-  const bSt = document.getElementById('btn-start-now');
-  if (sMsg) {
-    sMsg.style.cssText = 'position:fixed;bottom:28px;top:auto;left:50%;transform:translateX(-50%);width:88vw;max-width:360px;background:rgba(8,22,36,0.95);border:1.5px solid #38bdf8;border-radius:14px;padding:12px;text-align:center;z-index:95;box-shadow:0 8px 25px rgba(0,0,0,0.85);';
-  }
-    if (bSt) {
-    bSt.style.cssText = 'margin-top:10px;width:100%;padding:12px;background:linear-gradient(135deg,#22c55e,#16a34a);color:#ffffff;border:none;border-radius:10px;font-weight:900;font-size:16px;box-shadow:0 4px 15px rgba(34,197,94,0.45);cursor:pointer;';
-  }
-})();
-// === تثبيت اتجاه الشريط السفلي (LTR) ورفعه فوق مساحة الإعلانات ===
-(function fixBottomBarAndAdsSpace() {
-  const bBar = document.getElementById('bottom-bar');
-  const dBar = document.getElementById('diplo-bar');
-  const sMsg = document.getElementById('spawn-msg');
-  const track = document.getElementById('slider-track');
-
-  if (bBar) {
-    bBar.style.bottom = '65px';
-    bBar.style.direction = 'ltr';
-  }
-  if (dBar) {
-    dBar.style.bottom = '165px';
-  }
-  if (sMsg) {
-    sMsg.style.bottom = '75px';
-  }
-
-  if (track) {
-    const newTrack = track.cloneNode(true);
-    track.parentNode.replaceChild(newTrack, track);
-    const updateFromTouch = (clientX) => {
-      const rect = newTrack.getBoundingClientRect();
-      const ratio = (clientX - rect.left) / rect.width;
-      attackPercent = Math.max(1, Math.min(100, Math.round(ratio * 100)));
-      updateUI();
-    };
-    newTrack.addEventListener('touchstart', (e) => updateFromTouch(e.touches[0].clientX), { passive: true });
-    newTrack.addEventListener('touchmove', (e) => updateFromTouch(e.touches[0].clientX), { passive: true });
-    newTrack.addEventListener('click', (e) => updateFromTouch(e.clientX));
-  }
-})();
-// === إصلاح التمرير بالوضع الأفقي + دخول المعركة + ترجمة زر العلم بأمان ===
-try {
-  const menuEl = document.querySelector('.overlay, #lobby-screen, #lobby');
-  if (menuEl) {
-    menuEl.addEventListener('touchmove', (e) => e.stopPropagation(), { passive: true });
-  }
-
-  document.getElementById('btn-play')?.addEventListener('click', () => {
-    document.querySelectorAll('.overlay').forEach(el => el.classList.add('hidden'));
-  });
-  document.getElementById('btn-exit')?.addEventListener('click', () => {
-    document.querySelectorAll('.overlay').forEach(el => el.classList.remove('hidden'));
-  });
-  document.getElementById('btn-go-lobby')?.addEventListener('click', () => {
-    document.querySelectorAll('.overlay').forEach(el => el.classList.remove('hidden'));
-  });
-
-  const translateFlagBtn = () => {
-    const span = document.querySelector('#lobby-flag-btn span');
-    if (!span) return;
-    const lang = (typeof getLangCode === 'function' ? getLangCode() : 'ar');
-    const hasFlag = !!localStorage.getItem('tp_player_flag');
-    if (lang === 'tr') span.textContent = hasFlag ? 'Bayrağı Değiştir' : 'Ülke Bayrağı Seç';
-    else if (lang === 'en') span.textContent = hasFlag ? 'Change Flag' : 'Choose Country Flag';
-    else span.textContent = hasFlag ? 'تغيير العلم' : 'اختر علم الدولة';
-  };
-
-  document.querySelectorAll('[data-lang]').forEach(btn => {
-    btn.addEventListener('click', () => setTimeout(translateFlagBtn, 30));
-  });
-  setTimeout(translateFlagBtn, 50);
-} catch (e) {}
-// === السحب العمودي الصحيح (من الأسفل للأعلى) + الشفافية التلقائية بعد 3 ثوانٍ ===
-try {
-  const bBar = document.getElementById('bottom-bar');
-  let fadeTimer = null;
-  const wakeBar = () => {
-    if (!bBar) return;
-    bBar.classList.add('bar-active');
-    clearTimeout(fadeTimer);
-    fadeTimer = setTimeout(() => bBar.classList.remove('bar-active'), 3000);
-  };
-
-  if (bBar) {
-    bBar.addEventListener('touchstart', wakeBar, { passive: true });
-    bBar.addEventListener('click', wakeBar);
-  }
-
-  const vTrack = document.getElementById('slider-track');
-  if (vTrack) {
-    const cleanTrack = vTrack.cloneNode(true);
-    vTrack.parentNode.replaceChild(cleanTrack, vTrack);
-
-    const updateVerticalSlider = (clientY) => {
-      wakeBar();
-      const rect = cleanTrack.getBoundingClientRect();
-      // حساب النسبة من الأسفل (0%) إلى الأعلى (100%)
-      const ratio = (rect.bottom - clientY) / rect.height;
-      attackPercent = Math.max(1, Math.min(100, Math.round(ratio * 100)));
-      updateUI();
-    };
-
-    cleanTrack.addEventListener('touchstart', (e) => { e.stopPropagation(); updateVerticalSlider(e.touches[0].clientY); }, { passive: true });
-    cleanTrack.addEventListener('touchmove', (e) => { e.stopPropagation(); updateVerticalSlider(e.touches[0].clientY); }, { passive: true });
-    cleanTrack.addEventListener('click', (e) => { e.stopPropagation(); updateVerticalSlider(e.clientY); });
-  }
-
-  const origUpdateUI = updateUI;
-  updateUI = function() {
-    origUpdateUI();
-    const fill = document.getElementById('slider-fill');
-    if (fill) {
-      fill.style.top = 'auto';
-      fill.style.bottom = '0px';
-      fill.style.width = '100%';
-      fill.style.height = attackPercent + '%';
-    }
-  };
-  updateUI();
-} catch (err) {}
-// === نظام الرتب الأسبوعي وعرض أبطال الأسبوع الماضي لجميع اللاعبين ===
-try {
-  (function setupWeeklyChampions() {
-    const DB_URL = (ONLINE_CONFIG && ONLINE_CONFIG.databaseURL ? ONLINE_CONFIG.databaseURL : 'https://firebaseio.com').replace(/\/$/, '');
-
-    // حساب معرف الأسبوع الحالي والأسبوع الماضي بتوقيت UTC
-    function getWeekKeys() {
+// === الجزء 8 و - 2: قائمة بطل الأسبوع ومركز اللاعب (ضمن أفضل 1000) ===
+(function setupWeeklyChampion() {
+    const getWeekId = () => {
       const now = new Date();
-      const getKey = (d) => {
-        const date = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
-        const dayNum = date.getUTCDay() || 7;
-        date.setUTCDate(date.getUTCDate() + 4 - dayNum);
-        const yearStart = new Date(Date.UTC(date.getUTCFullYear(), 0, 1));
-        const weekNo = Math.ceil((((date - yearStart) / 86400000) + 1) / 7);
-        return `${date.getUTCFullYear()}_W${String(weekNo).padStart(2, '0')}`;
-      };
-      const prev = new Date(now.getTime() - 7 * 86400000);
-      return { current: getKey(now), last: getKey(prev) };
-    }
-
-    // معرف فريد لكل لاعب محفوظ على جهازه
-    let uid = localStorage.getItem('ew_player_uid');
-    if (!uid) {
-      uid = 'u_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
-      localStorage.setItem('ew_player_uid', uid);
-    }
-
-    const TITLES = {
-      ar: {
-        header: '🏆 أبطال الأسبوع الماضي',
-        curBtn: '📊 ترتيب هذا الأسبوع',
-        empty: 'لا يوجد أبطال مسجلون للأسبوع الماضي بعد — كن أولهم!',
-        pts: 'نقطة',
-        ranks: ['🥇 الإمبراطور الأعلى', '🥈 السلطان الفاتح', '🥉 القائد المارشال']
-      },
-      tr: {
-        header: '🏆 Geçen Haftanın Şampiyonları',
-        curBtn: '📊 Bu Haftanın Sıralaması',
-        empty: 'Geçen hafta için kayıtlı şampiyon yok — ilk sen ol!',
-        pts: 'Puan',
-        ranks: ['🥇 Yüce İmparator', '🥈 Büyük Fatih', '🥉 Savaş Mareşali']
-      },
-      en: {
-        header: '🏆 Last Week Champions',
-        curBtn: '📊 This Week Ranking',
-        empty: 'No champions recorded for last week yet — be the first!',
-        pts: 'pts',
-        ranks: ['🥇 Supreme Emperor', '🥈 Grand Conqueror', '🥉 War Marshal']
-      }
+      const startOfYear = new Date(now.getFullYear(), 0, 1);
+      const weekNum = Math.ceil((((now - startOfYear) / 86400000) + startOfYear.getDay() + 1) / 7);
+      return `${now.getFullYear()}_W${weekNum}`;
     };
-
-    let showingLastWeek = true;
-    let cachedLast = [], cachedCurrent = [];
-
-    // إنشاء صندوق عرض الأبطال في اللوبي أسفل زر الدخول
-    const playBtn = document.getElementById('btn-play');
-    if (playBtn && playBtn.parentElement && !document.getElementById('weekly-champions-box')) {
-      const box = document.createElement('div');
-      box.id = 'weekly-champions-box';
-      box.style.cssText = 'margin-top:14px;padding:10px;background:rgba(6,18,30,0.92);border:1.5px solid #f1c40f;border-radius:10px;text-align:center;';
-
-      const topRow = document.createElement('div');
-      topRow.style.cssText = 'display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px;';
-
-      const titleEl = document.createElement('div');
-      titleEl.id = 'wc-title';
-      titleEl.style.cssText = 'color:#f1c40f;font-weight:900;font-size:13px;';
-
-      const toggleBtn = document.createElement('button');
-      toggleBtn.id = 'wc-toggle';
-      toggleBtn.type = 'button';
-      toggleBtn.style.cssText = 'padding:4px 8px;background:#0f2940;color:#38bdf8;border:1px solid #38bdf8;border-radius:6px;font-size:11px;font-weight:bold;cursor:pointer;';
-      toggleBtn.addEventListener('click', () => {
-        showingLastWeek = !showingLastWeek;
-        renderChampionsList();
-      });
-
-      topRow.append(titleEl, toggleBtn);
-      const listEl = document.createElement('div');
-      listEl.id = 'wc-list';
-      listEl.style.cssText = 'display:flex;flex-direction:column;gap:6px;';
-
-      box.append(topRow, listEl);
-      playBtn.parentElement.appendChild(box);
-    }
-
-    function renderChampionsList() {
+    
+    const getLangTexts = () => {
       const lang = typeof getLangCode === 'function' ? getLangCode() : 'ar';
-      const dict = TITLES[lang] || TITLES.en;
-      const titleEl = document.getElementById('wc-title');
-      const toggleBtn = document.getElementById('wc-toggle');
-      const listEl = document.getElementById('wc-list');
-      if (!listEl) return;
+      if (lang === 'tr') return { btn: '🏆 Haftanın Şampiyonu', title: '🏆 En İyi 1000 Sıralaması', empty: 'Henüz puan yok! İlk sen ol!', pts: 'Puan', close: 'Kapat', myRank: 'Sıran', unranked: 'Henüz sıralamada değilsin', top1000: '🔥 İlk 1000 İçindesin!' };
+      if (lang === 'en') return { btn: '🏆 Weekly Champion', title: '🏆 Top 1000 Leaderboard', empty: 'No scores yet! Be the first!', pts: 'Pts', close: 'Close', myRank: 'Your Rank', unranked: 'Play to get ranked!', top1000: '🔥 You are in Top 1000!' };
+      return { btn: '🏆 بطل الأسبوع', title: '🏆 قائمة أفضل 1000 لاعب', empty: 'لا توجد نقاط بعد! كن أول الأبطال!', pts: 'نقطة', close: 'إغلاق', myRank: 'مركزك', unranked: 'العب لدخول التصنيف!', top1000: '🔥 أنت ضمن أفضل 1000 لاعب!' };
+    };
+    
+    let scoreSavedForMatch = false,
+      cachedRankText = '';
+    
+    const wrapBottom = document.createElement('div');
+    wrapBottom.id = 'weekly-bottom-wrap';
+    wrapBottom.style.cssText = 'margin-top:10px;display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;';
+    
+    const btnChamp = document.createElement('button');
+    btnChamp.id = 'btn-weekly-champ';
+    btnChamp.style.cssText = 'padding:8px 20px;background:linear-gradient(135deg,#f1c40f,#d35400);color:#000;border:none;border-radius:20px;font-weight:bold;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,0.6);cursor:pointer;';
+    
+    const myBadge = document.createElement('div');
+    myBadge.id = 'my-rank-badge';
+    myBadge.style.cssText = 'background:rgba(8,22,36,0.92);border:1px solid #38bdf8;color:#e0f7fa;padding:4px 14px;border-radius:14px;font-size:12px;font-weight:bold;box-shadow:0 2px 8px rgba(0,0,0,0.5);';
+    wrapBottom.append(btnChamp, myBadge);
+    
+    const modal = document.createElement('div');
+    modal.id = 'champ-modal';
+    modal.style.cssText = 'position:fixed;inset:0;background:rgba(4,13,23,0.92);z-index:10000;display:none;align-items:center;justify-content:center;padding:16px;';
+    modal.innerHTML = `<div style="background:#0a1929;border:1.5px solid #f1c40f;border-radius:14px;width:100%;max-width:360px;padding:16px;color:#fff;text-align:center;">
+    <h2 id="champ-title" style="color:#f1c40f;margin:0 0 10px;font-size:18px;"></h2>
+    <div id="champ-list" style="max-height:240px;overflow-y:auto;text-align:start;margin-bottom:10px;"></div>
+    <div id="champ-my-box" style="background:rgba(56,189,248,0.15);border:1px solid #38bdf8;border-radius:10px;padding:8px;margin-bottom:12px;font-size:13px;font-weight:bold;color:#fff;"></div>
+    <button id="champ-close" style="width:100%;padding:9px;background:#e74c3c;color:#fff;border:none;border-radius:8px;font-weight:bold;font-size:14px;"></button>
+  </div>`;
+      const playBtn = document.getElementById('btn-play');
+  if (playBtn && playBtn.parentElement) {
+    playBtn.parentElement.style.maxHeight = '92vh';
+    playBtn.parentElement.style.overflowY = 'auto';
+    playBtn.parentElement.appendChild(wrapBottom);
+  } else document.body.appendChild(wrapBottom);
+  document.body.appendChild(modal);
+    
+    const getMySafeKey = () => {
+      const curName = (document.getElementById('inp-name')?.value.trim()) || playerName || 'user';
+      const curFlag = localStorage.getItem('tp_player_flag') || playerFlag || 'XX';
+      return (curName + '_' + curFlag).replace(/[.#$\[\]\/]/g, '_');
+    };
+      async function saveOnlineScore(points) {
+    if (!ONLINE_CONFIG.enabled || !ONLINE_CONFIG.databaseURL || points <= 0) return;
+    const dbUrl = ONLINE_CONFIG.databaseURL.replace(/\/$/, ''), weekId = getWeekId();
+    const url = `${dbUrl}/weekly/${weekId}/${getMySafeKey()}.json`;
+    try {
+      const res = await fetch(url), prev = await res.json();
+      const newPts = ((prev && prev.points) || 0) + points;
+      await fetch(url, { method: 'PUT', body: JSON.stringify({ name: playerName, flag: playerFlag || '', points: newPts, ts: Date.now() }) });
+      fetchMyHomeRank();
+    } catch (e) {}
+  }
 
-      if (titleEl) titleEl.textContent = showingLastWeek ? dict.header : dict.curBtn;
-      if (toggleBtn) toggleBtn.textContent = showingLastWeek ? dict.curBtn : dict.header;
-
-      const items = (showingLastWeek ? cachedLast : cachedCurrent).slice(0, 3);
-      listEl.innerHTML = '';
-
-      if (items.length === 0) {
-        const emptyDiv = document.createElement('div');
-        emptyDiv.style.cssText = 'color:#94a3b8;font-size:12px;padding:6px;';
-        emptyDiv.textContent = dict.empty;
-        listEl.appendChild(emptyDiv);
-        return;
+  async function fetchMyHomeRank() {
+    const txt = getLangTexts();
+    if (!ONLINE_CONFIG.enabled || !ONLINE_CONFIG.databaseURL) { cachedRankText = `🏅 ${txt.myRank}: -- | 0 ${txt.pts}`; return; }
+    const dbUrl = ONLINE_CONFIG.databaseURL.replace(/\/$/, ''), weekId = getWeekId(), myKey = getMySafeKey();
+    try {
+      const res = await fetch(`${dbUrl}/weekly/${weekId}.json`), data = await res.json();
+      if (!data) { cachedRankText = `🏅 ${txt.myRank}: -- | 0 ${txt.pts}`; return; }
+      const entries = Object.entries(data).sort((a, b) => (b[1].points || 0) - (a[1].points || 0));
+      const idx = entries.findIndex(([k]) => k === myKey);
+      if (idx >= 0) {
+        const myPts = entries[idx][1].points || 0;
+        const rankNum = idx + 1;
+        cachedRankText = rankNum <= 1000
+          ? `🏅 ${txt.myRank}: #${rankNum} (Top 1000) | ${myPts} ${txt.pts}`
+          : `🏅 ${txt.myRank}: #${rankNum} | ${myPts} ${txt.pts}`;
+      } else {
+        cachedRankText = `🏅 ${txt.myRank}: -- | 0 ${txt.pts}`;
       }
+    } catch (e) {}
+  }
 
-      const borderColors = ['#f1c40f', '#cbd5e1', '#d97706'];
-      items.forEach((p, i) => {
+  async function loadWeeklyLeaderboard() {
+    const txt = getLangTexts(), listEl = document.getElementById('champ-list'), myBox = document.getElementById('champ-my-box');
+    document.getElementById('champ-title').textContent = txt.title;
+    document.getElementById('champ-close').textContent = txt.close;
+    listEl.innerHTML = '<div style="text-align:center;color:#aaa;padding:15px;">⏳ ...</div>';
+    myBox.textContent = cachedRankText || txt.unranked;
+    if (!ONLINE_CONFIG.enabled || !ONLINE_CONFIG.databaseURL) { listEl.innerHTML = `<div style="text-align:center;color:#aaa;">${txt.empty}</div>`; return; }
+    const dbUrl = ONLINE_CONFIG.databaseURL.replace(/\/$/, ''), weekId = getWeekId(), myKey = getMySafeKey();
+    try {
+      const res = await fetch(`${dbUrl}/weekly/${weekId}.json`), data = await res.json();
+      if (!data) { listEl.innerHTML = `<div style="text-align:center;color:#aaa;padding:15px;">${txt.empty}</div>`; return; }
+      const entries = Object.entries(data).sort((a, b) => (b[1].points || 0) - (a[1].points || 0));
+      const myIdx = entries.findIndex(([k]) => k === myKey);
+      if (myIdx >= 0) {
+        const myPts = entries[myIdx][1].points || 0, rNum = myIdx + 1;
+        myBox.innerHTML = rNum <= 1000
+          ? `<div style="color:#2ecc71;">${txt.top1000}</div><div>🏅 ${txt.myRank}: <strong>#${rNum}</strong> | <strong>${myPts}</strong> ${txt.pts}</div>`
+          : `<div>🏅 ${txt.myRank}: <strong>#${rNum}</strong> | <strong>${myPts}</strong> ${txt.pts}</div>`;
+      } else {
+        myBox.textContent = txt.unranked;
+      }
+      listEl.innerHTML = '';
+      entries.slice(0, 1000).forEach(([k, p], idx) => {
+        const isMe = k === myKey;
+        const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
+        const flagHtml = (p.flag && typeof getFlagDataUrl === 'function' && getFlagDataUrl(p.flag))
+          ? `<img src="${getFlagDataUrl(p.flag)}" style="width:18px;height:12px;border-radius:2px;vertical-align:middle;margin:0 5px;">` : '';
         const row = document.createElement('div');
-        row.style.cssText = `display:flex;justify-content:space-between;align-items:center;padding:6px 8px;background:#0b2236;border-left:3px solid ${borderColors[i]};border-radius:6px;font-size:12px;`;
-
-        const left = document.createElement('div');
-        left.style.cssText = 'display:flex;align-items:center;gap:6px;overflow:hidden;';
-        if (p.flag && typeof getFlagDataUrl === 'function' && FLAGS_DATA[p.flag]) {
-          const img = document.createElement('img');
-          img.src = getFlagDataUrl(p.flag);
-          img.style.cssText = 'width:20px;height:13px;border-radius:2px;flex-shrink:0;';
-          left.appendChild(img);
-        }
-        const info = document.createElement('div');
-        info.style.cssText = 'text-align:start;line-height:1.25;';
-        info.innerHTML = `<div style="color:#fff;font-weight:bold;">${(p.name || 'Player').slice(0, 14)}</div><div style="color:${borderColors[i]};font-size:10px;">${dict.ranks[i]}</div>`;
-        left.appendChild(info);
-        const right = document.createElement('div');
-        right.style.cssText = 'color:#55efc4;font-weight:bold;font-family:monospace;white-space:nowrap;';
-        right.textContent = `${p.score || 0} ${dict.pts}`;
-
-        row.append(left, right);
+        row.style.cssText = `display:flex;justify-content:space-between;align-items:center;padding:7px 10px;margin-bottom:5px;border-radius:8px;background:${isMe ? 'rgba(56,189,248,0.28)' : idx === 0 ? 'rgba(241,196,15,0.18)' : 'rgba(255,255,255,0.05)'};border:1px solid ${isMe ? '#38bdf8' : idx === 0 ? '#f1c40f' : 'transparent'};`;
+        row.innerHTML = `<span><strong>${medal}</strong> ${flagHtml} ${p.name}</span><span style="color:#2ecc71;font-weight:bold;">${p.points} ${txt.pts}</span>`;
         listEl.appendChild(row);
       });
-    }
-
-    async function loadChampionsData() {
-      const weeks = getWeekKeys();
-      try {
-        const [resLast, resCur] = await Promise.all([
-          fetch(`${DB_URL}/weekly_ranks/${weeks.last}.json`),
-          fetch(`${DB_URL}/weekly_ranks/${weeks.current}.json`)
-        ]);
-        const dataLast = await resLast.json();
-        const dataCur = await resCur.json();
-        cachedLast = dataLast ? Object.values(dataLast).sort((a, b) => (b.score || 0) - (a.score || 0)) : [];
-        cachedCurrent = dataCur ? Object.values(dataCur).sort((a, b) => (b.score || 0) - (a.score || 0)) : [];
-      } catch (e) {}
-      renderChampionsList();
-    }
-
-    async function submitWinScore() {
-      const weeks = getWeekKeys();
-      const diffPoints = { easy: 10, medium: 25, hard: 50, vhard: 100, extreme: 200 };
-      const earned = diffPoints[difficulty] || 15;
-      try {
-        const url = `${DB_URL}/weekly_ranks/${weeks.current}/${uid}.json`;
-        const res = await fetch(url);
-        const existing = await res.json();
-        const newScore = ((existing && existing.score) ? existing.score : 0) + earned;
-        await fetch(url, {
-          method: 'PUT',
-          body: JSON.stringify({
-            name: playerName || 'user',
-            flag: playerFlag || '',
-            score: newScore,
-            updatedAt: Date.now()
-          })
-        });
-        loadChampionsData();
-      } catch (e) {}
-    }
-
-    const origEndGame = endGame;
-    endGame = function(isWin) {
-      origEndGame(isWin);
-      if (isWin) submitWinScore();
-    };
-
-    document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setTimeout(renderChampionsList, 40)));
-    loadChampionsData();
-  })();
-} catch (err) {}
-// === اعتراض النصوص قبل رسمها لمنع أي وميض عربي نهائياً (0ms) ===
-try {
-  const translateString = (val) => {
-    const lang = typeof getLangCode === 'function' ? getLangCode() : 'ar';
-    if (lang === 'ar' || typeof val !== 'string') return val;
-
-    if (val.includes('تغيير العلم')) return lang === 'tr' ? 'Bayrağı Değiştir' : 'Change Flag';
-    if (val.includes('اختر علم الدولة')) return lang === 'tr' ? 'Ülke Bayrağı Seç' : 'Choose Country Flag';
-    if (val.includes('الأعلام')) return lang === 'tr' ? '🏳️ Bayraklar' : '🏳️ Flags';
-    if (val.includes('تعابير الوجه')) return lang === 'tr' ? '😊 İfadeler' : '😊 Emotes';
-
-    if (val.includes('جاري البحث')) {
-      const sec = (val.match(/\((\d+)s\)/) || [])[1] || '10';
-      const cnt = (val.match(/على\s+(\d+)/) || [])[1] || '0';
-      return lang === 'tr'
-        ? `Çevrimiçi oyuncu aranıyor... (${sec}s) | ${cnt} oyuncu`
-        : `Searching online players... (${sec}s) | ${cnt} player(s)`;
-    }
-    if (val.includes('ذكاء البطل')) return lang === 'tr' ? '👑 Şampiyon AI (90s)' : '👑 Champion AI (90s)';
-    if (val.includes('البطل (')) {
-      const s = (val.match(/\((\d+)/) || [])[1] || '90';
-      return lang === 'tr' ? `👑 Şampiyon (${s}s)` : `👑 Champion (${s}s)`;
-    }
-    if (val.includes('بلدي')) return (lang === 'tr' ? '🏳️ Ülkem ' : '🏳️ My Land ') + (val.match(/\(.*\)/) || [''])[0];
-    if (val.includes('أرض فارغة')) return lang === 'tr' ? '🏜️ Boş Arazi' : '🏜️ Empty Land';
-    if (val.includes('العدو:')) return (lang === 'tr' ? '⚔️ Düşman: ' : '⚔️ Enemy: ') + (val.split(':')[1] || '').trim();
-    if (val.includes('صديق / حليف:')) return (lang === 'tr' ? '🤝 Müttefik: ' : '🤝 Ally: ') + (val.split(':')[1] || '').trim();
-    return val;
-  };
-
-  const desc = Object.getOwnPropertyDescriptor(Node.prototype, 'textContent');
-  if (desc && desc.set) {
-    Object.defineProperty(Node.prototype, 'textContent', {
-      get: desc.get,
-      set: function(v) { desc.set.call(this, translateString(v)); }
-    });
+    } catch (e) { listEl.innerHTML = `<div style="text-align:center;color:#aaa;">${txt.empty}</div>`; }
   }
-} catch (e) {}
-// === ترجمة زر البوت من اللحظة الأولى + وسم أزرار الدوائر بدقة ===
-try {
-  const initFixes = () => {
-    const lang = typeof getLangCode === 'function' ? getLangCode() : 'ar';
-    const aiBtn = document.getElementById('btn-autopilot');
-    if (aiBtn && lang !== 'ar' && aiBtn.textContent.includes('ذكاء البطل')) {
-      aiBtn.textContent = lang === 'tr' ? '👑 Şampiyon AI (90s)' : '👑 Champion AI (90s)';
-    }
 
-    // وسم أي زر داخل قائمة التفاعل حسب نصه أو وظيفته ليأخذ الدائرة والرمز الصحيح فوراً
-    document.querySelectorAll('#diplo-dynamic-body button').forEach(b => {
-      const txt = (b.textContent || '') + (b.getAttribute('onclick') || '');
-      if (txt.includes('هجوم') || txt.includes('Attack') || txt.includes('Saldır')) b.setAttribute('data-action', 'attack');
-      else if (txt.includes('تحالف') || txt.includes('Alliance') || txt.includes('İttifak')) b.setAttribute('data-action', 'ally');
-      else if (txt.includes('دعم') || txt.includes('Support') || txt.includes('Destek')) b.setAttribute('data-action', 'support');
-      else if (txt.includes('إشارات') || txt.includes('Signals') || txt.includes('İşaretler')) b.setAttribute('data-action', 'signals');
-      else if (txt.includes('الأعلام') || txt.includes('Bayraklar') || txt.includes('Flags')) b.setAttribute('data-tab', 'flags');
-      else if (txt.includes('تعابير') || txt.includes('İfadeler') || txt.includes('Emotes')) b.setAttribute('data-tab', 'emotes');
-    });
-  };
-  document.addEventListener('click', () => setTimeout(initFixes, 10), true);
-  document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setTimeout(initFixes, 30)));
-  initFixes();
-} catch (e) {}
+  btnChamp.addEventListener('click', () => { modal.style.display = 'flex'; loadWeeklyLeaderboard(); });
+  document.getElementById('champ-close').addEventListener('click', () => { modal.style.display = 'none'; });
+  document.getElementById('inp-name')?.addEventListener('change', fetchMyHomeRank);
+  fetchMyHomeRank();
+
+  setInterval(() => {
+    const txt = getLangTexts();
+    btnChamp.textContent = txt.btn;
+    myBadge.textContent = cachedRankText || `🏅 ${txt.myRank}: -- | 0 ${txt.pts}`;
+    wrapBottom.style.display = (gameState === 'MENU') ? 'flex' : 'none';
+    if (gameState === 'PLAYING') scoreSavedForMatch = false;
+    else if (gameState === 'GAMEOVER' && !scoreSavedForMatch) {
+      scoreSavedForMatch = true;
+      const player = factionMap.get(1);
+      if (player && totalLandTiles > 0) {
+        const pct = (player.tiles / totalLandTiles) * 100;
+        const mult = difficulty === 'extreme' ? 3.0 : difficulty === 'vhard' ? 2.2 : difficulty === 'hard' ? 1.5 : difficulty === 'medium' ? 1.2 : 1.0;
+        const earned = Math.round((pct * 10 + (pct >= 98 ? 500 : 0)) * mult);
+        if (earned > 15) saveOnlineScore(earned);
+      }
+    }
+  }, 600);
+})();

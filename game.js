@@ -109,17 +109,20 @@ Object.keys(FLAGS_DATA).forEach(code => {
   c.width = 36; c.height = 24;
   renderFlagToCanvas(c, code);
   FLAG_IMGS[code] = c;
-});
-
-
-function refreshFlagIcons() {
+})
+  function refreshFlagIcons() {
   const code = localStorage.getItem('tp_player_flag') || '';
   const url = getFlagDataUrl(code);
+  const lang = typeof getLangCode === 'function' ? getLangCode() : 'ar';
+  const lbl = url
+    ? (lang === 'tr' ? 'Bayrağı Değiştir' : lang === 'en' ? 'Change Flag' : 'تغيير العلم')
+    : (lang === 'tr' ? 'Ülke Bayrağı Seç' : lang === 'en' ? 'Choose Country Flag' : 'اختر علم الدولة');
+
   const lobbyBtn = document.getElementById('lobby-flag-btn');
   if (lobbyBtn) {
     lobbyBtn.innerHTML = url
-      ? `<img src="${url}" style="width:22px;height:15px;border-radius:2px;"> <span>تغيير العلم</span>`
-      : `🏳️ <span>اختر علم الدولة</span>`;
+      ? `<img src="${url}" style="width:22px;height:15px;border-radius:2px;"> <span>${lbl}</span>`
+      : `🏳️ <span>${lbl}</span>`;
   }
   const commsBtn = document.getElementById('btn-open-comms');
   if (commsBtn) {
@@ -128,6 +131,7 @@ function refreshFlagIcons() {
       : '🏳️';
   }
 }
+
 // === الجزء 1 (ب): واجهة اللوبي والأزرار الأساسية ===
 (function buildMissingUI() {
   const savedName = localStorage.getItem('tp_player_name') || 'user';

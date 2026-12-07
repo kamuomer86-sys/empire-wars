@@ -1,8 +1,8 @@
 {
   "id": "/empire-wars/",
-  "name": "EMPİRE WARS",
-  "short_name": "EMPİRE WARS",
-  "description": "EMPİRE WARS Strategy Game",
+  "name": "EMPIRE WARS",
+  "short_name": "EMPIRE WARS",
+  "description": "EMPIRE WARS Strategy Game",
   "start_url": "/empire-wars/",
   "scope": "/empire-wars/",
   "display": "fullscreen",

@@ -1,8 +1,11 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "io.github.empirewars.twa",
-        "sha256_cert_fingerprints": ["DA:EA:D4:9E:F3:FD:B4:DC:36:31:D6:2D:FC:52:D8:DE:BE:DE:59:6C:99:EA:57:E4:B5:01:32:27:0A:BE:16:D3"]
-      }
-    }]
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.empirewars.twa",
+      "sha256_cert_fingerprints":
+        ["20:5E:98:61:F0:FC:98:F1:84:91:0D:AF:02:52:15:95:9A:F4:73:9E:0E:20:60:2D:1F:9C:32:8E:63:58:2D:EC"]
+    }
+  }
+]

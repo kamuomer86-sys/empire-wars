@@ -1797,29 +1797,23 @@ resizeCanvas(); applyLanguage(); requestAnimationFrame(gameLoop);
       const curFlag = localStorage.getItem('tp_player_flag') || playerFlag || 'XX';
       return (curName + '_' + curFlag).replace(/[.#$\[\]\/]/g, '_');
     };
-      async function saveOnlineScore(points) {
-    if (!ONLINE_CONFIG.enabled || !ONLINE_CONFIG.databaseURL || points <= 0) return;
-    const dbUrl = ONLINE_CONFIG.databaseURL.replace(/\/$/, ''), weekId = getWeekId();
-    const url = `${dbUrl}/weekly/${weekId}/${getMySafeKey()}.json`;
-    try {
-      const res = await fetch(url), prev = await res.json();
-      const newPts = ((prev && prev.points) || 0) + points;
-      await fetch(url, { method: 'PUT', body: JSON.stringify({ name: playerName, flag: playerFlag || '', points: newPts, ts: Date.now() }) });
-      fetchMyHomeRank();
-    } catch (e) {}
+      const getFirebaseUid = () => localStorage.getItem('ew_uid') || localStorage.getItem('userId') || '';
+
+  async function saveOnlineScore(points) {
+    fetchMyHomeRank();
   }
 
   async function fetchMyHomeRank() {
     const txt = getLangTexts();
     if (!ONLINE_CONFIG.enabled || !ONLINE_CONFIG.databaseURL) { cachedRankText = `🏅 ${txt.myRank}: -- | 0 ${txt.pts}`; return; }
-    const dbUrl = ONLINE_CONFIG.databaseURL.replace(/\/$/, ''), weekId = getWeekId(), myKey = getMySafeKey();
+    const dbUrl = ONLINE_CONFIG.databaseURL.replace(/\/$/, ''), weekId = getWeekId(), myKey = getFirebaseUid();
     try {
-      const res = await fetch(`${dbUrl}/weekly/${weekId}.json`), data = await res.json();
+      const res = await fetch(`${dbUrl}/weekly_ranks/${weekId}.json`), data = await res.json();
       if (!data) { cachedRankText = `🏅 ${txt.myRank}: -- | 0 ${txt.pts}`; return; }
-      const entries = Object.entries(data).sort((a, b) => (b[1].points || 0) - (a[1].points || 0));
+      const entries = Object.entries(data).sort((a, b) => (b[1].score || 0) - (a[1].score || 0));
       const idx = entries.findIndex(([k]) => k === myKey);
       if (idx >= 0) {
-        const myPts = entries[idx][1].points || 0;
+        const myPts = entries[idx][1].score || 0;
         const rankNum = idx + 1;
         cachedRankText = rankNum <= 1000
           ? `🏅 ${txt.myRank}: #${rankNum} (Top 1000) | ${myPts} ${txt.pts}`
@@ -1829,7 +1823,6 @@ resizeCanvas(); applyLanguage(); requestAnimationFrame(gameLoop);
       }
     } catch (e) {}
   }
-
   async function loadWeeklyLeaderboard() {
     const txt = getLangTexts(), listEl = document.getElementById('champ-list'), myBox = document.getElementById('champ-my-box');
     document.getElementById('champ-title').textContent = txt.title;
@@ -1837,14 +1830,14 @@ resizeCanvas(); applyLanguage(); requestAnimationFrame(gameLoop);
     listEl.innerHTML = '<div style="text-align:center;color:#aaa;padding:15px;">⏳ ...</div>';
     myBox.textContent = cachedRankText || txt.unranked;
     if (!ONLINE_CONFIG.enabled || !ONLINE_CONFIG.databaseURL) { listEl.innerHTML = `<div style="text-align:center;color:#aaa;">${txt.empty}</div>`; return; }
-    const dbUrl = ONLINE_CONFIG.databaseURL.replace(/\/$/, ''), weekId = getWeekId(), myKey = getMySafeKey();
+    const dbUrl = ONLINE_CONFIG.databaseURL.replace(/\/$/, ''), weekId = getWeekId(), myKey = getFirebaseUid();
     try {
-      const res = await fetch(`${dbUrl}/weekly/${weekId}.json`), data = await res.json();
+      const res = await fetch(`${dbUrl}/weekly_ranks/${weekId}.json`), data = await res.json();
       if (!data) { listEl.innerHTML = `<div style="text-align:center;color:#aaa;padding:15px;">${txt.empty}</div>`; return; }
-      const entries = Object.entries(data).sort((a, b) => (b[1].points || 0) - (a[1].points || 0));
+      const entries = Object.entries(data).sort((a, b) => (b[1].score || 0) - (a[1].score || 0));
       const myIdx = entries.findIndex(([k]) => k === myKey);
       if (myIdx >= 0) {
-        const myPts = entries[myIdx][1].points || 0, rNum = myIdx + 1;
+        const myPts = entries[myIdx][1].score || 0, rNum = myIdx + 1;
         myBox.innerHTML = rNum <= 1000
           ? `<div style="color:#2ecc71;">${txt.top1000}</div><div>🏅 ${txt.myRank}: <strong>#${rNum}</strong> | <strong>${myPts}</strong> ${txt.pts}</div>`
           : `<div>🏅 ${txt.myRank}: <strong>#${rNum}</strong> | <strong>${myPts}</strong> ${txt.pts}</div>`;
@@ -1859,7 +1852,7 @@ resizeCanvas(); applyLanguage(); requestAnimationFrame(gameLoop);
           ? `<img src="${getFlagDataUrl(p.flag)}" style="width:18px;height:12px;border-radius:2px;vertical-align:middle;margin:0 5px;">` : '';
         const row = document.createElement('div');
         row.style.cssText = `display:flex;justify-content:space-between;align-items:center;padding:7px 10px;margin-bottom:5px;border-radius:8px;background:${isMe ? 'rgba(56,189,248,0.28)' : idx === 0 ? 'rgba(241,196,15,0.18)' : 'rgba(255,255,255,0.05)'};border:1px solid ${isMe ? '#38bdf8' : idx === 0 ? '#f1c40f' : 'transparent'};`;
-        row.innerHTML = `<span><strong>${medal}</strong> ${flagHtml} ${p.name}</span><span style="color:#2ecc71;font-weight:bold;">${p.points} ${txt.pts}</span>`;
+        row.innerHTML = `<span><strong>${medal}</strong> ${flagHtml} ${p.name}</span><span style="color:#2ecc71;font-weight:bold;">${p.score} ${txt.pts}</span>`;
         listEl.appendChild(row);
       });
     } catch (e) { listEl.innerHTML = `<div style="text-align:center;color:#aaa;">${txt.empty}</div>`; }

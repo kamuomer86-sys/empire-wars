@@ -1430,6 +1430,7 @@ function updateUI() {
 }
 
 function endGame(isWin) {
+  if (gameState === 'GAMEOVER') return;
   gameState = 'GAMEOVER';
   const title = document.getElementById('go-title'), desc = document.getElementById('go-desc'), player = factionMap.get(1);
   if (title) { title.textContent = isWin ? t('win') : t('lose'); title.style.color = isWin ? '#2ecc71' : '#e74c3c'; }
@@ -1437,8 +1438,16 @@ function endGame(isWin) {
     const pct = player && totalLandTiles > 0 ? ((player.tiles / totalLandTiles) * 100).toFixed(1) : '0.0';
     desc.textContent = `${t('ctrl')} ${pct}%`;
   }
+  if (player && totalLandTiles > 0) {
+    const pct = (player.tiles / totalLandTiles) * 100;
+    const mult = difficulty === 'extreme' ? 3.0 : difficulty === 'vhard' ? 2.2 : difficulty === 'hard' ? 1.5 : difficulty === 'medium' ? 1.2 : 1.0;
+    const earned = Math.round((pct * 10 + (isWin || pct >= 98 ? 500 : 0)) * mult);
+    if (earned > 15 && typeof window.saveWeeklyPoints === 'function') window.saveWeeklyPoints(earned);
+  }
   document.getElementById('gameover-modal')?.classList.remove('hidden');
 }
+  window.saveWeeklyPoints = saveOnlineScore;
+
 
 function focusCameraOnSpawn(pt) {
   if (!pt) return;

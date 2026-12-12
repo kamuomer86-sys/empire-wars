@@ -1446,8 +1446,6 @@ function endGame(isWin) {
   }
   document.getElementById('gameover-modal')?.classList.remove('hidden');
 }
-  window.saveWeeklyPoints = saveOnlineScore;
-
 
 function focusCameraOnSpawn(pt) {
   if (!pt) return;
@@ -1812,6 +1810,7 @@ resizeCanvas(); applyLanguage(); requestAnimationFrame(gameLoop);
   async function saveOnlineScore(points) {
     fetchMyHomeRank();
   }
+  window.saveWeeklyPoints = saveOnlineScore;
 
   async function fetchMyHomeRank() {
     const txt = getLangTexts();

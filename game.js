@@ -1806,7 +1806,6 @@ resizeCanvas(); applyLanguage(); requestAnimationFrame(gameLoop);
     };
       const getFirebaseUid = () => localStorage.getItem('ew_uid') || localStorage.getItem('userId') || '';
 
-  async function saveOnlineScore(points)
   async function saveOnlineScore(points) {
     if (!ONLINE_CONFIG.enabled || !ONLINE_CONFIG.databaseURL || points <= 0) return;
     const dbUrl = ONLINE_CONFIG.databaseURL.replace(/\/$/, ''), weekId = getWeekId();
@@ -1821,6 +1820,7 @@ resizeCanvas(); applyLanguage(); requestAnimationFrame(gameLoop);
       fetchMyHomeRank();
     } catch (e) {}
   }
+window.saveWeeklyPoints = saveOnlineScore;
 
   async function fetchMyHomeRank() {
     const txt = getLangTexts();

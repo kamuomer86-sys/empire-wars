@@ -1745,12 +1745,13 @@ resizeCanvas(); applyLanguage(); requestAnimationFrame(gameLoop);
 })();
 // === الجزء 8 و - 2: قائمة بطل الأسبوع ومركز اللاعب (ضمن أفضل 1000) ===
 (function setupWeeklyChampion() {
-    const getWeekId = () => {
-      const now = new Date();
-      const startOfYear = new Date(now.getFullYear(), 0, 1);
-      const weekNum = Math.ceil((((now - startOfYear) / 86400000) + startOfYear.getDay() + 1) / 7);
-      return `${now.getFullYear()}_W${weekNum}`;
-    };
+  const getWeekId = () => {
+  const d = new Date(Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()));
+  d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7));
+  const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+  const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+  return `${d.getUTCFullYear()}_W${String(weekNo).padStart(2, '0')}`;
+};
     
     const getLangTexts = () => {
       const lang = typeof getLangCode === 'function' ? getLangCode() : 'ar';

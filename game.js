@@ -1,7 +1,7 @@
 // === الجزء 1: مكتبة الأعلام وتحديث الأيقونات ===
 const ONLINE_CONFIG = {
   enabled: true,
-  databaseURL: 'https://firebaseio.com',
+  databaseURL: https://empire-wars-dbcf4-default-rtdb.firebaseio.com/
   waitSeconds: 12
 };
 

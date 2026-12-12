@@ -1446,7 +1446,6 @@ function endGame(isWin) {
   }
   document.getElementById('gameover-modal')?.classList.remove('hidden');
 }
-
 function focusCameraOnSpawn(pt) {
   if (!pt) return;
   cam.zoom = Math.min(cam.maxZoom, Math.max(cam.minZoom, 3.2));
@@ -1807,10 +1806,21 @@ resizeCanvas(); applyLanguage(); requestAnimationFrame(gameLoop);
     };
       const getFirebaseUid = () => localStorage.getItem('ew_uid') || localStorage.getItem('userId') || '';
 
+  async function saveOnlineScore(points)
   async function saveOnlineScore(points) {
-    fetchMyHomeRank();
+    if (!ONLINE_CONFIG.enabled || !ONLINE_CONFIG.databaseURL || points <= 0) return;
+    const dbUrl = ONLINE_CONFIG.databaseURL.replace(/\/$/, ''), weekId = getWeekId();
+    const url = `${dbUrl}/weekly_ranks/${weekId}/${getMySafeKey()}.json`;
+    try {
+      const res = await fetch(url), prev = await res.json();
+      const newPts = Number((prev && prev.score) || 0) + Number(points);
+      await fetch(url, {
+        method: 'PUT',
+        body: JSON.stringify({ name: playerName, flag: playerFlag || '', score: newPts, updatedAt: Date.now() })
+      });
+      fetchMyHomeRank();
+    } catch (e) {}
   }
-  window.saveWeeklyPoints = saveOnlineScore;
 
   async function fetchMyHomeRank() {
     const txt = getLangTexts();

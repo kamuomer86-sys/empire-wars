@@ -38,6 +38,26 @@
     #slider-text { position: relative; z-index: 2; font-size: 13px; font-weight: bold; color: #fff; }
     #gameover-modal { position: fixed; inset: 0; background: rgba(5, 14, 23, 0.88); display: flex; align-items: center; justify-content: center; z-index: 200; padding: 20px; }
   </style>
+  <!-- Firebase Analytics -->
+<script type="module">
+  import { initializeApp } from "https://gstatic.com";
+  import { getAnalytics } from "https://gstatic.com";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyC8LPVALvrp8066bXgdVkZPZmcGLQD5hvE",
+    authDomain: "empire-wars-dbcf4.firebaseapp.com",
+    databaseURL: "https://empire-wars-dbcf4-default-rtdb.firebaseio.com",
+    projectId: "empire-wars-dbcf4",
+    storageBucket: "empire-wars-dbcf4.firebasestorage.app",
+    messagingSenderId: "157731491385",
+    appId: "1:157731491385:web:67432685b66a6b83b287e8",
+    measurementId: "G-9Q4WDQLCP9"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
+
 </head>
 <body>
   <canvas id="gameCanvas"></canvas>

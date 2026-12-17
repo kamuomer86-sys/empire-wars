@@ -3700,3 +3700,134 @@ setTimeout(() => {
     lobby.style.setProperty('background', "url('icon-512.png') center center / cover no-repeat fixed", 'important');
   }
 }, 450);
+// === الجزء 25: إصلاح تجميع اللاعبين في نفس الخريطة ومنع تداخل العداد القديم ===
+(function fixTrueSharedMultiplayer() {
+  const DB = ONLINE_CONFIG.databaseURL.replace(/\/$/, '');
+  const MY_ID = localStorage.getItem('ew_device_id') || ('P_' + Date.now() + '_' + Math.floor(Math.random() * 9999));
+  let activeMatchId = null, liveSyncTmr = null, remoteIdToFaction = new Map();
+
+  // 1. اعتراض زر "دخول المعركة" في وضع الأونلاين لمنع العداد القديم تماماً
+  setTimeout(() => {
+    const playBtn = document.getElementById('btn-play');
+    if (!playBtn) return;
+
+    playBtn.addEventListener('click', async (e) => {
+      const isOnline = window.EW_DUAL ? window.EW_DUAL.isOnline : true;
+      if (!isOnline) return; // وضع البوتات يعمل كما هو
+
+      e.stopImmediatePropagation();
+      const inp = document.getElementById('inp-name');
+      playerName = (inp && inp.value.trim()) ? inp.value.trim() : 'user';
+      localStorage.setItem('tp_player_name', playerName);
+      difficulty = 'medium';
+
+      document.querySelectorAll('.overlay, #lobby-screen, #lobby').forEach(el => el.classList.add('hidden'));
+      showBattleControls(false);
+
+      // جلب أو إنشاء الغرفة العالمية الموحدة
+      let room = null;
+      try { room = await (await fetch(`${DB}/shared_arena.json`)).json(); } catch (err) {}
+      const now = Date.now();
+      if (!room || !room.matchId || now >= room.startAt) {
+        room = { matchId: 'ARENA_' + now, mapType: selectedMapType || 'mediterranean', gameMode: gameMode || 'br', startAt: now + 15000 };
+        await fetch(`${DB}/shared_arena.json`, { method: 'PUT', body: JSON.stringify(room) }).catch(() => {});
+      }
+
+      activeMatchId = room.matchId;
+      selectedMapType = room.mapType;
+      gameMode = room.gameMode;
+      difficulty = 'medium';
+
+      generateMap(); centerCamera();
+      spawnPoint = findRandomLand(20);
+      gameState = 'SPAWN';
+
+      document.getElementById('zoom-box')?.classList.remove('hidden');
+      document.getElementById('spawn-msg')?.classList.remove('hidden');
+      document.getElementById('btn-start-now')?.classList.add('hidden');
+
+      const myData = {
+        id: MY_ID, name: playerName,
+        color: localStorage.getItem('tp_player_color') || playerColor,
+        flag: localStorage.getItem('tp_player_flag') || '',
+        spawn: spawnPoint, ts: Date.now()
+      };
+      await fetch(`${DB}/shared_arena/players/${MY_ID}.json`, { method: 'PUT', body: JSON.stringify(myData) }).catch(() => {});
+
+      const sharedLoop = setInterval(async () => {
+        if (gameState !== 'SPAWN') { clearInterval(sharedLoop); return; }
+        document.getElementById('btn-start-now')?.classList.add('hidden');
+        const left = Math.max(0, Math.ceil((room.startAt - Date.now()) / 1000));
+
+        // تحديث موقعي الحالي باستمرار إذا نقرت على الخريطة
+        if (spawnPoint) {
+          fetch(`${DB}/shared_arena/players/${MY_ID}/spawn.json`, { method: 'PUT', body: JSON.stringify(spawnPoint) }).catch(() => {});
+          fetch(`${DB}/shared_arena/players/${MY_ID}/ts.json`, { method: 'PUT', body: JSON.stringify(Date.now()) }).catch(() => {});
+        }
+
+        let allPlayers = [];
+        try {
+          const pObj = await (await fetch(`${DB}/shared_arena/players.json`)).json();
+          if (pObj) allPlayers = Object.values(pObj).filter(p => p && p.id !== MY_ID && (Date.now() - p.ts) < 25000);
+        } catch (err) {}
+
+        const txt = document.getElementById('txt-spawn');
+        if (txt) txt.innerHTML = `🌍 تبدأ المعركة الموحدة: <strong style="color:#facc15;">${left}s</strong> | 🟢 ${1 + allPlayers.length}`;
+
+        if (room.startAt - Date.now() <= 0) {
+          clearInterval(sharedLoop);
+          document.getElementById('spawn-msg')?.classList.add('hidden');
+          remoteIdToFaction.clear();
+
+          // تهيئة المعركة بوضع جميع اللاعبين الحقيقيين في مواقعهم المختارة على نفس الخريطة
+          initBattle(allPlayers);
+          let fIdx = 2;
+          allPlayers.forEach(rp => {
+            if (rp && rp.id) {
+              const f = factionMap.get(fIdx);
+              if (f) { f.isBot = false; f.name = rp.name || 'Player'; if (rp.color) { f.color = rp.color; f.rgb = hexToRgb(rp.color); } }
+              remoteIdToFaction.set(rp.id, fIdx++);
+            }
+          });
+          updateMapVisuals();
+
+          gameState = 'PLAYING';
+          showBattleControls(true); refreshFlagIcons(); focusCameraOnSpawn(spawnPoint); updateUI();
+          startArenaLiveSync();
+        }
+      }, 900);
+    }, true);
+  }, 500);
+
+  // 2. مزامنة الهجمات والجنود بين اللاعبين الحقيقيين داخل المعركة
+  function startArenaLiveSync() {
+    if (liveSyncTmr) clearInterval(liveSyncTmr);
+    const matchUrl = `${DB}/arena_live/${activeMatchId}`;
+
+    liveSyncTmr = setInterval(async () => {
+      if (gameState !== 'PLAYING') { clearInterval(liveSyncTmr); return; }
+      const me = factionMap.get(1);
+      if (!me) return;
+
+      fetch(`${matchUrl}/${MY_ID}.json`, {
+        method: 'PUT',
+        body: JSON.stringify({ id: MY_ID, troops: Math.floor(me.troops), atk: Math.floor(me.attackTroops), target: me.targetId, ts: Date.now() })
+      }).catch(() => {});
+
+      try {
+        const states = await (await fetch(`${matchUrl}.json`)).json();
+        if (states) Object.values(states).forEach(st => {
+          if (!st || st.id === MY_ID) return;
+          const rf = factionMap.get(remoteIdToFaction.get(st.id));
+          if (rf && rf.tiles > 0) {
+            rf.troops = st.troops;
+            if (st.atk > 0 && rf.attackTroops === 0) {
+              rf.attackTroops = st.atk;
+              rf.targetId = st.target === 1 ? 0 : st.target;
+            }
+          }
+        });
+      } catch (err) {}
+    }, 1000);
+  }
+})();

@@ -1,1 +1,3702 @@
-const a0_0x4b8177=a0_0x3aee;(function(_0x565b81,_0x340c82){const _0xe5a9f8=a0_0x3aee,_0x182641=_0x565b81();while(!![]){try{const _0x5dc787=-parseInt(_0xe5a9f8(0x146))/0x1+parseInt(_0xe5a9f8(0x102))/0x2+-parseInt(_0xe5a9f8(0x19e))/0x3*(parseInt(_0xe5a9f8(0x157))/0x4)+-parseInt(_0xe5a9f8(0x10e))/0x5*(parseInt(_0xe5a9f8(0x235))/0x6)+-parseInt(_0xe5a9f8(0x18b))/0x7*(-parseInt(_0xe5a9f8(0x286))/0x8)+-parseInt(_0xe5a9f8(0x15f))/0x9+parseInt(_0xe5a9f8(0xdb))/0xa*(parseInt(_0xe5a9f8(0x116))/0xb);if(_0x5dc787===_0x340c82)break;else _0x182641['push'](_0x182641['shift']());}catch(_0x263aec){_0x182641['push'](_0x182641['shift']());}}}(a0_0xaaab,0x29b10));const ONLINE_CONFIG={'enabled':!![],'databaseURL':'https://empire-wars-dbcf4-default-rtdb.firebaseio.com/','waitSeconds':0xc},FLAGS_DATA={'TR':{'t':'tr','c':[a0_0x4b8177(0x23c)]},'SA':{'t':'sa','c':['#006c35']},'EG':{'t':'h3','c':[a0_0x4b8177(0x24e),'#ffffff','#000000'],'s':'#c09300'},'IQ':{'t':'h3','c':['#ce1126',a0_0x4b8177(0x1d7),a0_0x4b8177(0x28a)],'s':a0_0x4b8177(0x11b)},'JO':{'t':'tri','c':[a0_0x4b8177(0x28a),'#ffffff',a0_0x4b8177(0x11b)],'tr':'#ce1126','st':!![]},'PS':{'t':'tri','c':[a0_0x4b8177(0x28a),'#ffffff','#007a3d'],'tr':a0_0x4b8177(0x24e),'st':![]},'LB':{'t':'lb','c':['#ed1c24','#ffffff','#ed1c24']},'AE':{'t':'ae','c':['#00732f',a0_0x4b8177(0x1d7),'#000000'],'v':'#ff0000'},'KW':{'t':'kw','c':[a0_0x4b8177(0x11b),a0_0x4b8177(0x1d7),a0_0x4b8177(0x24e)]},'QA':{'t':'qa','c':['#8d1b3d']},'YE':{'t':'h3','c':[a0_0x4b8177(0x24e),a0_0x4b8177(0x1d7),a0_0x4b8177(0x28a)]},'MA':{'t':'ma','c':[a0_0x4b8177(0x2ee)]},'DZ':{'t':'dz','c':[a0_0x4b8177(0x27a),a0_0x4b8177(0x1d7)]},'TN':{'t':'tn','c':['#e70013']},'LY':{'t':'ly','c':['#e70013',a0_0x4b8177(0x28a),a0_0x4b8177(0x2e7)]},'SD':{'t':a0_0x4b8177(0x1e1),'c':[a0_0x4b8177(0x24c),a0_0x4b8177(0x1d7),a0_0x4b8177(0x28a)],'tr':'#007229','st':![]},'SY':{'t':'sy','c':[a0_0x4b8177(0x11b),'#ffffff',a0_0x4b8177(0x28a)]},'DE':{'t':'h3','c':['#000000',a0_0x4b8177(0x163),a0_0x4b8177(0x252)]},'FR':{'t':'v3','c':['#002395','#ffffff','#ed2939']},'RU':{'t':'h3','c':['#ffffff',a0_0x4b8177(0x257),'#d52b1e']},'UA':{'t':'h2','c':[a0_0x4b8177(0x25d),'#ffd700']},'US':{'t':'us','c':['#b22234',a0_0x4b8177(0x1d7),'#3c3b6e']},'GB':{'t':'gb','c':[a0_0x4b8177(0x182),a0_0x4b8177(0x1d7),a0_0x4b8177(0x2c0)]},'AZ':{'t':'h3','c':[a0_0x4b8177(0x135),'#ef3340',a0_0x4b8177(0x17e)],'s':a0_0x4b8177(0x1d7)}},FLAGS_SVG=FLAGS_DATA;function renderFlagToCanvas(_0x163208,_0x55b5ff){const _0x271b2e=a0_0x4b8177,_0x472c41=FLAGS_DATA[_0x55b5ff];if(!_0x472c41||!_0x163208)return;const _0x296670=_0x163208['width'],_0x4864b7=_0x163208[_0x271b2e(0x2af)],_0x580555=_0x163208['getContext']('2d');_0x580555['clearRect'](0x0,0x0,_0x296670,_0x4864b7);if(_0x472c41['t']==='h3'||_0x472c41['t']==='tri'||_0x472c41['t']==='sy'||_0x472c41['t']==='ae'||_0x472c41['t']==='kw')_0x580555[_0x271b2e(0x19a)]=_0x472c41['c'][0x0],_0x580555['fillRect'](0x0,0x0,_0x296670,_0x4864b7/0x3),_0x580555[_0x271b2e(0x19a)]=_0x472c41['c'][0x1],_0x580555[_0x271b2e(0x2e3)](0x0,_0x4864b7/0x3,_0x296670,_0x4864b7/0x3),_0x580555['fillStyle']=_0x472c41['c'][0x2],_0x580555[_0x271b2e(0x2e3)](0x0,_0x4864b7*0x2/0x3,_0x296670,_0x4864b7/0x3),_0x472c41['s']&&(_0x580555['fillStyle']=_0x472c41['s'],_0x580555['beginPath'](),_0x580555[_0x271b2e(0x16d)](_0x296670/0x2,_0x4864b7/0x2,_0x4864b7*0.12,0x0,Math['PI']*0x2),_0x580555['fill']()),_0x472c41['t']===_0x271b2e(0x1e1)&&(_0x580555[_0x271b2e(0x19a)]=_0x472c41['tr'],_0x580555['beginPath'](),_0x580555[_0x271b2e(0x145)](0x0,0x0),_0x580555[_0x271b2e(0x17b)](_0x296670*0.42,_0x4864b7/0x2),_0x580555['lineTo'](0x0,_0x4864b7),_0x580555[_0x271b2e(0x22b)]()),_0x472c41['t']==='ae'&&(_0x580555[_0x271b2e(0x19a)]=_0x472c41['v'],_0x580555['fillRect'](0x0,0x0,_0x296670*0.25,_0x4864b7)),_0x472c41['t']==='kw'&&(_0x580555[_0x271b2e(0x19a)]=_0x271b2e(0x1d0),_0x580555['beginPath'](),_0x580555[_0x271b2e(0x145)](0x0,0x0),_0x580555[_0x271b2e(0x17b)](_0x296670*0.3,_0x4864b7/0x3),_0x580555['lineTo'](_0x296670*0.3,_0x4864b7*0x2/0x3),_0x580555['lineTo'](0x0,_0x4864b7),_0x580555['fill']()),_0x472c41['t']==='sy'&&(_0x580555[_0x271b2e(0x19a)]='#ce1126',[0.25,0.5,0.75]['forEach'](_0x24c3be=>{_0x580555['beginPath'](),_0x580555['arc'](_0x296670*_0x24c3be,_0x4864b7/0x2,_0x4864b7*0.1,0x0,Math['PI']*0x2),_0x580555['fill']();}));else{if(_0x472c41['t']==='h2')_0x580555['fillStyle']=_0x472c41['c'][0x0],_0x580555[_0x271b2e(0x2e3)](0x0,0x0,_0x296670,_0x4864b7/0x2),_0x580555['fillStyle']=_0x472c41['c'][0x1],_0x580555['fillRect'](0x0,_0x4864b7/0x2,_0x296670,_0x4864b7/0x2);else{if(_0x472c41['t']==='v3')_0x580555['fillStyle']=_0x472c41['c'][0x0],_0x580555['fillRect'](0x0,0x0,_0x296670/0x3,_0x4864b7),_0x580555['fillStyle']=_0x472c41['c'][0x1],_0x580555[_0x271b2e(0x2e3)](_0x296670/0x3,0x0,_0x296670/0x3,_0x4864b7),_0x580555[_0x271b2e(0x19a)]=_0x472c41['c'][0x2],_0x580555['fillRect'](_0x296670*0x2/0x3,0x0,_0x296670/0x3,_0x4864b7);else{if(_0x472c41['t']==='tr'||_0x472c41['t']==='tn'){_0x580555['fillStyle']=_0x472c41['c'][0x0],_0x580555['fillRect'](0x0,0x0,_0x296670,_0x4864b7);const _0x5a4814=_0x472c41['t']==='tr'?_0x296670*0.38:_0x296670*0.5;_0x580555[_0x271b2e(0x19a)]='#fff',_0x580555['beginPath'](),_0x580555['arc'](_0x5a4814,_0x4864b7/0x2,_0x4864b7*0.26,0x0,Math['PI']*0x2),_0x580555[_0x271b2e(0x22b)](),_0x580555[_0x271b2e(0x19a)]=_0x472c41['c'][0x0],_0x580555['beginPath'](),_0x580555[_0x271b2e(0x16d)](_0x5a4814+_0x4864b7*0.07,_0x4864b7/0x2,_0x4864b7*0.21,0x0,Math['PI']*0x2),_0x580555['fill'](),_0x580555['fillStyle']=_0x472c41['t']==='tr'?'#fff':_0x472c41['c'][0x0],_0x580555['beginPath'](),_0x580555[_0x271b2e(0x16d)](_0x5a4814+_0x4864b7*0.24,_0x4864b7/0x2,_0x4864b7*0.08,0x0,Math['PI']*0x2),_0x580555[_0x271b2e(0x22b)]();}else{if(_0x472c41['t']==='sa')_0x580555[_0x271b2e(0x19a)]=_0x472c41['c'][0x0],_0x580555['fillRect'](0x0,0x0,_0x296670,_0x4864b7),_0x580555[_0x271b2e(0x19a)]=_0x271b2e(0x287),_0x580555[_0x271b2e(0x2e3)](_0x296670*0.2,_0x4864b7*0.35,_0x296670*0.6,_0x4864b7*0.14),_0x580555['fillRect'](_0x296670*0.25,_0x4864b7*0.65,_0x296670*0.5,_0x4864b7*0.08);else{if(_0x472c41['t']==='lb')_0x580555['fillStyle']=_0x472c41['c'][0x0],_0x580555[_0x271b2e(0x2e3)](0x0,0x0,_0x296670,_0x4864b7*0.25),_0x580555[_0x271b2e(0x2e3)](0x0,_0x4864b7*0.75,_0x296670,_0x4864b7*0.25),_0x580555[_0x271b2e(0x19a)]=_0x271b2e(0x287),_0x580555[_0x271b2e(0x2e3)](0x0,_0x4864b7*0.25,_0x296670,_0x4864b7*0.5),_0x580555['fillStyle']=_0x271b2e(0xcb),_0x580555[_0x271b2e(0x2cb)](),_0x580555['moveTo'](_0x296670/0x2,_0x4864b7*0.3),_0x580555['lineTo'](_0x296670*0.36,_0x4864b7*0.68),_0x580555['lineTo'](_0x296670*0.64,_0x4864b7*0.68),_0x580555['fill']();else{if(_0x472c41['t']==='qa')_0x580555['fillStyle']='#fff',_0x580555[_0x271b2e(0x2e3)](0x0,0x0,_0x296670*0.35,_0x4864b7),_0x580555['fillStyle']=_0x472c41['c'][0x0],_0x580555[_0x271b2e(0x2e3)](_0x296670*0.32,0x0,_0x296670*0.68,_0x4864b7);else{if(_0x472c41['t']==='ma')_0x580555['fillStyle']=_0x472c41['c'][0x0],_0x580555[_0x271b2e(0x2e3)](0x0,0x0,_0x296670,_0x4864b7),_0x580555['strokeStyle']='#006233',_0x580555['lineWidth']=1.5,_0x580555[_0x271b2e(0xd9)](_0x296670*0.38,_0x4864b7*0.3,_0x296670*0.24,_0x4864b7*0.4);else{if(_0x472c41['t']==='dz')_0x580555[_0x271b2e(0x19a)]=_0x472c41['c'][0x0],_0x580555['fillRect'](0x0,0x0,_0x296670/0x2,_0x4864b7),_0x580555['fillStyle']='#fff',_0x580555[_0x271b2e(0x2e3)](_0x296670/0x2,0x0,_0x296670/0x2,_0x4864b7),_0x580555[_0x271b2e(0x19a)]=_0x271b2e(0x24c),_0x580555['beginPath'](),_0x580555['arc'](_0x296670/0x2,_0x4864b7/0x2,_0x4864b7*0.25,0x0,Math['PI']*0x2),_0x580555[_0x271b2e(0x22b)](),_0x580555['fillStyle']=_0x271b2e(0x287),_0x580555['beginPath'](),_0x580555[_0x271b2e(0x16d)](_0x296670/0x2+_0x4864b7*0.07,_0x4864b7/0x2,_0x4864b7*0.2,0x0,Math['PI']*0x2),_0x580555[_0x271b2e(0x22b)]();else{if(_0x472c41['t']==='ly')_0x580555[_0x271b2e(0x19a)]=_0x472c41['c'][0x0],_0x580555['fillRect'](0x0,0x0,_0x296670,_0x4864b7*0.25),_0x580555['fillStyle']='#000',_0x580555['fillRect'](0x0,_0x4864b7*0.25,_0x296670,_0x4864b7*0.5),_0x580555[_0x271b2e(0x19a)]=_0x472c41['c'][0x2],_0x580555['fillRect'](0x0,_0x4864b7*0.75,_0x296670,_0x4864b7*0.25),_0x580555['fillStyle']=_0x271b2e(0x287),_0x580555[_0x271b2e(0x2cb)](),_0x580555[_0x271b2e(0x16d)](_0x296670/0x2,_0x4864b7/0x2,_0x4864b7*0.16,0x0,Math['PI']*0x2),_0x580555['fill']();else{if(_0x472c41['t']==='us')_0x580555['fillStyle']=_0x472c41['c'][0x0],_0x580555[_0x271b2e(0x2e3)](0x0,0x0,_0x296670,_0x4864b7),_0x580555[_0x271b2e(0x19a)]=_0x271b2e(0x287),_0x580555['fillRect'](0x0,_0x4864b7*0.2,_0x296670,_0x4864b7*0.15),_0x580555[_0x271b2e(0x2e3)](0x0,_0x4864b7*0.5,_0x296670,_0x4864b7*0.15),_0x580555[_0x271b2e(0x2e3)](0x0,_0x4864b7*0.8,_0x296670,_0x4864b7*0.15),_0x580555[_0x271b2e(0x19a)]=_0x472c41['c'][0x2],_0x580555[_0x271b2e(0x2e3)](0x0,0x0,_0x296670*0.45,_0x4864b7*0.55);else _0x472c41['t']==='gb'&&(_0x580555[_0x271b2e(0x19a)]=_0x472c41['c'][0x0],_0x580555['fillRect'](0x0,0x0,_0x296670,_0x4864b7),_0x580555[_0x271b2e(0x19a)]=_0x271b2e(0x287),_0x580555['fillRect'](_0x296670*0.42,0x0,_0x296670*0.16,_0x4864b7),_0x580555['fillRect'](0x0,_0x4864b7*0.38,_0x296670,_0x4864b7*0.24),_0x580555['fillStyle']=_0x472c41['c'][0x2],_0x580555[_0x271b2e(0x2e3)](_0x296670*0.45,0x0,_0x296670*0.1,_0x4864b7),_0x580555['fillRect'](0x0,_0x4864b7*0.43,_0x296670,_0x4864b7*0.14));}}}}}}}}}}}const FLAG_IMGS={};function getFlagDataUrl(_0x4fc10a){const _0x4a061b=a0_0x4b8177;if(!FLAGS_DATA[_0x4fc10a])return'';const _0x46fa6e=document[_0x4a061b(0x101)]('canvas');return _0x46fa6e['width']=0x24,_0x46fa6e['height']=0x18,renderFlagToCanvas(_0x46fa6e,_0x4fc10a),_0x46fa6e['toDataURL']('image/png');}Object[a0_0x4b8177(0x297)](FLAGS_DATA)['forEach'](_0x548088=>{const _0x61a07d=a0_0x4b8177,_0x5e4749=document[_0x61a07d(0x101)](_0x61a07d(0x1ac));_0x5e4749['width']=0x24,_0x5e4749['height']=0x18,renderFlagToCanvas(_0x5e4749,_0x548088),FLAG_IMGS[_0x548088]=_0x5e4749;});function refreshFlagIcons(){const _0x3f087a=a0_0x4b8177,_0x3b6f0e=localStorage['getItem']('tp_player_flag')||'',_0x189ea3=getFlagDataUrl(_0x3b6f0e),_0x2c0af7=typeof getLangCode==='function'?getLangCode():'ar',_0x4eadbb=_0x189ea3?_0x2c0af7==='tr'?'Bayrağı\x20Değiştir':_0x2c0af7==='en'?_0x3f087a(0x173):_0x3f087a(0x12e):_0x2c0af7==='tr'?'Ülke\x20Bayrağı\x20Seç':_0x2c0af7==='en'?_0x3f087a(0x17a):'اختر\x20علم\x20الدولة',_0x43fcfb=document['getElementById']('lobby-flag-btn');if(_0x43fcfb)_0x43fcfb[_0x3f087a(0x205)]=_0x189ea3?_0x3f087a(0x2d5)[_0x3f087a(0x1e0)](_0x189ea3,'\x22\x20style=\x22width:22px;height:15px;border-radius:2px;\x22>\x20<span>')[_0x3f087a(0x1e0)](_0x4eadbb,_0x3f087a(0x243)):'🏳️\x20<span>'['concat'](_0x4eadbb,'</span>');const _0x440325=document[_0x3f087a(0x19c)](_0x3f087a(0xd5));if(_0x440325)_0x440325['innerHTML']=_0x189ea3?'<img\x20src=\x22'[_0x3f087a(0x1e0)](_0x189ea3,_0x3f087a(0x22e)):'🏳️';}(function buildMissingUI(){const _0x1aed2c=a0_0x4b8177,_0x50fbb7=localStorage[_0x1aed2c(0x11c)]('tp_player_name')||_0x1aed2c(0x29d),_0x268f9b=document['getElementById'](_0x1aed2c(0x1ca));_0x268f9b&&(_0x268f9b['value']=_0x50fbb7,_0x268f9b['placeholder']=_0x1aed2c(0x29d),_0x268f9b['addEventListener'](_0x1aed2c(0x194),()=>{const _0x4a253f=_0x1aed2c;localStorage[_0x4a253f(0x2ea)]('tp_player_name',_0x268f9b['value'][_0x4a253f(0x150)]()||'user');}));if(_0x268f9b&&_0x268f9b['parentElement']&&!document[_0x1aed2c(0x19c)](_0x1aed2c(0x119))){const _0x47ceca=document['createElement']('div');_0x47ceca[_0x1aed2c(0x1a0)]['cssText']=_0x1aed2c(0x2bc);const _0x2ed3df=document['createElement'](_0x1aed2c(0x2d4));_0x2ed3df['id']=_0x1aed2c(0x119),_0x2ed3df['type']=_0x1aed2c(0x2d4),_0x2ed3df[_0x1aed2c(0x1a0)]['cssText']='padding:6px\x2014px;background:#081826;border:1px\x20solid\x20#38bdf8;border-radius:6px;color:#fff;font-size:13px;display:flex;align-items:center;gap:6px;cursor:pointer;';const _0x54ce0f=document['createElement'](_0x1aed2c(0x264));_0x54ce0f['id']='lobby-flag-grid',_0x54ce0f['className']=_0x1aed2c(0x250),_0x54ce0f[_0x1aed2c(0x1a0)][_0x1aed2c(0x1a7)]='display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px;padding:8px;background:#05101a;border:1px\x20solid\x20#1e4d6b;border-radius:8px;max-height:130px;overflow-y:auto;';const _0x2a16ad=document['createElement']('button');_0x2a16ad[_0x1aed2c(0x190)]=_0x1aed2c(0x2d4),_0x2a16ad[_0x1aed2c(0x1c9)]='🧹',_0x2a16ad['style'][_0x1aed2c(0x1a7)]=_0x1aed2c(0x2ef),_0x2a16ad['addEventListener'](_0x1aed2c(0x191),()=>{const _0x4cf055=_0x1aed2c;playerFlag='',localStorage[_0x4cf055(0x1f0)]('tp_player_flag'),refreshFlagIcons(),_0x54ce0f['classList'][_0x4cf055(0x11f)](_0x4cf055(0x250));}),_0x54ce0f[_0x1aed2c(0x1a6)](_0x2a16ad),Object[_0x1aed2c(0x297)](FLAGS_SVG)[_0x1aed2c(0x1d2)](_0x3713e7=>{const _0x3002cc=_0x1aed2c,_0x12ea48=document[_0x3002cc(0x101)]('button');_0x12ea48[_0x3002cc(0x190)]='button',_0x12ea48['style'][_0x3002cc(0x1a7)]=_0x3002cc(0x133),_0x12ea48[_0x3002cc(0x205)]=_0x3002cc(0x2d5)[_0x3002cc(0x1e0)](getFlagDataUrl(_0x3713e7),_0x3002cc(0xdc)),_0x12ea48[_0x3002cc(0x1a8)]('click',()=>{const _0x157ea1=_0x3002cc;playerFlag=_0x3713e7,localStorage['setItem']('tp_player_flag',_0x3713e7),refreshFlagIcons(),_0x54ce0f[_0x157ea1(0x1f8)][_0x157ea1(0x11f)]('hidden');}),_0x54ce0f[_0x3002cc(0x1a6)](_0x12ea48);}),_0x2ed3df['addEventListener'](_0x1aed2c(0x191),()=>_0x54ce0f['classList']['toggle']('hidden')),_0x47ceca['appendChild'](_0x2ed3df),_0x268f9b['parentElement']['append'](_0x47ceca,_0x54ce0f);}const _0x1af6ac=document[_0x1aed2c(0xcd)](_0x1aed2c(0x224));if(_0x1af6ac){_0x1af6ac['innerHTML']='';const _0x1df1d6=document[_0x1aed2c(0x101)](_0x1aed2c(0x264)),_0x54e69e=document['createElement']('span');_0x54e69e['id']=_0x1aed2c(0x1f5),_0x54e69e['textContent']=_0x1aed2c(0x1fd);const _0x3946f8=document['createElement']('strong');_0x3946f8['id']='hud-pct',_0x3946f8['textContent']='0.0%',_0x1df1d6[_0x1aed2c(0x259)](_0x54e69e,_0x3946f8);const _0x48090f=document['createElement'](_0x1aed2c(0x264)),_0x417d84=document['createElement'](_0x1aed2c(0x26e));_0x417d84['id']='lbl-enem',_0x417d84['textContent']='الأعداء:\x20';const _0x2260e7=document[_0x1aed2c(0x101)]('strong');_0x2260e7['id']=_0x1aed2c(0x293),_0x2260e7['textContent']='0',_0x48090f['append'](_0x417d84,_0x2260e7),_0x1af6ac['append'](_0x1df1d6,_0x48090f);}const _0x4eed95=document['createElement']('div');_0x4eed95['id']='zoom-box',_0x4eed95['className']=_0x1aed2c(0x250);const _0x32dcff=document[_0x1aed2c(0x101)]('button');_0x32dcff['className']='z-btn',_0x32dcff['id']=_0x1aed2c(0x193),_0x32dcff['textContent']='+';const _0x38eb55=document['createElement'](_0x1aed2c(0x2d4));_0x38eb55[_0x1aed2c(0xf3)]=_0x1aed2c(0x153),_0x38eb55['id']='z-out',_0x38eb55['textContent']='−',_0x4eed95[_0x1aed2c(0x259)](_0x32dcff,_0x38eb55);const _0x2ce1bc=document['createElement']('div');_0x2ce1bc['id']='spawn-msg',_0x2ce1bc[_0x1aed2c(0xf3)]='hidden',_0x2ce1bc['style'][_0x1aed2c(0x1a7)]=_0x1aed2c(0x171);const _0x1eaec7=document['createElement']('div');_0x1eaec7['id']=_0x1aed2c(0x2cf),_0x1eaec7['textContent']=_0x1aed2c(0x281);const _0x587b4d=document['createElement'](_0x1aed2c(0x2d4));_0x587b4d['id']=_0x1aed2c(0xff),_0x587b4d['className']=_0x1aed2c(0x250),_0x587b4d[_0x1aed2c(0x1c9)]=_0x1aed2c(0x139),_0x587b4d[_0x1aed2c(0x1a0)][_0x1aed2c(0x1a7)]=_0x1aed2c(0x299),_0x2ce1bc[_0x1aed2c(0x259)](_0x1eaec7,_0x587b4d);const _0x35537e=document['createElement']('div');_0x35537e['id']='diplo-bar',_0x35537e[_0x1aed2c(0xf3)]=_0x1aed2c(0x250),_0x35537e['style'][_0x1aed2c(0x1a7)]=_0x1aed2c(0x1d6);const _0xe9ee29=document['createElement'](_0x1aed2c(0x264));_0xe9ee29['style'][_0x1aed2c(0x1a7)]='display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;border-bottom:1px\x20solid\x20#1e4d6b;padding-bottom:6px;';const _0x4dfe2a=document[_0x1aed2c(0x101)]('span');_0x4dfe2a['id']=_0x1aed2c(0x248),_0x4dfe2a['textContent']='',_0x4dfe2a[_0x1aed2c(0x1a0)]['cssText']=_0x1aed2c(0x15e);const _0x11e686=document['createElement']('button');_0x11e686['id']='btn-close-diplo',_0x11e686['textContent']='✕',_0x11e686[_0x1aed2c(0x1a0)]['cssText']='background:#c0392b;color:#fff;border:none;border-radius:6px;padding:4px\x2010px;font-weight:bold;',_0xe9ee29[_0x1aed2c(0x259)](_0x4dfe2a,_0x11e686);const _0x24f553=document[_0x1aed2c(0x101)](_0x1aed2c(0x264));_0x24f553['id']=_0x1aed2c(0x2ec),_0x24f553['style']['cssText']=_0x1aed2c(0x2a7),_0x35537e['append'](_0xe9ee29,_0x24f553);const _0x1b201c=document[_0x1aed2c(0x101)]('div');_0x1b201c['id']='bottom-bar',_0x1b201c[_0x1aed2c(0xf3)]='hidden',_0x1b201c['style']['cssText']=_0x1aed2c(0x2b8);const _0x181bc=document['createElement'](_0x1aed2c(0x2d4));_0x181bc[_0x1aed2c(0xf3)]=_0x1aed2c(0x172),_0x181bc['id']=_0x1aed2c(0x1a4),_0x181bc[_0x1aed2c(0x1c9)]='🚪';const _0x4d8e9a=document[_0x1aed2c(0x101)]('button');_0x4d8e9a[_0x1aed2c(0xf3)]=_0x1aed2c(0x172),_0x4d8e9a['id']='btn-pct-minus',_0x4d8e9a[_0x1aed2c(0x1c9)]='−';const _0x53cfa7=document[_0x1aed2c(0x101)](_0x1aed2c(0x264));_0x53cfa7['id']='slider-track';const _0x3801e3=document[_0x1aed2c(0x101)](_0x1aed2c(0x264));_0x3801e3['id']='slider-fill';const _0x5bc290=document[_0x1aed2c(0x101)](_0x1aed2c(0x26e));_0x5bc290['id']=_0x1aed2c(0x197),_0x5bc290['textContent']='68\x20(11%)',_0x53cfa7[_0x1aed2c(0x259)](_0x3801e3,_0x5bc290);const _0x1fa592=document['createElement']('button');_0x1fa592[_0x1aed2c(0xf3)]='bar-side-btn',_0x1fa592['id']='btn-pct-plus',_0x1fa592['textContent']='+',_0x1b201c[_0x1aed2c(0x259)](_0x1fa592,_0x53cfa7,_0x4d8e9a,_0x181bc);const _0x79032f=document[_0x1aed2c(0x101)](_0x1aed2c(0x264));_0x79032f['id']=_0x1aed2c(0x290),_0x79032f['className']='hidden';const _0x55a7d4=document[_0x1aed2c(0x101)](_0x1aed2c(0x264));_0x55a7d4['className']='lobby-card',_0x55a7d4[_0x1aed2c(0x1a0)]['textAlign']='center';const _0x26251e=document[_0x1aed2c(0x101)]('h1');_0x26251e['id']=_0x1aed2c(0x2eb),_0x26251e['style']['cssText']='color:#f1c40f;margin-bottom:8px;';const _0x2c9eeb=document['createElement']('p');_0x2c9eeb['id']=_0x1aed2c(0xef),_0x2c9eeb[_0x1aed2c(0x1a0)][_0x1aed2c(0x1a7)]='color:#bdc3c7;margin-bottom:14px;';const _0x25fe3a=document['createElement']('button');_0x25fe3a['id']='btn-go-lobby',_0x25fe3a['textContent']='العودة\x20للوبي',_0x25fe3a['style'][_0x1aed2c(0x1a7)]=_0x1aed2c(0x1cb),_0x55a7d4[_0x1aed2c(0x259)](_0x26251e,_0x2c9eeb,_0x25fe3a),_0x79032f['append'](_0x55a7d4),document['body'][_0x1aed2c(0x259)](_0x4eed95,_0x2ce1bc,_0x35537e,_0x1b201c,_0x79032f);const _0x3ac1df=document[_0x1aed2c(0x101)]('style');_0x3ac1df[_0x1aed2c(0x1c9)]='\x0a\x20\x20\x20\x20.lobby-card,\x20#lobby-screen\x20>\x20div\x20{\x20padding:\x208px\x2012px\x20!important;\x20max-height:\x2096vh\x20!important;\x20overflow-y:\x20auto\x20!important;\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20#diplo-bar\x20{\x20position:\x20fixed\x20!important;\x20left:\x2050%\x20!important;\x20top:\x2055%\x20!important;\x20bottom:\x20auto\x20!important;\x20transform:\x20translate(-50%,\x20-50%)\x20!important;\x20background:\x20transparent\x20!important;\x20border:\x20none\x20!important;\x20box-shadow:\x20none\x20!important;\x20display:\x20flex\x20!important;\x20flex-direction:\x20column\x20!important;\x20align-items:\x20center\x20!important;\x20width:\x20auto\x20!important;\x20max-width:\x2090vw\x20!important;\x20padding:\x200\x20!important;\x20pointer-events:\x20none\x20!important;\x20z-index:\x2095\x20!important;\x20}\x0a\x20\x20\x20\x20#diplo-bar.hidden\x20{\x20display:\x20none\x20!important;\x20}\x0a\x20\x20\x20\x20#diplo-bar\x20>\x20div:first-child,\x20#btn-close-diplo,\x20#diplo-target-name\x20{\x20display:\x20none\x20!important;\x20}\x0a\x20\x20\x20\x20#diplo-dynamic-body\x20{\x20width:\x20auto\x20!important;\x20max-height:\x20none\x20!important;\x20overflow:\x20visible\x20!important;\x20pointer-events:\x20auto\x20!important;\x20}\x0a\x20\x20\x20\x20.circle-sub-grid\x20{\x20display:\x20grid\x20!important;\x20grid-template-columns:\x20repeat(6,\x201fr)\x20!important;\x20gap:\x206px\x20!important;\x20width:\x20auto\x20!important;\x20max-height:\x2092px\x20!important;\x20overflow-y:\x20auto\x20!important;\x20-webkit-overflow-scrolling:\x20touch\x20!important;\x20touch-action:\x20pan-y\x20!important;\x20justify-items:\x20center\x20!important;\x20padding:\x204px\x20!important;\x20background:\x20transparent\x20!important;\x20pointer-events:\x20auto\x20!important;\x20}\x0a\x20\x20\x20\x20.circle-sub-grid.hidden-grid\x20{\x20display:\x20none\x20!important;\x20}\x0a\x0a\x20\x20\x20\x20#spawn-msg\x20{\x20top:\x2012px\x20!important;\x20bottom:\x20auto\x20!important;\x20padding:\x208px\x2014px\x20!important;\x20width:\x2088vw\x20!important;\x20max-width:\x20340px\x20!important;\x20border-radius:\x2012px\x20!important;\x20}\x0a\x20\x20\x20\x20#spawn-msg\x20#btn-start-now\x20{\x20margin-top:\x206px\x20!important;\x20padding:\x208px\x20!important;\x20font-size:\x2014px\x20!important;\x20}\x0a\x20\x20\x20\x20#bottom-bar\x20{\x20position:\x20fixed\x20!important;\x20left:\x206px\x20!important;\x20right:\x20auto\x20!important;\x20top:\x2046%\x20!important;\x20bottom:\x20auto\x20!important;\x20transform:\x20translateY(-50%)\x20!important;\x20flex-direction:\x20column\x20!important;\x20width:\x2024px\x20!important;\x20height:\x20auto\x20!important;\x20max-height:\x20none\x20!important;\x20padding:\x204px\x202px\x20!important;\x20gap:\x204px\x20!important;\x20opacity:\x200.35\x20!important;\x20transition:\x20opacity\x200.25s\x20ease\x20!important;\x20z-index:\x2090\x20!important;\x20border-radius:\x2010px\x20!important;\x20}\x0a\x20\x20\x20\x20#bottom-bar.bar-active\x20{\x20opacity:\x200.96\x20!important;\x20}\x0a\x20\x20\x20\x20#bottom-bar\x20#slider-track\x20{\x20width:\x2018px\x20!important;\x20height:\x20235px\x20!important;\x20min-height:\x20235px\x20!important;\x20max-height:\x20none\x20!important;\x20flex:\x20none\x20!important;\x20position:\x20relative\x20!important;\x20overflow:\x20hidden\x20!important;\x20border-radius:\x206px\x20!important;\x20}\x0a\x20\x20\x20\x20#bottom-bar\x20#slider-text\x20{\x20writing-mode:\x20vertical-rl\x20!important;\x20transform:\x20rotate(180deg)\x20!important;\x20font-size:\x209.5px\x20!important;\x20white-space:\x20nowrap\x20!important;\x20}\x0a\x20\x20\x20\x20#bottom-bar\x20.bar-side-btn\x20{\x20width:\x2020px\x20!important;\x20height:\x2022px\x20!important;\x20flex:\x20none\x20!important;\x20padding:\x200\x20!important;\x20font-size:\x2012px\x20!important;\x20line-height:\x201\x20!important;\x20}\x0a\x20\x20\x20\x20#zoom-box\x20{\x20right:\x208px\x20!important;\x20top:\x2052%\x20!important;\x20transform:\x20translateY(-50%)\x20!important;\x20display:\x20flex\x20!important;\x20flex-direction:\x20column\x20!important;\x20gap:\x2068px\x20!important;\x20}\x0a\x20\x20\x20\x20#zoom-box.hidden\x20{\x20display:\x20none\x20!important;\x20}\x0a\x20\x20\x20\x20@media\x20(orientation:\x20landscape)\x20{\x0a\x20\x20\x20\x20\x20\x20.lobby-card,\x20#lobby-screen\x20>\x20div\x20{\x20max-height:\x2094vh\x20!important;\x20padding:\x206px\x2012px\x20!important;\x20}\x0a\x20\x20\x20\x20\x20\x20#bottom-bar\x20{\x20top:\x2041%\x20!important;\x20}\x0a\x20\x20\x20\x20\x20\x20#bottom-bar\x20#slider-track\x20{\x20height:\x20132px\x20!important;\x20min-height:\x20132px\x20!important;\x20}\x0a\x20\x20\x20\x20\x20\x20#zoom-box\x20{\x20top:\x2044%\x20!important;\x20gap:\x2032px\x20!important;\x20}\x0a\x20\x20\x20\x20\x20\x20#diplo-bar\x20{\x20bottom:\x206px\x20!important;\x20max-width:\x20380px\x20!important;\x20padding:\x206px\x2010px\x20!important;\x20}\x0a\x20\x20\x20\x20}\x0a\x20\x20',document['head'][_0x1aed2c(0x1a6)](_0x3ac1df);}());const canvas=document['getElementById']('gameCanvas'),ctx=canvas[a0_0x4b8177(0xdf)]('2d'),pieCanvas=document['getElementById']('pieCanvas'),pieCtx=pieCanvas[a0_0x4b8177(0xdf)]('2d'),MAP_W=0x2d0,MAP_H=0x3c0,SEA=0x0,LAND=0x1;let mapGrid=new Uint8Array(MAP_W*MAP_H),ownerGrid=new Int16Array(MAP_W*MAP_H),totalLandTiles=0x0,mapCanvas=document[a0_0x4b8177(0x101)]('canvas');mapCanvas['width']=MAP_W,mapCanvas[a0_0x4b8177(0x2af)]=MAP_H;let mapCtx=mapCanvas[a0_0x4b8177(0xdf)]('2d'),baseImgData=null,cam={'x':0x0,'y':0x0,'zoom':0x1,'minZoom':0.4,'maxZoom':0xa},gameState=a0_0x4b8177(0xc1),playerColor=a0_0x4b8177(0x231),playerName=localStorage['getItem']('tp_player_name')||'user',playerFlag=localStorage[a0_0x4b8177(0x11c)]('tp_player_flag')||'',gameMode='br',selectedMapType='arab',difficulty='easy',spawnPoint=null,attackPercent=0xb,factions=[],factionMap=new Map(),ships=[],emotes=[],selectedTargetId=0x0;var currentLang='auto';let lastTapInfo={'type':'','ownerId':-0x1,'x':0x0,'y':0x0,'time':0x0};var I18N={'ar':{'dir':'rtl','modeLbl':a0_0x4b8177(0x29f),'mapLbl':'الخريطة\x20الجغرافية:','diffLbl':'مستوى\x20الذكاء:','br':'⚔️\x2010\x20ألوان\x20(BR)','teams2':'👥\x20فريقين\x20(2)','teams3':'🔱\x203\x20فرق','teams4':a0_0x4b8177(0x183),'zombie':'🧟\x20أبيض\x20ضد\x20أسود','m1v1':a0_0x4b8177(0x1d3),'med':a0_0x4b8177(0x27f),'cau':a0_0x4b8177(0x2a1),'wor':a0_0x4b8177(0x1ed),'eur':'🌲\x20أوروبا','ara':a0_0x4b8177(0x25c),'easy':'سهل','medium':a0_0x4b8177(0x1f4),'hard':a0_0x4b8177(0x26b),'vhard':'صعب\x20جداً\x20🔥🔥','extreme':a0_0x4b8177(0xf1),'play':a0_0x4b8177(0x2b7),'lb':a0_0x4b8177(0x170),'ctrl':'السيطرة:','enem':'الأعداء:','spawn':a0_0x4b8177(0x281),'startNow':'بدء\x20اللعب\x20الآن\x20▶','all':'الجميع','win':a0_0x4b8177(0x18f),'lose':a0_0x4b8177(0xc3),'lobby':a0_0x4b8177(0x2be)},'tr':{'dir':'ltr','modeLbl':a0_0x4b8177(0x10c),'mapLbl':'Harita\x20Seçimi:','diffLbl':'Zorluk\x20Seviyesi:','br':a0_0x4b8177(0x106),'teams2':a0_0x4b8177(0x184),'teams3':'🔱\x203\x20Takım','teams4':a0_0x4b8177(0x1ba),'zombie':a0_0x4b8177(0x128),'m1v1':a0_0x4b8177(0x1b8),'med':a0_0x4b8177(0x12d),'cau':'⛰️\x20Kafkasya','wor':a0_0x4b8177(0xe6),'eur':'🌲\x20Avrupa','ara':a0_0x4b8177(0x209),'easy':a0_0x4b8177(0x240),'medium':'Orta','hard':a0_0x4b8177(0x2d3),'vhard':a0_0x4b8177(0xbb),'extreme':a0_0x4b8177(0x1ee),'play':a0_0x4b8177(0x140),'lb':'LİDER\x20TABLOSU','ctrl':'Kontrol:','enem':a0_0x4b8177(0x148),'spawn':a0_0x4b8177(0x187),'startNow':'Oyuna\x20Başla\x20▶','all':a0_0x4b8177(0xd1),'win':'👑\x20ZAFER!','lose':a0_0x4b8177(0x2d6),'lobby':'Lobiye\x20Dön'},'en':{'dir':'ltr','modeLbl':'Game\x20Mode:','mapLbl':'Select\x20Map:','diffLbl':a0_0x4b8177(0x28b),'br':a0_0x4b8177(0x26d),'teams2':'👥\x202\x20Teams','teams3':'🔱\x203\x20Teams','teams4':'🛡️\x204\x20Teams','zombie':a0_0x4b8177(0x141),'m1v1':'🥊\x201\x20vs\x201','med':a0_0x4b8177(0xc9),'cau':a0_0x4b8177(0x27e),'wor':'🌍\x20World','eur':'🌲\x20Europe','ara':a0_0x4b8177(0x272),'easy':a0_0x4b8177(0x221),'medium':'Medium','hard':'Hard\x20🔥','vhard':'Very\x20Hard\x20🔥🔥','extreme':a0_0x4b8177(0xe7),'play':'Enter\x20Battle\x20⚔️','lb':a0_0x4b8177(0x263),'ctrl':a0_0x4b8177(0x202),'enem':a0_0x4b8177(0x275),'spawn':'Tap\x20land\x20to\x20choose\x20spawn!','startNow':a0_0x4b8177(0x232),'all':a0_0x4b8177(0x12f),'win':'👑\x20VICTORY!','lose':'💀\x20DEFEATED!','lobby':'Back\x20to\x20Lobby'}};function getLangCode(){const _0xb4e14d=a0_0x4b8177;if(typeof currentLang!==_0xb4e14d(0x1ab)&&currentLang!=='auto')return currentLang;const _0x5b4760=(navigator['language']||'ar')['slice'](0x0,0x2)['toLowerCase']();return I18N[_0x5b4760]?_0x5b4760:'en';}function t(_0xddd597){return I18N[getLangCode()][_0xddd597]||I18N['en'][_0xddd597]||_0xddd597;}(function injectExtraDifficulties(){const _0x285ba6=a0_0x4b8177,_0x5e24d0=document[_0x285ba6(0x19c)](_0x285ba6(0x1d9))||document['querySelector']('[data-diff=\x22hard\x22]');if(_0x5e24d0&&_0x5e24d0[_0x285ba6(0x188)]&&!document['getElementById'](_0x285ba6(0x1db))){const _0x21d1b6=_0x5e24d0['parentElement'],_0x5c8af7=_0x5e24d0['cloneNode'](!![]);_0x5c8af7['id']=_0x285ba6(0x1db),_0x5c8af7[_0x285ba6(0x2b2)][_0x285ba6(0x2e6)]=_0x285ba6(0x1f7),_0x5c8af7['classList']['remove']('active'),_0x5c8af7['textContent']=t('vhard');const _0x42c422=_0x5e24d0['cloneNode'](!![]);_0x42c422['id']=_0x285ba6(0x1b6),_0x42c422['dataset'][_0x285ba6(0x2e6)]=_0x285ba6(0x115),_0x42c422[_0x285ba6(0x1f8)]['remove'](_0x285ba6(0x1c4)),_0x42c422[_0x285ba6(0x1c9)]=t('extreme'),_0x21d1b6[_0x285ba6(0x259)](_0x5c8af7,_0x42c422);}}());function applyLanguage(){const _0x3ea1f5=a0_0x4b8177,_0x4b7b0e=I18N[getLangCode()];document[_0x3ea1f5(0x23d)][_0x3ea1f5(0xe5)]=_0x4b7b0e[_0x3ea1f5(0xe5)];const _0x3870bd=(_0x2ec139,_0x5c9569)=>{const _0x57e7b3=document['getElementById'](_0x2ec139);if(_0x57e7b3)_0x57e7b3['textContent']=_0x5c9569;};_0x3870bd(_0x3ea1f5(0xba),_0x4b7b0e['modeLbl']),_0x3870bd(_0x3ea1f5(0x1a5),_0x4b7b0e[_0x3ea1f5(0xc8)]),_0x3870bd('lbl-diff',_0x4b7b0e[_0x3ea1f5(0x130)]),_0x3870bd(_0x3ea1f5(0xe0),_0x4b7b0e['br']),_0x3870bd(_0x3ea1f5(0xd7),_0x4b7b0e['teams2']),_0x3870bd(_0x3ea1f5(0x2cc),_0x4b7b0e[_0x3ea1f5(0x176)]),_0x3870bd('m-teams4',_0x4b7b0e['teams4']),_0x3870bd(_0x3ea1f5(0x26a),_0x4b7b0e[_0x3ea1f5(0x239)]),_0x3870bd(_0x3ea1f5(0xca),_0x4b7b0e[_0x3ea1f5(0x1be)]),_0x3870bd(_0x3ea1f5(0x1df),_0x4b7b0e['med']),_0x3870bd(_0x3ea1f5(0x265),_0x4b7b0e['cau']),_0x3870bd('map-wor',_0x4b7b0e['wor']),_0x3870bd('map-eur',_0x4b7b0e['eur']),_0x3870bd(_0x3ea1f5(0x230),_0x4b7b0e[_0x3ea1f5(0x213)]),_0x3870bd('d-easy',_0x4b7b0e['easy']),_0x3870bd(_0x3ea1f5(0x1cd),_0x4b7b0e['medium']),_0x3870bd('d-hard',_0x4b7b0e[_0x3ea1f5(0xbd)]),_0x3870bd(_0x3ea1f5(0x1db),_0x4b7b0e[_0x3ea1f5(0x1f7)]),_0x3870bd(_0x3ea1f5(0x1b6),_0x4b7b0e['extreme']),_0x3870bd('btn-play',_0x4b7b0e['play']),_0x3870bd(_0x3ea1f5(0x109),_0x4b7b0e['lb']),_0x3870bd(_0x3ea1f5(0x1f5),_0x4b7b0e[_0x3ea1f5(0x161)]),_0x3870bd('lbl-enem',_0x4b7b0e['enem']),_0x3870bd(_0x3ea1f5(0x2cf),_0x4b7b0e['spawn']),_0x3870bd(_0x3ea1f5(0xff),_0x4b7b0e['startNow']),_0x3870bd('btn-go-lobby',_0x4b7b0e[_0x3ea1f5(0x1aa)]),refreshFlagIcons();}const DIFFICULTY_CFG={'easy':{'botGrowthMult':0.55,'aiIntervalMin':0x898,'aiIntervalRand':0x5dc,'sendPctMin':0xa,'sendPctMax':0xe,'shipChance':0.25,'aggression':0.35,'defendChance':0.4,'targetPlayerBonus':0x0},'medium':{'botGrowthMult':0.8,'aiIntervalMin':0x640,'aiIntervalRand':0x4b0,'sendPctMin':0xc,'sendPctMax':0x10,'shipChance':0.45,'aggression':0.55,'defendChance':0.6,'targetPlayerBonus':0x64},'hard':{'botGrowthMult':0x1,'aiIntervalMin':0x44c,'aiIntervalRand':0x384,'sendPctMin':0xe,'sendPctMax':0x12,'shipChance':0.65,'aggression':0.72,'defendChance':0.78,'targetPlayerBonus':0x12c},'vhard':{'botGrowthMult':1.18,'aiIntervalMin':0x352,'aiIntervalRand':0x2bc,'sendPctMin':0x10,'sendPctMax':0x15,'shipChance':0.8,'aggression':0.85,'defendChance':0.88,'targetPlayerBonus':0x226},'extreme':{'botGrowthMult':1.35,'aiIntervalMin':0x28a,'aiIntervalRand':0x1f4,'sendPctMin':0x12,'sendPctMax':0x18,'shipChance':0.92,'aggression':0.95,'defendChance':0.96,'targetPlayerBonus':0x352}};function hexToRgb(_0x52d92a){const _0x980c9a=parseInt(_0x52d92a['replace']('#',''),0x10);return{'r':_0x980c9a>>0x10&0xff,'g':_0x980c9a>>0x8&0xff,'b':_0x980c9a&0xff};}function resizeCanvas(){const _0x24e59b=a0_0x4b8177;canvas[_0x24e59b(0x2b6)]=window[_0x24e59b(0x2d2)],canvas[_0x24e59b(0x2af)]=window[_0x24e59b(0xfd)],centerCamera();}window['addEventListener']('resize',resizeCanvas);function centerCamera(){const _0x4efa7f=a0_0x4b8177;cam[_0x4efa7f(0x278)]=Math['min'](canvas[_0x4efa7f(0x2b6)]/MAP_W,canvas['height']/MAP_H)*0.94,cam['minZoom']=cam[_0x4efa7f(0x278)]*0.6,cam['x']=(canvas[_0x4efa7f(0x2b6)]-MAP_W*cam[_0x4efa7f(0x278)])/0x2,cam['y']=(canvas['height']-MAP_H*cam['zoom'])/0x2;}function pList(_0x159a15){const _0x381c91=a0_0x4b8177;return _0x159a15[_0x381c91(0x198)](',')[_0x381c91(0x14a)](Number);}const REAL_MAPS={'arab':[pList('82,360,115,342,148,345,185,332,218,325,235,348,255,368,288,365,305,382,342,380,378,378,388,392,396,385,405,392,394,412,418,455,442,498,465,532,502,535,515,552,475,585,462,618,435,612,418,582,398,585,385,548,355,545,325,522,282,518,242,495,185,495,145,515,95,512,55,532,32,515,38,472,58,435,65,395'),pList(a0_0x4b8177(0x1bc)),pList(a0_0x4b8177(0xed)),pList('542,542,554,542,552,548,542,547')],'mediterranean':[pList('0,0,720,0,720,335,655,328,595,335,545,342,505,332,485,355,468,382,448,372,435,345,412,325,385,318,358,342,375,385,392,418,372,428,352,395,328,355,312,322,285,312,255,325,225,322,195,345,165,368,125,362,108,335,142,295,175,265,145,215,85,205,0,195'),pList(a0_0x4b8177(0x17f)),pList(a0_0x4b8177(0x227)),pList('342,425,368,425,362,442,342,436'),pList('462,415,495,415,495,424,462,424'),pList('565,395,592,392,588,404,565,404'),pList('0,382,112,368,175,365,228,358,252,382,288,385,312,415,358,425,415,428,478,425,528,428,588,422,612,392,625,345,720,345,720,960,0,960')],'caucasia':[pList('0,0,720,0,720,960,0,960')],'europe':[pList('115,645,165,642,215,585,265,535,315,465,385,415,485,365,585,285,685,215,720,215,720,745,585,735,535,795,495,785,485,695,435,695,455,795,415,815,385,695,315,685,255,755,155,755,135,695'),pList('325,395,355,235,435,145,515,165,495,325,445,345,425,255,375,395'),pList(a0_0x4b8177(0x2a2)),pList('135,505,168,495,168,545,135,545'),pList('85,215,145,210,150,255,85,255')],'world':[pList(a0_0x4b8177(0xc5)),pList(a0_0x4b8177(0x1ec)),pList(a0_0x4b8177(0x241)),pList(a0_0x4b8177(0x218)),pList(a0_0x4b8177(0xd6)),pList('435,365,485,375,505,435,465,445'),pList('445,215,665,235,695,395,595,485,515,455,445,355'),pList('585,575,675,580,670,670,585,660')]};function drawPolygon(_0x221478){const _0xc9128f=a0_0x4b8177;if(!_0x221478||_0x221478['length']<0x4)return;mapCtx['beginPath'](),mapCtx['moveTo'](_0x221478[0x0],_0x221478[0x1]);for(let _0x39ab3e=0x2;_0x39ab3e<_0x221478['length'];_0x39ab3e+=0x2)mapCtx['lineTo'](_0x221478[_0x39ab3e],_0x221478[_0x39ab3e+0x1]);mapCtx[_0xc9128f(0x1bf)](),mapCtx['fill']();}function generateMap(){const _0x22e72b=a0_0x4b8177;mapGrid['fill'](SEA),ownerGrid['fill'](0x0),factions=[],factionMap['clear'](),ships=[],emotes=[],selectedTargetId=0x0,totalLandTiles=0x0,mapCtx['fillStyle']='#081b2e',mapCtx[_0x22e72b(0x2e3)](0x0,0x0,MAP_W,MAP_H),mapCtx[_0x22e72b(0x19a)]=_0x22e72b(0x1d7),mapCtx['lineJoin']='round';const _0x389d63=REAL_MAPS[selectedMapType]||REAL_MAPS[_0x22e72b(0x1d1)];for(let _0x52d007 of _0x389d63)drawPolygon(_0x52d007);selectedMapType===_0x22e72b(0x1d4)&&(mapCtx['fillStyle']=_0x22e72b(0x206),drawPolygon(pList(_0x22e72b(0x2e1))),drawPolygon(pList(_0x22e72b(0xe3))));const _0x5edb88=mapCtx[_0x22e72b(0x10d)](0x0,0x0,MAP_W,MAP_H)['data'];baseImgData=mapCtx['createImageData'](MAP_W,MAP_H);const _0xbb0da5=baseImgData['data'];for(let _0x1b9cd4=0x0;_0x1b9cd4<MAP_H;_0x1b9cd4++){for(let _0x2b1ef9=0x0;_0x2b1ef9<MAP_W;_0x2b1ef9++){const _0x39e27c=_0x1b9cd4*MAP_W+_0x2b1ef9,_0x500a51=_0x39e27c*0x4,_0x16e6bc=_0x5edb88[_0x500a51]>0xc8,_0x374c34=(Math['sin'](_0x2b1ef9*0.025+_0x1b9cd4*0.018)+Math['cos'](_0x2b1ef9*0.015-_0x1b9cd4*0.028))*0x7;if(!_0x16e6bc){mapGrid[_0x39e27c]=SEA;const _0x30a55b=_0x2b1ef9>0x3&&_0x5edb88[(_0x39e27c-0x3)*0x4]>0xc8||_0x2b1ef9<MAP_W-0x4&&_0x5edb88[(_0x39e27c+0x3)*0x4]>0xc8||_0x1b9cd4>0x3&&_0x5edb88[(_0x39e27c-MAP_W*0x3)*0x4]>0xc8||_0x1b9cd4<MAP_H-0x4&&_0x5edb88[(_0x39e27c+MAP_W*0x3)*0x4]>0xc8;_0xbb0da5[_0x500a51]=_0x30a55b?0x18:0xa,_0xbb0da5[_0x500a51+0x1]=_0x30a55b?0x4e:0x20,_0xbb0da5[_0x500a51+0x2]=_0x30a55b?0x76:0x38;}else{mapGrid[_0x39e27c]=LAND,totalLandTiles++;const _0x1219cc=_0x2b1ef9>0x1&&_0x5edb88[(_0x39e27c-0x1)*0x4]<0xc8||_0x2b1ef9<MAP_W-0x2&&_0x5edb88[(_0x39e27c+0x1)*0x4]<0xc8||_0x1b9cd4>0x1&&_0x5edb88[(_0x39e27c-MAP_W)*0x4]<0xc8||_0x1b9cd4<MAP_H-0x2&&_0x5edb88[(_0x39e27c+MAP_W)*0x4]<0xc8;if(_0x1219cc)_0xbb0da5[_0x500a51]=0x8a,_0xbb0da5[_0x500a51+0x1]=0x80,_0xbb0da5[_0x500a51+0x2]=0x60;else{if(selectedMapType===_0x22e72b(0x1d1)){const _0x107ca6=_0x1b9cd4<0x181&&_0x2b1ef9>0x17c&&_0x2b1ef9<0x1e0||_0x1b9cd4>0x177&&_0x1b9cd4<0x1bd&&_0x2b1ef9>0x181&&_0x2b1ef9<0x19a;_0xbb0da5[_0x500a51]=(_0x107ca6?0x4a:0xcc)+_0x374c34,_0xbb0da5[_0x500a51+0x1]=(_0x107ca6?0x7a:0xae)+_0x374c34,_0xbb0da5[_0x500a51+0x2]=_0x107ca6?0x42:0x74;}else _0xbb0da5[_0x500a51]=0x38+_0x374c34,_0xbb0da5[_0x500a51+0x1]=0x6c+_0x374c34,_0xbb0da5[_0x500a51+0x2]=0x3e;}}_0xbb0da5[_0x500a51+0x3]=0xff;}}mapCtx[_0x22e72b(0x2db)](baseImgData,0x0,0x0);}const TEAM_PALETTES={'br10':['#2ecc71',a0_0x4b8177(0x217),'#e74c3c','#c0392b',a0_0x4b8177(0x268),'#2980b9',a0_0x4b8177(0x24d),a0_0x4b8177(0x2de),a0_0x4b8177(0x220),a0_0x4b8177(0x2ed),a0_0x4b8177(0x16f),'#16a085','#e67e22',a0_0x4b8177(0x222),'#e84393','#fd79a8',a0_0x4b8177(0x1e4),a0_0x4b8177(0x2f0),a0_0x4b8177(0x110),'#fdcb6e'],'teams2':[a0_0x4b8177(0x231),a0_0x4b8177(0x2dc)],'teams3':['#2ecc71','#e74c3c',a0_0x4b8177(0x268)],'teams4':[a0_0x4b8177(0x231),a0_0x4b8177(0x2dc),'#3498db','#f1c40f'],'whiteShades':[a0_0x4b8177(0x1d7),'#f5f6fa',a0_0x4b8177(0x1cc),a0_0x4b8177(0x24f),'#dfe4ea'],'blackShades':[a0_0x4b8177(0x13e),'#2f3640','#192a56',a0_0x4b8177(0x134),'#111111']},BOT_NAMES=[a0_0x4b8177(0x28c),'Mehmet',a0_0x4b8177(0x2a6),'Kerem',a0_0x4b8177(0x2c4),a0_0x4b8177(0x123),a0_0x4b8177(0x156),'Tariq',a0_0x4b8177(0x2a4),'Kareem','Sami','Youssef','Liam','Noah','Mason',a0_0x4b8177(0x1f6),'Tyler',a0_0x4b8177(0x29b),a0_0x4b8177(0x274),a0_0x4b8177(0x192),'Hugo','Leon',a0_0x4b8177(0x216),a0_0x4b8177(0xea)];function createFaction(_0x821a82,_0xa318db,_0x210650,_0x143620,_0x25c5bd,_0x1185a9,_0x32c832,_0x12d88f,_0x56bc68=''){const _0x152171=a0_0x4b8177,_0x22130a={'id':_0x821a82,'name':_0xa318db,'color':_0x210650,'teamId':_0x143620,'rgb':hexToRgb(_0x210650),'flag':_0x821a82===0x1?playerFlag:_0x56bc68,'troops':_0x12d88f?0x78+Math['floor'](Math[_0x152171(0xf4)]()*0x64):0x270,'lastGain':0x0,'tiles':0x0,'frontier':[],'inFrontier':new Uint8Array(MAP_W*MAP_H),'attackTroops':0x0,'targetId':0x0,'lastAttackerId':0x0,'attackedAt':0x0,'allies':new Set(),'centerX':_0x25c5bd,'centerY':_0x1185a9,'sumX':0x0,'sumY':0x0,'isBot':_0x32c832,'isMinor':_0x12d88f,'aiTimer':_0x12d88f?0x898+Math[_0x152171(0xf4)]()*0x9c4:0x258+Math[_0x152171(0xf4)]()*0x3e8};factions[_0x152171(0x22c)](_0x22130a),factionMap['set'](_0x821a82,_0x22130a);const _0x22a196=_0x12d88f?0x2:0x3;for(let _0x24cd42=-_0x22a196;_0x24cd42<=_0x22a196;_0x24cd42++){for(let _0x179d42=-_0x22a196;_0x179d42<=_0x22a196;_0x179d42++){if(_0x179d42*_0x179d42+_0x24cd42*_0x24cd42<=_0x22a196*_0x22a196){const _0x3d6bc1=_0x25c5bd+_0x179d42,_0x191c68=_0x1185a9+_0x24cd42;if(_0x3d6bc1>=0x0&&_0x3d6bc1<MAP_W&&_0x191c68>=0x0&&_0x191c68<MAP_H){const _0x28a1ab=_0x191c68*MAP_W+_0x3d6bc1;if(mapGrid[_0x28a1ab]===LAND&&ownerGrid[_0x28a1ab]===0x0)assignTile(_0x22130a,_0x3d6bc1,_0x191c68);}}}}return _0x22130a;}function addToFrontier(_0x1814cd,_0x559027){const _0xc84e78=a0_0x4b8177;_0x1814cd[_0xc84e78(0x29c)][_0x559027]===0x0&&(_0x1814cd['inFrontier'][_0x559027]=0x1,_0x1814cd['frontier'][_0xc84e78(0x22c)](_0x559027));}function assignTile(_0x502231,_0x5c2961,_0x4d843b){const _0x5331f9=a0_0x4b8177,_0x34050e=_0x4d843b*MAP_W+_0x5c2961,_0x1b1497=ownerGrid[_0x34050e];if(_0x1b1497===_0x502231['id'])return;if(_0x1b1497>0x0){const _0x14a78a=factionMap['get'](_0x1b1497);if(_0x14a78a&&_0x14a78a[_0x5331f9(0x229)]>0x0){_0x14a78a[_0x5331f9(0x229)]--,_0x14a78a['sumX']-=_0x5c2961,_0x14a78a['sumY']-=_0x4d843b,_0x14a78a[_0x5331f9(0x29c)][_0x34050e]=0x0,_0x14a78a[_0x5331f9(0x2c6)]=_0x502231['id'],_0x14a78a[_0x5331f9(0x1dc)]=performance['now']();_0x14a78a[_0x5331f9(0x229)]>0x0&&(_0x14a78a['centerX']=_0x14a78a[_0x5331f9(0xf5)]/_0x14a78a[_0x5331f9(0x229)],_0x14a78a[_0x5331f9(0x12b)]=_0x14a78a[_0x5331f9(0x254)]/_0x14a78a[_0x5331f9(0x229)]);const _0x1a2c58=[0x1,-0x1,0x0,0x0],_0x12f012=[0x0,0x0,0x1,-0x1];for(let _0x3e4b2b=0x0;_0x3e4b2b<0x4;_0x3e4b2b++){const _0x3e55fd=_0x5c2961+_0x1a2c58[_0x3e4b2b],_0x452b7c=_0x4d843b+_0x12f012[_0x3e4b2b];if(_0x3e55fd>=0x0&&_0x3e55fd<MAP_W&&_0x452b7c>=0x0&&_0x452b7c<MAP_H){const _0x602e70=_0x452b7c*MAP_W+_0x3e55fd;if(ownerGrid[_0x602e70]===_0x14a78a['id'])addToFrontier(_0x14a78a,_0x602e70);}}}}ownerGrid[_0x34050e]=_0x502231['id'],_0x502231['tiles']++,_0x502231['sumX']+=_0x5c2961,_0x502231[_0x5331f9(0x254)]+=_0x4d843b,_0x502231[_0x5331f9(0x117)]=_0x502231[_0x5331f9(0xf5)]/_0x502231['tiles'],_0x502231['centerY']=_0x502231[_0x5331f9(0x254)]/_0x502231['tiles'],addToFrontier(_0x502231,_0x34050e);}function findRandomLand(_0x34b0e2){const _0x2cf18e=a0_0x4b8177;for(let _0x4edf46=0x0;_0x4edf46<0x12c;_0x4edf46++){const _0x2a226c=0x19+Math[_0x2cf18e(0x111)](Math[_0x2cf18e(0xf4)]()*(MAP_W-0x32)),_0x11a814=0x19+Math[_0x2cf18e(0x111)](Math['random']()*(MAP_H-0x32));if(mapGrid[_0x11a814*MAP_W+_0x2a226c]===LAND&&ownerGrid[_0x11a814*MAP_W+_0x2a226c]===0x0){if(!spawnPoint||Math[_0x2cf18e(0xb7)](_0x2a226c-spawnPoint['x'],_0x11a814-spawnPoint['y'])>_0x34b0e2)return{'x':_0x2a226c,'y':_0x11a814};}}return null;}function initBattle(_0x39dbac=[]){const _0x1bae3f=a0_0x4b8177;factions=[],factionMap[_0x1bae3f(0x2bd)](),ships=[],emotes=[],selectedTargetId=0x0,ownerGrid[_0x1bae3f(0x22b)](0x0);const _0xf41a8b=localStorage[_0x1bae3f(0x11c)]('tp_player_color')||playerColor;let _0x26a7aa=0x1,_0x33f539=gameMode==='zombie'?_0x1bae3f(0x1d7):_0xf41a8b;createFaction(0x1,playerName,_0x33f539,_0x26a7aa,spawnPoint['x'],spawnPoint['y'],![],![],playerFlag);let _0x1e691d=0x2;_0x39dbac['forEach'](_0x184303=>{const _0x3d5e8b=_0x1bae3f,_0xe24569=_0x184303['spawn']||findRandomLand(0x1e);if(_0xe24569)createFaction(_0x1e691d++,_0x184303[_0x3d5e8b(0xd0)]||_0x3d5e8b(0x164),_0x184303[_0x3d5e8b(0x2bb)]||_0x3d5e8b(0x268),_0x184303[_0x3d5e8b(0x105)]||_0x1e691d,_0xe24569['x'],_0xe24569['y'],![],![],_0x184303[_0x3d5e8b(0x2ca)]||'');});const _0xc69b8e=0x1+_0x39dbac['length'];if(gameMode==='1v1'){if(_0xc69b8e<0x2){const _0x3ac89f=findRandomLand(0x78);if(_0x3ac89f)createFaction(_0x1e691d++,BOT_NAMES[0x0],'#e74c3c',0x2,_0x3ac89f['x'],_0x3ac89f['y'],!![],![]);}}else{if(gameMode==='zombie'){for(let _0xb7c30e=0x0;_0xb7c30e<Math['max'](0x0,0x7-_0xc69b8e);_0xb7c30e++){const _0x1f22ca=findRandomLand(0x14);if(_0x1f22ca)createFaction(_0x1e691d++,_0x1bae3f(0x251)+(_0xb7c30e+0x1),TEAM_PALETTES['whiteShades'][_0xb7c30e%0x5],0x1,_0x1f22ca['x'],_0x1f22ca['y'],!![],![]);}for(let _0x1ec6ab=0x0;_0x1ec6ab<0x12;_0x1ec6ab++){const _0x1648e0=findRandomLand(0x2d);if(_0x1648e0)createFaction(_0x1e691d++,_0x1bae3f(0x234)+(_0x1ec6ab+0x1),TEAM_PALETTES[_0x1bae3f(0x2f6)][_0x1ec6ab%0x5],0x2,_0x1648e0['x'],_0x1648e0['y'],!![],![]);}}else{if(gameMode[_0x1bae3f(0x253)](_0x1bae3f(0x175))){const _0x44d0c8=[...TEAM_PALETTES[gameMode]],_0x5ad04f=_0x44d0c8[_0x1bae3f(0x185)](_0x33f539);if(_0x5ad04f>0x0)_0x44d0c8[_0x5ad04f]=_0x44d0c8[0x0];_0x44d0c8[0x0]=_0x33f539;for(let _0x2a8feb=0x0;_0x2a8feb<Math[_0x1bae3f(0x1b9)](0x0,0x18-_0xc69b8e);_0x2a8feb++){const _0x49be0f=(_0x2a8feb+0x1)%_0x44d0c8[_0x1bae3f(0x17c)],_0x2e0dcf=findRandomLand(0x1e);if(_0x2e0dcf)createFaction(_0x1e691d++,BOT_NAMES[_0x2a8feb%BOT_NAMES[_0x1bae3f(0x17c)]],_0x44d0c8[_0x49be0f],_0x49be0f+0x1,_0x2e0dcf['x'],_0x2e0dcf['y'],!![],![]);}}else for(let _0x243d2c=0x0;_0x243d2c<Math['max'](0x0,0x19-_0xc69b8e);_0x243d2c++){const _0x2daa59=findRandomLand(0x20);if(_0x2daa59)createFaction(_0x1e691d++,BOT_NAMES[_0x243d2c%BOT_NAMES['length']],TEAM_PALETTES[_0x1bae3f(0x199)][_0x243d2c%0x14],_0x1e691d,_0x2daa59['x'],_0x2daa59['y'],!![],![]);}}}if(gameMode!=='1v1')for(let _0x12a774=0x0;_0x12a774<0x8c;_0x12a774++){const _0x511b9f=findRandomLand(0xc);if(_0x511b9f)createFaction(_0x1e691d++,_0x1bae3f(0x159),_0x1bae3f(0xee),0x3e7+_0x12a774,_0x511b9f['x'],_0x511b9f['y'],!![],!![]);}for(let _0x149566 of factions){for(let _0x41790e of factions){if(_0x149566['id']!==_0x41790e['id']&&!_0x149566['isMinor']&&!_0x41790e['isMinor']&&_0x149566[_0x1bae3f(0x105)]===_0x41790e['teamId'])_0x149566[_0x1bae3f(0xe1)][_0x1bae3f(0x11f)](_0x41790e['id']);}}updateMapVisuals();}function screenToMap(_0xd3a198,_0x4b4c24){const _0x319397=a0_0x4b8177,_0x1b2001=canvas['getBoundingClientRect']();return{'x':Math['floor']((_0xd3a198-_0x1b2001['left']-cam['x'])/cam[_0x319397(0x278)]),'y':Math['floor']((_0x4b4c24-_0x1b2001[_0x319397(0x249)]-cam['y'])/cam['zoom'])};}let isDragging=![],lastTouch={'x':0x0,'y':0x0},startTouch={'x':0x0,'y':0x0},initialPinchDist=0x0,initialZoom=0x1,wasPinching=![];canvas['addEventListener']('touchstart',_0x2148ca=>{const _0x16567c=a0_0x4b8177;if(_0x2148ca[_0x16567c(0x14d)][_0x16567c(0x17c)]===0x1){isDragging=!![],wasPinching=![];const _0x4d2c12=_0x2148ca[_0x16567c(0x14d)]['item'](0x0);lastTouch={'x':_0x4d2c12['clientX'],'y':_0x4d2c12[_0x16567c(0x258)]},startTouch={'x':_0x4d2c12['clientX'],'y':_0x4d2c12[_0x16567c(0x258)]};}else{if(_0x2148ca[_0x16567c(0x14d)]['length']===0x2){isDragging=![],wasPinching=!![];const _0x1c91b3=_0x2148ca[_0x16567c(0x14d)][_0x16567c(0x291)](0x0),_0x5528b3=_0x2148ca['touches']['item'](0x1);initialPinchDist=Math['hypot'](_0x1c91b3['clientX']-_0x5528b3['clientX'],_0x1c91b3[_0x16567c(0x258)]-_0x5528b3[_0x16567c(0x258)]),initialZoom=cam['zoom'];}}},{'passive':!![]}),canvas[a0_0x4b8177(0x1a8)](a0_0x4b8177(0xf7),_0x536d62=>{const _0x3690e7=a0_0x4b8177;_0x536d62['preventDefault']();if(_0x536d62[_0x3690e7(0x14d)][_0x3690e7(0x17c)]===0x1&&isDragging&&!wasPinching){const _0x31eadc=_0x536d62['touches']['item'](0x0);cam['x']+=_0x31eadc['clientX']-lastTouch['x'],cam['y']+=_0x31eadc['clientY']-lastTouch['y'],lastTouch={'x':_0x31eadc['clientX'],'y':_0x31eadc[_0x3690e7(0x258)]};}else{if(_0x536d62['touches'][_0x3690e7(0x17c)]===0x2){wasPinching=!![];const _0x1893aa=_0x536d62['touches']['item'](0x0),_0x1763f9=_0x536d62['touches']['item'](0x1),_0x5e9d62=Math[_0x3690e7(0xb7)](_0x1893aa[_0x3690e7(0x10f)]-_0x1763f9[_0x3690e7(0x10f)],_0x1893aa[_0x3690e7(0x258)]-_0x1763f9[_0x3690e7(0x258)]);if(initialPinchDist>0xa){const _0x5e0de9=(_0x1893aa['clientX']+_0x1763f9[_0x3690e7(0x10f)])/0x2,_0x19eb0f=(_0x1893aa['clientY']+_0x1763f9['clientY'])/0x2,_0x35c968=Math[_0x3690e7(0x2b4)](cam['maxZoom'],Math[_0x3690e7(0x1b9)](cam['minZoom'],initialZoom*(_0x5e9d62/ initialPinchDist)));cam['x']=_0x5e0de9-(_0x5e0de9-cam['x'])*(_0x35c968/cam['zoom']),cam['y']=_0x19eb0f-(_0x19eb0f-cam['y'])*(_0x35c968/cam['zoom']),cam[_0x3690e7(0x278)]=_0x35c968;}}}},{'passive':![]}),canvas[a0_0x4b8177(0x1a8)]('touchend',_0x1da421=>{const _0x2b7ccc=a0_0x4b8177;if(_0x1da421[_0x2b7ccc(0x14d)][_0x2b7ccc(0x17c)]===0x0&&!wasPinching){if(Math[_0x2b7ccc(0xb7)](lastTouch['x']-startTouch['x'],lastTouch['y']-startTouch['y'])<0x16){const _0x515c14=screenToMap(startTouch['x'],startTouch['y']);if(_0x515c14['x']>=0x0&&_0x515c14['x']<MAP_W&&_0x515c14['y']>=0x0&&_0x515c14['y']<MAP_H){if(gameState==='SPAWN'&&mapGrid[_0x515c14['y']*MAP_W+_0x515c14['x']]===LAND){spawnPoint=_0x515c14;const _0x1f1d0e=document[_0x2b7ccc(0x19c)](_0x2b7ccc(0xff));if(_0x1f1d0e)_0x1f1d0e[_0x2b7ccc(0x1f8)][_0x2b7ccc(0x2c1)](_0x2b7ccc(0x250));}else{if(gameState===_0x2b7ccc(0x1c7))handleMapTap(_0x515c14['x'],_0x515c14['y']);}}}}_0x1da421['touches']['length']===0x0&&(isDragging=![],wasPinching=![]);});function spawnEmote(_0xe7cb6f,_0x51e97a,_0x53cd9c,_0x5ba91b=0x0){const _0x3fadf8=a0_0x4b8177;let _0x54653a=_0x5ba91b;if(!_0x54653a){let _0x3bfaec=0xf423f;for(let _0x3fc664 of factions){if(_0x3fc664['tiles']>0x0){const _0x3b00cf=Math[_0x3fadf8(0xb7)](_0x3fc664['centerX']-_0xe7cb6f,_0x3fc664['centerY']-_0x51e97a);_0x3b00cf<_0x3bfaec&&(_0x3bfaec=_0x3b00cf,_0x54653a=_0x3fc664['id']);}}}_0x54653a>0x0&&(emotes=emotes['filter'](_0x59fa1c=>_0x59fa1c[_0x3fadf8(0x2a3)]!==_0x54653a)),emotes['push']({'x':_0xe7cb6f,'y':_0x51e97a,'text':_0x53cd9c,'ownerId':_0x54653a,'born':performance['now']()});}function isBorderingTarget(_0x15e16d,_0x18a745){const _0x22798b=a0_0x4b8177,_0x22b15b=[0x1,-0x1,0x0,0x0],_0x3a496f=[0x0,0x0,0x1,-0x1];for(let _0x30ed41=0x0;_0x30ed41<_0x15e16d['frontier'][_0x22798b(0x17c)];_0x30ed41++){const _0x56a71d=_0x15e16d['frontier'][_0x30ed41];if(ownerGrid[_0x56a71d]!==_0x15e16d['id'])continue;const _0x53f3bd=_0x56a71d%MAP_W,_0x26353a=Math[_0x22798b(0x111)](_0x56a71d/MAP_W);for(let _0x450696=0x0;_0x450696<0x4;_0x450696++){const _0x4969f7=_0x53f3bd+_0x22b15b[_0x450696],_0x4e2267=_0x26353a+_0x3a496f[_0x450696];if(_0x4969f7>=0x0&&_0x4969f7<MAP_W&&_0x4e2267>=0x0&&_0x4e2267<MAP_H){const _0x900a6f=_0x4e2267*MAP_W+_0x4969f7;if(mapGrid[_0x900a6f]===LAND&&ownerGrid[_0x900a6f]===_0x18a745)return!![];}}}return![];}function findSmartLandingAndCoast(_0x4a687b,_0x2c296d,_0x16e790){const _0x4470e4=a0_0x4b8177;let _0x4b0699=_0x2c296d,_0x31812d=_0x16e790;if(mapGrid[_0x31812d*MAP_W+_0x4b0699]===SEA){let _0x4a3893=null,_0x4b28a2=0x1a;for(let _0x4e7497=-0x19;_0x4e7497<=0x19;_0x4e7497++){for(let _0x243dbe=-0x19;_0x243dbe<=0x19;_0x243dbe++){const _0x1fe15d=_0x4b0699+_0x243dbe,_0x338d8d=_0x31812d+_0x4e7497;if(_0x1fe15d>=0x0&&_0x1fe15d<MAP_W&&_0x338d8d>=0x0&&_0x338d8d<MAP_H){const _0x52a6df=_0x338d8d*MAP_W+_0x1fe15d;if(mapGrid[_0x52a6df]===LAND&&ownerGrid[_0x52a6df]!==_0x4a687b['id']){const _0x5146d4=Math[_0x4470e4(0xb7)](_0x243dbe,_0x4e7497);_0x5146d4<_0x4b28a2&&(_0x4b28a2=_0x5146d4,_0x4a3893={'x':_0x1fe15d,'y':_0x338d8d});}}}}if(!_0x4a3893)return null;_0x4b0699=_0x4a3893['x'],_0x31812d=_0x4a3893['y'];}const _0x304019=[];for(let _0x25063b=0x1;_0x25063b<MAP_H-0x1;_0x25063b+=0x2){for(let _0x240085=0x1;_0x240085<MAP_W-0x1;_0x240085+=0x2){const _0xd9b502=_0x25063b*MAP_W+_0x240085;if(ownerGrid[_0xd9b502]!==_0x4a687b['id'])continue;(mapGrid[_0xd9b502-0x1]===SEA||mapGrid[_0xd9b502+0x1]===SEA||mapGrid[_0xd9b502-MAP_W]===SEA||mapGrid[_0xd9b502+MAP_W]===SEA)&&_0x304019[_0x4470e4(0x22c)]({'x':_0x240085,'y':_0x25063b,'dist':Math['hypot'](_0x4b0699-_0x240085,_0x31812d-_0x25063b)});}}if(_0x304019['length']===0x0)return null;_0x304019[_0x4470e4(0x2b3)]((_0x59bb58,_0x55747d)=>_0x59bb58['dist']-_0x55747d['dist']);for(let _0x54f15a=0x0;_0x54f15a<Math[_0x4470e4(0x2b4)](_0x304019[_0x4470e4(0x17c)],0x96);_0x54f15a++){const _0x3a06df=_0x304019[_0x54f15a],_0x24b25b=_0x4b0699-_0x3a06df['x'],_0x1fce16=_0x31812d-_0x3a06df['y'],_0x233968=Math[_0x4470e4(0x20a)](Math[_0x4470e4(0xb7)](_0x24b25b,_0x1fce16));let _0x24add0=![],_0x401008=![];for(let _0x107f29=0x1;_0x107f29<=_0x233968;_0x107f29++){const _0x4aec6c=Math['round'](_0x3a06df['x']+_0x24b25b*_0x107f29/_0x233968),_0x22baca=Math['round'](_0x3a06df['y']+_0x1fce16*_0x107f29/_0x233968);if(_0x4aec6c<0x0||_0x4aec6c>=MAP_W||_0x22baca<0x0||_0x22baca>=MAP_H){_0x401008=!![];break;}const _0x57d2c8=_0x22baca*MAP_W+_0x4aec6c,_0x5b5076=mapGrid[_0x57d2c8];if(_0x5b5076===SEA)_0x24add0=!![];else{if(_0x24add0&&_0x5b5076===LAND){if(ownerGrid[_0x57d2c8]===_0x4a687b['id']){_0x401008=!![];break;}return{'coast':{'x':_0x3a06df['x'],'y':_0x3a06df['y']},'landing':{'x':_0x4aec6c,'y':_0x22baca}};}}}if(!_0x401008&&_0x24add0)return{'coast':{'x':_0x3a06df['x'],'y':_0x3a06df['y']},'landing':{'x':_0x4b0699,'y':_0x31812d}};}return{'coast':{'x':_0x304019[0x0]['x'],'y':_0x304019[0x0]['y']},'landing':{'x':_0x4b0699,'y':_0x31812d}};}function executeAttackAt(_0x105965,_0x3c933d){const _0x10cbc2=a0_0x4b8177,_0x2b4099=factionMap['get'](0x1);if(!_0x2b4099||_0x2b4099[_0x10cbc2(0x229)]===0x0)return;const _0x16987f=mapGrid[_0x3c933d*MAP_W+_0x105965],_0x459c51=ownerGrid[_0x3c933d*MAP_W+_0x105965],_0x3003f8=Math['floor'](_0x2b4099['troops']*(attackPercent/0x64));if(_0x3003f8<0x2)return;if(_0x16987f===LAND&&_0x459c51>0x1&&_0x2b4099['allies'][_0x10cbc2(0x124)](_0x459c51)){const _0x418c11=factionMap['get'](_0x459c51);_0x418c11&&_0x418c11[_0x10cbc2(0x105)]!==_0x2b4099['teamId']&&(_0x2b4099[_0x10cbc2(0xe1)]['delete'](_0x459c51),_0x418c11['allies']['delete'](0x1),spawnEmote(_0x418c11['centerX'],_0x418c11['centerY'],'💔'));}if(_0x16987f===LAND&&isBorderingTarget(_0x2b4099,_0x459c51)){_0x2b4099[_0x10cbc2(0x1e9)]-=_0x3003f8;if(_0x2b4099[_0x10cbc2(0x2f2)]===_0x459c51&&_0x2b4099['attackTroops']>0x0)_0x2b4099[_0x10cbc2(0x2cd)]+=_0x3003f8;else{if(_0x2b4099['attackTroops']>0x0)_0x2b4099[_0x10cbc2(0x1e9)]+=Math[_0x10cbc2(0x111)](_0x2b4099['attackTroops']*0.85);_0x2b4099['attackTroops']=_0x3003f8,_0x2b4099[_0x10cbc2(0x2f2)]=_0x459c51;}return;}const _0x5913f0=findSmartLandingAndCoast(_0x2b4099,_0x105965,_0x3c933d);if(_0x5913f0){const _0x3675a1=ownerGrid[_0x5913f0[_0x10cbc2(0x29a)]['y']*MAP_W+_0x5913f0[_0x10cbc2(0x29a)]['x']];if(_0x3675a1>0x0&&_0x2b4099[_0x10cbc2(0xe1)]['has'](_0x3675a1)){const _0x1fac9d=factionMap[_0x10cbc2(0x1b0)](_0x3675a1);if(_0x1fac9d&&_0x1fac9d['teamId']!==_0x2b4099['teamId'])_0x2b4099['allies']['delete'](_0x3675a1),_0x1fac9d['allies'][_0x10cbc2(0x242)](0x1),spawnEmote(_0x1fac9d[_0x10cbc2(0x117)],_0x1fac9d['centerY'],'💔');else return;}else{if(_0x3675a1>0x0&&factionMap[_0x10cbc2(0x1b0)](_0x3675a1)?.['teamId']===_0x2b4099[_0x10cbc2(0x105)])return;}_0x2b4099['troops']-=_0x3003f8,ships['push']({'ownerId':0x1,'color':_0x2b4099['color'],'troops':_0x3003f8,'x':_0x5913f0[_0x10cbc2(0x1ff)]['x'],'y':_0x5913f0['coast']['y'],'tx':_0x5913f0['landing']['x'],'ty':_0x5913f0[_0x10cbc2(0x29a)]['y']});}}function buildSignalsGrid(_0x255c34,_0x28572f){const _0x2c8ca6=a0_0x4b8177,_0x3b8805=document[_0x2c8ca6(0x101)]('div');return _0x3b8805[_0x2c8ca6(0xf3)]='circle-sub-grid\x20hidden-grid',_0x3b8805['style'][_0x2c8ca6(0x1a7)]=_0x2c8ca6(0x1f9),['🔥','⚔️','🛡️','🏹','💣','💥','⬆️','⬇️','⬅️','➡️','🎯','🆘']['forEach'](_0x140ff7=>{const _0x5eac59=_0x2c8ca6,_0x4b5ff1=document['createElement']('button');_0x4b5ff1['type']='button',_0x4b5ff1['className']='circle-item-btn',_0x4b5ff1[_0x5eac59(0x1c9)]=_0x140ff7,_0x4b5ff1['style']['cssText']='width:35px;height:35px;border-radius:50%;border:1.5px\x20solid\x20#38bdf8;background:#0f2940;color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;',_0x4b5ff1['addEventListener'](_0x5eac59(0x191),()=>{const _0x67dba7=_0x5eac59;spawnEmote(_0x255c34,_0x28572f,_0x140ff7),document['getElementById'](_0x67dba7(0xf6))[_0x67dba7(0x1f8)][_0x67dba7(0x11f)](_0x67dba7(0x250));}),_0x3b8805[_0x5eac59(0x1a6)](_0x4b5ff1);}),_0x3b8805;}function openContextMenu(_0x3d635f,_0x923a3c,_0x117212,_0x51ddf9){const _0x14427b=a0_0x4b8177,_0x2b8873=document['getElementById'](_0x14427b(0xf6)),_0x1ff042=document['getElementById']('diplo-dynamic-body'),_0x2c3fb2=factionMap[_0x14427b(0x1b0)](0x1);if(!_0x2b8873||!_0x1ff042||!_0x2c3fb2)return;_0x1ff042['innerHTML']='',_0x2b8873[_0x14427b(0x1f8)][_0x14427b(0x2c1)](_0x14427b(0x250));const _0x2b6f2a=Math['min'](window[_0x14427b(0x2d2)]-0x5f,Math[_0x14427b(0x1b9)](0x5f,_0x923a3c*cam[_0x14427b(0x278)]+cam['x'])),_0x1f4919=Math[_0x14427b(0x2b4)](window['innerHeight']-0x6e,Math['max'](0x5f,_0x117212*cam[_0x14427b(0x278)]+cam['y']));_0x2b8873[_0x14427b(0x1a0)]['left']=_0x2b6f2a+'px',_0x2b8873[_0x14427b(0x1a0)][_0x14427b(0x249)]=_0x1f4919+'px';const _0x3508ec='width:46px;height:46px;border-radius:50%;border:2.5px\x20solid\x20#ffffff;color:#fff;font-size:21px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0\x204px\x2012px\x20rgba(0,0,0,0.85);',_0x1b1bbb=_0x14427b(0xc2);if(_0x3d635f===_0x14427b(0xc0)){const _0x5ed6e3=document[_0x14427b(0x101)](_0x14427b(0x264));_0x5ed6e3[_0x14427b(0x1a0)]['cssText']=_0x14427b(0x2aa);const _0x56538a=document['createElement']('button');_0x56538a[_0x14427b(0x190)]=_0x14427b(0x2d4),_0x56538a[_0x14427b(0xf3)]='circle-main-btn',_0x56538a[_0x14427b(0x1c9)]='😊',_0x56538a['style'][_0x14427b(0x1a7)]=_0x3508ec+_0x14427b(0x1bd);const _0x3808ea=document['createElement'](_0x14427b(0x264));_0x3808ea['style'][_0x14427b(0x1a7)]='display:none;justify-content:center;gap:12px;margin-top:8px;';const _0x54cfa8=document[_0x14427b(0x101)]('button');_0x54cfa8['type']='button',_0x54cfa8[_0x14427b(0xf3)]='circle-main-btn',_0x54cfa8['textContent']=_0x14427b(0xc4),_0x54cfa8['style']['cssText']=_0x3508ec+_0x14427b(0x1e2);const _0x1ad3db=document['createElement']('button');_0x1ad3db['type']='button',_0x1ad3db[_0x14427b(0xf3)]=_0x14427b(0xfe),_0x1ad3db['textContent']='😀',_0x1ad3db[_0x14427b(0x1a0)]['cssText']=_0x3508ec+_0x14427b(0x2f1);const _0x6ae807=document[_0x14427b(0x101)](_0x14427b(0x264));_0x6ae807['className']=_0x14427b(0x2df);const _0x5d32cc=document[_0x14427b(0x101)](_0x14427b(0x2d4));_0x5d32cc['type']='button',_0x5d32cc[_0x14427b(0xf3)]='circle-item-btn',_0x5d32cc[_0x14427b(0x1c9)]='🧹',_0x5d32cc[_0x14427b(0x1a0)]['cssText']=_0x1b1bbb+'background:#334155;',_0x5d32cc[_0x14427b(0x1a8)]('click',()=>{const _0x4eee81=_0x14427b;playerFlag='',localStorage[_0x4eee81(0x1f0)]('tp_player_flag'),_0x2c3fb2['flag']='',refreshFlagIcons(),updateUI(),_0x2b8873[_0x4eee81(0x1f8)]['add'](_0x4eee81(0x250)),lastTapInfo['ownerId']=-0x1;}),_0x6ae807['appendChild'](_0x5d32cc),Object[_0x14427b(0x297)](FLAGS_SVG)[_0x14427b(0x1d2)](_0x2708c4=>{const _0x4b3fa8=_0x14427b,_0x4da3df=document[_0x4b3fa8(0x101)]('button');_0x4da3df['type']=_0x4b3fa8(0x2d4),_0x4da3df['className']='circle-item-btn',_0x4da3df['style']['cssText']=_0x1b1bbb+'background:#0f2940;',_0x4da3df[_0x4b3fa8(0x205)]='<img\x20src=\x22'[_0x4b3fa8(0x1e0)](getFlagDataUrl(_0x2708c4),'\x22\x20style=\x22width:22px;height:14px;border-radius:2px;pointer-events:none;\x22>'),_0x4da3df[_0x4b3fa8(0x1a8)](_0x4b3fa8(0x191),()=>{const _0x4fd8a8=_0x4b3fa8;playerFlag=_0x2708c4,localStorage[_0x4fd8a8(0x2ea)]('tp_player_flag',_0x2708c4),_0x2c3fb2['flag']=_0x2708c4,refreshFlagIcons(),updateUI(),_0x2b8873[_0x4fd8a8(0x1f8)][_0x4fd8a8(0x11f)]('hidden'),lastTapInfo['ownerId']=-0x1;}),_0x6ae807[_0x4b3fa8(0x1a6)](_0x4da3df);});const _0x2030a9=document['createElement'](_0x14427b(0x264));_0x2030a9[_0x14427b(0xf3)]=_0x14427b(0x2df),['😀','😂','😎','😡','😭','😱','🤔','🥳','😈','💀','👑','❤️'][_0x14427b(0x1d2)](_0x5a2268=>{const _0xeb3e23=_0x14427b,_0x13fff2=document[_0xeb3e23(0x101)](_0xeb3e23(0x2d4));_0x13fff2[_0xeb3e23(0x190)]=_0xeb3e23(0x2d4),_0x13fff2['className']=_0xeb3e23(0x26f),_0x13fff2[_0xeb3e23(0x1c9)]=_0x5a2268,_0x13fff2[_0xeb3e23(0x1a0)][_0xeb3e23(0x1a7)]=_0x1b1bbb+'background:#0f2940;',_0x13fff2['addEventListener']('click',()=>{const _0x4c56d3=_0xeb3e23;spawnEmote(_0x2c3fb2['centerX'],_0x2c3fb2[_0x4c56d3(0x12b)],_0x5a2268),_0x2b8873['classList'][_0x4c56d3(0x11f)](_0x4c56d3(0x250)),lastTapInfo[_0x4c56d3(0x2a3)]=-0x1;}),_0x2030a9['appendChild'](_0x13fff2);}),_0x56538a[_0x14427b(0x1a8)](_0x14427b(0x191),()=>{const _0x161d41=_0x14427b;_0x3808ea[_0x161d41(0x1a0)][_0x161d41(0x1ef)]=_0x3808ea['style']['display']===_0x161d41(0xbc)?_0x161d41(0x215):'none',_0x6ae807['classList'][_0x161d41(0x11f)](_0x161d41(0x180)),_0x2030a9[_0x161d41(0x1f8)]['add'](_0x161d41(0x180));}),_0x54cfa8[_0x14427b(0x1a8)](_0x14427b(0x191),()=>{const _0x25a13c=_0x14427b;_0x6ae807[_0x25a13c(0x1f8)]['remove'](_0x25a13c(0x180)),_0x2030a9['classList'][_0x25a13c(0x11f)]('hidden-grid');}),_0x1ad3db[_0x14427b(0x1a8)]('click',()=>{const _0x82c1fe=_0x14427b;_0x2030a9[_0x82c1fe(0x1f8)]['remove'](_0x82c1fe(0x180)),_0x6ae807[_0x82c1fe(0x1f8)][_0x82c1fe(0x11f)]('hidden-grid');}),_0x3808ea['append'](_0x54cfa8,_0x1ad3db),_0x5ed6e3['appendChild'](_0x56538a),_0x1ff042['append'](_0x5ed6e3,_0x3808ea,_0x6ae807,_0x2030a9);return;}if(_0x3d635f===_0x14427b(0x24b)){const _0xdef3c7=document[_0x14427b(0x101)]('div');_0xdef3c7[_0x14427b(0x1a0)][_0x14427b(0x1a7)]='display:flex;justify-content:center;';const _0x2aa5d7=document[_0x14427b(0x101)](_0x14427b(0x2d4));_0x2aa5d7['type']=_0x14427b(0x2d4),_0x2aa5d7[_0x14427b(0xf3)]=_0x14427b(0xfe),_0x2aa5d7['textContent']='⚔️',_0x2aa5d7[_0x14427b(0x1a0)][_0x14427b(0x1a7)]=_0x3508ec+_0x14427b(0x152),_0x2aa5d7[_0x14427b(0x1a8)](_0x14427b(0x191),()=>{const _0x2be981=_0x14427b;executeAttackAt(_0x923a3c,_0x117212),_0x2b8873[_0x2be981(0x1f8)]['add'](_0x2be981(0x250)),lastTapInfo[_0x2be981(0x2a3)]=-0x1;}),_0xdef3c7[_0x14427b(0x1a6)](_0x2aa5d7),_0x1ff042['appendChild'](_0xdef3c7);return;}const _0x365217=factionMap['get'](_0x51ddf9);if(!_0x365217)return;if(_0x3d635f===_0x14427b(0x201)){const _0x1c73a5=document[_0x14427b(0x101)](_0x14427b(0x264));_0x1c73a5[_0x14427b(0x1a0)][_0x14427b(0x1a7)]='display:flex;justify-content:center;gap:12px;';const _0x15170d=document['createElement'](_0x14427b(0x2d4));_0x15170d[_0x14427b(0x190)]=_0x14427b(0x2d4),_0x15170d[_0x14427b(0xf3)]='circle-main-btn',_0x15170d['textContent']='⚔️',_0x15170d[_0x14427b(0x1a0)][_0x14427b(0x1a7)]=_0x3508ec+_0x14427b(0x298),_0x15170d['addEventListener']('click',()=>{const _0x181942=_0x14427b;executeAttackAt(_0x923a3c,_0x117212),_0x2b8873[_0x181942(0x1f8)]['add'](_0x181942(0x250)),lastTapInfo[_0x181942(0x2a3)]=-0x1;});const _0x74bddb=document['createElement']('button');_0x74bddb[_0x14427b(0x190)]=_0x14427b(0x2d4),_0x74bddb[_0x14427b(0xf3)]=_0x14427b(0xfe),_0x74bddb[_0x14427b(0x1c9)]='🤝',_0x74bddb[_0x14427b(0x1a0)][_0x14427b(0x1a7)]=_0x3508ec+_0x14427b(0x2f1),_0x74bddb['addEventListener'](_0x14427b(0x191),()=>{const _0xbea26f=_0x14427b;if(_0x2c3fb2['troops']/(_0x365217[_0xbea26f(0x1e9)]+0x1)>=0.65&&Math[_0xbea26f(0xf4)]()<0.75)_0x2c3fb2['allies'][_0xbea26f(0x11f)](_0x365217['id']),_0x365217[_0xbea26f(0xe1)]['add'](0x1),spawnEmote(_0x365217[_0xbea26f(0x117)],_0x365217['centerY'],'🤝');else spawnEmote(_0x365217['centerX'],_0x365217['centerY'],'❌');_0x2b8873['classList'][_0xbea26f(0x11f)]('hidden'),lastTapInfo['ownerId']=-0x1;});const _0x21b6bc=document[_0x14427b(0x101)](_0x14427b(0x2d4));_0x21b6bc[_0x14427b(0x190)]='button',_0x21b6bc['className']='circle-main-btn',_0x21b6bc['textContent']='😊',_0x21b6bc[_0x14427b(0x1a0)]['cssText']=_0x3508ec+_0x14427b(0x1bd);const _0x66b062=buildSignalsGrid(_0x365217[_0x14427b(0x117)],_0x365217[_0x14427b(0x12b)]);_0x21b6bc['addEventListener']('click',()=>{const _0x5cc726=_0x14427b;_0x66b062['classList']['toggle'](_0x5cc726(0x180));}),_0x1c73a5['append'](_0x15170d,_0x74bddb,_0x21b6bc),_0x1ff042[_0x14427b(0x259)](_0x1c73a5,_0x66b062);return;}if(_0x3d635f===_0x14427b(0xd4)){const _0x5bd7c0=document[_0x14427b(0x101)]('div');_0x5bd7c0[_0x14427b(0x1a0)][_0x14427b(0x1a7)]='display:flex;justify-content:center;gap:12px;';const _0x105de8=document[_0x14427b(0x101)](_0x14427b(0x2d4));_0x105de8['type']=_0x14427b(0x2d4),_0x105de8[_0x14427b(0xf3)]='circle-main-btn',_0x105de8['textContent']='💰',_0x105de8['style'][_0x14427b(0x1a7)]=_0x3508ec+_0x14427b(0x1fc),_0x105de8[_0x14427b(0x1a8)](_0x14427b(0x191),()=>{const _0x57ab48=_0x14427b,_0x424c18=Math['floor'](_0x2c3fb2['troops']*(attackPercent/0x64));if(_0x424c18>=0x5&&_0x2c3fb2[_0x57ab48(0x1e9)]>_0x424c18)_0x2c3fb2[_0x57ab48(0x1e9)]-=_0x424c18,_0x365217[_0x57ab48(0x1e9)]+=_0x424c18,spawnEmote(_0x365217[_0x57ab48(0x117)],_0x365217['centerY'],_0x57ab48(0x22a)['concat'](_0x424c18)),updateUI();else spawnEmote(_0x2c3fb2['centerX'],_0x2c3fb2['centerY'],'⚠️');_0x2b8873[_0x57ab48(0x1f8)][_0x57ab48(0x11f)]('hidden'),lastTapInfo[_0x57ab48(0x2a3)]=-0x1;});const _0x4e18ea=document[_0x14427b(0x101)](_0x14427b(0x2d4));_0x4e18ea[_0x14427b(0x190)]=_0x14427b(0x2d4),_0x4e18ea['className']=_0x14427b(0xfe),_0x4e18ea['textContent']='😊',_0x4e18ea[_0x14427b(0x1a0)][_0x14427b(0x1a7)]=_0x3508ec+_0x14427b(0x1bd);const _0x164f19=buildSignalsGrid(_0x365217['centerX'],_0x365217[_0x14427b(0x12b)]);_0x4e18ea['addEventListener'](_0x14427b(0x191),()=>{_0x164f19['classList']['toggle']('hidden-grid');}),_0x5bd7c0[_0x14427b(0x259)](_0x105de8,_0x4e18ea);if(_0x365217['teamId']!==_0x2c3fb2[_0x14427b(0x105)]){const _0x4cd46b=document['createElement']('button');_0x4cd46b[_0x14427b(0x190)]=_0x14427b(0x2d4),_0x4cd46b[_0x14427b(0xf3)]='circle-main-btn',_0x4cd46b[_0x14427b(0x1c9)]='💔',_0x4cd46b['style'][_0x14427b(0x1a7)]=_0x3508ec+_0x14427b(0x298),_0x4cd46b['addEventListener']('click',()=>{const _0x4f466a=_0x14427b;executeAttackAt(_0x923a3c,_0x117212),_0x2b8873[_0x4f466a(0x1f8)][_0x4f466a(0x11f)]('hidden'),lastTapInfo['ownerId']=-0x1;}),_0x5bd7c0['appendChild'](_0x4cd46b);}_0x1ff042[_0x14427b(0x259)](_0x5bd7c0,_0x164f19);}}function handleMapTap(_0x16d795,_0xc99058){const _0x26e39d=a0_0x4b8177,_0x2cd47e=factionMap[_0x26e39d(0x1b0)](0x1);if(!_0x2cd47e||_0x2cd47e['tiles']===0x0)return;const _0x112acf=mapGrid[_0xc99058*MAP_W+_0x16d795],_0x4c1e4d=ownerGrid[_0xc99058*MAP_W+_0x16d795],_0x12886e=document[_0x26e39d(0x19c)](_0x26e39d(0xf6)),_0x50b5a2=_0x12886e&&!_0x12886e[_0x26e39d(0x1f8)][_0x26e39d(0x11a)](_0x26e39d(0x250)),_0x5f36bc=performance['now']();if(_0x112acf===LAND&&_0x4c1e4d===0x1){_0x2cd47e[_0x26e39d(0x2cd)]>0x0&&(_0x2cd47e[_0x26e39d(0x1e9)]+=Math['floor'](_0x2cd47e[_0x26e39d(0x2cd)]*0.9),_0x2cd47e['attackTroops']=0x0,_0x2cd47e[_0x26e39d(0x2f2)]=0x0);lastTapInfo={'type':'SELF','ownerId':0x1,'x':_0x16d795,'y':_0xc99058,'time':_0x5f36bc},openContextMenu(_0x26e39d(0xc0),_0x16d795,_0xc99058,0x1);return;}if(_0x112acf===LAND&&_0x4c1e4d===0x0){_0x50b5a2&&lastTapInfo[_0x26e39d(0x190)]===_0x26e39d(0x24b)&&_0x5f36bc-lastTapInfo['time']<0xfa0?(executeAttackAt(_0x16d795,_0xc99058),_0x12886e[_0x26e39d(0x1f8)]['add'](_0x26e39d(0x250)),lastTapInfo[_0x26e39d(0x2a3)]=-0x1):(lastTapInfo={'type':'EMPTY','ownerId':0x0,'x':_0x16d795,'y':_0xc99058,'time':_0x5f36bc},openContextMenu(_0x26e39d(0x24b),_0x16d795,_0xc99058,0x0));return;}if(_0x112acf===LAND&&_0x4c1e4d>0x1){const _0x4de70e=factionMap['get'](_0x4c1e4d);if(!_0x4de70e)return;const _0x4b21e3=_0x2cd47e['allies'][_0x26e39d(0x124)](_0x4c1e4d)||_0x4de70e[_0x26e39d(0x105)]===_0x2cd47e[_0x26e39d(0x105)];if(_0x4b21e3){if(_0x50b5a2&&lastTapInfo['type']==='FRIEND'&&lastTapInfo[_0x26e39d(0x2a3)]===_0x4c1e4d&&_0x5f36bc-lastTapInfo['time']<0xfa0){const _0x4c27e3=Math['floor'](_0x2cd47e['troops']*(attackPercent/0x64));_0x4c27e3>=0x5&&_0x2cd47e[_0x26e39d(0x1e9)]>_0x4c27e3&&(_0x2cd47e[_0x26e39d(0x1e9)]-=_0x4c27e3,_0x4de70e[_0x26e39d(0x1e9)]+=_0x4c27e3,spawnEmote(_0x4de70e[_0x26e39d(0x117)],_0x4de70e['centerY'],'💰+'[_0x26e39d(0x1e0)](_0x4c27e3)),updateUI()),_0x12886e[_0x26e39d(0x1f8)]['add'](_0x26e39d(0x250)),lastTapInfo['ownerId']=-0x1;}else lastTapInfo={'type':'FRIEND','ownerId':_0x4c1e4d,'x':_0x16d795,'y':_0xc99058,'time':_0x5f36bc},openContextMenu('FRIEND',_0x16d795,_0xc99058,_0x4c1e4d);}else _0x50b5a2&&lastTapInfo[_0x26e39d(0x190)]==='ENEMY'&&lastTapInfo['ownerId']===_0x4c1e4d&&_0x5f36bc-lastTapInfo[_0x26e39d(0xfc)]<0xfa0?(executeAttackAt(_0x16d795,_0xc99058),_0x12886e['classList']['add'](_0x26e39d(0x250)),lastTapInfo[_0x26e39d(0x2a3)]=-0x1):(lastTapInfo={'type':_0x26e39d(0x201),'ownerId':_0x4c1e4d,'x':_0x16d795,'y':_0xc99058,'time':_0x5f36bc},openContextMenu(_0x26e39d(0x201),_0x16d795,_0xc99058,_0x4c1e4d));return;}_0x112acf===SEA&&(_0x50b5a2&&lastTapInfo[_0x26e39d(0x190)]===_0x26e39d(0x1ea)&&_0x5f36bc-lastTapInfo[_0x26e39d(0xfc)]<0xfa0?(executeAttackAt(_0x16d795,_0xc99058),_0x12886e[_0x26e39d(0x1f8)]['add']('hidden'),lastTapInfo['ownerId']=-0x1):(lastTapInfo={'type':_0x26e39d(0x1ea),'ownerId':0x0,'x':_0x16d795,'y':_0xc99058,'time':_0x5f36bc},openContextMenu(_0x26e39d(0x24b),_0x16d795,_0xc99058,0x0)));}document[a0_0x4b8177(0x19c)](a0_0x4b8177(0x1ad))['addEventListener'](a0_0x4b8177(0x191),()=>{const _0x4a892f=a0_0x4b8177;document['getElementById']('diplo-bar')[_0x4a892f(0x1f8)]['add'](_0x4a892f(0x250)),lastTapInfo['ownerId']=-0x1;}),function enableDiploTouchScroll(){const _0x5451a2=a0_0x4b8177,_0x52fd9a=document[_0x5451a2(0x19c)](_0x5451a2(0xf6));if(!_0x52fd9a)return;let _0x542bf0=0x0,_0x12f3d5=null;_0x52fd9a[_0x5451a2(0x1a8)](_0x5451a2(0x1c0),_0xad6ce4=>{const _0x90cf20=_0x5451a2;_0xad6ce4['stopPropagation'](),_0x12f3d5=_0xad6ce4[_0x90cf20(0x1f2)][_0x90cf20(0x236)](_0x90cf20(0x125));if(_0x12f3d5&&_0xad6ce4[_0x90cf20(0x14d)]['length']===0x1)_0x542bf0=_0xad6ce4[_0x90cf20(0x14d)][0x0]['clientY'];},{'passive':!![]}),_0x52fd9a['addEventListener'](_0x5451a2(0xf7),_0x4655e8=>{const _0x5622b3=_0x5451a2;_0x4655e8[_0x5622b3(0x23b)]();if(_0x12f3d5&&_0x4655e8[_0x5622b3(0x14d)]['length']===0x1){const _0x3a3289=_0x4655e8[_0x5622b3(0x14d)][0x0][_0x5622b3(0x258)];_0x12f3d5['scrollTop']+=_0x542bf0-_0x3a3289,_0x542bf0=_0x3a3289;}},{'passive':!![]});}();function updateBotAI(_0x59de6e,_0x144004){const _0x3cc612=a0_0x4b8177;if(!_0x59de6e['isBot']||_0x59de6e[_0x3cc612(0x229)]===0x0)return;_0x59de6e['aiTimer']-=_0x144004;if(_0x59de6e['aiTimer']>0x0)return;const _0xaabf32=DIFFICULTY_CFG[difficulty]||DIFFICULTY_CFG['easy'];_0x59de6e['aiTimer']=_0x59de6e['isMinor']?0x960+Math[_0x3cc612(0xf4)]()*0x7d0:_0xaabf32['aiIntervalMin']+Math['random']()*_0xaabf32['aiIntervalRand'];if(!_0x59de6e['isMinor']&&(_0x59de6e[_0x3cc612(0x105)]===0x1||_0x59de6e['allies'][_0x3cc612(0x124)](0x1))){const _0x399dd4=factionMap[_0x3cc612(0x1b0)](0x1);if(_0x399dd4&&_0x399dd4[_0x3cc612(0x229)]>0x0&&_0x399dd4[_0x3cc612(0x1e9)]<_0x399dd4['tiles']*0x6&&_0x59de6e['troops']>_0x59de6e['tiles']*0xe&&Math[_0x3cc612(0xf4)]()<0.22){const _0xe288cd=Math[_0x3cc612(0x111)](_0x59de6e['troops']*0.15);if(_0xe288cd>=0x19){_0x59de6e['troops']-=_0xe288cd,_0x399dd4['troops']+=_0xe288cd,spawnEmote(_0x399dd4[_0x3cc612(0x117)],_0x399dd4['centerY'],'💰+'+_0xe288cd);return;}}}const _0x5cf43a=_0x59de6e[_0x3cc612(0x149)]?0x5f:0x96;if(_0x59de6e[_0x3cc612(0x1e9)]<_0x5cf43a||_0x59de6e['attackTroops']>_0x59de6e['troops']*0.3)return;const _0x51300b=_0xaabf32['sendPctMax']-_0xaabf32[_0x3cc612(0x178)]+0x1;let _0x116f0f=_0x59de6e[_0x3cc612(0x149)]?0x6+Math['floor'](Math['random']()*0x4):_0xaabf32[_0x3cc612(0x178)]+Math[_0x3cc612(0x111)](Math['random']()*_0x51300b);if(!_0x59de6e[_0x3cc612(0x149)]&&_0x59de6e[_0x3cc612(0x1e9)]>_0x59de6e[_0x3cc612(0x229)]*0x23)_0x116f0f=Math[_0x3cc612(0x1b9)](_0x116f0f,0x19);const _0x488129=Math[_0x3cc612(0x111)](_0x59de6e['troops']*(_0x116f0f/0x64));if(_0x488129<0x5)return;if(!_0x59de6e['isMinor']&&_0x59de6e['lastAttackerId']>0x0&&Math['random']()<_0xaabf32[_0x3cc612(0x186)]){const _0x58b23e=factionMap['get'](_0x59de6e[_0x3cc612(0x2c6)]);if(_0x58b23e&&_0x58b23e[_0x3cc612(0x229)]>0x0&&!_0x59de6e[_0x3cc612(0xe1)][_0x3cc612(0x124)](_0x58b23e['id'])&&_0x58b23e[_0x3cc612(0x105)]!==_0x59de6e['teamId']){_0x59de6e['troops']-=_0x488129,_0x59de6e['attackTroops']+=_0x488129,_0x59de6e['targetId']=_0x58b23e['id'],_0x59de6e[_0x3cc612(0x2c6)]=0x0;return;}}const _0x31c6c7=new Set();let _0x2ed759=![];const _0x40cfa1=[0x1,-0x1,0x0,0x0],_0x17e1a5=[0x0,0x0,0x1,-0x1];for(let _0x3d65a0=0x0;_0x3d65a0<_0x59de6e[_0x3cc612(0xd8)]['length'];_0x3d65a0+=0x2){const _0x4e3a68=_0x59de6e[_0x3cc612(0xd8)][_0x3d65a0];if(ownerGrid[_0x4e3a68]!==_0x59de6e['id'])continue;const _0xb26d9d=_0x4e3a68%MAP_W,_0x16fd1b=Math[_0x3cc612(0x111)](_0x4e3a68/MAP_W);for(let _0x3132e5=0x0;_0x3132e5<0x4;_0x3132e5++){const _0x402381=_0xb26d9d+_0x40cfa1[_0x3132e5],_0x22bcee=_0x16fd1b+_0x17e1a5[_0x3132e5];if(_0x402381>=0x0&&_0x402381<MAP_W&&_0x22bcee>=0x0&&_0x22bcee<MAP_H){const _0x2ac41b=_0x22bcee*MAP_W+_0x402381;if(mapGrid[_0x2ac41b]===LAND){const _0x44d294=ownerGrid[_0x2ac41b];if(_0x44d294===0x0)_0x2ed759=!![];else{if(_0x44d294!==_0x59de6e['id'])_0x31c6c7['add'](_0x44d294);}}}}}if(_0x2ed759)_0x59de6e['troops']-=_0x488129,_0x59de6e[_0x3cc612(0x2cd)]+=_0x488129,_0x59de6e[_0x3cc612(0x2f2)]=0x0;else{if(_0x31c6c7['size']>0x0){let _0x24c474=null,_0x3503f8=-Infinity;_0x31c6c7['forEach'](_0x3deb37=>{const _0x4736c6=_0x3cc612,_0x25dc4e=factionMap[_0x4736c6(0x1b0)](_0x3deb37);if(_0x25dc4e&&_0x25dc4e['tiles']>0x0&&!_0x59de6e['allies'][_0x4736c6(0x124)](_0x3deb37)&&_0x25dc4e[_0x4736c6(0x105)]!==_0x59de6e['teamId']){let _0x50e622=_0x59de6e['troops']-_0x25dc4e['troops']+(_0x25dc4e['isMinor']?0x320:0x0);if(!_0x59de6e['isMinor']&&_0x25dc4e['id']===0x1)_0x50e622+=_0xaabf32[_0x4736c6(0x294)]||0x0;_0x50e622>_0x3503f8&&(_0x3503f8=_0x50e622,_0x24c474=_0x25dc4e);}}),_0x24c474&&(_0x24c474['isMinor']||_0x59de6e['troops']>_0x24c474['troops']*1.4||Math[_0x3cc612(0xf4)]()<_0xaabf32[_0x3cc612(0xf2)])&&(_0x59de6e[_0x3cc612(0x1e9)]-=_0x488129,_0x59de6e[_0x3cc612(0x2cd)]+=_0x488129,_0x59de6e[_0x3cc612(0x2f2)]=_0x24c474['id']);}else{if(!_0x59de6e[_0x3cc612(0x149)]&&Math['random']()<_0xaabf32[_0x3cc612(0x2e9)]){const _0x2465ea=findRandomLand(0x14);if(_0x2465ea&&ownerGrid[_0x2465ea['y']*MAP_W+_0x2465ea['x']]!==_0x59de6e['id']){const _0x196eb8=findSmartLandingAndCoast(_0x59de6e,_0x2465ea['x'],_0x2465ea['y']);_0x196eb8&&(_0x59de6e[_0x3cc612(0x1e9)]-=_0x488129,ships['push']({'ownerId':_0x59de6e['id'],'color':_0x59de6e['color'],'troops':_0x488129,'x':_0x196eb8['coast']['x'],'y':_0x196eb8[_0x3cc612(0x1ff)]['y'],'tx':_0x196eb8['landing']['x'],'ty':_0x196eb8['landing']['y']}));}}}}}function expandBorders(_0x38e5a1){const _0x4aee4d=a0_0x4b8177;if(_0x38e5a1['attackTroops']<0x1||_0x38e5a1[_0x4aee4d(0x229)]===0x0){_0x38e5a1[_0x4aee4d(0x2cd)]=0x0;return;}if(_0x38e5a1['targetId']>0x0){const _0x1ded15=factionMap[_0x4aee4d(0x1b0)](_0x38e5a1['targetId']);if(_0x1ded15&&_0x1ded15['attackTroops']>0x0&&_0x1ded15[_0x4aee4d(0x2f2)]===_0x38e5a1['id']){const _0x1e6521=Math['min'](_0x38e5a1['attackTroops'],_0x1ded15['attackTroops']);_0x38e5a1['attackTroops']-=_0x1e6521,_0x1ded15['attackTroops']-=_0x1e6521;_0x1ded15['attackTroops']<=0x0&&(_0x1ded15[_0x4aee4d(0x2cd)]=0x0,_0x1ded15['targetId']=0x0);if(_0x38e5a1['attackTroops']<=0x0){_0x38e5a1[_0x4aee4d(0x2cd)]=0x0,_0x38e5a1[_0x4aee4d(0x2f2)]=0x0;return;}}}let _0x47a77d=Math[_0x4aee4d(0x2b4)](Math[_0x4aee4d(0x20a)](_0x38e5a1[_0x4aee4d(0x2cd)]*0.45),0x50);if(_0x38e5a1['targetId']>0x0){const _0x286627=factionMap[_0x4aee4d(0x1b0)](_0x38e5a1['targetId']);if(_0x286627&&_0x286627['tiles']>0x0){const _0x17d176=_0x38e5a1[_0x4aee4d(0x2cd)]/Math[_0x4aee4d(0x1b9)](0x32,_0x286627['troops']*0.45),_0x28f3b0=_0x286627['tiles']/0x240*_0x17d176;_0x47a77d=Math[_0x4aee4d(0x1b9)](0x1,Math['min'](Math[_0x4aee4d(0x20a)](_0x28f3b0),0x15e));}}let _0x4ffa19=0x0;const _0x4fbee6=[0x1,-0x1,0x0,0x0],_0x45bd94=[0x0,0x0,0x1,-0x1],_0x3af3c5=[];for(let _0x5402de=0x0;_0x5402de<_0x38e5a1[_0x4aee4d(0xd8)][_0x4aee4d(0x17c)];_0x5402de++){const _0x1b7f5a=_0x38e5a1[_0x4aee4d(0xd8)][_0x5402de];if(ownerGrid[_0x1b7f5a]!==_0x38e5a1['id']){_0x38e5a1[_0x4aee4d(0x29c)][_0x1b7f5a]=0x0;continue;}const _0x227d22=_0x1b7f5a%MAP_W,_0x11ad18=Math[_0x4aee4d(0x111)](_0x1b7f5a/MAP_W);let _0x201b69=![];for(let _0x11d011=0x0;_0x11d011<0x4;_0x11d011++){const _0x1672aa=_0x227d22+_0x4fbee6[_0x11d011],_0x38cfb5=_0x11ad18+_0x45bd94[_0x11d011];if(_0x1672aa<0x0||_0x1672aa>=MAP_W||_0x38cfb5<0x0||_0x38cfb5>=MAP_H)continue;const _0x7bcfc5=_0x38cfb5*MAP_W+_0x1672aa;if(mapGrid[_0x7bcfc5]!==LAND)continue;const _0x298376=ownerGrid[_0x7bcfc5];if(_0x298376===_0x38e5a1['id'])continue;_0x201b69=!![];if(_0x4ffa19<_0x47a77d&&_0x38e5a1[_0x4aee4d(0x2cd)]>=0x1){const _0x55b080=_0x38e5a1['targetId']===0x0&&_0x298376===0x0||_0x38e5a1[_0x4aee4d(0x2f2)]>0x0&&_0x298376===_0x38e5a1['targetId'];if(_0x55b080){if(_0x298376===0x0)assignTile(_0x38e5a1,_0x1672aa,_0x38cfb5),_0x38e5a1[_0x4aee4d(0x2cd)]-=0x1,_0x4ffa19++;else{const _0x13e4b9=factionMap[_0x4aee4d(0x1b0)](_0x298376);if(_0x13e4b9&&!_0x38e5a1[_0x4aee4d(0xe1)][_0x4aee4d(0x124)](_0x13e4b9['id'])&&_0x13e4b9[_0x4aee4d(0x105)]!==_0x38e5a1['teamId']){const _0x2b876b=_0x13e4b9['troops']/Math['max'](_0x13e4b9[_0x4aee4d(0x229)],0x1),_0xb142f5=Math['max'](0x1,_0x2b876b*0.55);if(_0x38e5a1[_0x4aee4d(0x2cd)]>=_0xb142f5){_0x38e5a1[_0x4aee4d(0x2cd)]-=_0xb142f5;const _0x30d98f=Math['min'](_0x13e4b9[_0x4aee4d(0x1e9)],_0x2b876b*0.85);_0x13e4b9['troops']=Math[_0x4aee4d(0x1b9)](0x0,_0x13e4b9[_0x4aee4d(0x1e9)]-_0x30d98f),assignTile(_0x38e5a1,_0x1672aa,_0x38cfb5),_0x4ffa19++;}else _0x38e5a1[_0x4aee4d(0x2cd)]=0x0;}}}}}if(_0x201b69)_0x3af3c5[_0x4aee4d(0x22c)](_0x1b7f5a);else _0x38e5a1['inFrontier'][_0x1b7f5a]=0x0;}_0x38e5a1[_0x4aee4d(0xd8)]=_0x3af3c5,_0x4ffa19===0x0&&(_0x38e5a1['troops']+=Math[_0x4aee4d(0x111)](_0x38e5a1[_0x4aee4d(0x2cd)]*0.85),_0x38e5a1['attackTroops']=0x0,_0x38e5a1[_0x4aee4d(0x2f2)]=0x0);}let growthTickTimer=0x0;function updateGame(_0x5706af){const _0x75a6b8=a0_0x4b8177;if(gameState!=='PLAYING')return;const _0x59eadd=DIFFICULTY_CFG[difficulty]||DIFFICULTY_CFG[_0x75a6b8(0x21c)];for(let _0x3759f8=ships['length']-0x1;_0x3759f8>=0x0;_0x3759f8--){const _0xadeecc=ships[_0x3759f8],_0x4b4406=_0xadeecc['tx']-_0xadeecc['x'],_0x1f80d2=_0xadeecc['ty']-_0xadeecc['y'],_0x1b3bf1=Math[_0x75a6b8(0xb7)](_0x4b4406,_0x1f80d2);if(_0x1b3bf1<1.8){const _0x3a3fc5=Math[_0x75a6b8(0x111)](_0xadeecc['tx']),_0x28a9a9=Math['floor'](_0xadeecc['ty']);if(_0x3a3fc5>=0x0&&_0x3a3fc5<MAP_W&&_0x28a9a9>=0x0&&_0x28a9a9<MAP_H&&mapGrid[_0x28a9a9*MAP_W+_0x3a3fc5]===LAND){const _0x350f09=factionMap['get'](_0xadeecc['ownerId']);if(_0x350f09&&_0x350f09[_0x75a6b8(0x229)]>0x0){const _0x204242=ownerGrid[_0x28a9a9*MAP_W+_0x3a3fc5];if(_0x204242===0x0)assignTile(_0x350f09,_0x3a3fc5,_0x28a9a9),_0x350f09['attackTroops']+=_0xadeecc[_0x75a6b8(0x1e9)],_0x350f09['targetId']=0x0;else{if(_0x204242!==_0x350f09['id']){const _0x3985ea=factionMap[_0x75a6b8(0x1b0)](_0x204242);if(_0x3985ea&&!_0x350f09[_0x75a6b8(0xe1)]['has'](_0x3985ea['id'])&&_0x3985ea[_0x75a6b8(0x105)]!==_0x350f09[_0x75a6b8(0x105)])assignTile(_0x350f09,_0x3a3fc5,_0x28a9a9),_0x350f09['attackTroops']+=_0xadeecc[_0x75a6b8(0x1e9)],_0x350f09[_0x75a6b8(0x2f2)]=_0x3985ea['id'];else _0x350f09['troops']+=_0xadeecc['troops'];}else _0x350f09[_0x75a6b8(0x1e9)]+=_0xadeecc[_0x75a6b8(0x1e9)];}}}ships['splice'](_0x3759f8,0x1);}else{const _0x309ec3=0.026*_0x5706af;_0xadeecc['x']+=_0x4b4406/_0x1b3bf1*_0x309ec3,_0xadeecc['y']+=_0x1f80d2/_0x1b3bf1*_0x309ec3;}}growthTickTimer+=_0x5706af;const _0x5000d4=growthTickTimer>=0x28a;if(_0x5000d4)growthTickTimer=0x0;for(let _0x548cc5 of factions){if(_0x548cc5['tiles']===0x0)continue;if(_0x5000d4){const _0x2aca7a=_0x548cc5['troops']>_0x548cc5['tiles']*0xc?1.25:0x1,_0x352a2a=Math['max'](0x2,Math['floor']((_0x548cc5['tiles']*0.14+_0x548cc5['troops']*0.024)*_0x2aca7a)),_0x12a9cb=_0x548cc5[_0x75a6b8(0x149)]?Math[_0x75a6b8(0x1b9)](0x1,Math['floor'](_0x352a2a*0.35)):_0x548cc5[_0x75a6b8(0x282)]?Math[_0x75a6b8(0x1b9)](0x1,Math['floor'](_0x352a2a*_0x59eadd['botGrowthMult'])):_0x352a2a,_0xb470d6=Math['max'](0x9c4,_0x548cc5['tiles']*0x78);_0x548cc5[_0x75a6b8(0x1e9)]=Math['min'](_0x548cc5['troops']+_0x12a9cb,_0xb470d6),_0x548cc5[_0x75a6b8(0x2c8)]=_0x12a9cb;}updateBotAI(_0x548cc5,_0x5706af);if(_0x548cc5['attackTroops']>0x0)expandBorders(_0x548cc5);}}function updateMapVisuals(){const _0x3dbb83=a0_0x4b8177;if(!baseImgData)return;const _0x2fec04=mapCtx['createImageData'](MAP_W,MAP_H),_0x2dc2d9=_0x2fec04[_0x3dbb83(0x143)],_0x1d6712=baseImgData[_0x3dbb83(0x143)];for(let _0x368aba=0x0;_0x368aba<MAP_H;_0x368aba++){for(let _0x591c5c=0x0;_0x591c5c<MAP_W;_0x591c5c++){const _0x48484f=_0x368aba*MAP_W+_0x591c5c,_0x67ef1e=_0x48484f*0x4,_0x1f9a85=ownerGrid[_0x48484f];if(_0x1f9a85===0x0)_0x2dc2d9[_0x67ef1e]=_0x1d6712[_0x67ef1e],_0x2dc2d9[_0x67ef1e+0x1]=_0x1d6712[_0x67ef1e+0x1],_0x2dc2d9[_0x67ef1e+0x2]=_0x1d6712[_0x67ef1e+0x2],_0x2dc2d9[_0x67ef1e+0x3]=0xff;else{const _0x3601cf=factionMap[_0x3dbb83(0x1b0)](_0x1f9a85);if(!_0x3601cf)continue;const _0x162427=_0x591c5c>0x0&&ownerGrid[_0x48484f-0x1]!==_0x1f9a85&&mapGrid[_0x48484f-0x1]===LAND||_0x591c5c<MAP_W-0x1&&ownerGrid[_0x48484f+0x1]!==_0x1f9a85&&mapGrid[_0x48484f+0x1]===LAND||_0x368aba>0x0&&ownerGrid[_0x48484f-MAP_W]!==_0x1f9a85&&mapGrid[_0x48484f-MAP_W]===LAND||_0x368aba<MAP_H-0x1&&ownerGrid[_0x48484f+MAP_W]!==_0x1f9a85&&mapGrid[_0x48484f+MAP_W]===LAND,_0x120f02=_0x591c5c>0x0&&mapGrid[_0x48484f-0x1]===SEA||_0x591c5c<MAP_W-0x1&&mapGrid[_0x48484f+0x1]===SEA||_0x368aba>0x0&&mapGrid[_0x48484f-MAP_W]===SEA||_0x368aba<MAP_H-0x1&&mapGrid[_0x48484f+MAP_W]===SEA;_0x162427||_0x120f02?(_0x2dc2d9[_0x67ef1e]=Math[_0x3dbb83(0x111)](_0x3601cf['rgb']['r']*0.42),_0x2dc2d9[_0x67ef1e+0x1]=Math[_0x3dbb83(0x111)](_0x3601cf['rgb']['g']*0.42),_0x2dc2d9[_0x67ef1e+0x2]=Math[_0x3dbb83(0x111)](_0x3601cf[_0x3dbb83(0x142)]['b']*0.42)):(_0x2dc2d9[_0x67ef1e]=Math[_0x3dbb83(0x111)](_0x1d6712[_0x67ef1e]*0.35+_0x3601cf['rgb']['r']*0.65),_0x2dc2d9[_0x67ef1e+0x1]=Math['floor'](_0x1d6712[_0x67ef1e+0x1]*0.35+_0x3601cf[_0x3dbb83(0x142)]['g']*0.65),_0x2dc2d9[_0x67ef1e+0x2]=Math['floor'](_0x1d6712[_0x67ef1e+0x2]*0.35+_0x3601cf['rgb']['b']*0.65)),_0x2dc2d9[_0x67ef1e+0x3]=0xff;}}}mapCtx[_0x3dbb83(0x2db)](_0x2fec04,0x0,0x0);}function formatTroops(_0x20ff52){const _0x70b590=a0_0x4b8177;if(_0x20ff52>=0xf4240)return(_0x20ff52/0xf4240)[_0x70b590(0xd2)](0x2)+'M';if(_0x20ff52>=0x3e8)return(_0x20ff52/0x3e8)[_0x70b590(0xd2)](0x1)+'K';return Math[_0x70b590(0x111)](_0x20ff52)['toString']();}function a0_0x3aee(_0x4ca5e5,_0x471c09){_0x4ca5e5=_0x4ca5e5-0xb5;const _0xaaabf7=a0_0xaaab();let _0x3aeec7=_0xaaabf7[_0x4ca5e5];return _0x3aeec7;}function render(){const _0x372d11=a0_0x4b8177;ctx['fillStyle']=_0x372d11(0x126),ctx['fillRect'](0x0,0x0,canvas[_0x372d11(0x2b6)],canvas['height']),ctx[_0x372d11(0x2bf)](),ctx[_0x372d11(0x2b5)](cam['x'],cam['y']),ctx[_0x372d11(0x103)](cam[_0x372d11(0x278)],cam['zoom']),ctx['imageSmoothingEnabled']=![],ctx['drawImage'](mapCanvas,0x0,0x0);gameState==='SPAWN'&&spawnPoint&&(ctx[_0x372d11(0x2cb)](),ctx['arc'](spawnPoint['x'],spawnPoint['y'],4.5,0x0,Math['PI']*0x2),ctx[_0x372d11(0x19a)]=_0x372d11(0x24d),ctx[_0x372d11(0x22b)](),ctx[_0x372d11(0x26c)]=1.2,ctx[_0x372d11(0x2da)]=_0x372d11(0x1d0),ctx[_0x372d11(0x195)]());for(let _0x5aa809 of ships){ctx[_0x372d11(0x2cb)](),ctx[_0x372d11(0x16d)](_0x5aa809['x'],_0x5aa809['y'],2.4,0x0,Math['PI']*0x2),ctx['fillStyle']=_0x5aa809['color'],ctx['fill'](),ctx[_0x372d11(0x26c)]=0.7,ctx['strokeStyle']='#ffffff',ctx['stroke']();}ctx['textAlign']=_0x372d11(0x196),ctx[_0x372d11(0x20e)]='middle';for(let _0x490e64 of factions){if(_0x490e64['tiles']<0xf&&_0x490e64['id']!==0x1||_0x490e64['tiles']===0x0)continue;const _0x303e40=Math['sqrt'](_0x490e64[_0x372d11(0x229)]/Math['PI']);let _0x5b4a12=Math['max'](3.5,Math[_0x372d11(0x2b4)](_0x303e40*0.42,0x16));if(_0x490e64['id']===0x1&&_0x490e64[_0x372d11(0x229)]<0x3c)_0x5b4a12=4.2;if(_0x5b4a12*cam['zoom']<4.5&&_0x490e64['id']!==0x1)continue;const _0x46d472=_0x490e64['id']===0x1||!_0x490e64['isMinor'],_0x2c5e5b=_0x46d472?_0x490e64['centerY']+_0x5b4a12*0.62:_0x490e64[_0x372d11(0x12b)];if(_0x46d472){const _0x357de9=_0x490e64['tiles']*0xa+_0x490e64['troops'];let _0x462714=!![];for(let _0x49361a of factions){if(_0x49361a['id']!==_0x490e64['id']&&_0x49361a['tiles']>0x0&&_0x49361a['tiles']*0xa+_0x49361a[_0x372d11(0x1e9)]>_0x357de9){_0x462714=![];break;}}ctx[_0x372d11(0x13b)]=_0x372d11(0x160)['concat'](_0x5b4a12,_0x372d11(0x276));const _0x32bbd8=_0x490e64[_0x372d11(0x12b)]-_0x5b4a12*0.48;ctx[_0x372d11(0x26c)]=Math[_0x372d11(0x1b9)](0.5,_0x5b4a12*0.14),ctx[_0x372d11(0x2da)]=_0x372d11(0x1c1),ctx['strokeText'](_0x490e64['name'],_0x490e64['centerX'],_0x32bbd8),ctx[_0x372d11(0x19a)]=_0x490e64['id']===0x1?_0x372d11(0x155):'#ffffff',ctx[_0x372d11(0x25b)](_0x490e64['name'],_0x490e64['centerX'],_0x32bbd8);let _0x41c582=_0x32bbd8-_0x5b4a12*0.65;if(_0x490e64[_0x372d11(0x2ca)]&&FLAG_IMGS[_0x490e64[_0x372d11(0x2ca)]]){const _0x3169ae=_0x5b4a12*1.45,_0x5c202e=_0x5b4a12*0.96,_0x50c1fe=_0x41c582-_0x5c202e;ctx[_0x372d11(0x19f)](FLAG_IMGS[_0x490e64[_0x372d11(0x2ca)]],_0x490e64[_0x372d11(0x117)]-_0x3169ae/0x2,_0x50c1fe,_0x3169ae,_0x5c202e),ctx[_0x372d11(0x26c)]=0.35,ctx['strokeStyle']=_0x372d11(0x1d0),ctx['strokeRect'](_0x490e64['centerX']-_0x3169ae/0x2,_0x50c1fe,_0x3169ae,_0x5c202e),_0x41c582=_0x50c1fe-_0x5b4a12*0.25;}_0x462714&&(ctx['font']=''['concat'](Math[_0x372d11(0x1b9)](5.5,_0x5b4a12*1.15),'px\x20sans-serif'),ctx[_0x372d11(0x25b)]('👑',_0x490e64[_0x372d11(0x117)],_0x41c582-_0x5b4a12*0.45));}const _0xe1d170=_0x5b4a12*(_0x46d472?0.85:0x1);ctx[_0x372d11(0x13b)]='700\x20'[_0x372d11(0x1e0)](_0xe1d170,'px\x20monospace');const _0xbfc638=formatTroops(_0x490e64[_0x372d11(0x1e9)]);ctx['lineWidth']=Math[_0x372d11(0x1b9)](0.45,_0xe1d170*0.14),ctx[_0x372d11(0x2da)]=_0x372d11(0x1c1),ctx['strokeText'](_0xbfc638,_0x490e64[_0x372d11(0x117)],_0x2c5e5b),ctx['fillStyle']=_0x490e64['id']===0x1?_0x372d11(0x246):'#e0f7fa',ctx[_0x372d11(0x25b)](_0xbfc638,_0x490e64['centerX'],_0x2c5e5b);}const _0x4e5053=performance['now']();for(let _0x1d9122=emotes[_0x372d11(0x17c)]-0x1;_0x1d9122>=0x0;_0x1d9122--){const _0x2ffc85=emotes[_0x1d9122],_0x4d360e=_0x4e5053-_0x2ffc85[_0x372d11(0xcf)];if(_0x4d360e>0x2710){emotes['splice'](_0x1d9122,0x1);continue;}let _0x42b926=_0x2ffc85['x'],_0x22d053=_0x2ffc85['y'],_0x4a00a6=0xb;const _0x438bc0=_0x2ffc85['ownerId']?factionMap['get'](_0x2ffc85[_0x372d11(0x2a3)]):null;if(_0x438bc0&&_0x438bc0['tiles']>0x0){const _0x536f29=Math['sqrt'](_0x438bc0[_0x372d11(0x229)]/Math['PI']);let _0x378af4=Math[_0x372d11(0x1b9)](3.5,Math['min'](_0x536f29*0.42,0x16));if(_0x438bc0['id']===0x1&&_0x438bc0[_0x372d11(0x229)]<0x3c)_0x378af4=4.2;_0x4a00a6=Math[_0x372d11(0x1b9)](5.5,_0x378af4*1.35),_0x42b926=_0x438bc0['centerX'];const _0x30a809=_0x438bc0[_0x372d11(0x12b)]-_0x378af4*0.48;let _0x429fa2=_0x30a809-_0x378af4*0.85;if(_0x438bc0['flag']&&FLAG_IMGS[_0x438bc0[_0x372d11(0x2ca)]])_0x429fa2-=_0x378af4*1.15;const _0x57e69b=_0x438bc0['tiles']*0xa+_0x438bc0[_0x372d11(0x1e9)];let _0x2e3dab=!![];for(let _0x10660f of factions){if(_0x10660f['id']!==_0x438bc0['id']&&_0x10660f['tiles']>0x0&&_0x10660f[_0x372d11(0x229)]*0xa+_0x10660f[_0x372d11(0x1e9)]>_0x57e69b){_0x2e3dab=![];break;}}if(_0x2e3dab)_0x429fa2-=_0x378af4*1.15;_0x22d053=_0x429fa2-_0x4a00a6*0.35;}ctx[_0x372d11(0x1c8)]=_0x4d360e>0x2328?0x1-(_0x4d360e-0x2328)/0x3e8:0x1,ctx['font']=_0x372d11(0x20c)['concat'](_0x4a00a6,_0x372d11(0x276)),ctx['lineWidth']=Math[_0x372d11(0x1b9)](0.6,_0x4a00a6*0.14),ctx['strokeStyle']='rgba(0,0,0,0.85)',ctx[_0x372d11(0x21b)](_0x2ffc85['text'],_0x42b926,_0x22d053),ctx[_0x372d11(0x19a)]=_0x372d11(0x287),ctx['fillText'](_0x2ffc85['text'],_0x42b926,_0x22d053),ctx['globalAlpha']=0x1;}ctx['restore']();}function updateUI(){const _0x161612=a0_0x4b8177,_0x206411=factionMap['get'](0x1);if(!_0x206411)return;const _0x4b36e5=totalLandTiles>0x0?(_0x206411[_0x161612(0x229)]/totalLandTiles*0x64)[_0x161612(0xd2)](0x1):_0x161612(0x2e5),_0x3e8e1e=document[_0x161612(0x19c)]('hud-pct');if(_0x3e8e1e)_0x3e8e1e['textContent']=_0x4b36e5+'%';const _0xcb9788=Math['floor'](_0x206411[_0x161612(0x1e9)]*(attackPercent/0x64)),_0x4eb587=document[_0x161612(0x19c)]('slider-text');if(_0x4eb587)_0x4eb587['textContent']=''[_0x161612(0x1e0)](formatTroops(_0xcb9788),'\x20(')['concat'](attackPercent,'%)');const _0x49d52b=document[_0x161612(0x19c)]('slider-fill');_0x49d52b&&(_0x49d52b['style']['top']='auto',_0x49d52b['style']['bottom']=_0x161612(0x114),_0x49d52b['style']['width']='100%',_0x49d52b[_0x161612(0x1a0)]['height']=attackPercent+'%');const _0x41b664=document[_0x161612(0x19c)]('hud-troops');if(_0x41b664)_0x41b664[_0x161612(0x1c9)]=''[_0x161612(0x1e0)](formatTroops(_0x206411['troops']),_0x161612(0x237))['concat'](formatTroops(_0x206411[_0x161612(0x2c8)]),')');const _0x201e25=factions[_0x161612(0x158)](_0x384472=>_0x384472[_0x161612(0x229)]>0x0)['sort']((_0x18dc23,_0x40257c)=>_0x40257c['tiles']-_0x18dc23[_0x161612(0x229)]),_0x2dd598=_0x201e25[_0x161612(0x158)](_0x3cb961=>_0x3cb961['id']!==0x1&&_0x3cb961['teamId']!==_0x206411[_0x161612(0x105)]&&!_0x206411['allies']['has'](_0x3cb961['id']))[_0x161612(0x17c)],_0x4d8334=document[_0x161612(0x19c)](_0x161612(0x293));if(_0x4d8334)_0x4d8334[_0x161612(0x1c9)]=_0x2dd598;const _0x23a8a2=document[_0x161612(0x19c)](_0x161612(0x255));_0x23a8a2&&(_0x23a8a2['innerHTML']='',_0x201e25[_0x161612(0x1e7)](0x0,0x5)['forEach']((_0x499870,_0x32d058)=>{const _0x4aed4f=_0x161612,_0x4cf681=totalLandTiles>0x0?(_0x499870['tiles']/totalLandTiles*0x64)['toFixed'](0x1):_0x4aed4f(0x2e5),_0x9affb7=document['createElement'](_0x4aed4f(0x264));_0x9affb7[_0x4aed4f(0xf3)]=_0x4aed4f(0x154),_0x9affb7[_0x4aed4f(0x1a0)]['color']=_0x499870['id']===0x1?'#f1c40f':_0x4aed4f(0x1d7);const _0x4d1feb=document[_0x4aed4f(0x101)](_0x4aed4f(0x26e));_0x4d1feb[_0x4aed4f(0x1a0)][_0x4aed4f(0x1a7)]=_0x4aed4f(0x210);if(_0x499870[_0x4aed4f(0x2ca)]&&FLAGS_SVG[_0x499870['flag']]){const _0xaa74a5=document[_0x4aed4f(0x101)](_0x4aed4f(0x1f1));_0xaa74a5[_0x4aed4f(0x138)]=getFlagDataUrl(_0x499870[_0x4aed4f(0x2ca)]),_0xaa74a5['style'][_0x4aed4f(0x1a7)]='width:15px;height:10px;border-radius:1px;flex-shrink:0;',_0x4d1feb[_0x4aed4f(0x1a6)](_0xaa74a5);}const _0x1ec633=document[_0x4aed4f(0x101)]('span');_0x1ec633[_0x4aed4f(0x1c9)]=''[_0x4aed4f(0x1e0)](_0x32d058+0x1,'.\x20')['concat'](_0x499870['name']['slice'](0x0,0x9)),_0x4d1feb['appendChild'](_0x1ec633);const _0x3a243f=document[_0x4aed4f(0x101)](_0x4aed4f(0x26e));_0x3a243f['textContent']=_0x4cf681+'%',_0x9affb7[_0x4aed4f(0x259)](_0x4d1feb,_0x3a243f),_0x23a8a2[_0x4aed4f(0x1a6)](_0x9affb7);}));if(pieCtx){pieCtx['clearRect'](0x0,0x0,0x2c,0x2c);let _0x2fb149=-Math['PI']/0x2,_0x21127c=0x0;_0x201e25[_0x161612(0x1e7)](0x0,0xa)[_0x161612(0x1d2)](_0x43daf6=>{const _0xf89947=_0x161612,_0x5dd0da=_0x43daf6['tiles']/Math[_0xf89947(0x1b9)](totalLandTiles,0x1)*Math['PI']*0x2;pieCtx['beginPath'](),pieCtx[_0xf89947(0x145)](0x16,0x16),pieCtx[_0xf89947(0x16d)](0x16,0x16,0x14,_0x2fb149,_0x2fb149+_0x5dd0da),pieCtx[_0xf89947(0x1bf)](),pieCtx[_0xf89947(0x19a)]=_0x43daf6['color'],pieCtx['fill'](),_0x2fb149+=_0x5dd0da,_0x21127c+=_0x43daf6['tiles'];});const _0xbd190c=Math[_0x161612(0x1b9)](0x0,totalLandTiles-_0x21127c);if(_0xbd190c>0x0){const _0x4c2ccb=_0xbd190c/Math['max'](totalLandTiles,0x1)*Math['PI']*0x2;pieCtx['beginPath'](),pieCtx[_0x161612(0x145)](0x16,0x16),pieCtx[_0x161612(0x16d)](0x16,0x16,0x14,_0x2fb149,_0x2fb149+_0x4c2ccb),pieCtx[_0x161612(0x1bf)](),pieCtx[_0x161612(0x19a)]=_0x161612(0x283),pieCtx[_0x161612(0x22b)]();}}if(gameState==='PLAYING'){const _0x4adef3=parseFloat(_0x4b36e5);if(_0x206411[_0x161612(0x229)]===0x0)endGame(![]);else{if(_0x2dd598===0x0&&_0x201e25['length']>0x0||_0x4adef3>=0x62)endGame(!![]);}}}function endGame(_0x4c70bd){const _0x47354f=a0_0x4b8177;if(gameState==='GAMEOVER')return;gameState='GAMEOVER';const _0x50ad23=document['getElementById']('go-title'),_0x10ccc8=document[_0x47354f(0x19c)]('go-desc'),_0x2f7920=factionMap['get'](0x1);_0x50ad23&&(_0x50ad23['textContent']=_0x4c70bd?t('win'):t('lose'),_0x50ad23['style']['color']=_0x4c70bd?_0x47354f(0x231):_0x47354f(0x2dc));if(_0x10ccc8){const _0x30de3a=_0x2f7920&&totalLandTiles>0x0?(_0x2f7920['tiles']/totalLandTiles*0x64)['toFixed'](0x1):'0.0';_0x10ccc8['textContent']=''[_0x47354f(0x1e0)](t(_0x47354f(0x161)),'\x20')[_0x47354f(0x1e0)](_0x30de3a,'%');}if(_0x2f7920&&totalLandTiles>0x0){const _0x2c855c=_0x2f7920[_0x47354f(0x229)]/totalLandTiles*0x64,_0x7261e2=difficulty==='extreme'?0x3:difficulty==='vhard'?2.2:difficulty===_0x47354f(0xbd)?1.5:difficulty==='medium'?1.2:0x1,_0x82b383=Math[_0x47354f(0x113)]((_0x2c855c*0xa+(_0x4c70bd||_0x2c855c>=0x62?0x1f4:0x0))*_0x7261e2);if(_0x82b383>0xf&&typeof window['saveWeeklyPoints']==='function')window['saveWeeklyPoints'](_0x82b383);}document['getElementById']('gameover-modal')?.['classList']['remove']('hidden');}function focusCameraOnSpawn(_0x5d5d11){const _0x768e89=a0_0x4b8177;if(!_0x5d5d11)return;cam[_0x768e89(0x278)]=Math['min'](cam['maxZoom'],Math[_0x768e89(0x1b9)](cam['minZoom'],3.2)),cam['x']=canvas[_0x768e89(0x2b6)]/0x2-_0x5d5d11['x']*cam[_0x768e89(0x278)],cam['y']=canvas['height']/0x2-_0x5d5d11['y']*cam[_0x768e89(0x278)];}function showBattleControls(_0x3dd012){const _0x412d4b=a0_0x4b8177;['hud','zoom-box',_0x412d4b(0x10a),'btn-open-comms'][_0x412d4b(0x1d2)](_0x417be8=>document[_0x412d4b(0x19c)](_0x417be8)?.['classList']['toggle']('hidden',!_0x3dd012));if(!_0x3dd012)document['getElementById'](_0x412d4b(0xf6))?.['classList']['add'](_0x412d4b(0x250));}function beginActualMatch(_0x1c91d3=[]){const _0x3d1bf8=a0_0x4b8177;document[_0x3d1bf8(0x19c)]('spawn-msg')?.['classList'][_0x3d1bf8(0x11f)](_0x3d1bf8(0x250)),initBattle(_0x1c91d3),gameState='PLAYING',showBattleControls(!![]),refreshFlagIcons(),focusCameraOnSpawn(spawnPoint),updateUI();}async function startMatchFlow(){const _0x2f08a5=a0_0x4b8177;if(!spawnPoint)return;if(!ONLINE_CONFIG['enabled']||!ONLINE_CONFIG['databaseURL']){beginActualMatch([]);return;}const _0x57886e=document[_0x2f08a5(0x19c)](_0x2f08a5(0x2cf));document[_0x2f08a5(0x19c)]('btn-start-now')?.[_0x2f08a5(0x1f8)]['add']('hidden');const _0x3eb5bf=ONLINE_CONFIG['databaseURL']['replace'](/\/$/,''),_0x5deeb4=''[_0x2f08a5(0x1e0)](gameMode,'_')[_0x2f08a5(0x1e0)](selectedMapType),_0x3cc73e='p_'+Date['now']()+'_'+Math['floor'](Math[_0x2f08a5(0xf4)]()*0x270f),_0x16c711={'id':_0x3cc73e,'name':playerName,'color':localStorage[_0x2f08a5(0x11c)]('tp_player_color')||playerColor,'flag':playerFlag||'','spawn':spawnPoint,'ts':Date[_0x2f08a5(0x1d5)]()};try{await fetch(''['concat'](_0x3eb5bf,'/rooms/')['concat'](_0x5deeb4,'/')[_0x2f08a5(0x1e0)](_0x3cc73e,_0x2f08a5(0x1b4)),{'method':_0x2f08a5(0x22d),'body':JSON[_0x2f08a5(0x244)](_0x16c711)});}catch(_0x3774f3){}let _0x510ccc=ONLINE_CONFIG['waitSeconds']||0xc,_0x3c77fa=[];const _0x4a39d2=setInterval(async()=>{const _0xd183f0=_0x2f08a5;if(_0x510ccc%0x2===0x0)try{const _0x4340d5=await fetch(''['concat'](_0x3eb5bf,'/rooms/')[_0xd183f0(0x1e0)](_0x5deeb4,'.json')),_0x3953ce=await _0x4340d5[_0xd183f0(0x266)]();if(_0x3953ce)_0x3c77fa=Object[_0xd183f0(0x23f)](_0x3953ce)['filter'](_0x284608=>_0x284608&&_0x284608['id']!==_0x3cc73e&&Date['now']()-_0x284608['ts']<0x61a8);}catch(_0x2a6ca7){}if(_0x57886e){const _0x96ba3=getLangCode();_0x57886e[_0xd183f0(0x1c9)]=_0x96ba3==='tr'?_0xd183f0(0x288)[_0xd183f0(0x1e0)](_0x510ccc,'s)\x20|\x20')['concat'](_0x3c77fa[_0xd183f0(0x17c)],'\x20oyuncu'):_0x96ba3==='en'?'Searching\x20online\x20players...\x20('['concat'](_0x510ccc,'s)\x20|\x20')[_0xd183f0(0x1e0)](_0x3c77fa['length'],'\x20player(s)'):_0xd183f0(0x20d)[_0xd183f0(0x1e0)](_0x510ccc,_0xd183f0(0x1c3))['concat'](_0x3c77fa['length'],'\x20لاعب');}--_0x510ccc<0x0&&(clearInterval(_0x4a39d2),fetch(''[_0xd183f0(0x1e0)](_0x3eb5bf,_0xd183f0(0x262))[_0xd183f0(0x1e0)](_0x5deeb4,'/')[_0xd183f0(0x1e0)](_0x3cc73e,_0xd183f0(0x1b4)),{'method':'DELETE'})[_0xd183f0(0x273)](()=>{}),beginActualMatch(_0x3c77fa));},0x3e8);}document['querySelectorAll']('.color-btn,\x20[data-color]')['forEach'](_0x13ddc9=>{const _0x1390ad=a0_0x4b8177;_0x13ddc9[_0x1390ad(0x1a8)](_0x1390ad(0x191),()=>{const _0xde9aed=_0x1390ad;document[_0xde9aed(0x121)]('.color-btn,\x20[data-color]')[_0xde9aed(0x1d2)](_0x1f3271=>_0x1f3271['classList'][_0xde9aed(0x2c1)]('active')),_0x13ddc9[_0xde9aed(0x1f8)][_0xde9aed(0x11f)]('active'),playerColor=_0x13ddc9['dataset'][_0xde9aed(0x2bb)]||_0xde9aed(0x231),localStorage[_0xde9aed(0x2ea)]('tp_player_color',playerColor);});}),document['querySelectorAll']('[data-mode]')['forEach'](_0x20f4c6=>{const _0x9866c1=a0_0x4b8177;_0x20f4c6['addEventListener'](_0x9866c1(0x191),()=>{const _0x50402=_0x9866c1;document[_0x50402(0x121)]('[data-mode]')['forEach'](_0x5c33a4=>_0x5c33a4[_0x50402(0x1f8)]['remove']('active')),_0x20f4c6['classList'][_0x50402(0x11f)](_0x50402(0x1c4)),gameMode=_0x20f4c6['dataset'][_0x50402(0x127)]||'br';});}),document['querySelectorAll']('[data-map]')[a0_0x4b8177(0x1d2)](_0x276f7e=>{const _0x560c58=a0_0x4b8177;_0x276f7e['addEventListener'](_0x560c58(0x191),()=>{const _0x4241f6=_0x560c58;document[_0x4241f6(0x121)](_0x4241f6(0x1b3))['forEach'](_0x5c8eb5=>_0x5c8eb5['classList'][_0x4241f6(0x2c1)]('active')),_0x276f7e[_0x4241f6(0x1f8)][_0x4241f6(0x11f)]('active'),selectedMapType=_0x276f7e['dataset']['map']||_0x4241f6(0x1d1);});}),document['querySelectorAll'](a0_0x4b8177(0x189))['forEach'](_0x229c63=>{const _0x4dc725=a0_0x4b8177;_0x229c63['addEventListener'](_0x4dc725(0x191),()=>{const _0x2b8840=_0x4dc725;document['querySelectorAll']('[data-diff]')[_0x2b8840(0x1d2)](_0x383bf5=>_0x383bf5['classList'][_0x2b8840(0x2c1)]('active')),_0x229c63['classList'][_0x2b8840(0x11f)]('active'),difficulty=_0x229c63[_0x2b8840(0x2b2)][_0x2b8840(0x2e6)]||_0x2b8840(0x21c);});}),document['querySelectorAll']('[data-lang]')[a0_0x4b8177(0x1d2)](_0x5eba5f=>{const _0xbca95a=a0_0x4b8177;_0x5eba5f[_0xbca95a(0x1a8)](_0xbca95a(0x191),()=>{const _0x4cd562=_0xbca95a;document['querySelectorAll'](_0x4cd562(0x1a9))['forEach'](_0x281dba=>_0x281dba[_0x4cd562(0x1f8)][_0x4cd562(0x2c1)]('active')),_0x5eba5f['classList'][_0x4cd562(0x11f)]('active'),currentLang=_0x5eba5f['dataset']['lang']||'auto',applyLanguage();});}),document[a0_0x4b8177(0x19c)]('sel-lang')?.[a0_0x4b8177(0x1a8)](a0_0x4b8177(0x2c2),_0x30154b=>{const _0x10a29a=a0_0x4b8177;currentLang=_0x30154b[_0x10a29a(0x1f2)]['value'],applyLanguage();}),document['getElementById']('btn-play')?.['addEventListener'](a0_0x4b8177(0x191),()=>{const _0x113999=a0_0x4b8177,_0x2972aa=document[_0x113999(0x19c)](_0x113999(0x1ca));playerName=_0x2972aa&&_0x2972aa['value'][_0x113999(0x150)]()?_0x2972aa['value'][_0x113999(0x150)]():'user',localStorage['setItem']('tp_player_name',playerName),generateMap(),centerCamera(),spawnPoint=null,gameState=_0x113999(0x1b5),document['querySelectorAll'](_0x113999(0x131))['forEach'](_0x50a044=>_0x50a044[_0x113999(0x1f8)][_0x113999(0x11f)](_0x113999(0x250))),showBattleControls(![]),document[_0x113999(0x19c)]('zoom-box')?.['classList']['remove'](_0x113999(0x250)),document['getElementById'](_0x113999(0x2f4))?.['classList'][_0x113999(0x2c1)](_0x113999(0x250)),document[_0x113999(0x19c)](_0x113999(0xff))?.['classList'][_0x113999(0x11f)](_0x113999(0x250));}),document['getElementById'](a0_0x4b8177(0xff))?.['addEventListener']('click',startMatchFlow),document[a0_0x4b8177(0x19c)](a0_0x4b8177(0x193))?.['addEventListener'](a0_0x4b8177(0x191),()=>{const _0x1dceb0=a0_0x4b8177,_0x496380=Math['min'](cam['maxZoom'],cam[_0x1dceb0(0x278)]*1.35);cam['x']=canvas[_0x1dceb0(0x2b6)]/0x2-(canvas['width']/0x2-cam['x'])*(_0x496380/cam['zoom']),cam['y']=canvas[_0x1dceb0(0x2af)]/0x2-(canvas[_0x1dceb0(0x2af)]/0x2-cam['y'])*(_0x496380/cam[_0x1dceb0(0x278)]),cam['zoom']=_0x496380;}),document['getElementById']('z-out')?.['addEventListener']('click',()=>{const _0x39c7b3=a0_0x4b8177,_0x4dfa04=Math[_0x39c7b3(0x1b9)](cam[_0x39c7b3(0x136)],cam[_0x39c7b3(0x278)]/1.35);cam['x']=canvas['width']/0x2-(canvas['width']/0x2-cam['x'])*(_0x4dfa04/cam[_0x39c7b3(0x278)]),cam['y']=canvas['height']/0x2-(canvas[_0x39c7b3(0x2af)]/0x2-cam['y'])*(_0x4dfa04/cam[_0x39c7b3(0x278)]),cam[_0x39c7b3(0x278)]=_0x4dfa04;}),function setupBottomBarControls(){const _0xc3fbd7=a0_0x4b8177,_0x340b72=document['getElementById'](_0xc3fbd7(0x10a));let _0x11d918=null;const _0x1aa87f=()=>{const _0x23880b=_0xc3fbd7;if(!_0x340b72)return;_0x340b72[_0x23880b(0x1f8)][_0x23880b(0x11f)]('bar-active'),clearTimeout(_0x11d918);},_0x1b5bf3=()=>{const _0x1c5b70=_0xc3fbd7;if(!_0x340b72)return;clearTimeout(_0x11d918),_0x11d918=setTimeout(()=>_0x340b72['classList'][_0x1c5b70(0x2c1)](_0x1c5b70(0x165)),0x190);};_0x340b72&&(_0x340b72[_0xc3fbd7(0x1a8)](_0xc3fbd7(0x1c0),_0x1aa87f,{'passive':!![]}),_0x340b72['addEventListener'](_0xc3fbd7(0x2c5),_0x1b5bf3,{'passive':!![]}),_0x340b72['addEventListener'](_0xc3fbd7(0x2a0),_0x1b5bf3,{'passive':!![]}));const _0x3b436e=document[_0xc3fbd7(0x19c)](_0xc3fbd7(0xe9));if(_0x3b436e){const _0x31c7f8=_0x23cc49=>{const _0x409b5f=_0xc3fbd7;_0x1aa87f();const _0x44d02e=_0x3b436e[_0x409b5f(0x226)](),_0x42f2d8=(_0x44d02e[_0x409b5f(0x179)]-_0x23cc49)/_0x44d02e[_0x409b5f(0x2af)];attackPercent=Math['max'](0x1,Math[_0x409b5f(0x2b4)](0x64,Math[_0x409b5f(0x113)](_0x42f2d8*0x64))),updateUI();};_0x3b436e['addEventListener'](_0xc3fbd7(0x1c0),_0x314ca8=>{_0x314ca8['stopPropagation'](),_0x31c7f8(_0x314ca8['touches'][0x0]['clientY']);},{'passive':!![]}),_0x3b436e[_0xc3fbd7(0x1a8)]('touchmove',_0x257c9a=>{const _0x2fb148=_0xc3fbd7;_0x257c9a['stopPropagation'](),_0x31c7f8(_0x257c9a[_0x2fb148(0x14d)][0x0][_0x2fb148(0x258)]);},{'passive':!![]}),_0x3b436e[_0xc3fbd7(0x1a8)](_0xc3fbd7(0x2c5),_0x15e882=>{_0x15e882['stopPropagation'](),_0x1b5bf3();},{'passive':!![]}),_0x3b436e['addEventListener'](_0xc3fbd7(0x191),_0x5ced7a=>{_0x5ced7a['stopPropagation'](),_0x31c7f8(_0x5ced7a['clientY']),_0x1b5bf3();});}document['getElementById']('btn-pct-minus')?.['addEventListener'](_0xc3fbd7(0x191),()=>{const _0x171c9f=_0xc3fbd7;_0x1aa87f(),attackPercent=Math[_0x171c9f(0x1b9)](0x1,attackPercent-0x5),updateUI(),_0x1b5bf3();}),document['getElementById']('btn-pct-plus')?.[_0xc3fbd7(0x1a8)](_0xc3fbd7(0x191),()=>{_0x1aa87f(),attackPercent=Math['min'](0x64,attackPercent+0x5),updateUI(),_0x1b5bf3();});}();function backToLobby(){const _0x4dd497=a0_0x4b8177;gameState='MENU',showBattleControls(![]),document['getElementById'](_0x4dd497(0x2f4))?.['classList'][_0x4dd497(0x11f)](_0x4dd497(0x250)),document[_0x4dd497(0x19c)](_0x4dd497(0x290))?.['classList']['add'](_0x4dd497(0x250)),document['querySelectorAll']('.overlay,\x20#lobby-screen,\x20#lobby')[_0x4dd497(0x1d2)](_0x7053d5=>_0x7053d5['classList']['remove'](_0x4dd497(0x250)));}function a0_0xaaab(){const _0x3b11fa=['extreme','11TWKJpU','centerX','replaceChild','lobby-flag-btn','contains','#007a3d','getItem','touchAction','<div\x20style=\x22text-align:center;color:#aaa;\x22>','add','enabled','querySelectorAll','btn-weekly-champ','Mert','has','.circle-sub-grid','#040d17','mode','🧟\x20Beyaz\x20vs\x20Siyah','UTC','لا\x20توجد\x20نقاط\x20بعد!\x20كن\x20أول\x20الأبطال!','centerY','position:fixed;inset:0;background:rgba(4,13,23,0.92);z-index:10000;display:none;align-items:center;justify-content:center;padding:16px;','🌊\x20Akdeniz','تغيير\x20العلم','Everyone','diffLbl','.overlay,\x20#lobby-screen,\x20#lobby',':\x20<strong>#','background:#0f2940;border:1px\x20solid\x20#1e4d6b;border-radius:4px;padding:4px;display:flex;justify-content:center;align-items:center;','#2c3e50','#00b5e2','minZoom','setUTCDate','src','بدء\x20اللعب\x20الآن\x20▶','#f87171','font','lobby-global-online','spawn','#1e272e','btn-zoom-in','Savaşa\x20Gir\x20⚔️','🧟\x20White\x20vs\x20Black','rgb','data','\x0a\x20\x20\x20\x20.overlay,\x20#lobby-screen,\x20#lobby\x20{\x0a\x20\x20\x20\x20\x20\x20overflow-y:\x20auto\x20!important;\x0a\x20\x20\x20\x20\x20\x20padding:\x2012px\x2010px\x20110px\x2010px\x20!important;\x0a\x20\x20\x20\x20\x20\x20align-items:\x20flex-start\x20!important;\x0a\x20\x20\x20\x20}\x0a\x20\x20\x20\x20.overlay\x20.tactical-panel,\x20.overlay\x20.lobby-card,\x0a\x20\x20\x20\x20#lobby-screen\x20.tactical-panel,\x20#lobby-screen\x20.lobby-card\x20{\x0a\x20\x20\x20\x20\x20\x20padding:\x2014px\x2012px\x20!important;\x0a\x20\x20\x20\x20\x20\x20margin-bottom:\x2040px\x20!important;\x0a\x20\x20\x20\x20}\x0a\x20\x20\x20\x20#lobby-global-online\x20{\x0a\x20\x20\x20\x20\x20\x20margin:\x206px\x20auto\x202px\x20auto\x20!important;\x0a\x20\x20\x20\x20\x20\x20padding:\x204px\x2014px\x20!important;\x0a\x20\x20\x20\x20\x20\x20font-size:\x2012px\x20!important;\x0a\x20\x20\x20\x20}\x0a\x20\x20\x20\x20#weekly-bottom-wrap\x20{\x0a\x20\x20\x20\x20\x20\x20margin-top:\x206px\x20!important;\x0a\x20\x20\x20\x20\x20\x20gap:\x204px\x20!important;\x0a\x20\x20\x20\x20}\x0a\x20\x20\x20\x20#btn-weekly-champ\x20{\x0a\x20\x20\x20\x20\x20\x20padding:\x206px\x2018px\x20!important;\x0a\x20\x20\x20\x20\x20\x20font-size:\x2013px\x20!important;\x0a\x20\x20\x20\x20}\x0a\x20\x20','moveTo','293095MMPttz','Savaş\x20Başlıyor...','Düşman:','isMinor','map','تبدأ\x20المعركة\x20خلال','</strong>\x20','touches','\x0a\x20\x20\x20\x20#lobby-global-online\x20{\x0a\x20\x20\x20\x20\x20\x20margin:\x2010px\x20auto\x202px\x20auto;\x0a\x20\x20\x20\x20\x20\x20padding:\x205px\x2016px;\x0a\x20\x20\x20\x20\x20\x20background:\x20rgba(8,\x2022,\x2036,\x200.85);\x0a\x20\x20\x20\x20\x20\x20backdrop-filter:\x20blur(6px);\x0a\x20\x20\x20\x20\x20\x20border:\x201px\x20solid\x20rgba(56,\x20189,\x20248,\x200.5);\x0a\x20\x20\x20\x20\x20\x20border-radius:\x20999px;\x0a\x20\x20\x20\x20\x20\x20color:\x20#e0f2fe;\x0a\x20\x20\x20\x20\x20\x20font-size:\x2012.5px;\x0a\x20\x20\x20\x20\x20\x20font-weight:\x20bold;\x0a\x20\x20\x20\x20\x20\x20display:\x20inline-flex;\x0a\x20\x20\x20\x20\x20\x20align-items:\x20center;\x0a\x20\x20\x20\x20\x20\x20justify-content:\x20center;\x0a\x20\x20\x20\x20\x20\x20box-shadow:\x200\x204px\x2012px\x20rgba(0,\x200,\x200,\x200.5);\x0a\x20\x20\x20\x20}\x0a\x0a\x20\x20\x20\x20#pro-leaderboard\x20{\x0a\x20\x20\x20\x20\x20\x20position:\x20fixed;\x0a\x20\x20\x20\x20\x20\x20left:\x208px;\x0a\x20\x20\x20\x20\x20\x20top:\x208px;\x0a\x20\x20\x20\x20\x20\x20width:\x20205px;\x0a\x20\x20\x20\x20\x20\x20z-index:\x2095;\x0a\x20\x20\x20\x20\x20\x20background:\x20rgba(12,\x2020,\x2028,\x200.82);\x0a\x20\x20\x20\x20\x20\x20backdrop-filter:\x20blur(5px);\x0a\x20\x20\x20\x20\x20\x20border:\x201.5px\x20solid\x20rgba(255,\x20255,\x20255,\x200.25);\x0a\x20\x20\x20\x20\x20\x20border-radius:\x206px;\x0a\x20\x20\x20\x20\x20\x20overflow:\x20hidden;\x0a\x20\x20\x20\x20\x20\x20box-shadow:\x200\x206px\x2020px\x20rgba(0,\x200,\x200,\x200.65);\x0a\x20\x20\x20\x20\x20\x20font-family:\x20\x27Segoe\x20UI\x27,\x20Tahoma,\x20sans-serif;\x0a\x20\x20\x20\x20\x20\x20transition:\x20width\x200.2s\x20ease;\x0a\x20\x20\x20\x20}\x0a\x0a\x20\x20\x20\x20#pro-leaderboard.hidden\x20{\x20display:\x20none\x20!important;\x20}\x0a\x20\x20\x20\x20#pro-leaderboard.collapsed\x20{\x20width:\x20auto;\x20min-width:\x20115px;\x20}\x0a\x0a\x20\x20\x20\x20#pro-lb-header\x20{\x0a\x20\x20\x20\x20\x20\x20background:\x20linear-gradient(180deg,\x20#24476e,\x20#16304d);\x0a\x20\x20\x20\x20\x20\x20color:\x20#ffffff;\x0a\x20\x20\x20\x20\x20\x20font-weight:\x20800;\x0a\x20\x20\x20\x20\x20\x20font-size:\x2012.5px;\x0a\x20\x20\x20\x20\x20\x20padding:\x205px\x209px;\x0a\x20\x20\x20\x20\x20\x20display:\x20flex;\x0a\x20\x20\x20\x20\x20\x20align-items:\x20center;\x0a\x20\x20\x20\x20\x20\x20justify-content:\x20space-between;\x0a\x20\x20\x20\x20\x20\x20cursor:\x20pointer;\x0a\x20\x20\x20\x20\x20\x20border-bottom:\x201px\x20solid\x20rgba(255,\x20255,\x20255,\x200.2);\x0a\x20\x20\x20\x20\x20\x20letter-spacing:\x200.4px;\x0a\x20\x20\x20\x20}\x0a\x0a\x20\x20\x20\x20#pro-leaderboard.collapsed\x20#pro-lb-header\x20{\x20border-bottom:\x20none;\x20}\x0a\x20\x20\x20\x20#pro-leaderboard.collapsed\x20#pro-lb-body\x20{\x20display:\x20none;\x20}\x0a\x0a\x20\x20\x20\x20.pro-lb-row\x20{\x0a\x20\x20\x20\x20\x20\x20display:\x20flex;\x0a\x20\x20\x20\x20\x20\x20align-items:\x20center;\x0a\x20\x20\x20\x20\x20\x20justify-content:\x20space-between;\x0a\x20\x20\x20\x20\x20\x20padding:\x203.5px\x208px;\x0a\x20\x20\x20\x20\x20\x20font-size:\x2011.5px;\x0a\x20\x20\x20\x20\x20\x20color:\x20#f1f5f9;\x0a\x20\x20\x20\x20\x20\x20border-bottom:\x201px\x20solid\x20rgba(255,\x20255,\x20255,\x200.06);\x0a\x20\x20\x20\x20}\x0a\x0a\x20\x20\x20\x20.pro-lb-row.is-me\x20{\x0a\x20\x20\x20\x20\x20\x20background:\x20rgba(22,\x20163,\x2074,\x200.78);\x0a\x20\x20\x20\x20\x20\x20color:\x20#ffffff;\x0a\x20\x20\x20\x20\x20\x20font-weight:\x20bold;\x0a\x20\x20\x20\x20\x20\x20border-top:\x201px\x20solid\x20rgba(74,\x20222,\x20128,\x200.5);\x0a\x20\x20\x20\x20}\x0a\x0a\x20\x20\x20\x20.pro-lb-left\x20{\x0a\x20\x20\x20\x20\x20\x20display:\x20flex;\x0a\x20\x20\x20\x20\x20\x20align-items:\x20center;\x0a\x20\x20\x20\x20\x20\x20gap:\x204px;\x0a\x20\x20\x20\x20\x20\x20overflow:\x20hidden;\x0a\x20\x20\x20\x20\x20\x20white-space:\x20nowrap;\x0a\x20\x20\x20\x20\x20\x20text-overflow:\x20ellipsis;\x0a\x20\x20\x20\x20\x20\x20max-width:\x20140px;\x0a\x20\x20\x20\x20}\x0a\x0a\x20\x20\x20\x20.pro-real-dot\x20{\x0a\x20\x20\x20\x20\x20\x20width:\x207px;\x0a\x20\x20\x20\x20\x20\x20height:\x207px;\x0a\x20\x20\x20\x20\x20\x20min-width:\x207px;\x0a\x20\x20\x20\x20\x20\x20border-radius:\x2050%;\x0a\x20\x20\x20\x20\x20\x20background:\x20#22c55e;\x0a\x20\x20\x20\x20\x20\x20box-shadow:\x200\x200\x206px\x20#22c55e;\x0a\x20\x20\x20\x20\x20\x20display:\x20inline-block;\x0a\x20\x20\x20\x20}\x0a\x0a\x20\x20\x20\x20.pro-lb-score\x20{\x0a\x20\x20\x20\x20\x20\x20font-family:\x20monospace;\x0a\x20\x20\x20\x20\x20\x20font-weight:\x20bold;\x0a\x20\x20\x20\x20\x20\x20font-size:\x2011.5px;\x0a\x20\x20\x20\x20\x20\x20color:\x20#fde047;\x0a\x20\x20\x20\x20}\x0a\x0a\x20\x20\x20\x20#bottom-bar\x20{\x0a\x20\x20\x20\x20\x20\x20top:\x2058%\x20!important;\x0a\x20\x20\x20\x20}\x0a\x20\x20\x20\x20#bottom-bar\x20#slider-track\x20{\x0a\x20\x20\x20\x20\x20\x20height:\x20185px\x20!important;\x0a\x20\x20\x20\x20\x20\x20min-height:\x20185px\x20!important;\x0a\x20\x20\x20\x20}\x0a\x0a\x20\x20\x20\x20#active-attack-hud\x20{\x0a\x20\x20\x20\x20\x20\x20position:\x20fixed;\x0a\x20\x20\x20\x20\x20\x20top:\x20102px;\x0a\x20\x20\x20\x20\x20\x20right:\x208px;\x0a\x20\x20\x20\x20\x20\x20width:\x20175px;\x0a\x20\x20\x20\x20\x20\x20height:\x2026px;\x0a\x20\x20\x20\x20\x20\x20z-index:\x2094;\x0a\x20\x20\x20\x20\x20\x20background:\x20rgba(15,\x2023,\x2032,\x200.88);\x0a\x20\x20\x20\x20\x20\x20border:\x201px\x20solid\x20rgba(255,\x20255,\x20255,\x200.35);\x0a\x20\x20\x20\x20\x20\x20border-radius:\x205px;\x0a\x20\x20\x20\x20\x20\x20display:\x20flex;\x0a\x20\x20\x20\x20\x20\x20align-items:\x20center;\x0a\x20\x20\x20\x20\x20\x20justify-content:\x20space-between;\x0a\x20\x20\x20\x20\x20\x20overflow:\x20hidden;\x0a\x20\x20\x20\x20\x20\x20box-shadow:\x200\x204px\x2014px\x20rgba(0,\x200,\x200,\x200.7);\x0a\x20\x20\x20\x20}\x0a\x0a\x20\x20\x20\x20#active-attack-hud.hidden\x20{\x20display:\x20none\x20!important;\x20}\x0a\x0a\x20\x20\x20\x20#atk-cancel-btn,\x20#atk-boost-btn\x20{\x0a\x20\x20\x20\x20\x20\x20width:\x2026px;\x0a\x20\x20\x20\x20\x20\x20height:\x20100%;\x0a\x20\x20\x20\x20\x20\x20border:\x20none;\x0a\x20\x20\x20\x20\x20\x20font-weight:\x20900;\x0a\x20\x20\x20\x20\x20\x20font-size:\x2014px;\x0a\x20\x20\x20\x20\x20\x20cursor:\x20pointer;\x0a\x20\x20\x20\x20\x20\x20display:\x20flex;\x0a\x20\x20\x20\x20\x20\x20align-items:\x20center;\x0a\x20\x20\x20\x20\x20\x20justify-content:\x20center;\x0a\x20\x20\x20\x20\x20\x20z-index:\x202;\x0a\x20\x20\x20\x20\x20\x20padding:\x200;\x0a\x20\x20\x20\x20}\x0a\x0a\x20\x20\x20\x20#atk-cancel-btn\x20{\x0a\x20\x20\x20\x20\x20\x20background:\x20rgba(220,\x2038,\x2038,\x200.9);\x0a\x20\x20\x20\x20\x20\x20color:\x20#ffffff;\x0a\x20\x20\x20\x20}\x0a\x0a\x20\x20\x20\x20#atk-boost-btn\x20{\x0a\x20\x20\x20\x20\x20\x20background:\x20rgba(22,\x20163,\x2074,\x200.9);\x0a\x20\x20\x20\x20\x20\x20color:\x20#ffffff;\x0a\x20\x20\x20\x20}\x0a\x0a\x20\x20\x20\x20#atk-progress-fill\x20{\x0a\x20\x20\x20\x20\x20\x20position:\x20absolute;\x0a\x20\x20\x20\x20\x20\x20left:\x2026px;\x0a\x20\x20\x20\x20\x20\x20top:\x200;\x0a\x20\x20\x20\x20\x20\x20bottom:\x200;\x0a\x20\x20\x20\x20\x20\x20width:\x2050%;\x0a\x20\x20\x20\x20\x20\x20background:\x20#2ecc71;\x0a\x20\x20\x20\x20\x20\x20opacity:\x200.75;\x0a\x20\x20\x20\x20\x20\x20transition:\x20width\x200.1s\x20linear;\x0a\x20\x20\x20\x20\x20\x20z-index:\x201;\x0a\x20\x20\x20\x20}\x0a\x0a\x20\x20\x20\x20#atk-troops-label\x20{\x0a\x20\x20\x20\x20\x20\x20position:\x20relative;\x0a\x20\x20\x20\x20\x20\x20z-index:\x202;\x0a\x20\x20\x20\x20\x20\x20font-family:\x20monospace;\x0a\x20\x20\x20\x20\x20\x20font-weight:\x20900;\x0a\x20\x20\x20\x20\x20\x20font-size:\x2012px;\x0a\x20\x20\x20\x20\x20\x20color:\x20#ffffff;\x0a\x20\x20\x20\x20\x20\x20text-shadow:\x200\x201px\x203px\x20#000;\x0a\x20\x20\x20\x20\x20\x20pointer-events:\x20none;\x0a\x20\x20\x20\x20}\x0a\x0a\x20\x20\x20\x20#spawn-msg\x20{\x0a\x20\x20\x20\x20\x20\x20top:\x2010px\x20!important;\x0a\x20\x20\x20\x20\x20\x20left:\x2050%\x20!important;\x0a\x20\x20\x20\x20\x20\x20transform:\x20translateX(-50%)\x20!important;\x0a\x20\x20\x20\x20\x20\x20width:\x2092vw\x20!important;\x0a\x20\x20\x20\x20\x20\x20max-width:\x20390px\x20!important;\x0a\x20\x20\x20\x20\x20\x20background:\x20rgba(8,\x2020,\x2034,\x200.92)\x20!important;\x0a\x20\x20\x20\x20\x20\x20border:\x201.5px\x20solid\x20#38bdf8\x20!important;\x0a\x20\x20\x20\x20\x20\x20border-radius:\x2014px\x20!important;\x0a\x20\x20\x20\x20\x20\x20padding:\x2010px\x2014px\x20!important;\x0a\x20\x20\x20\x20\x20\x20flex-direction:\x20column\x20!important;\x0a\x20\x20\x20\x20\x20\x20gap:\x208px\x20!important;\x0a\x20\x20\x20\x20\x20\x20box-shadow:\x200\x208px\x2030px\x20rgba(0,\x200,\x200,\x200.85)\x20!important;\x0a\x20\x20\x20\x20}\x0a\x0a\x20\x20\x20\x20#wait-progress-wrap\x20{\x0a\x20\x20\x20\x20\x20\x20width:\x20100%;\x0a\x20\x20\x20\x20\x20\x20height:\x206px;\x0a\x20\x20\x20\x20\x20\x20background:\x20rgba(255,\x20255,\x20255,\x200.12);\x0a\x20\x20\x20\x20\x20\x20border-radius:\x20999px;\x0a\x20\x20\x20\x20\x20\x20overflow:\x20hidden;\x0a\x20\x20\x20\x20\x20\x20display:\x20none;\x0a\x20\x20\x20\x20}\x0a\x0a\x20\x20\x20\x20#wait-progress-bar\x20{\x0a\x20\x20\x20\x20\x20\x20height:\x20100%;\x0a\x20\x20\x20\x20\x20\x20width:\x20100%;\x0a\x20\x20\x20\x20\x20\x20background:\x20linear-gradient(90deg,\x20#38bdf8,\x20#22c55e);\x0a\x20\x20\x20\x20\x20\x20transition:\x20width\x200.25s\x20linear;\x0a\x20\x20\x20\x20}\x0a\x0a\x20\x20\x20\x20#wait-players-pills\x20{\x0a\x20\x20\x20\x20\x20\x20display:\x20flex;\x0a\x20\x20\x20\x20\x20\x20flex-wrap:\x20wrap;\x0a\x20\x20\x20\x20\x20\x20justify-content:\x20center;\x0a\x20\x20\x20\x20\x20\x20gap:\x205px;\x0a\x20\x20\x20\x20\x20\x20max-height:\x2054px;\x0a\x20\x20\x20\x20\x20\x20overflow-y:\x20auto;\x0a\x20\x20\x20\x20}\x0a\x0a\x20\x20\x20\x20.wait-pill\x20{\x0a\x20\x20\x20\x20\x20\x20background:\x20rgba(34,\x20197,\x2094,\x200.18);\x0a\x20\x20\x20\x20\x20\x20border:\x201px\x20solid\x20rgba(34,\x20197,\x2094,\x200.6);\x0a\x20\x20\x20\x20\x20\x20color:\x20#dcfce7;\x0a\x20\x20\x20\x20\x20\x20padding:\x202px\x208px;\x0a\x20\x20\x20\x20\x20\x20border-radius:\x20999px;\x0a\x20\x20\x20\x20\x20\x20font-size:\x2011px;\x0a\x20\x20\x20\x20\x20\x20font-weight:\x20bold;\x0a\x20\x20\x20\x20\x20\x20display:\x20inline-flex;\x0a\x20\x20\x20\x20\x20\x20align-items:\x20center;\x0a\x20\x20\x20\x20\x20\x20gap:\x204px;\x0a\x20\x20\x20\x20}\x0a\x0a\x20\x20\x20\x20#map-intel-card\x20{\x0a\x20\x20\x20\x20\x20\x20position:\x20fixed;\x0a\x20\x20\x20\x20\x20\x20right:\x2010px;\x0a\x20\x20\x20\x20\x20\x20bottom:\x2072px;\x0a\x20\x20\x20\x20\x20\x20z-index:\x2090;\x0a\x20\x20\x20\x20\x20\x20background:\x20rgba(10,\x2018,\x2026,\x200.85);\x0a\x20\x20\x20\x20\x20\x20border:\x201px\x20solid\x20rgba(255,\x20255,\x20255,\x200.2);\x0a\x20\x20\x20\x20\x20\x20border-radius:\x208px;\x0a\x20\x20\x20\x20\x20\x20padding:\x207px\x2010px;\x0a\x20\x20\x20\x20\x20\x20color:\x20#e2e8f0;\x0a\x20\x20\x20\x20\x20\x20font-size:\x2011px;\x0a\x20\x20\x20\x20\x20\x20text-align:\x20end;\x0a\x20\x20\x20\x20\x20\x20pointer-events:\x20none;\x0a\x20\x20\x20\x20\x20\x20box-shadow:\x200\x204px\x2015px\x20rgba(0,\x200,\x200,\x200.6);\x0a\x20\x20\x20\x20}\x0a\x20\x20\x20\x20#map-intel-card.hidden\x20{\x20display:\x20none\x20!important;\x20}\x0a\x20\x20','SAVAŞ\x20SONA\x20ERDİ','trim','atk-troops-label','background:#22c55e;','z-btn','lb-row','#ffeaa7','Omar','28GZnbkE','filter','Bot','padStart','body','👑\x20Champion\x20AI\x20(90s)','\x22><div\x20class=\x22pro-lb-left\x22><span>','font-weight:bold;color:#38bdf8;font-size:13px;','1433070fzqWMq','900\x20','ctrl','</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22go-stat-val\x22>','#dd0000','Player','bar-active','Henüz\x20sıralamada\x20değilsin','📱\x20<strong>','BATTLE\x20ENDED','</button>\x0a\x20\x20\x20\x20\x20\x20','function','nextSibling','top1000','arc','toUpperCase','#1abc9c','جدول\x20الصدارة','position:fixed;bottom:75px;top:auto;left:50%;transform:translateX(-50%);width:88vw;max-width:360px;background:rgba(8,22,36,0.95);border:1.5px\x20solid\x20#38bdf8;border-radius:14px;padding:12px;text-align:center;z-index:95;box-shadow:0\x208px\x2025px\x20rgba(0,0,0,0.85);','bar-side-btn','Change\x20Flag','toString','teams','teams3','Online','sendPctMin','bottom','Choose\x20Country\x20Flag','lineTo','length','empty','#509e2f','282,345,296,345,295,368,282,368','hidden-grid','</strong>\x20<span\x20style=\x22color:#38bdf8;\x22>(','#012169','🛡️\x204\x20فرق','👥\x202\x20Takım','indexOf','defendChance','Haritada\x20başlangıç\x20noktası\x20seç!','parentElement','[data-diff]','title','64939oNIMhP',':\x20#','unranked','champ-close','👑\x20انتصار\x20ملكي!','type','click','Matteo','z-in','input','stroke','center','slider-text','split','br10','fillStyle','rgba(250,\x20204,\x2021,\x200.35)','getElementById','getUTCFullYear','26439IAZIWu','drawImage','style','🔥\x20İlk\x201000\x20İçindesin!','🔥\x20You\x20are\x20in\x20Top\x201000!','join','btn-exit','lbl-map','appendChild','cssText','addEventListener','[data-lang]','lobby','undefined','canvas','btn-close-diplo','handleMapTap','🏆\x20بطل\x20الأسبوع','get','clean-device-badge','Sıran:','[data-map]','.json','SPAWN','d-extreme','pro-leaderboard','🥊\x201\x20vs\x201','max','🛡️\x204\x20Takım','toggle','406,382,422,362,432,340,455,338,482,352,508,378,518,395,505,408,522,425,545,432,568,452,588,468,575,495,545,515,502,528,468,538,452,522,438,488,418,448,402,412','background:#f59e0b;','m1v1','closePath','touchstart','rgba(0,0,0,0.92)','atk-cancel-btn','s)\x20|\x20','active','setProperty','saveWeeklyPoints','PLAYING','globalAlpha','textContent','inp-name','width:100%;padding:10px;background:#2ecc71;border:none;border-radius:6px;font-weight:bold;font-size:15px;','#dcdde1','d-medium','rgba(8,\x2020,\x2032,\x200.35)','</span></div>','#000','arab','forEach','🥊\x201\x20ضد\x201','caucasia','now','position:fixed;bottom:165px;left:50%;transform:translateX(-50%);width:92vw;max-width:380px;background:rgba(8,20,32,0.97);border:1px\x20solid\x20#38bdf8;border-radius:12px;padding:10px;z-index:92;box-shadow:0\x208px\x2030px\x20rgba(0,0,0,0.92);','#ffffff',')</span>\x20|\x20🏅\x20','d-hard','</span>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20','d-vhard','attackedAt','انتهت\x20المعركة!','executeAttackAt','map-med','concat','tri','background:#0284c7;','</span><span\x20style=\x22color:#2ecc71;font-weight:bold;\x22>','#00cec9','إغلاق','LİDER\x20TABLOSU','slice','\x20Players\x20Online','troops','SEA','</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22go-stats-grid\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22go-stat-box\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22go-stat-lbl\x22>','225,135,305,130,295,215,235,210','🌍\x20العالم','İmkansız\x20💀','display','removeItem','img','target','</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22go-stat-box\x20points-box\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22go-stat-lbl\x22>','متوسط','lbl-ctrl','Logan','vhard','classList','grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px;justify-items:center;','0\x202px\x208px\x20rgba(0,\x200,\x200,\x200.25)','champ-modal','background:#d97706;','السيطرة:\x20','btn-go-lobby-pro','coast','button,\x20div','ENEMY','Territory:','\x20|\x20','<span\x20class=\x22pro-real-dot\x22></span>','innerHTML','#081b2e','Battle\x20Starting...','<div>🏅\x20','🏜️\x20Orta\x20Doğu','ceil','\x0a\x20\x20\x20\x20/*\x201.\x20رفع\x20شريط\x20الهجوم\x20النشط\x20للأعلى\x20بمحاذات\x20أونلاين\x20وتصغير\x20عرضه\x20إلى\x2075%\x20*/\x0a\x20\x20\x20\x20#active-attack-hud\x20{\x0a\x20\x20\x20\x20\x20\x20top:\x2010px\x20!important;\x0a\x20\x20\x20\x20\x20\x20right:\x208px\x20!important;\x0a\x20\x20\x20\x20\x20\x20width:\x20132px\x20!important;\x20/*\x2075%\x20من\x20العرض\x20السابق\x20175px\x20*/\x0a\x20\x20\x20\x20\x20\x20height:\x2024px\x20!important;\x0a\x20\x20\x20\x20\x20\x20z-index:\x2096\x20!important;\x0a\x20\x20\x20\x20}\x0a\x0a\x20\x20\x20\x20#atk-cancel-btn,\x20#atk-boost-btn\x20{\x0a\x20\x20\x20\x20\x20\x20width:\x2022px\x20!important;\x0a\x20\x20\x20\x20\x20\x20font-size:\x2012px\x20!important;\x0a\x20\x20\x20\x20}\x0a\x0a\x20\x20\x20\x20#atk-troops-label\x20{\x0a\x20\x20\x20\x20\x20\x20font-size:\x2011px\x20!important;\x0a\x20\x20\x20\x20}\x0a\x0a\x20\x20\x20\x20/*\x20إزاحة\x20شارة\x20البطل\x20للأسفل\x20قليلاً\x20حتى\x20لا\x20تتداخل\x20مع\x20شريط\x20الهجوم\x20العلوي\x20*/\x0a\x20\x20\x20\x20#hero-badge,\x20.hero-badge,\x20#ai-hero-badge\x20{\x0a\x20\x20\x20\x20\x20\x20top:\x2042px\x20!important;\x0a\x20\x20\x20\x20}\x0a\x0a\x20\x20\x20\x20/*\x202.\x20تحريك\x20أزرار\x20التكبير\x20(+)\x20والتصغير\x20(-)\x20للأسفل\x20قليلاً\x20*/\x0a\x20\x20\x20\x20#zoom-controls,\x20.zoom-controls\x20{\x0a\x20\x20\x20\x20\x20\x20top:\x20auto\x20!important;\x0a\x20\x20\x20\x20\x20\x20bottom:\x2085px\x20!important;\x0a\x20\x20\x20\x20\x20\x20right:\x208px\x20!important;\x0a\x20\x20\x20\x20}\x0a\x20\x20\x20\x20#btn-zoom-in\x20{\x0a\x20\x20\x20\x20\x20\x20margin-top:\x2035px\x20!important;\x0a\x20\x20\x20\x20}\x0a\x20\x20','bold\x20','جاري\x20البحث\x20عن\x20لاعبين\x20أونلاين...\x20(','textBaseline','maxWidth','display:flex;align-items:center;gap:4px;overflow:hidden;','replace','getMonth','ara','size','flex','Enzo','#27ae60','325,255,425,235,445,345,335,355','Henüz\x20puan\x20yok!\x20İlk\x20sen\x20ol!','\x20🏆</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20<button\x20id=\x22btn-go-lobby-pro\x22\x20type=\x22button\x22\x20style=\x22width:100%;padding:11px;background:linear-gradient(135deg,#22c55e,#15803d);color:#fff;border:1px\x20solid\x20#86efac;border-radius:10px;font-weight:900;font-size:15px;box-shadow:0\x204px\x2015px\x20rgba(34,197,94,0.45);cursor:pointer;\x22>','strokeText','easy','myRank','pro-lb-title','realHumans','#9b59b6','Easy','#d35400','endGame','.mini-stats','نقطة','getBoundingClientRect','278,375,296,375,295,408,278,408','includes','tiles','💰+','fill','push','PUT','\x22\x20style=\x22width:24px;height:16px;border-radius:2px;pointer-events:none;\x22>','close','map-ara','#2ecc71','Start\x20Battle\x20▶',';border:1px\x20solid\x20','Shadow\x20','596136gFajyZ','closest','\x20(+','</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20','zombie','my-rank-badge','stopPropagation','#e30a17','documentElement','\x0a\x20\x20\x20\x20/*\x201.\x20شريط\x20أمر\x20الهجوم\x20في\x20الزاوية\x20اليمنى\x20العليا\x20*/\x0a\x20\x20\x20\x20#active-attack-hud\x20{\x0a\x20\x20\x20\x20\x20\x20top:\x208px\x20!important;\x0a\x20\x20\x20\x20\x20\x20right:\x208px\x20!important;\x0a\x20\x20\x20\x20\x20\x20width:\x20136px\x20!important;\x0a\x20\x20\x20\x20\x20\x20height:\x2025px\x20!important;\x0a\x20\x20\x20\x20\x20\x20border-radius:\x206px\x20!important;\x0a\x20\x20\x20\x20\x20\x20z-index:\x209999\x20!important;\x0a\x20\x20\x20\x20}\x0a\x0a\x20\x20\x20\x20/*\x202.\x20زر\x20ذكاء\x20البطل\x20تحته\x20مباشرة\x20(مخفي\x20افتراضياً)\x20*/\x0a\x20\x20\x20\x20#btn-autopilot\x20{\x0a\x20\x20\x20\x20\x20\x20top:\x2039px\x20!important;\x0a\x20\x20\x20\x20\x20\x20right:\x208px\x20!important;\x0a\x20\x20\x20\x20\x20\x20left:\x20auto\x20!important;\x0a\x20\x20\x20\x20\x20\x20width:\x20136px\x20!important;\x0a\x20\x20\x20\x20\x20\x20height:\x2025px\x20!important;\x0a\x20\x20\x20\x20\x20\x20padding:\x200\x206px\x20!important;\x0a\x20\x20\x20\x20\x20\x20border-radius:\x206px\x20!important;\x0a\x20\x20\x20\x20\x20\x20font-size:\x2011px\x20!important;\x0a\x20\x20\x20\x20\x20\x20align-items:\x20center\x20!important;\x0a\x20\x20\x20\x20\x20\x20justify-content:\x20center\x20!important;\x0a\x20\x20\x20\x20\x20\x20box-sizing:\x20border-box\x20!important;\x0a\x20\x20\x20\x20\x20\x20z-index:\x209998\x20!important;\x0a\x20\x20\x20\x20\x20\x20display:\x20none;\x0a\x20\x20\x20\x20}\x0a\x0a\x20\x20\x20\x20/*\x20يظهر\x20فقط\x20عندما\x20يمتلك\x20كلاس\x20القتال\x20النشط\x20*/\x0a\x20\x20\x20\x20#btn-autopilot.in-battle\x20{\x0a\x20\x20\x20\x20\x20\x20display:\x20flex\x20!important;\x0a\x20\x20\x20\x20}\x0a\x20\x20','values','Kolay','175,515,245,535,285,645,225,815,195,805,165,635','delete','</span>','stringify','overflowY','#55efc4','👑\x20البطل\x20(','diplo-target-name','top','shortId','EMPTY','#d21034','#f1c40f','#ce1126','#ecf0f1','hidden','Guard\x20','#ffce00','startsWith','sumY','lb-list','lose','#0039a6','clientY','append','blur(4px)','fillText','🏜️\x20الوطن\x20العربي','#0057b7','🏆\x20Weekly\x20Champion','pts','المنضمون\x20للمعركة','scrollTop','/rooms/','LEADERBOARD','div','map-cau','json','btn-autopilot','#3498db','parentNode','m-zombie','صعب\x20🔥','lineWidth','⚔️\x2010\x20Colors\x20(BR)','span','circle-item-btn','entries','databaseURL','🏜️\x20Arab\x20World','catch','Lukas','Enemies:','px\x20sans-serif','🏅\x20','zoom','\x0a\x20\x20\x20\x20<div\x20id=\x22pro-lb-header\x22>\x0a\x20\x20\x20\x20\x20\x20<span\x20id=\x22pro-lb-title\x22>جدول\x20الصدارة</span>\x0a\x20\x20\x20\x20\x20\x20<span\x20id=\x22pro-lb-arrow\x22>▲</span>\x0a\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20<div\x20id=\x22pro-lb-body\x22></div>\x0a\x20\x20','#006233','No\x20scores\x20yet!\x20Be\x20the\x20first!','انتصار\x20ملكي\x20عظيم!','globalOnline','⛰️\x20Caucasia','🌊\x20البحر\x20المتوسط','🏆\x20En\x20İyi\x201000\x20Sıralaması','اختر\x20موقع\x20البداية\x20على\x20الخريطة!','isBot','#34495e','is-me','score','40HwLbuV','#fff','Çevrimiçi\x20oyuncu\x20aranıyor...\x20(','value','#000000','Difficulty:','Emre','block','important','getUTCDay','gameover-modal','item','pro-lb-header','hud-bots','targetPlayerBonus','Play\x20to\x20get\x20ranked!','\x22\x20style=\x22width:14px;height:10px;border-radius:1px;\x22>','keys','background:#dc2626;','margin-top:10px;width:100%;padding:12px;background:linear-gradient(135deg,#22c55e,#16a34a);color:#ffffff;border:none;border-radius:10px;font-weight:900;font-size:16px;box-shadow:0\x204px\x2015px\x20rgba(34,197,94,0.45);cursor:pointer;','landing','Ethan','inFrontier','user','translateY(38px)','نمط\x20المباراة:','touchcancel','⛰️\x20القوقاز','185,475,235,465,245,555,175,565','ownerId','Zaid','findIndex','Burak','max-height:165px;overflow-y:auto;','cloneNode','Your\x20Rank','display:flex;justify-content:center;gap:12px;','active-attack-hud','rgba(241,196,15,0.18)','getUTCDate','/weekly_ranks/','height','</div>','insertBefore','dataset','sort','min','translate','width','دخول\x20المعركة\x20⚔️','bottom:65px;direction:ltr;','/presence.json','92vh','color','display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;','clear','العودة\x20للوبي','save','#c8102e','remove','change','render','Deniz','touchend','lastAttackerId','getFullYear','lastGain','champ-my-box','flag','beginPath','m-teams3','attackTroops','transparent','txt-spawn','ew_migrated_','getDate','innerWidth','Zor\x20🔥','button','<img\x20src=\x22','💀\x20YENİLDİN!','atk-boost-btn','left','#facc15','strokeStyle','putImageData','#e74c3c','inline-flex','#f39c12','circle-sub-grid\x20hidden-grid','head','0,290,230,330,250,560,0,580','background','fillRect',':\x20--\x20|\x200\x20','0.0','diff','#239e46','map-intel-card','shipChance','setItem','go-title','diplo-dynamic-body','#8e44ad','#c1272d','background:#334155;border:1px\x20solid\x20#64748b;border-radius:4px;padding:4px;font-size:14px;','#0984e3','background:#16a34a;','targetId','\x20<strong\x20style=\x22color:#facc15;font-size:15px;\x22>','spawn-msg','Pts','blackShades','Hakimiyet','\x0a\x20\x20\x20\x20/*\x20شارة\x20الأونلاين\x20في\x20الزاوية\x20اليسرى\x20العليا\x20من\x20القائمة\x20الرئيسية\x20*/\x0a\x20\x20\x20\x20#lobby-global-online\x20{\x0a\x20\x20\x20\x20\x20\x20position:\x20fixed\x20!important;\x0a\x20\x20\x20\x20\x20\x20top:\x2010px\x20!important;\x0a\x20\x20\x20\x20\x20\x20left:\x2010px\x20!important;\x0a\x20\x20\x20\x20\x20\x20right:\x20auto\x20!important;\x0a\x20\x20\x20\x20\x20\x20margin:\x200\x20!important;\x0a\x20\x20\x20\x20\x20\x20z-index:\x20150\x20!important;\x0a\x20\x20\x20\x20\x20\x20padding:\x205px\x2012px\x20!important;\x0a\x20\x20\x20\x20\x20\x20background:\x20linear-gradient(135deg,\x20rgba(10,\x2028,\x2046,\x200.92),\x20rgba(6,\x2018,\x2030,\x200.95))\x20!important;\x0a\x20\x20\x20\x20\x20\x20backdrop-filter:\x20blur(8px)\x20!important;\x0a\x20\x20\x20\x20\x20\x20border:\x201px\x20solid\x20rgba(56,\x20189,\x20248,\x200.6)\x20!important;\x0a\x20\x20\x20\x20\x20\x20border-radius:\x2010px\x20!important;\x0a\x20\x20\x20\x20\x20\x20color:\x20#e0f2fe\x20!important;\x0a\x20\x20\x20\x20\x20\x20font-size:\x2011.5px\x20!important;\x0a\x20\x20\x20\x20\x20\x20font-weight:\x20800\x20!important;\x0a\x20\x20\x20\x20\x20\x20box-shadow:\x200\x204px\x2014px\x20rgba(0,\x200,\x200,\x200.65),\x20inset\x200\x200\x208px\x20rgba(56,\x20189,\x20248,\x200.15)\x20!important;\x0a\x20\x20\x20\x20}\x0a\x0a\x20\x20\x20\x20/*\x20ضبط\x20ارتفاع\x20عناصر\x20القائمة\x20الرئيسية\x20لتظهر\x20كاملة\x20بدون\x20قص\x20في\x20اللغة\x20العربية\x20*/\x0a\x20\x20\x20\x20.overlay,\x20#lobby-screen,\x20#lobby\x20{\x0a\x20\x20\x20\x20\x20\x20padding:\x2036px\x2010px\x2075px\x2010px\x20!important;\x0a\x20\x20\x20\x20\x20\x20overflow-y:\x20auto\x20!important;\x0a\x20\x20\x20\x20}\x0a\x20\x20\x20\x20.overlay\x20.tactical-panel,\x20.overlay\x20.lobby-card,\x0a\x20\x20\x20\x20#lobby-screen\x20.tactical-panel,\x20#lobby-screen\x20.lobby-card\x20{\x0a\x20\x20\x20\x20\x20\x20padding:\x2010px\x2012px\x20!important;\x0a\x20\x20\x20\x20}\x0a\x20\x20\x20\x20.overlay\x20h1,\x20#lobby-screen\x20h1,\x20#lobby\x20h1\x20{\x0a\x20\x20\x20\x20\x20\x20font-size:\x2021px\x20!important;\x0a\x20\x20\x20\x20\x20\x20margin:\x204px\x200\x20!important;\x0a\x20\x20\x20\x20}\x0a\x20\x20\x20\x20.overlay\x20.input-group,\x20#lobby-screen\x20.input-group\x20{\x0a\x20\x20\x20\x20\x20\x20margin-bottom:\x208px\x20!important;\x0a\x20\x20\x20\x20}\x0a\x20\x20\x20\x20.overlay\x20button,\x20#lobby-screen\x20button\x20{\x0a\x20\x20\x20\x20\x20\x20padding-top:\x206px\x20!important;\x0a\x20\x20\x20\x20\x20\x20padding-bottom:\x206px\x20!important;\x0a\x20\x20\x20\x20}\x0a\x20\x20\x20\x20#btn-play\x20{\x0a\x20\x20\x20\x20\x20\x20padding:\x2010px\x20!important;\x0a\x20\x20\x20\x20\x20\x20margin-top:\x206px\x20!important;\x0a\x20\x20\x20\x20\x20\x20font-size:\x2015px\x20!important;\x0a\x20\x20\x20\x20}\x0a\x20\x20\x20\x20#weekly-bottom-wrap\x20{\x0a\x20\x20\x20\x20\x20\x20margin-top:\x208px\x20!important;\x0a\x20\x20\x20\x20\x20\x20gap:\x204px\x20!important;\x0a\x20\x20\x20\x20}\x0a\x20\x20\x20\x20#btn-weekly-champ\x20{\x0a\x20\x20\x20\x20\x20\x20padding:\x207px\x2018px\x20!important;\x0a\x20\x20\x20\x20\x20\x20font-size:\x2013px\x20!important;\x0a\x20\x20\x20\x20}\x0a\x20\x20\x20\x20#my-rank-badge\x20{\x0a\x20\x20\x20\x20\x20\x20padding:\x203px\x2012px\x20!important;\x0a\x20\x20\x20\x20\x20\x20font-size:\x2011.5px\x20!important;\x0a\x20\x20\x20\x20}\x0a\x0a\x20\x20\x20\x20/*\x20تصميم\x20نافذة\x20نهاية\x20المباراة\x20الملكية\x20*/\x0a\x20\x20\x20\x20#gameover-modal\x20{\x0a\x20\x20\x20\x20\x20\x20background:\x20radial-gradient(circle\x20at\x20center,\x20rgba(8,\x2022,\x2038,\x200.88),\x20rgba(2,\x208,\x2016,\x200.96))\x20!important;\x0a\x20\x20\x20\x20\x20\x20backdrop-filter:\x20blur(6px)\x20!important;\x0a\x20\x20\x20\x20\x20\x20z-index:\x209999\x20!important;\x0a\x20\x20\x20\x20\x20\x20display:\x20flex\x20!important;\x0a\x20\x20\x20\x20\x20\x20align-items:\x20center\x20!important;\x0a\x20\x20\x20\x20\x20\x20justify-content:\x20center\x20!important;\x0a\x20\x20\x20\x20}\x0a\x20\x20\x20\x20#gameover-modal.hidden\x20{\x0a\x20\x20\x20\x20\x20\x20display:\x20none\x20!important;\x0a\x20\x20\x20\x20}\x0a\x20\x20\x20\x20#gameover-modal\x20.lobby-card\x20{\x0a\x20\x20\x20\x20\x20\x20background:\x20linear-gradient(160deg,\x20rgba(13,\x2033,\x2054,\x200.98),\x20rgba(6,\x2016,\x2028,\x200.99))\x20!important;\x0a\x20\x20\x20\x20\x20\x20border:\x202px\x20solid\x20#f1c40f\x20!important;\x0a\x20\x20\x20\x20\x20\x20border-radius:\x2018px\x20!important;\x0a\x20\x20\x20\x20\x20\x20padding:\x2020px\x2018px\x20!important;\x0a\x20\x20\x20\x20\x20\x20max-width:\x20330px\x20!important;\x0a\x20\x20\x20\x20\x20\x20width:\x2088vw\x20!important;\x0a\x20\x20\x20\x20\x20\x20box-shadow:\x200\x2012px\x2040px\x20rgba(0,\x200,\x200,\x200.9),\x200\x200\x2025px\x20rgba(241,\x20196,\x2015,\x200.25)\x20!important;\x0a\x20\x20\x20\x20}\x0a\x20\x20\x20\x20.go-crown-hero\x20{\x0a\x20\x20\x20\x20\x20\x20font-size:\x2052px;\x0a\x20\x20\x20\x20\x20\x20line-height:\x201.1;\x0a\x20\x20\x20\x20\x20\x20margin-bottom:\x206px;\x0a\x20\x20\x20\x20\x20\x20filter:\x20drop-shadow(0\x200\x2014px\x20rgba(250,\x20204,\x2021,\x200.75));\x0a\x20\x20\x20\x20\x20\x20animation:\x20crownFloat\x202s\x20ease-in-out\x20infinite;\x0a\x20\x20\x20\x20}\x0a\x20\x20\x20\x20@keyframes\x20crownFloat\x20{\x0a\x20\x20\x20\x20\x20\x200%,\x20100%\x20{\x20transform:\x20translateY(0)\x20scale(1);\x20}\x0a\x20\x20\x20\x20\x20\x2050%\x20{\x20transform:\x20translateY(-5px)\x20scale(1.06);\x20}\x0a\x20\x20\x20\x20}\x0a\x20\x20\x20\x20.go-stats-grid\x20{\x0a\x20\x20\x20\x20\x20\x20display:\x20grid;\x0a\x20\x20\x20\x20\x20\x20grid-template-columns:\x201fr\x201fr;\x0a\x20\x20\x20\x20\x20\x20gap:\x208px;\x0a\x20\x20\x20\x20\x20\x20margin:\x2012px\x200\x2016px\x200;\x0a\x20\x20\x20\x20}\x0a\x20\x20\x20\x20.go-stat-box\x20{\x0a\x20\x20\x20\x20\x20\x20background:\x20rgba(255,\x20255,\x20255,\x200.06);\x0a\x20\x20\x20\x20\x20\x20border:\x201px\x20solid\x20rgba(56,\x20189,\x20248,\x200.35);\x0a\x20\x20\x20\x20\x20\x20border-radius:\x2010px;\x0a\x20\x20\x20\x20\x20\x20padding:\x208px\x206px;\x0a\x20\x20\x20\x20}\x0a\x20\x20\x20\x20.go-stat-lbl\x20{\x0a\x20\x20\x20\x20\x20\x20font-size:\x2011px;\x0a\x20\x20\x20\x20\x20\x20color:\x20#94a3b8;\x0a\x20\x20\x20\x20\x20\x20margin-bottom:\x203px;\x0a\x20\x20\x20\x20}\x0a\x20\x20\x20\x20.go-stat-val\x20{\x0a\x20\x20\x20\x20\x20\x20font-size:\x2016px;\x0a\x20\x20\x20\x20\x20\x20font-weight:\x20900;\x0a\x20\x20\x20\x20\x20\x20color:\x20#38bdf8;\x0a\x20\x20\x20\x20\x20\x20font-family:\x20monospace;\x0a\x20\x20\x20\x20}\x0a\x20\x20\x20\x20.go-stat-box.points-box\x20{\x0a\x20\x20\x20\x20\x20\x20border-color:\x20rgba(250,\x20204,\x2021,\x200.55);\x0a\x20\x20\x20\x20\x20\x20background:\x20rgba(250,\x20204,\x2021,\x200.08);\x0a\x20\x20\x20\x20}\x0a\x20\x20\x20\x20.go-stat-box.points-box\x20.go-stat-val\x20{\x0a\x20\x20\x20\x20\x20\x20color:\x20#facc15;\x0a\x20\x20\x20\x20}\x0a\x20\x20','hypot','🟢\x20','wait-progress-wrap','lbl-mode','Çok\x20Zor\x20🔥🔥','none','hard','/presence/','Close','SELF','MENU','width:36px;height:36px;border-radius:50%;border:1.5px\x20solid\x20rgba(255,255,255,0.85);color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0\x203px\x208px\x20rgba(0,0,0,0.85);','💀\x20تمت\x20هزيمتك!','🏳️','25,245,145,215,235,275,205,405,155,475,115,415,65,345','s</strong>','%\x20-\x2052px)','mapLbl','🌊\x20Mediterranean','m-1v1','#00a651','medium','querySelector','rgba(255,\x20255,\x20255,\x200.85)','born','name','Herkes','toFixed','</div><div\x20style=\x22color:#22c55e;font-weight:bold;\x22>🟢\x20','FRIEND','btn-open-comms','335,375,425,385,445,425,475,515,425,695,385,690,355,525,315,475','m-teams2','frontier','strokeRect','<div\x20style=\x22text-align:center;color:#aaa;padding:15px;\x22>','5522830qigjXy','\x22\x20style=\x22width:24px;height:16px;\x22>','#38bdf8','KRALİYET\x20ZAFERİ!','getContext','m-br','allies','👑\x20ذكاء\x20البطل\x20(90ث)','530,220,720,240,720,740,545,710,515,490','🏆\x20Haftanın\x20Şampiyonu','dir','🌍\x20Dünya','Extreme\x20💀','</strong>\x20|\x20<strong>','slider-track','Felix','Points\x20Earned','\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div>📱\x20<strong>','522,416,527,416,527,426,522,426','#7f8c8d','go-desc','Sıran','مستحيل\x20💀','aggression','className','random','sumX','diplo-bar','touchmove','🏆\x20Top\x201000\x20Leaderboard','DEV-','\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<span\x20style=\x22font-weight:bold;\x22>','Puan','time','innerHeight','circle-main-btn','btn-start-now','مركزك','createElement','370944NBmTEv','scale','\x20<span>','teamId','⚔️\x2010\x20Renk\x20(BR)','saveOnlineScore','display:flex;justify-content:space-between;align-items:center;padding:7px\x2010px;margin-bottom:5px;border-radius:8px;background:','lb-head','bottom-bar','champ-title','Oyun\x20Modu:','getImageData','5SvCwGS','clientX','#6c5ce7','floor','</span></div><span\x20class=\x22pro-lb-score\x22>','round','0px'];a0_0xaaab=function(){return _0x3b11fa;};return a0_0xaaab();}document[a0_0x4b8177(0x19c)](a0_0x4b8177(0x1a4))?.['addEventListener'](a0_0x4b8177(0x191),backToLobby),document['getElementById']('btn-go-lobby')?.['addEventListener'](a0_0x4b8177(0x191),backToLobby),document[a0_0x4b8177(0xcd)]('.overlay,\x20#lobby-screen,\x20#lobby')?.['addEventListener']('touchmove',_0x5b8352=>_0x5b8352['stopPropagation'](),{'passive':!![]});let lastFrameTime=performance['now'](),visualTimer=0x0;function gameLoop(_0x5d6674){const _0x5e604c=a0_0x4b8177,_0x32ac3d=Math[_0x5e604c(0x2b4)](_0x5d6674-lastFrameTime,0x64);lastFrameTime=_0x5d6674,gameState===_0x5e604c(0x1c7)&&(updateGame(_0x32ac3d),visualTimer+=_0x32ac3d,visualTimer>=0x5a&&(visualTimer=0x0,updateMapVisuals(),updateUI())),render(),requestAnimationFrame(gameLoop);}resizeCanvas(),applyLanguage(),requestAnimationFrame(gameLoop),function setupChampionAI(){const _0x1269be=a0_0x4b8177;let _0x184cc2=![],_0x49c2f9=0x0,_0x73ee37=0x0;const _0xd97f87=_0x49bed6=>{const _0x7fcd0e=a0_0x3aee,_0x27aaf7=typeof getLangCode==='function'?getLangCode():'ar';if(_0x49bed6===null)return _0x27aaf7==='tr'?'👑\x20Şampiyon\x20AI\x20(90s)':_0x27aaf7==='en'?_0x7fcd0e(0x15c):_0x7fcd0e(0xe2);return _0x27aaf7==='tr'?'👑\x20Şampiyon\x20('['concat'](_0x49bed6,'s)'):_0x27aaf7==='en'?'👑\x20Champion\x20('['concat'](_0x49bed6,'s)'):_0x7fcd0e(0x247)[_0x7fcd0e(0x1e0)](_0x49bed6,'ث)');},_0xa142ad=document[_0x1269be(0x101)]('button');_0xa142ad['id']='btn-autopilot',_0xa142ad['textContent']=_0xd97f87(null),_0xa142ad[_0x1269be(0x1a0)][_0x1269be(0x1a7)]='position:fixed;top:64px;right:8px;left:auto;z-index:9998;padding:4px\x208px;background:rgba(30,39,46,0.9);color:#f1c40f;border:1px\x20solid\x20#f1c40f;border-radius:7px;font-weight:bold;font-size:11px;display:none;box-shadow:0\x202px\x208px\x20rgba(0,0,0,0.5);',document[_0x1269be(0x15b)][_0x1269be(0x1a6)](_0xa142ad),_0xa142ad['addEventListener']('click',()=>{const _0x28b9c2=_0x1269be;_0x184cc2=!_0x184cc2,_0x184cc2?(_0x49c2f9=performance[_0x28b9c2(0x1d5)]()+0x15f90,_0xa142ad[_0x28b9c2(0x1a0)][_0x28b9c2(0x2e2)]='#27ae60',_0xa142ad['style'][_0x28b9c2(0x2bb)]=_0x28b9c2(0x1d7)):(_0xa142ad[_0x28b9c2(0x1a0)]['background']='#1e272e',_0xa142ad[_0x28b9c2(0x1a0)]['color']='#f1c40f',_0xa142ad['textContent']=_0xd97f87(null));});function _0xcf2bba(_0x4d7aea){const _0x2355c1=_0x1269be;let _0x824bc7=null,_0x33555d=-0x1;for(let _0x3fa99a=0x0;_0x3fa99a<0x50;_0x3fa99a++){const _0x3d2e65=0xf+Math['floor'](Math['random']()*(MAP_W-0x1e)),_0x18e91d=0xf+Math['floor'](Math[_0x2355c1(0xf4)]()*(MAP_H-0x1e)),_0x3b5695=_0x18e91d*MAP_W+_0x3d2e65;if(mapGrid[_0x3b5695]!==LAND)continue;const _0x7d1b13=ownerGrid[_0x3b5695];if(_0x7d1b13===_0x4d7aea['id'])continue;if(_0x7d1b13===0x0)return{'x':_0x3d2e65,'y':_0x18e91d};const _0x26ab3d=factionMap[_0x2355c1(0x1b0)](_0x7d1b13);if(_0x26ab3d&&_0x26ab3d[_0x2355c1(0x229)]>0x0&&!_0x4d7aea[_0x2355c1(0xe1)]['has'](_0x7d1b13)&&_0x26ab3d[_0x2355c1(0x105)]!==_0x4d7aea['teamId']){const _0x10c3e8=Math[_0x2355c1(0xb7)](_0x3d2e65-_0x4d7aea[_0x2355c1(0x117)],_0x18e91d-_0x4d7aea['centerY']);_0x10c3e8>_0x33555d&&(_0x33555d=_0x10c3e8,_0x824bc7={'x':_0x3d2e65,'y':_0x18e91d});}}return _0x824bc7;}setInterval(()=>{const _0x46a5c9=_0x1269be;if(gameState!=='PLAYING'){_0xa142ad[_0x46a5c9(0x1a0)]['display']=_0x46a5c9(0xbc),_0x184cc2=![];return;}_0xa142ad['style']['display']=_0x46a5c9(0x28d);if(!_0x184cc2){_0xa142ad['textContent']=_0xd97f87(null);return;}const _0x2c837d=performance[_0x46a5c9(0x1d5)](),_0x3c8204=Math[_0x46a5c9(0x20a)]((_0x49c2f9-_0x2c837d)/0x3e8);if(_0x3c8204<=0x0){_0x184cc2=![],_0xa142ad[_0x46a5c9(0x1a0)]['background']=_0x46a5c9(0x13e),_0xa142ad[_0x46a5c9(0x1a0)][_0x46a5c9(0x2bb)]=_0x46a5c9(0x24d),_0xa142ad['textContent']=_0xd97f87(null);return;}_0xa142ad['textContent']=_0xd97f87(_0x3c8204);const _0x4a5534=factionMap[_0x46a5c9(0x1b0)](0x1);if(!_0x4a5534||_0x4a5534['tiles']===0x0||_0x4a5534['attackTroops']>_0x4a5534[_0x46a5c9(0x1e9)]*0.18)return;let _0x39aa69=![],_0x3b4f06=null,_0x47505d=null;const _0x5022c4=new Set(),_0x53f1c5=[0x1,-0x1,0x0,0x0],_0x477416=[0x0,0x0,0x1,-0x1];for(let _0x1ca73c=0x0;_0x1ca73c<_0x4a5534['frontier']['length'];_0x1ca73c++){const _0x21223c=_0x4a5534['frontier'][_0x1ca73c];if(ownerGrid[_0x21223c]!==0x1)continue;const _0x21b72b=_0x21223c%MAP_W,_0x544f48=Math['floor'](_0x21223c/MAP_W);for(let _0x2809c3=0x0;_0x2809c3<0x4;_0x2809c3++){const _0x37fd9d=_0x21b72b+_0x53f1c5[_0x2809c3],_0x18553a=_0x544f48+_0x477416[_0x2809c3];if(_0x37fd9d>=0x0&&_0x37fd9d<MAP_W&&_0x18553a>=0x0&&_0x18553a<MAP_H){const _0x3e4824=_0x18553a*MAP_W+_0x37fd9d;if(mapGrid[_0x3e4824]===LAND){const _0x3faa04=ownerGrid[_0x3e4824];if(_0x3faa04===0x0)_0x39aa69=!![];else{if(_0x3faa04!==0x1){_0x5022c4['add'](_0x3faa04);const _0xbebd47=factionMap[_0x46a5c9(0x1b0)](_0x3faa04);if(_0xbebd47&&_0xbebd47[_0x46a5c9(0x229)]>0x0&&!_0x4a5534['allies'][_0x46a5c9(0x124)](_0x3faa04)&&_0xbebd47['teamId']!==_0x4a5534[_0x46a5c9(0x105)]){if(_0xbebd47['isMinor']){if(!_0x3b4f06||_0xbebd47[_0x46a5c9(0x1e9)]<_0x3b4f06[_0x46a5c9(0x1e9)])_0x3b4f06=_0xbebd47;}else{if(!_0x47505d||_0xbebd47['troops']<_0x47505d['troops'])_0x47505d=_0xbebd47;}}}}}}}}if(_0x39aa69&&_0x4a5534[_0x46a5c9(0x1e9)]>0x41){const _0x3ddd90=Math[_0x46a5c9(0x111)](_0x4a5534['troops']*0.19);_0x4a5534['troops']-=_0x3ddd90,_0x4a5534[_0x46a5c9(0x2cd)]+=_0x3ddd90,_0x4a5534[_0x46a5c9(0x2f2)]=0x0;return;}if(_0x3b4f06&&_0x4a5534[_0x46a5c9(0x1e9)]>_0x3b4f06[_0x46a5c9(0x1e9)]*1.8&&_0x4a5534[_0x46a5c9(0x1e9)]>_0x4a5534[_0x46a5c9(0x229)]*0x7){const _0x160a30=Math['floor'](_0x4a5534['troops']*0.18);_0x4a5534['troops']-=_0x160a30,_0x4a5534[_0x46a5c9(0x2cd)]+=_0x160a30,_0x4a5534[_0x46a5c9(0x2f2)]=_0x3b4f06['id'];return;}const _0x1269c4=factions['filter'](_0x360a59=>_0x360a59['tiles']>0x0&&!_0x360a59[_0x46a5c9(0x149)]&&_0x360a59['teamId']!==_0x4a5534[_0x46a5c9(0x105)])['length'];if(gameMode==='br'&&_0x1269c4>0x2&&_0x4a5534['allies']['size']<0x2)for(let _0x1d15b1 of _0x5022c4){const _0x467943=factionMap['get'](_0x1d15b1);if(_0x467943&&!_0x467943['isMinor']&&!_0x4a5534[_0x46a5c9(0xe1)]['has'](_0x1d15b1)&&_0x467943['troops']>=_0x4a5534['troops']*0.9){_0x4a5534[_0x46a5c9(0xe1)][_0x46a5c9(0x11f)](_0x1d15b1),_0x467943['allies']['add'](0x1),spawnEmote(_0x467943['centerX'],_0x467943['centerY'],'🤝');break;}}else{if(_0x1269c4<=0x1&&_0x4a5534['allies'][_0x46a5c9(0x214)]>0x0)_0x4a5534[_0x46a5c9(0xe1)][_0x46a5c9(0x2bd)]();}if(_0x47505d){const _0x766b1a=Math['max'](0x9c4,_0x4a5534['tiles']*0x78);if(_0x4a5534['troops']>_0x47505d[_0x46a5c9(0x1e9)]*1.35&&_0x4a5534['troops']>_0x4a5534['tiles']*0xd||_0x4a5534[_0x46a5c9(0x1e9)]>_0x766b1a*0.7){const _0x134a42=Math['floor'](_0x4a5534['troops']*0.32);_0x4a5534[_0x46a5c9(0x1e9)]-=_0x134a42,_0x4a5534[_0x46a5c9(0x2cd)]+=_0x134a42,_0x4a5534[_0x46a5c9(0x2f2)]=_0x47505d['id'];return;}}if(_0x2c837d>_0x73ee37&&ships['length']<0x3&&_0x4a5534['troops']>_0x4a5534[_0x46a5c9(0x229)]*0xe){const _0x2700f5=_0xcf2bba(_0x4a5534);if(_0x2700f5){const _0x1b73ab=findSmartLandingAndCoast(_0x4a5534,_0x2700f5['x'],_0x2700f5['y']);if(_0x1b73ab){const _0x248a1e=Math['floor'](_0x4a5534['troops']*0.16);_0x248a1e>=0x28&&(_0x4a5534[_0x46a5c9(0x1e9)]-=_0x248a1e,ships[_0x46a5c9(0x22c)]({'ownerId':0x1,'color':_0x4a5534['color'],'troops':_0x248a1e,'x':_0x1b73ab['coast']['x'],'y':_0x1b73ab['coast']['y'],'tx':_0x1b73ab['landing']['x'],'ty':_0x1b73ab['landing']['y']}),_0x73ee37=_0x2c837d+0xdac);}}}},0x154);}(),function setupWeeklyChampion(){const _0x153450=a0_0x4b8177,_0x57e587=()=>{const _0x4421e8=a0_0x3aee,_0x1dd8dc=new Date(Date[_0x4421e8(0x129)](new Date()[_0x4421e8(0x2c7)](),new Date()['getMonth'](),new Date()[_0x4421e8(0x2d1)]()));_0x1dd8dc[_0x4421e8(0x137)](_0x1dd8dc[_0x4421e8(0x2ad)]()+0x4-(_0x1dd8dc['getUTCDay']()||0x7));const _0xad200c=new Date(Date['UTC'](_0x1dd8dc['getUTCFullYear'](),0x0,0x1)),_0x29d573=Math['ceil'](((_0x1dd8dc-_0xad200c)/0x5265c00+0x1)/0x7);return''[_0x4421e8(0x1e0)](_0x1dd8dc[_0x4421e8(0x19d)](),'_W')['concat'](String(_0x29d573)[_0x4421e8(0x15a)](0x2,'0'));},_0x3f0ca9=()=>{const _0xcf448a=a0_0x3aee,_0x4d25fd=typeof getLangCode==='function'?getLangCode():'ar';if(_0x4d25fd==='tr')return{'btn':_0xcf448a(0xe4),'title':'🏆\x20En\x20İyi\x201000\x20Sıralaması','empty':_0xcf448a(0x219),'pts':_0xcf448a(0xfb),'close':'Kapat','myRank':_0xcf448a(0xf0),'unranked':_0xcf448a(0x166),'top1000':_0xcf448a(0x1a1)};if(_0x4d25fd==='en')return{'btn':'🏆\x20Weekly\x20Champion','title':_0xcf448a(0xf8),'empty':'No\x20scores\x20yet!\x20Be\x20the\x20first!','pts':_0xcf448a(0x2f5),'close':_0xcf448a(0xbf),'myRank':'Your\x20Rank','unranked':'Play\x20to\x20get\x20ranked!','top1000':_0xcf448a(0x1a2)};return{'btn':_0xcf448a(0x1af),'title':'🏆\x20قائمة\x20أفضل\x201000\x20لاعب','empty':_0xcf448a(0x12a),'pts':_0xcf448a(0x225),'close':_0xcf448a(0x1e5),'myRank':'مركزك','unranked':'العب\x20لدخول\x20التصنيف!','top1000':'🔥\x20أنت\x20ضمن\x20أفضل\x201000\x20لاعب!'};};let _0xa98b1a=![],_0x48d36e='';const _0x44663c=document[_0x153450(0x101)]('div');_0x44663c['id']='weekly-bottom-wrap',_0x44663c['style'][_0x153450(0x1a7)]='margin-top:10px;display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;';const _0x5f4155=document[_0x153450(0x101)]('button');_0x5f4155['id']='btn-weekly-champ',_0x5f4155[_0x153450(0x1a0)]['cssText']='padding:8px\x2020px;background:linear-gradient(135deg,#f1c40f,#d35400);color:#000;border:none;border-radius:20px;font-weight:bold;font-size:14px;box-shadow:0\x204px\x2012px\x20rgba(0,0,0,0.6);cursor:pointer;';const _0x5b7564=document[_0x153450(0x101)](_0x153450(0x264));_0x5b7564['id']='my-rank-badge',_0x5b7564[_0x153450(0x1a0)][_0x153450(0x1a7)]='background:rgba(8,22,36,0.92);border:1px\x20solid\x20#38bdf8;color:#e0f7fa;padding:4px\x2014px;border-radius:14px;font-size:12px;font-weight:bold;box-shadow:0\x202px\x208px\x20rgba(0,0,0,0.5);',_0x44663c['append'](_0x5f4155,_0x5b7564);const _0x23168f=document['createElement'](_0x153450(0x264));_0x23168f['id']='champ-modal',_0x23168f['style']['cssText']=_0x153450(0x12c),_0x23168f[_0x153450(0x205)]='<div\x20style=\x22background:#0a1929;border:1.5px\x20solid\x20#f1c40f;border-radius:14px;width:100%;max-width:360px;padding:16px;color:#fff;text-align:center;\x22>\x0a\x20\x20\x20\x20<h2\x20id=\x22champ-title\x22\x20style=\x22color:#f1c40f;margin:0\x200\x2010px;font-size:18px;\x22></h2>\x0a\x20\x20\x20\x20<div\x20id=\x22champ-list\x22\x20style=\x22max-height:240px;overflow-y:auto;text-align:start;margin-bottom:10px;\x22></div>\x0a\x20\x20\x20\x20<div\x20id=\x22champ-my-box\x22\x20style=\x22background:rgba(56,189,248,0.15);border:1px\x20solid\x20#38bdf8;border-radius:10px;padding:8px;margin-bottom:12px;font-size:13px;font-weight:bold;color:#fff;\x22></div>\x0a\x20\x20\x20\x20<button\x20id=\x22champ-close\x22\x20style=\x22width:100%;padding:9px;background:#e74c3c;color:#fff;border:none;border-radius:8px;font-weight:bold;font-size:14px;\x22></button>\x0a\x20\x20</div>';const _0x5248ab=document[_0x153450(0x19c)]('btn-play');if(_0x5248ab&&_0x5248ab[_0x153450(0x188)])_0x5248ab[_0x153450(0x188)]['style']['maxHeight']=_0x153450(0x2ba),_0x5248ab[_0x153450(0x188)][_0x153450(0x1a0)][_0x153450(0x245)]='auto',_0x5248ab['parentElement']['appendChild'](_0x44663c);else document['body'][_0x153450(0x1a6)](_0x44663c);document['body'][_0x153450(0x1a6)](_0x23168f);const _0x4c1145=()=>{const _0x1fd348=_0x153450,_0x26afa3=document[_0x1fd348(0x19c)]('inp-name')?.[_0x1fd348(0x289)]['trim']()||playerName||'user',_0x780ee5=localStorage['getItem']('tp_player_flag')||playerFlag||'XX';return(_0x26afa3+'_'+_0x780ee5)[_0x1fd348(0x211)](/[.#$\[\]\/]/g,'_');},_0x220362=()=>localStorage[_0x153450(0x11c)]('ew_uid')||localStorage[_0x153450(0x11c)]('userId')||'';async function saveOnlineScore(_0x495cc8){const _0x174a48=_0x153450;if(!ONLINE_CONFIG['enabled']||!ONLINE_CONFIG['databaseURL']||_0x495cc8<=0x0)return;const _0x3fc89a=ONLINE_CONFIG['databaseURL']['replace'](/\/$/,''),_0x500b82=_0x57e587(),_0x578200=''[_0x174a48(0x1e0)](_0x3fc89a,'/weekly_ranks/')['concat'](_0x500b82,'/')[_0x174a48(0x1e0)](_0x4c1145(),_0x174a48(0x1b4));try{const _0x28fbc2=await fetch(_0x578200),_0x2db52c=await _0x28fbc2['json'](),_0x214575=Number(_0x2db52c&&_0x2db52c[_0x174a48(0x285)]||0x0)+Number(_0x495cc8);await fetch(_0x578200,{'method':'PUT','body':JSON['stringify']({'name':playerName,'flag':playerFlag||'','score':_0x214575,'updatedAt':Date['now']()})}),_0x257f1d();}catch(_0x3188be){}}window[_0x153450(0x1c6)]=saveOnlineScore;async function _0x257f1d(){const _0x580424=_0x153450,_0x2eeafe=_0x3f0ca9();if(!ONLINE_CONFIG[_0x580424(0x120)]||!ONLINE_CONFIG['databaseURL']){_0x48d36e='🏅\x20'[_0x580424(0x1e0)](_0x2eeafe['myRank'],':\x20--\x20|\x200\x20')[_0x580424(0x1e0)](_0x2eeafe['pts']);return;}const _0x11a08b=ONLINE_CONFIG['databaseURL'][_0x580424(0x211)](/\/$/,''),_0x145d7a=_0x57e587(),_0x8c3e30=_0x220362();try{const _0x362672=await fetch(''[_0x580424(0x1e0)](_0x11a08b,'/weekly_ranks/')['concat'](_0x145d7a,'.json')),_0x2067af=await _0x362672['json']();if(!_0x2067af){_0x48d36e='🏅\x20'[_0x580424(0x1e0)](_0x2eeafe['myRank'],':\x20--\x20|\x200\x20')['concat'](_0x2eeafe['pts']);return;}const _0x278932=Object[_0x580424(0x270)](_0x2067af)['sort']((_0x502503,_0x38dbf7)=>(_0x38dbf7[0x1]['score']||0x0)-(_0x502503[0x1]['score']||0x0)),_0x8587a9=_0x278932[_0x580424(0x2a5)](([_0x1f43ba])=>_0x1f43ba===_0x8c3e30);if(_0x8587a9>=0x0){const _0x44fc7a=_0x278932[_0x8587a9][0x1][_0x580424(0x285)]||0x0,_0x2d35f3=_0x8587a9+0x1;_0x48d36e=_0x2d35f3<=0x3e8?'🏅\x20'['concat'](_0x2eeafe[_0x580424(0x21d)],_0x580424(0x18c))[_0x580424(0x1e0)](_0x2d35f3,'\x20(Top\x201000)\x20|\x20')['concat'](_0x44fc7a,'\x20')[_0x580424(0x1e0)](_0x2eeafe[_0x580424(0x25f)]):_0x580424(0x277)['concat'](_0x2eeafe[_0x580424(0x21d)],_0x580424(0x18c))[_0x580424(0x1e0)](_0x2d35f3,_0x580424(0x203))[_0x580424(0x1e0)](_0x44fc7a,'\x20')[_0x580424(0x1e0)](_0x2eeafe['pts']);}else _0x48d36e='🏅\x20'[_0x580424(0x1e0)](_0x2eeafe[_0x580424(0x21d)],_0x580424(0x2e4))[_0x580424(0x1e0)](_0x2eeafe[_0x580424(0x25f)]);}catch(_0x2aee16){}}async function _0x28cda8(){const _0x7cb17e=_0x153450,_0xdd2a0=_0x3f0ca9(),_0x9a4f05=document['getElementById']('champ-list'),_0x5258d9=document[_0x7cb17e(0x19c)](_0x7cb17e(0x2c9));document[_0x7cb17e(0x19c)]('champ-title')[_0x7cb17e(0x1c9)]=_0xdd2a0[_0x7cb17e(0x18a)],document['getElementById']('champ-close')['textContent']=_0xdd2a0[_0x7cb17e(0x22f)],_0x9a4f05['innerHTML']='<div\x20style=\x22text-align:center;color:#aaa;padding:15px;\x22>⏳\x20...</div>',_0x5258d9[_0x7cb17e(0x1c9)]=_0x48d36e||_0xdd2a0['unranked'];if(!ONLINE_CONFIG['enabled']||!ONLINE_CONFIG['databaseURL']){_0x9a4f05['innerHTML']=_0x7cb17e(0x11e)[_0x7cb17e(0x1e0)](_0xdd2a0['empty'],'</div>');return;}const _0x4a73b8=ONLINE_CONFIG[_0x7cb17e(0x271)]['replace'](/\/$/,''),_0x218299=_0x57e587(),_0x7b3bd3=_0x220362();try{const _0x158f54=await fetch(''[_0x7cb17e(0x1e0)](_0x4a73b8,_0x7cb17e(0x2ae))[_0x7cb17e(0x1e0)](_0x218299,'.json')),_0x515492=await _0x158f54['json']();if(!_0x515492){_0x9a4f05[_0x7cb17e(0x205)]=_0x7cb17e(0xda)['concat'](_0xdd2a0[_0x7cb17e(0x17d)],'</div>');return;}const _0x33bba0=Object[_0x7cb17e(0x270)](_0x515492)['sort']((_0x45afb8,_0x3d68d2)=>(_0x3d68d2[0x1][_0x7cb17e(0x285)]||0x0)-(_0x45afb8[0x1]['score']||0x0)),_0x2b94a7=_0x33bba0[_0x7cb17e(0x2a5)](([_0x114cbb])=>_0x114cbb===_0x7b3bd3);if(_0x2b94a7>=0x0){const _0x10e358=_0x33bba0[_0x2b94a7][0x1][_0x7cb17e(0x285)]||0x0,_0x3dd7f2=_0x2b94a7+0x1;_0x5258d9['innerHTML']=_0x3dd7f2<=0x3e8?'<div\x20style=\x22color:#2ecc71;\x22>'[_0x7cb17e(0x1e0)](_0xdd2a0[_0x7cb17e(0x16c)],'</div><div>🏅\x20')[_0x7cb17e(0x1e0)](_0xdd2a0['myRank'],_0x7cb17e(0x132))[_0x7cb17e(0x1e0)](_0x3dd7f2,'</strong>\x20|\x20<strong>')['concat'](_0x10e358,'</strong>\x20')[_0x7cb17e(0x1e0)](_0xdd2a0['pts'],_0x7cb17e(0x2b0)):_0x7cb17e(0x208)[_0x7cb17e(0x1e0)](_0xdd2a0[_0x7cb17e(0x21d)],_0x7cb17e(0x132))['concat'](_0x3dd7f2,'</strong>\x20|\x20<strong>')['concat'](_0x10e358,_0x7cb17e(0x14c))[_0x7cb17e(0x1e0)](_0xdd2a0[_0x7cb17e(0x25f)],'</div>');}else _0x5258d9[_0x7cb17e(0x1c9)]=_0xdd2a0[_0x7cb17e(0x18d)];_0x9a4f05['innerHTML']='',_0x33bba0['slice'](0x0,0x3e8)['forEach'](([_0xd666a,_0x45382f],_0x2c841c)=>{const _0x54e737=_0x7cb17e,_0x1b3ac4=_0xd666a===_0x7b3bd3,_0x146638=_0x2c841c===0x0?'🥇':_0x2c841c===0x1?'🥈':_0x2c841c===0x2?'🥉':'#'['concat'](_0x2c841c+0x1),_0x315df3=_0x45382f['flag']&&typeof getFlagDataUrl===_0x54e737(0x16a)&&getFlagDataUrl(_0x45382f['flag'])?_0x54e737(0x2d5)['concat'](getFlagDataUrl(_0x45382f['flag']),'\x22\x20style=\x22width:18px;height:12px;border-radius:2px;vertical-align:middle;margin:0\x205px;\x22>'):'',_0x3aa4f4=document['createElement']('div');_0x3aa4f4['style']['cssText']=_0x54e737(0x108)[_0x54e737(0x1e0)](_0x1b3ac4?'rgba(56,189,248,0.28)':_0x2c841c===0x0?_0x54e737(0x2ac):'rgba(255,255,255,0.05)',_0x54e737(0x233))[_0x54e737(0x1e0)](_0x1b3ac4?_0x54e737(0xdd):_0x2c841c===0x0?'#f1c40f':_0x54e737(0x2ce),';'),_0x3aa4f4[_0x54e737(0x205)]='<span><strong>'[_0x54e737(0x1e0)](_0x146638,_0x54e737(0x14c))['concat'](_0x315df3,'\x20')['concat'](_0x45382f['name'],_0x54e737(0x1e3))[_0x54e737(0x1e0)](_0x45382f['score'],'\x20')[_0x54e737(0x1e0)](_0xdd2a0[_0x54e737(0x25f)],'</span>'),_0x9a4f05[_0x54e737(0x1a6)](_0x3aa4f4);});}catch(_0x5f52a5){_0x9a4f05[_0x7cb17e(0x205)]='<div\x20style=\x22text-align:center;color:#aaa;\x22>'[_0x7cb17e(0x1e0)](_0xdd2a0[_0x7cb17e(0x17d)],'</div>');}}_0x5f4155['addEventListener']('click',()=>{_0x23168f['style']['display']='flex',_0x28cda8();}),document[_0x153450(0x19c)](_0x153450(0x18e))['addEventListener'](_0x153450(0x191),()=>{const _0x44a802=_0x153450;_0x23168f['style'][_0x44a802(0x1ef)]=_0x44a802(0xbc);}),document['getElementById']('inp-name')?.['addEventListener'](_0x153450(0x2c2),_0x257f1d),_0x257f1d(),setInterval(()=>{const _0x53e483=_0x153450,_0x190fe2=_0x3f0ca9();_0x5f4155['textContent']=_0x190fe2['btn'],_0x5b7564[_0x53e483(0x1c9)]=_0x48d36e||'🏅\x20'['concat'](_0x190fe2[_0x53e483(0x21d)],_0x53e483(0x2e4))['concat'](_0x190fe2['pts']),_0x44663c[_0x53e483(0x1a0)]['display']=gameState==='MENU'?'flex':'none';if(gameState==='PLAYING')_0xa98b1a=![];else{if(gameState==='GAMEOVER'&&!_0xa98b1a){_0xa98b1a=!![];const _0x46f5f5=factionMap[_0x53e483(0x1b0)](0x1);if(_0x46f5f5&&totalLandTiles>0x0){const _0x2ada15=_0x46f5f5['tiles']/totalLandTiles*0x64,_0xdf32c1=difficulty===_0x53e483(0x115)?0x3:difficulty==='vhard'?2.2:difficulty===_0x53e483(0xbd)?1.5:difficulty===_0x53e483(0xcc)?1.2:0x1,_0xfcb7f6=Math['round']((_0x2ada15*0xa+(_0x2ada15>=0x62?0x1f4:0x0))*_0xdf32c1);if(_0xfcb7f6>0xf)saveOnlineScore(_0xfcb7f6);}}}},0x258);}(),function setupProTerritorialUI(){const _0x535c65=a0_0x4b8177;let _0x2c35ab=!![],_0x284978=0x1,_0x1e42b1=[],_0x5dcf07=[],_0x11c4f9=![];const _0x3a2ce5=document[_0x535c65(0x19c)]('leaderboard');if(_0x3a2ce5)_0x3a2ce5['style'][_0x535c65(0x1ef)]='none';const _0x1efc64=document['createElement']('style');_0x1efc64[_0x535c65(0x1c9)]=_0x535c65(0x14e),document['head'][_0x535c65(0x1a6)](_0x1efc64);function _0x176580(){const _0x22a848=_0x535c65,_0x1703b9=typeof getLangCode==='function'?getLangCode():'ar';if(_0x1703b9==='tr')return{'globalOnline':''['concat'](_0x284978,'\x20Çevrimiçi\x20Oyuncu'),'lbTitle':_0x22a848(0x1e6),'onlineOnly':'Çevrimiçi','waitTitle':_0x22a848(0x147),'joined':'Katılan\x20Oyuncular','mapSize':'Harita\x20Boyutu','realHumans':'Gerçek\x20Oyuncu'};if(_0x1703b9==='en')return{'globalOnline':''[_0x22a848(0x1e0)](_0x284978,_0x22a848(0x1e8)),'lbTitle':_0x22a848(0x263),'onlineOnly':_0x22a848(0x177),'waitTitle':_0x22a848(0x207),'joined':'Players\x20Joined','mapSize':'Map\x20Size','realHumans':'Real\x20Players'};return{'globalOnline':''[_0x22a848(0x1e0)](_0x284978,'\x20لاعب\x20أونلاين'),'lbTitle':_0x22a848(0x170),'onlineOnly':'أونلاين','waitTitle':_0x22a848(0x14b),'joined':_0x22a848(0x260),'mapSize':'أبعاد\x20الخريطة','realHumans':'لاعبون\x20حقيقيون'};}const _0x1c0abb=document['createElement']('div');_0x1c0abb['id']='lobby-global-online';const _0xea2041=document[_0x535c65(0x19c)]('btn-play');if(_0xea2041&&_0xea2041[_0x535c65(0x188)]){const _0xbc790c=document['getElementById']('weekly-bottom-wrap');if(_0xbc790c)_0xea2041[_0x535c65(0x188)][_0x535c65(0x2b1)](_0x1c0abb,_0xbc790c);else _0xea2041['parentElement'][_0x535c65(0x1a6)](_0x1c0abb);}const _0x2bb27c=document['createElement'](_0x535c65(0x264));_0x2bb27c['id']=_0x535c65(0x1b7),_0x2bb27c[_0x535c65(0xf3)]=_0x535c65(0x250),_0x2bb27c['innerHTML']=_0x535c65(0x279),document['body'][_0x535c65(0x1a6)](_0x2bb27c),_0x2bb27c['addEventListener'](_0x535c65(0x1c0),_0x1d4d0f=>_0x1d4d0f[_0x535c65(0x23b)](),{'passive':!![]}),_0x2bb27c['addEventListener'](_0x535c65(0xf7),_0x75d84b=>_0x75d84b['stopPropagation'](),{'passive':!![]}),document[_0x535c65(0x19c)](_0x535c65(0x292))[_0x535c65(0x1a8)]('click',_0x3c8a7a=>{const _0xace2d7=_0x535c65;_0x3c8a7a['stopPropagation'](),_0x2c35ab=!_0x2c35ab,_0x2bb27c['classList'][_0xace2d7(0x1bb)]('collapsed',!_0x2c35ab),document['getElementById']('pro-lb-arrow')['textContent']=_0x2c35ab?'▲':'▼',_0x539ba8();});const _0x245918=document[_0x535c65(0x101)]('div');_0x245918['id']=_0x535c65(0x2ab),_0x245918[_0x535c65(0xf3)]=_0x535c65(0x250),_0x245918['innerHTML']='\x0a\x20\x20\x20\x20<button\x20id=\x22atk-cancel-btn\x22\x20type=\x22button\x22>✕</button>\x0a\x20\x20\x20\x20<div\x20id=\x22atk-progress-fill\x22></div>\x0a\x20\x20\x20\x20<span\x20id=\x22atk-troops-label\x22>0</span>\x0a\x20\x20\x20\x20<button\x20id=\x22atk-boost-btn\x22\x20type=\x22button\x22>+</button>\x0a\x20\x20',document[_0x535c65(0x15b)][_0x535c65(0x1a6)](_0x245918);let _0x6c4c7d=0x1;document['getElementById'](_0x535c65(0x1c2))[_0x535c65(0x1a8)](_0x535c65(0x191),_0xc332eb=>{const _0x2b95f4=_0x535c65;_0xc332eb[_0x2b95f4(0x23b)]();const _0x3deac9=factionMap[_0x2b95f4(0x1b0)](0x1);if(_0x3deac9&&_0x3deac9['attackTroops']>0x0){_0x3deac9['troops']+=Math['floor'](_0x3deac9[_0x2b95f4(0x2cd)]*0.92),_0x3deac9[_0x2b95f4(0x2cd)]=0x0,_0x3deac9[_0x2b95f4(0x2f2)]=0x0,_0x245918['classList']['add'](_0x2b95f4(0x250));if(typeof updateUI==='function')updateUI();}}),document[_0x535c65(0x19c)](_0x535c65(0x2d7))['addEventListener']('click',_0x2b70d3=>{const _0x118925=_0x535c65;_0x2b70d3['stopPropagation']();const _0x3f97df=factionMap['get'](0x1);if(_0x3f97df&&_0x3f97df['attackTroops']>0x0&&_0x3f97df['troops']>0xa){const _0x24ed42=Math[_0x118925(0x111)](_0x3f97df[_0x118925(0x1e9)]*(attackPercent/0x64));_0x24ed42>=0x2&&(_0x3f97df[_0x118925(0x1e9)]-=_0x24ed42,_0x3f97df[_0x118925(0x2cd)]+=_0x24ed42,_0x6c4c7d+=_0x24ed42);}});const _0x519392=document[_0x535c65(0x19c)](_0x535c65(0x2f4)),_0x500f07=document[_0x535c65(0x101)]('div');_0x500f07['id']=_0x535c65(0xb9),_0x500f07[_0x535c65(0x205)]='<div\x20id=\x22wait-progress-bar\x22></div>';const _0x3c4965=document[_0x535c65(0x101)]('div');_0x3c4965['id']='wait-players-pills';if(_0x519392)_0x519392[_0x535c65(0x259)](_0x500f07,_0x3c4965);const _0x254329=document[_0x535c65(0x101)]('div');_0x254329['id']=_0x535c65(0x2e8),_0x254329['className']='hidden',document['body'][_0x535c65(0x1a6)](_0x254329);function _0x42f4d1(){const _0x80199c=_0x535c65;_0x5dcf07=[];if(typeof mapGrid==='undefined')return;for(let _0x43fe04=0x0;_0x43fe04<0x82;_0x43fe04++){const _0x271f89=0x19+Math['floor'](Math['random']()*(MAP_W-0x32)),_0x2b2558=0x19+Math[_0x80199c(0x111)](Math[_0x80199c(0xf4)]()*(MAP_H-0x32));if(mapGrid[_0x2b2558*MAP_W+_0x271f89]===LAND)_0x5dcf07['push']({'x':_0x271f89,'y':_0x2b2558});}}const _0x493a59=window['render'];typeof _0x493a59===_0x535c65(0x16a)&&(window[_0x535c65(0x2c3)]=function(){const _0x5668ae=_0x535c65;_0x493a59();if(gameState==='SPAWN'){ctx[_0x5668ae(0x2bf)](),ctx[_0x5668ae(0x2b5)](cam['x'],cam['y']),ctx['scale'](cam['zoom'],cam[_0x5668ae(0x278)]);for(let _0x409198 of _0x5dcf07){ctx['beginPath'](),ctx[_0x5668ae(0x16d)](_0x409198['x'],_0x409198['y'],2.2,0x0,Math['PI']*0x2),ctx[_0x5668ae(0x19a)]='rgba(203,\x20213,\x20225,\x200.45)',ctx['fill']();}const _0x4193c7=3.8+Math['sin'](performance['now']()*0.008)*1.1;_0x1e42b1[_0x5668ae(0x1d2)](_0x3615a9=>{const _0x1d194b=_0x5668ae;_0x3615a9&&_0x3615a9['spawn']&&(ctx['beginPath'](),ctx[_0x1d194b(0x16d)](_0x3615a9['spawn']['x'],_0x3615a9['spawn']['y'],_0x4193c7,0x0,Math['PI']*0x2),ctx[_0x1d194b(0x19a)]=_0x1d194b(0x19b),ctx[_0x1d194b(0x22b)](),ctx['beginPath'](),ctx['arc'](_0x3615a9[_0x1d194b(0x13d)]['x'],_0x3615a9['spawn']['y'],2.8,0x0,Math['PI']*0x2),ctx['fillStyle']=_0x1d194b(0x2d9),ctx[_0x1d194b(0x22b)]());}),ctx['restore']();}});window[_0x535c65(0x1ae)]=function(_0x4e3b74,_0x2c648c){const _0x4a81f6=_0x535c65,_0x324e15=factionMap[_0x4a81f6(0x1b0)](0x1);if(!_0x324e15||_0x324e15[_0x4a81f6(0x229)]===0x0)return;const _0x9f2823=mapGrid[_0x2c648c*MAP_W+_0x4e3b74],_0x5e9a4f=ownerGrid[_0x2c648c*MAP_W+_0x4e3b74];if(_0x324e15['attackTroops']>0x0&&_0x5e9a4f>0x1&&_0x324e15[_0x4a81f6(0x2f2)]===_0x5e9a4f){executeAttackAt(_0x4e3b74,_0x2c648c);return;}if(_0x9f2823===LAND&&_0x5e9a4f===0x1)openContextMenu(_0x4a81f6(0xc0),_0x4e3b74,_0x2c648c,0x1);else{if(_0x9f2823===LAND&&_0x5e9a4f===0x0)openContextMenu('EMPTY',_0x4e3b74,_0x2c648c,0x0);else{if(_0x9f2823===LAND&&_0x5e9a4f>0x1){const _0x5d1a17=factionMap['get'](_0x5e9a4f);if(!_0x5d1a17)return;const _0x3f8bcd=_0x324e15[_0x4a81f6(0xe1)]['has'](_0x5e9a4f)||_0x5d1a17['teamId']===_0x324e15['teamId'];openContextMenu(_0x3f8bcd?_0x4a81f6(0xd4):_0x4a81f6(0x201),_0x4e3b74,_0x2c648c,_0x5e9a4f);}else _0x9f2823===SEA&&openContextMenu(_0x4a81f6(0x24b),_0x4e3b74,_0x2c648c,0x0);}}};function _0x539ba8(){const _0x4aad24=_0x535c65,_0x3df8fd=_0x176580();_0x1c0abb[_0x4aad24(0x1c9)]=_0x3df8fd['globalOnline'];if(gameState==='SPAWN'){_0x254329[_0x4aad24(0x1f8)][_0x4aad24(0x2c1)](_0x4aad24(0x250));const _0x2b7fec=0x1+_0x1e42b1['length'];_0x254329['innerHTML']='<div\x20style=\x22color:#38bdf8;font-weight:bold;\x22>'[_0x4aad24(0x1e0)](_0x3df8fd['mapSize'],':\x20')[_0x4aad24(0x1e0)](MAP_W,'x')['concat'](MAP_H,_0x4aad24(0xd3))['concat'](_0x3df8fd[_0x4aad24(0x21f)],':\x20')[_0x4aad24(0x1e0)](_0x2b7fec,_0x4aad24(0x2b0));}else _0x254329[_0x4aad24(0x1f8)][_0x4aad24(0x11f)](_0x4aad24(0x250));if(gameState!=='PLAYING'){_0x2bb27c['classList']['add']('hidden'),_0x245918['classList']['add'](_0x4aad24(0x250));return;}_0x2bb27c[_0x4aad24(0x1f8)][_0x4aad24(0x2c1)](_0x4aad24(0x250));const _0xbccff6=factions[_0x4aad24(0x158)](_0x61c7f2=>_0x61c7f2[_0x4aad24(0x229)]>0x0)['sort']((_0x3f40a7,_0x1aa5e8)=>_0x1aa5e8[_0x4aad24(0x229)]*0xa+_0x1aa5e8['troops']-(_0x3f40a7['tiles']*0xa+_0x3f40a7['troops'])),_0x48f682=_0xbccff6[_0x4aad24(0x158)](_0x9f3e30=>!_0x9f3e30[_0x4aad24(0x282)])[_0x4aad24(0x17c)],_0x531031=document[_0x4aad24(0x19c)](_0x4aad24(0x21e));if(!_0x2c35ab)_0x531031['textContent']=_0x4aad24(0xb8)['concat'](_0x48f682,'\x20')['concat'](_0x3df8fd['onlineOnly']);else{_0x531031[_0x4aad24(0x1c9)]=''[_0x4aad24(0x1e0)](_0x3df8fd['lbTitle'],'\x20(')['concat'](_0x48f682,')');const _0x2d1dfa=document[_0x4aad24(0x19c)]('pro-lb-body'),_0x452c0f=_0xbccff6['slice'](0x0,0x5),_0x117116=_0xbccff6['findIndex'](_0x26e3c1=>_0x26e3c1['id']===0x1),_0x28d773=[..._0x452c0f];if(_0x117116>=0x5)_0x28d773['push'](_0xbccff6[_0x117116]);_0x2d1dfa['innerHTML']=_0x28d773['map'](_0x52c88a=>{const _0x3df797=_0x4aad24,_0x4e401c=_0xbccff6[_0x3df797(0x2a5)](_0x15dfac=>_0x15dfac['id']===_0x52c88a['id'])+0x1,_0x541de9=_0x52c88a['id']===0x1,_0x326cad=!_0x52c88a[_0x3df797(0x282)],_0x1ef52b=_0x4e401c===0x1?'👑\x20':'',_0x77c286=_0x326cad?_0x3df797(0x204):'',_0xc6b0d=_0x52c88a['flag']&&typeof getFlagDataUrl===_0x3df797(0x16a)&&getFlagDataUrl(_0x52c88a[_0x3df797(0x2ca)])?'<img\x20src=\x22'[_0x3df797(0x1e0)](getFlagDataUrl(_0x52c88a[_0x3df797(0x2ca)]),'\x22\x20style=\x22width:15px;height:10px;border-radius:1px;\x22>'):'',_0x60a7aa=typeof formatTroops==='function'?formatTroops(_0x52c88a['troops']):Math[_0x3df797(0x111)](_0x52c88a['troops']);return'<div\x20class=\x22pro-lb-row\x20'['concat'](_0x541de9?_0x3df797(0x284):'',_0x3df797(0x15d))[_0x3df797(0x1e0)](_0x4e401c,'.</span>\x20')[_0x3df797(0x1e0)](_0x1ef52b)['concat'](_0x77c286)[_0x3df797(0x1e0)](_0xc6b0d,_0x3df797(0x104))['concat'](_0x52c88a[_0x3df797(0xd0)],_0x3df797(0x112))[_0x3df797(0x1e0)](_0x60a7aa,_0x3df797(0x1cf));})[_0x4aad24(0x1a3)]('');}const _0x22397a=factionMap[_0x4aad24(0x1b0)](0x1);if(_0x22397a&&_0x22397a['attackTroops']>0x0){if(_0x22397a[_0x4aad24(0x2cd)]>_0x6c4c7d)_0x6c4c7d=_0x22397a['attackTroops'];_0x245918['classList']['remove']('hidden');const _0x1a7af7=document[_0x4aad24(0x19c)]('atk-progress-fill'),_0x444b6e=document[_0x4aad24(0x19c)](_0x4aad24(0x151)),_0x17dddb=Math[_0x4aad24(0x1b9)](0x4,Math['min'](0x64,_0x22397a['attackTroops']/Math[_0x4aad24(0x1b9)](0x1,_0x6c4c7d)*0x64));_0x1a7af7[_0x4aad24(0x1a0)][_0x4aad24(0x2b6)]='calc('[_0x4aad24(0x1e0)](_0x17dddb,_0x4aad24(0xc7)),_0x1a7af7['style'][_0x4aad24(0x2e2)]=_0x22397a['color']||'#2ecc71',_0x444b6e['textContent']=typeof formatTroops==='function'?formatTroops(_0x22397a[_0x4aad24(0x2cd)]):Math['floor'](_0x22397a['attackTroops']);}else _0x6c4c7d=0x1,_0x245918['classList'][_0x4aad24(0x11f)](_0x4aad24(0x250));}const _0x40265e=document['getElementById'](_0x535c65(0xff));if(_0x40265e){const _0x3263d3=_0x40265e[_0x535c65(0x2a8)](!![]);_0x40265e[_0x535c65(0x269)][_0x535c65(0x118)](_0x3263d3,_0x40265e),_0x3263d3[_0x535c65(0x1a8)]('click',async()=>{const _0x58c1de=_0x535c65;if(!spawnPoint||_0x11c4f9)return;_0x11c4f9=!![],_0x3263d3[_0x58c1de(0x1f8)][_0x58c1de(0x11f)](_0x58c1de(0x250)),_0x500f07['style']['display']='block';if(!ONLINE_CONFIG[_0x58c1de(0x120)]||!ONLINE_CONFIG[_0x58c1de(0x271)]){_0x11c4f9=![],_0x500f07['style']['display']='none',beginActualMatch([]);return;}const _0x23c99c=ONLINE_CONFIG[_0x58c1de(0x271)]['replace'](/\/$/,''),_0x121ffe=''[_0x58c1de(0x1e0)](gameMode,'_')['concat'](selectedMapType),_0x4b1e91='p_'+Date[_0x58c1de(0x1d5)]()+'_'+Math['floor'](Math[_0x58c1de(0xf4)]()*0x270f),_0x328753={'id':_0x4b1e91,'name':playerName,'color':localStorage[_0x58c1de(0x11c)]('tp_player_color')||playerColor,'flag':playerFlag||'','spawn':spawnPoint,'ts':Date['now']()};try{await fetch(''[_0x58c1de(0x1e0)](_0x23c99c,_0x58c1de(0x262))['concat'](_0x121ffe,'/')[_0x58c1de(0x1e0)](_0x4b1e91,_0x58c1de(0x1b4)),{'method':'PUT','body':JSON[_0x58c1de(0x244)](_0x328753)});}catch(_0x3b9e8a){}const _0x577517=ONLINE_CONFIG['waitSeconds']||0xc;let _0x40bc5a=_0x577517;_0x1e42b1=[];const _0x333f20=setInterval(async()=>{const _0x818e30=_0x58c1de,_0x161816=_0x176580(),_0x3061be=document[_0x818e30(0x19c)]('wait-progress-bar');if(_0x3061be)_0x3061be['style'][_0x818e30(0x2b6)]=''[_0x818e30(0x1e0)](Math[_0x818e30(0x1b9)](0x0,_0x40bc5a/_0x577517*0x64),'%');if(_0x40bc5a%0x2===0x0)try{const _0x3c8d0e=await fetch(''[_0x818e30(0x1e0)](_0x23c99c,_0x818e30(0x262))['concat'](_0x121ffe,'.json')),_0x85e635=await _0x3c8d0e['json']();_0x85e635&&(_0x1e42b1=Object['values'](_0x85e635)[_0x818e30(0x158)](_0x3d6543=>_0x3d6543&&_0x3d6543['id']!==_0x4b1e91&&Date['now']()-_0x3d6543['ts']<0x61a8));}catch(_0x1e675f){}const _0x9cbf6a=document[_0x818e30(0x19c)](_0x818e30(0x2cf));_0x9cbf6a&&(_0x9cbf6a['innerHTML']='⏳\x20'['concat'](_0x161816['waitTitle'],_0x818e30(0x2f3))[_0x818e30(0x1e0)](_0x40bc5a,_0x818e30(0xc6)));const _0x16ee8c=[{'name':playerName,'flag':playerFlag},..._0x1e42b1];_0x3c4965['innerHTML']=_0x16ee8c['map'](_0x1a4c44=>{const _0x4542bb=_0x818e30,_0x2f2790=_0x1a4c44['flag']&&typeof getFlagDataUrl==='function'&&getFlagDataUrl(_0x1a4c44[_0x4542bb(0x2ca)])?_0x4542bb(0x2d5)[_0x4542bb(0x1e0)](getFlagDataUrl(_0x1a4c44['flag']),_0x4542bb(0x296)):'';return'<span\x20class=\x22wait-pill\x22>🟢\x20'['concat'](_0x2f2790,'\x20')[_0x4542bb(0x1e0)](_0x1a4c44[_0x4542bb(0xd0)],_0x4542bb(0x243));})[_0x818e30(0x1a3)]('');if(--_0x40bc5a<0x0){clearInterval(_0x333f20),_0x11c4f9=![],_0x500f07[_0x818e30(0x1a0)]['display']='none',_0x3c4965[_0x818e30(0x205)]='';const _0x41743a=[..._0x1e42b1];_0x1e42b1=[],fetch(''['concat'](_0x23c99c,'/rooms/')[_0x818e30(0x1e0)](_0x121ffe,'/')[_0x818e30(0x1e0)](_0x4b1e91,_0x818e30(0x1b4)),{'method':'DELETE'})[_0x818e30(0x273)](()=>{}),beginActualMatch(_0x41743a);}},0x3e8);});}document['getElementById']('btn-play')?.['addEventListener'](_0x535c65(0x191),()=>{setTimeout(_0x42f4d1,0x32);});const _0x1758e6='u_'+Date[_0x535c65(0x1d5)]()+'_'+Math[_0x535c65(0x111)](Math[_0x535c65(0xf4)]()*0x1869f);async function _0x395b23(){const _0x1613d2=_0x535c65;_0x1c0abb['textContent']=_0x176580()['globalOnline'];if(!ONLINE_CONFIG['enabled']||!ONLINE_CONFIG['databaseURL'])return;const _0x170a72=ONLINE_CONFIG['databaseURL'][_0x1613d2(0x211)](/\/$/,'');try{await fetch(''[_0x1613d2(0x1e0)](_0x170a72,_0x1613d2(0xbe))['concat'](_0x1758e6,'.json'),{'method':_0x1613d2(0x22d),'body':JSON[_0x1613d2(0x244)]({'ts':Date[_0x1613d2(0x1d5)]()})});const _0x304cd8=await fetch(''[_0x1613d2(0x1e0)](_0x170a72,_0x1613d2(0x2b9))),_0x549ff3=await _0x304cd8['json']();if(_0x549ff3){const _0x2d0888=Date[_0x1613d2(0x1d5)]();let _0x43fba2=0x0;Object['entries'](_0x549ff3)[_0x1613d2(0x1d2)](([_0x2faae1,_0x2d7b2a])=>{const _0x818f64=_0x1613d2;if(_0x2d7b2a&&_0x2d0888-_0x2d7b2a['ts']<0x61a8)_0x43fba2++;else{if(_0x2d7b2a&&_0x2d0888-_0x2d7b2a['ts']>0xea60)fetch(''[_0x818f64(0x1e0)](_0x170a72,'/presence/')['concat'](_0x2faae1,'.json'),{'method':'DELETE'})[_0x818f64(0x273)](()=>{});}}),_0x284978=Math['max'](0x1,_0x43fba2),_0x1c0abb['textContent']=_0x176580()[_0x1613d2(0x27d)];}}catch(_0x2422f5){}}document['querySelectorAll']('[data-lang],\x20#sel-lang')['forEach'](_0x220784=>{const _0x3bba9a=_0x535c65;_0x220784['addEventListener'](_0x3bba9a(0x191),()=>setTimeout(_0x539ba8,0x32)),_0x220784[_0x3bba9a(0x1a8)](_0x3bba9a(0x2c2),()=>setTimeout(_0x539ba8,0x32));}),_0x395b23(),setInterval(_0x395b23,0x1f40),setInterval(_0x539ba8,0x96);}(),function fixLobbyAndSmartCombatRules(){const _0x3c971f=a0_0x4b8177,_0x1d330b=document['createElement']('style');_0x1d330b['textContent']=_0x3c971f(0x144),document[_0x3c971f(0x2e0)]['appendChild'](_0x1d330b);function _0x1e9a16(_0x69bd71,_0x5f044d=-0x1,_0x55ce97=-0x1){const _0x2a6971=_0x3c971f;if(_0x69bd71>0x0){const _0x5a249b=factionMap['get'](_0x69bd71);if(!_0x5a249b||_0x5a249b['tiles']===0x0)return![];for(let _0x31609f=0x0;_0x31609f<_0x5a249b['frontier']['length'];_0x31609f++){const _0x2d2c2c=_0x5a249b[_0x2a6971(0xd8)][_0x31609f];if(ownerGrid[_0x2d2c2c]!==_0x69bd71)continue;const _0xa69cc6=_0x2d2c2c%MAP_W,_0x3b085e=Math[_0x2a6971(0x111)](_0x2d2c2c/MAP_W);if(_0xa69cc6>0x0&&mapGrid[_0x2d2c2c-0x1]===SEA||_0xa69cc6<MAP_W-0x1&&mapGrid[_0x2d2c2c+0x1]===SEA||_0x3b085e>0x0&&mapGrid[_0x2d2c2c-MAP_W]===SEA||_0x3b085e<MAP_H-0x1&&mapGrid[_0x2d2c2c+MAP_W]===SEA)return!![];}return![];}else{if(_0x5f044d>=0x0&&_0x55ce97>=0x0){for(let _0x51c70b=-0x23;_0x51c70b<=0x23;_0x51c70b++){for(let _0x5ef1c1=-0x23;_0x5ef1c1<=0x23;_0x5ef1c1++){const _0x366cae=_0x5f044d+_0x5ef1c1,_0x53fabb=_0x55ce97+_0x51c70b;if(_0x366cae>0x0&&_0x366cae<MAP_W-0x1&&_0x53fabb>0x0&&_0x53fabb<MAP_H-0x1){const _0x258c96=_0x53fabb*MAP_W+_0x366cae;if(mapGrid[_0x258c96]===LAND&&ownerGrid[_0x258c96]===0x0){if(mapGrid[_0x258c96-0x1]===SEA||mapGrid[_0x258c96+0x1]===SEA||mapGrid[_0x258c96-MAP_W]===SEA||mapGrid[_0x258c96+MAP_W]===SEA)return!![];}}}}return![];}}return![];}function _0x5612a8(_0x787507,_0x37a0c8,_0x378d83){const _0x5e70bb=_0x3c971f;let _0x6b45f4=null,_0x55060d=Infinity;if(_0x787507>0x0){const _0x566f7c=factionMap['get'](_0x787507);if(!_0x566f7c)return null;for(let _0x3848ca=0x0;_0x3848ca<_0x566f7c[_0x5e70bb(0xd8)][_0x5e70bb(0x17c)];_0x3848ca++){const _0x30ed9f=_0x566f7c['frontier'][_0x3848ca];if(ownerGrid[_0x30ed9f]!==_0x787507)continue;const _0xfd00ec=_0x30ed9f%MAP_W,_0x168741=Math[_0x5e70bb(0x111)](_0x30ed9f/MAP_W),_0x3f6d26=_0xfd00ec>0x0&&mapGrid[_0x30ed9f-0x1]===SEA||_0xfd00ec<MAP_W-0x1&&mapGrid[_0x30ed9f+0x1]===SEA||_0x168741>0x0&&mapGrid[_0x30ed9f-MAP_W]===SEA||_0x168741<MAP_H-0x1&&mapGrid[_0x30ed9f+MAP_W]===SEA;if(_0x3f6d26){const _0x286387=Math[_0x5e70bb(0xb7)](_0xfd00ec-_0x37a0c8,_0x168741-_0x378d83);_0x286387<_0x55060d&&(_0x55060d=_0x286387,_0x6b45f4={'x':_0xfd00ec,'y':_0x168741});}}}else for(let _0x223010=-0x2d;_0x223010<=0x2d;_0x223010++){for(let _0x1bcf8e=-0x2d;_0x1bcf8e<=0x2d;_0x1bcf8e++){const _0x4fc8e1=_0x37a0c8+_0x1bcf8e,_0x287bfe=_0x378d83+_0x223010;if(_0x4fc8e1>0x0&&_0x4fc8e1<MAP_W-0x1&&_0x287bfe>0x0&&_0x287bfe<MAP_H-0x1){const _0x30f4b1=_0x287bfe*MAP_W+_0x4fc8e1;if(mapGrid[_0x30f4b1]===LAND&&ownerGrid[_0x30f4b1]===0x0){const _0x4fdee7=mapGrid[_0x30f4b1-0x1]===SEA||mapGrid[_0x30f4b1+0x1]===SEA||mapGrid[_0x30f4b1-MAP_W]===SEA||mapGrid[_0x30f4b1+MAP_W]===SEA;if(_0x4fdee7){const _0x5cc435=Math['hypot'](_0x1bcf8e,_0x223010);_0x5cc435<_0x55060d&&(_0x55060d=_0x5cc435,_0x6b45f4={'x':_0x4fc8e1,'y':_0x287bfe});}}}}}return _0x6b45f4;}window['executeAttackAt']=function(_0x3d2912,_0x36c9b5){const _0x2778d4=_0x3c971f,_0x2d8223=factionMap['get'](0x1);if(!_0x2d8223||_0x2d8223['tiles']===0x0)return;const _0x297851=mapGrid[_0x36c9b5*MAP_W+_0x3d2912];if(_0x297851!==LAND)return;const _0x72c875=ownerGrid[_0x36c9b5*MAP_W+_0x3d2912];if(_0x72c875===0x1)return;const _0x27ffa2=Math['floor'](_0x2d8223[_0x2778d4(0x1e9)]*(attackPercent/0x64));if(_0x27ffa2<0x2)return;if(_0x72c875>0x1&&_0x2d8223['allies'][_0x2778d4(0x124)](_0x72c875)){const _0x58fcf0=factionMap[_0x2778d4(0x1b0)](_0x72c875);if(_0x58fcf0&&_0x58fcf0[_0x2778d4(0x105)]!==_0x2d8223['teamId'])_0x2d8223['allies'][_0x2778d4(0x242)](_0x72c875),_0x58fcf0['allies']['delete'](0x1),spawnEmote(_0x58fcf0['centerX'],_0x58fcf0[_0x2778d4(0x12b)],'💔');else return;}if(isBorderingTarget(_0x2d8223,_0x72c875)){_0x2d8223[_0x2778d4(0x1e9)]-=_0x27ffa2;if(_0x2d8223['targetId']===_0x72c875&&_0x2d8223['attackTroops']>0x0)_0x2d8223[_0x2778d4(0x2cd)]+=_0x27ffa2;else{if(_0x2d8223[_0x2778d4(0x2cd)]>0x0)_0x2d8223['troops']+=Math['floor'](_0x2d8223[_0x2778d4(0x2cd)]*0.85);_0x2d8223['attackTroops']=_0x27ffa2,_0x2d8223['targetId']=_0x72c875;}return;}if(_0x1e9a16(0x1)&&_0x1e9a16(_0x72c875,_0x3d2912,_0x36c9b5)){const _0x29a7d2=_0x5612a8(_0x72c875,_0x3d2912,_0x36c9b5);if(_0x29a7d2){const _0x3f8941=findSmartLandingAndCoast(_0x2d8223,_0x29a7d2['x'],_0x29a7d2['y']);if(_0x3f8941){const _0x570f1d=_0x72c875>0x0?factionMap[_0x2778d4(0x1b0)](_0x72c875):null;if(_0x570f1d&&_0x570f1d[_0x2778d4(0x105)]===_0x2d8223[_0x2778d4(0x105)])return;_0x2d8223['troops']-=_0x27ffa2,ships[_0x2778d4(0x22c)]({'ownerId':0x1,'color':_0x2d8223['color'],'troops':_0x27ffa2,'x':_0x3f8941['coast']['x'],'y':_0x3f8941[_0x2778d4(0x1ff)]['y'],'tx':_0x3f8941[_0x2778d4(0x29a)]['x'],'ty':_0x3f8941[_0x2778d4(0x29a)]['y']});return;}}}spawnEmote(_0x3d2912,_0x36c9b5,'🚫',0x1);};let _0x125b29={'x':-0x1,'y':-0x1,'time':0x0,'owner':-0x1};window['handleMapTap']=function(_0x414966,_0x36b5c0){const _0x1585bf=_0x3c971f,_0x38a447=factionMap['get'](0x1);if(!_0x38a447||_0x38a447['tiles']===0x0)return;const _0x60e25=mapGrid[_0x36b5c0*MAP_W+_0x414966],_0xc61789=document['getElementById']('diplo-bar');if(_0x60e25===SEA){if(_0xc61789)_0xc61789['classList']['add']('hidden');_0x125b29={'x':-0x1,'y':-0x1,'time':0x0,'owner':-0x1};return;}const _0x5c5e8d=ownerGrid[_0x36b5c0*MAP_W+_0x414966],_0x34533a=performance['now'](),_0x4b4dde=_0x34533a-_0x125b29[_0x1585bf(0xfc)]<0x28a&&Math[_0x1585bf(0xb7)](_0x414966-_0x125b29['x'],_0x36b5c0-_0x125b29['y'])<0x23;if(_0x5c5e8d===0x1){_0x125b29={'x':_0x414966,'y':_0x36b5c0,'time':_0x34533a,'owner':0x1},openContextMenu(_0x1585bf(0xc0),_0x414966,_0x36b5c0,0x1);return;}if(_0x4b4dde){if(_0xc61789)_0xc61789[_0x1585bf(0x1f8)]['add'](_0x1585bf(0x250));_0x125b29={'x':-0x1,'y':-0x1,'time':0x0,'owner':-0x1};if(_0x5c5e8d>0x1){const _0x334d60=factionMap[_0x1585bf(0x1b0)](_0x5c5e8d);if(_0x334d60&&(_0x38a447[_0x1585bf(0xe1)][_0x1585bf(0x124)](_0x5c5e8d)||_0x334d60[_0x1585bf(0x105)]===_0x38a447[_0x1585bf(0x105)])){const _0x12953e=Math['floor'](_0x38a447['troops']*(attackPercent/0x64));if(_0x12953e>=0x5&&_0x38a447['troops']>_0x12953e){_0x38a447['troops']-=_0x12953e,_0x334d60['troops']+=_0x12953e,spawnEmote(_0x334d60['centerX'],_0x334d60['centerY'],_0x1585bf(0x22a)[_0x1585bf(0x1e0)](_0x12953e));if(typeof updateUI==='function')updateUI();}return;}}executeAttackAt(_0x414966,_0x36b5c0);return;}_0x125b29={'x':_0x414966,'y':_0x36b5c0,'time':_0x34533a,'owner':_0x5c5e8d};if(_0x5c5e8d===0x0)openContextMenu(_0x1585bf(0x24b),_0x414966,_0x36b5c0,0x0);else{if(_0x5c5e8d>0x1){const _0x30d78f=factionMap[_0x1585bf(0x1b0)](_0x5c5e8d);if(!_0x30d78f)return;const _0x53e450=_0x38a447['allies']['has'](_0x5c5e8d)||_0x30d78f['teamId']===_0x38a447[_0x1585bf(0x105)];openContextMenu(_0x53e450?_0x1585bf(0xd4):_0x1585bf(0x201),_0x414966,_0x36b5c0,_0x5c5e8d);}}};}(),function polishLobbyAndVictoryModal(){const _0x84d68f=a0_0x4b8177,_0x5b1ae6=document['createElement']('style');_0x5b1ae6[_0x84d68f(0x1c9)]=_0x84d68f(0xb6),document[_0x84d68f(0x2e0)][_0x84d68f(0x1a6)](_0x5b1ae6);const _0x2834f0=document['getElementById'](_0x84d68f(0x13c));_0x2834f0&&(document['body'][_0x84d68f(0x1a6)](_0x2834f0),setInterval(()=>{const _0xcdb8a=_0x84d68f;_0x2834f0[_0xcdb8a(0x1a0)]['display']=typeof gameState!==_0xcdb8a(0x1ab)&&gameState===_0xcdb8a(0xc1)?_0xcdb8a(0x2dd):_0xcdb8a(0xbc);},0xfa)),window[_0x84d68f(0x223)]=function(_0x202f2e){const _0x1c968f=_0x84d68f;if(gameState==='GAMEOVER')return;gameState='GAMEOVER';const _0x4bed87=document['getElementById']('gameover-modal'),_0x4224a5=_0x4bed87?_0x4bed87['querySelector']('.lobby-card'):null,_0x35b71c=factionMap[_0x1c968f(0x1b0)](0x1),_0xc32f37=_0x35b71c&&totalLandTiles>0x0?_0x35b71c[_0x1c968f(0x229)]/totalLandTiles*0x64:0x0,_0x1a0994=_0xc32f37[_0x1c968f(0xd2)](0x1)+'%',_0x300641=difficulty==='extreme'?0x3:difficulty===_0x1c968f(0x1f7)?2.2:difficulty==='hard'?1.5:difficulty===_0x1c968f(0xcc)?1.2:0x1,_0x43b65c=Math[_0x1c968f(0x113)]((_0xc32f37*0xa+(_0x202f2e||_0xc32f37>=0x62?0x1f4:0x0))*_0x300641);_0x43b65c>0xf&&typeof window[_0x1c968f(0x1c6)]===_0x1c968f(0x16a)&&window['saveWeeklyPoints'](_0x43b65c);const _0x388b23=typeof getLangCode==='function'?getLangCode():'ar',_0x19714c=_0x388b23==='tr'?{'win':_0x1c968f(0xde),'lose':_0x1c968f(0x14f),'ctrl':_0x1c968f(0xb5),'pts':'Kazanılan\x20Puan','lobby':'Lobiye\x20Dön\x20🏠'}:_0x388b23==='en'?{'win':'ROYAL\x20VICTORY!','lose':_0x1c968f(0x168),'ctrl':'Territory','pts':_0x1c968f(0xeb),'lobby':'Back\x20to\x20Lobby\x20🏠'}:{'win':_0x1c968f(0x27c),'lose':_0x1c968f(0x1dd),'ctrl':'نسبة\x20السيطرة','pts':'النقاط\x20المكتسبة','lobby':'العودة\x20للوبي\x20🏠'};if(_0x4224a5){const _0x3a9f6f=_0x202f2e?'👑':'⚔️',_0x46e8d4=_0x202f2e?_0x1c968f(0x2d9):_0x1c968f(0x13a);_0x4224a5['style']['borderColor']=_0x202f2e?'#f1c40f':'#ef4444',_0x4224a5[_0x1c968f(0x205)]='\x0a\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22go-crown-hero\x22>'[_0x1c968f(0x1e0)](_0x3a9f6f,'</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20<h1\x20style=\x22color:')['concat'](_0x46e8d4,';font-size:21px;margin:0\x200\x204px\x200;text-shadow:0\x202px\x2010px\x20rgba(0,0,0,0.8);\x22>')[_0x1c968f(0x1e0)](_0x202f2e?_0x19714c['win']:_0x19714c[_0x1c968f(0x256)],'</h1>\x0a\x20\x20\x20\x20\x20\x20\x20\x20<div\x20style=\x22color:#cbd5e1;font-size:13px;font-weight:bold;\x22>')[_0x1c968f(0x1e0)](playerName,_0x1c968f(0x1eb))['concat'](_0x19714c[_0x1c968f(0x161)],_0x1c968f(0x162))[_0x1c968f(0x1e0)](_0x1a0994,_0x1c968f(0x1f3))[_0x1c968f(0x1e0)](_0x19714c[_0x1c968f(0x25f)],'</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22go-stat-val\x22>+')[_0x1c968f(0x1e0)](_0x43b65c,_0x1c968f(0x21a))[_0x1c968f(0x1e0)](_0x19714c['lobby'],_0x1c968f(0x169)),document[_0x1c968f(0x19c)](_0x1c968f(0x1fe))?.['addEventListener'](_0x1c968f(0x191),()=>{if(typeof backToLobby==='function')backToLobby();});}if(_0x4bed87)_0x4bed87[_0x1c968f(0x1f8)]['remove'](_0x1c968f(0x250));};}(),function adjustHudPositions(){const _0x44e6a0=a0_0x4b8177,_0x19179a=document['createElement']('style');_0x19179a['textContent']=_0x44e6a0(0x20b),document['head']['appendChild'](_0x19179a),setInterval(()=>{const _0x329468=_0x44e6a0,_0x223bc6=document[_0x329468(0x19c)](_0x329468(0x2ab));if(_0x223bc6&&!_0x223bc6[_0x329468(0x1f8)]['contains']('hidden')){const _0x42ef17=document[_0x329468(0x19c)]('atk-progress-fill');_0x42ef17&&_0x42ef17[_0x329468(0x1a0)]['width']&&(_0x42ef17['style'][_0x329468(0x2d8)]='22px',_0x42ef17['style'][_0x329468(0x20f)]='calc(100%\x20-\x2044px)');}const _0x52be48=document['getElementById'](_0x329468(0x13f)),_0x56cf75=document['getElementById']('btn-zoom-out');_0x52be48&&_0x56cf75&&(_0x52be48[_0x329468(0x1a0)]['top']='56%',_0x56cf75[_0x329468(0x1a0)]['top']='66%');},0x12c);}(),function moveMapZoomInDown(){function _0x2becf3(){const _0x113fa0=a0_0x3aee,_0x189bd8=document[_0x113fa0(0x121)](_0x113fa0(0x200));_0x189bd8['forEach'](_0x27d505=>{const _0x23bca9=_0x113fa0;if(_0x27d505['id']==='atk-boost-btn'||_0x27d505['children']['length']>0x0)return;const _0x3f0904=(_0x27d505['textContent']||'')[_0x23bca9(0x150)](),_0x3b6845=_0x27d505['getBoundingClientRect']();_0x3f0904==='+'&&_0x3b6845['width']>0x14&&_0x3b6845['left']>window[_0x23bca9(0x2d2)]*0.7&&_0x27d505[_0x23bca9(0x1a0)][_0x23bca9(0x1c5)]('transform',_0x23bca9(0x29e),_0x23bca9(0x28e));});}_0x2becf3(),setInterval(_0x2becf3,0x1f4);}(),function makeZoomButtonsTransparent(){function _0x5117f1(){const _0x56d305=a0_0x3aee,_0x1b5fb7=document['querySelectorAll'](_0x56d305(0x200));_0x1b5fb7[_0x56d305(0x1d2)](_0x411653=>{const _0x1aa158=_0x56d305;if(_0x411653['id']==='atk-boost-btn'||_0x411653['id']===_0x1aa158(0x1c2)||_0x411653[_0x1aa158(0x236)]('#bottom-bar'))return;if(_0x411653['children'][_0x1aa158(0x17c)]>0x0)return;const _0x40fe96=(_0x411653['textContent']||'')['trim'](),_0x5a1b63=_0x411653[_0x1aa158(0x226)]();(_0x40fe96==='+'||_0x40fe96==='-'||_0x40fe96==='−')&&_0x5a1b63[_0x1aa158(0x2b6)]>0x14&&_0x5a1b63[_0x1aa158(0x2d8)]>window['innerWidth']*0.7&&(_0x411653['style'][_0x1aa158(0x1c5)](_0x1aa158(0x2e2),_0x1aa158(0x1ce),'important'),_0x411653[_0x1aa158(0x1a0)][_0x1aa158(0x1c5)]('backdrop-filter',_0x1aa158(0x25a),'important'),_0x411653['style']['setProperty']('-webkit-backdrop-filter','blur(4px)','important'),_0x411653['style']['setProperty']('border','1px\x20solid\x20rgba(255,\x20255,\x20255,\x200.22)','important'),_0x411653['style'][_0x1aa158(0x1c5)](_0x1aa158(0x2bb),_0x1aa158(0xce),'important'),_0x411653[_0x1aa158(0x1a0)][_0x1aa158(0x1c5)]('box-shadow',_0x1aa158(0x1fa),_0x1aa158(0x28e)));});}_0x5117f1(),setInterval(_0x5117f1,0x1f4);}(),function fixWeeklyScoreSaving(){const _0x4cc2d1=a0_0x4b8177;window[_0x4cc2d1(0x1c6)]=function(_0x472784){const _0x28d026=_0x4cc2d1;typeof saveOnlineScore===_0x28d026(0x16a)&&saveOnlineScore(_0x472784);};}(),function alignAttackAndBotButtons(){const _0xb54530=a0_0x4b8177,_0x90e3d7=document[_0xb54530(0x101)]('style');_0x90e3d7['textContent']=_0xb54530(0x23e),document[_0xb54530(0x2e0)]['appendChild'](_0x90e3d7),setInterval(()=>{const _0x59ee47=_0xb54530,_0x20e99f=document['getElementById'](_0x59ee47(0x267));if(!_0x20e99f)return;const _0x535e26=typeof gameState!=='undefined'&&gameState==='PLAYING';_0x20e99f['classList']['toggle']('in-battle',_0x535e26),_0x20e99f[_0x59ee47(0x1a0)][_0x59ee47(0x1c5)]('display',_0x535e26?_0x59ee47(0x215):_0x59ee47(0xbc),'important');},0x96);}(),function setupDeviceBasedLeaderboard(){const _0x4aa1c2=a0_0x4b8177;function _0xfe5910(){const _0x190f50=a0_0x3aee;let _0x56049f=localStorage['getItem']('ew_device_id');if(!_0x56049f){const _0x171d15=Math[_0x190f50(0xf4)]()[_0x190f50(0x174)](0x24)['substring'](0x2,0x7)[_0x190f50(0x16e)](),_0x43aacb=Date['now']()[_0x190f50(0x174)](0x24)['slice'](-0x4)['toUpperCase']();_0x56049f='DEV-'['concat'](_0x43aacb)['concat'](_0x171d15),localStorage['setItem']('ew_device_id',_0x56049f);}return _0x56049f;}const _0x5f0dbf=_0xfe5910(),_0x4bcb86=_0x5f0dbf[_0x4aa1c2(0x211)]('DEV-','#');function _0x158392(){const _0x49018b=_0x4aa1c2,_0x2bbee5=new Date(Date[_0x49018b(0x129)](new Date()['getFullYear'](),new Date()['getMonth'](),new Date()['getDate']()));_0x2bbee5[_0x49018b(0x137)](_0x2bbee5[_0x49018b(0x2ad)]()+0x4-(_0x2bbee5['getUTCDay']()||0x7));const _0x25574b=new Date(Date['UTC'](_0x2bbee5[_0x49018b(0x19d)](),0x0,0x1)),_0x434248=Math[_0x49018b(0x20a)](((_0x2bbee5-_0x25574b)/0x5265c00+0x1)/0x7);return''['concat'](_0x2bbee5[_0x49018b(0x19d)](),'_W')[_0x49018b(0x1e0)](String(_0x434248)[_0x49018b(0x15a)](0x2,'0'));}function _0xfe74a4(){const _0x2303ff=_0x4aa1c2,_0x2b3200=typeof getLangCode===_0x2303ff(0x16a)?getLangCode():'ar';if(_0x2b3200==='tr')return{'title':_0x2303ff(0x280),'empty':_0x2303ff(0x219),'pts':'Puan','close':'Kapat','myRank':'Sıran','unranked':'Henüz\x20sıralamada\x20değilsin','top1000':'🔥\x20İlk\x201000\x20İçindesin!'};if(_0x2b3200==='en')return{'title':_0x2303ff(0xf8),'empty':_0x2303ff(0x27b),'pts':_0x2303ff(0x2f5),'close':_0x2303ff(0xbf),'myRank':_0x2303ff(0x2a9),'unranked':_0x2303ff(0x295),'top1000':'🔥\x20You\x20are\x20in\x20Top\x201000!'};return{'title':'🏆\x20قائمة\x20أفضل\x201000\x20لاعب','empty':'لا\x20توجد\x20نقاط\x20بعد!\x20كن\x20أول\x20الأبطال!','pts':_0x2303ff(0x225),'close':'إغلاق','myRank':_0x2303ff(0x100),'unranked':'العب\x20لدخول\x20التصنيف!','top1000':'🔥\x20أنت\x20ضمن\x20أفضل\x201000\x20لاعب!'};}async function _0x2ec10a(_0x2ebb10){const _0x987bd2=_0x4aa1c2;if(!ONLINE_CONFIG||!ONLINE_CONFIG['enabled']||!ONLINE_CONFIG[_0x987bd2(0x271)]||_0x2ebb10<=0x0)return;const _0x769571=ONLINE_CONFIG['databaseURL']['replace'](/\/$/,''),_0x1105af=_0x158392(),_0x218343=''['concat'](_0x769571,'/weekly_ranks/')[_0x987bd2(0x1e0)](_0x1105af,'/')['concat'](_0x5f0dbf,_0x987bd2(0x1b4)),_0x5dc73d=document['getElementById'](_0x987bd2(0x1ca))?.['value'][_0x987bd2(0x150)]()||localStorage[_0x987bd2(0x11c)]('tp_player_name')||'user',_0x13b0ba=localStorage[_0x987bd2(0x11c)]('tp_player_flag')||'';try{const _0x5615ca=await fetch(_0x218343),_0x10dca2=await _0x5615ca[_0x987bd2(0x266)](),_0x3486ca=Number(_0x10dca2&&_0x10dca2['score']||0x0)+Number(_0x2ebb10);await fetch(_0x218343,{'method':'PUT','body':JSON['stringify']({'deviceId':_0x5f0dbf,'shortId':_0x4bcb86,'name':_0x5dc73d,'flag':_0x13b0ba,'score':_0x3486ca,'updatedAt':Date[_0x987bd2(0x1d5)]()})}),await _0x3da8f9();}catch(_0x1b1d2d){}}window[_0x4aa1c2(0x1c6)]=_0x2ec10a,window[_0x4aa1c2(0x107)]=_0x2ec10a;async function _0x3e6151(){const _0x2d0ca9=_0x4aa1c2;if(!ONLINE_CONFIG||!ONLINE_CONFIG[_0x2d0ca9(0x120)]||!ONLINE_CONFIG['databaseURL'])return;const _0x478dec=ONLINE_CONFIG[_0x2d0ca9(0x271)]['replace'](/\/$/,''),_0x129fcb=_0x158392(),_0x20b724=''['concat'](_0x478dec,'/weekly_ranks/')['concat'](_0x129fcb,'/')[_0x2d0ca9(0x1e0)](_0x5f0dbf,_0x2d0ca9(0x1b4)),_0x111b8b=document['getElementById']('inp-name')?.['value']['trim']()||localStorage[_0x2d0ca9(0x11c)]('tp_player_name')||_0x2d0ca9(0x29d),_0x30edfa=localStorage[_0x2d0ca9(0x11c)]('tp_player_flag')||'';try{const _0x217d5b=await fetch(_0x20b724),_0xb230b1=await _0x217d5b[_0x2d0ca9(0x266)]();_0xb230b1&&typeof _0xb230b1['score']==='number'&&await fetch(_0x20b724,{'method':'PATCH','body':JSON['stringify']({'name':_0x111b8b,'flag':_0x30edfa,'shortId':_0x4bcb86,'updatedAt':Date[_0x2d0ca9(0x1d5)]()})}),_0x3da8f9();}catch(_0x5cc973){}}async function _0x3da8f9(){const _0x4e31fc=_0x4aa1c2,_0x5c078b=document[_0x4e31fc(0x19c)]('my-rank-badge');if(!_0x5c078b)return;const _0x20de86=_0xfe74a4(),_0x305ccb=document[_0x4e31fc(0x19c)](_0x4e31fc(0x1ca))?.['value'][_0x4e31fc(0x150)]()||localStorage['getItem']('tp_player_name')||_0x4e31fc(0x29d);if(!ONLINE_CONFIG||!ONLINE_CONFIG[_0x4e31fc(0x120)]||!ONLINE_CONFIG[_0x4e31fc(0x271)]){_0x5c078b['innerHTML']=_0x4e31fc(0x167)[_0x4e31fc(0x1e0)](_0x305ccb,'</strong>\x20<span\x20style=\x22color:#38bdf8;\x22>(')[_0x4e31fc(0x1e0)](_0x4bcb86,_0x4e31fc(0x1d8))[_0x4e31fc(0x1e0)](_0x20de86[_0x4e31fc(0x21d)],':\x20--');return;}const _0x3dcfea=ONLINE_CONFIG[_0x4e31fc(0x271)]['replace'](/\/$/,''),_0x4d53bc=_0x158392();try{const _0x1c2e78=await fetch(''[_0x4e31fc(0x1e0)](_0x3dcfea,_0x4e31fc(0x2ae))['concat'](_0x4d53bc,_0x4e31fc(0x1b4))),_0x42298c=await _0x1c2e78['json']();if(!_0x42298c){_0x5c078b['innerHTML']='📱\x20<strong>'[_0x4e31fc(0x1e0)](_0x305ccb,'</strong>\x20<span\x20style=\x22color:#38bdf8;\x22>(')[_0x4e31fc(0x1e0)](_0x4bcb86,_0x4e31fc(0x1d8))[_0x4e31fc(0x1e0)](_0x20de86[_0x4e31fc(0x21d)],':\x20--\x20|\x200\x20')[_0x4e31fc(0x1e0)](_0x20de86['pts']);return;}const _0xd139b=Object['entries'](_0x42298c)[_0x4e31fc(0x2b3)]((_0x86a398,_0xc226cf)=>(_0xc226cf[0x1]['score']||0x0)-(_0x86a398[0x1]['score']||0x0)),_0x2148a8=_0xd139b[_0x4e31fc(0x2a5)](([_0x370d1c])=>_0x370d1c===_0x5f0dbf);if(_0x2148a8>=0x0){const _0x1eac3e=_0xd139b[_0x2148a8][0x1][_0x4e31fc(0x285)]||0x0,_0x3d8b99=_0x2148a8+0x1;_0x5c078b[_0x4e31fc(0x205)]='📱\x20<strong>'[_0x4e31fc(0x1e0)](_0x305ccb,_0x4e31fc(0x181))['concat'](_0x4bcb86,')</span>\x20|\x20🏅\x20<strong>#')[_0x4e31fc(0x1e0)](_0x3d8b99,'</strong>\x20|\x20<span\x20style=\x22color:#2ecc71;\x22>')[_0x4e31fc(0x1e0)](_0x1eac3e,'\x20')['concat'](_0x20de86['pts'],_0x4e31fc(0x243));}else _0x5c078b[_0x4e31fc(0x205)]='📱\x20<strong>'[_0x4e31fc(0x1e0)](_0x305ccb,'</strong>\x20<span\x20style=\x22color:#38bdf8;\x22>(')['concat'](_0x4bcb86,_0x4e31fc(0x1d8))['concat'](_0x20de86['myRank'],':\x20--\x20|\x200\x20')['concat'](_0x20de86['pts']);}catch(_0x2e793a){}}const _0x223c4b=document[_0x4aa1c2(0x19c)](_0x4aa1c2(0x122));if(_0x223c4b){const _0x315fe0=_0x223c4b['cloneNode'](!![]);_0x223c4b['parentNode']['replaceChild'](_0x315fe0,_0x223c4b),_0x315fe0['addEventListener'](_0x4aa1c2(0x191),async()=>{const _0x11959f=_0x4aa1c2,_0x3935c7=document[_0x11959f(0x19c)](_0x11959f(0x1fb)),_0x38b800=document['getElementById']('champ-list'),_0x431c25=document['getElementById']('champ-my-box');if(!_0x3935c7||!_0x38b800||!_0x431c25)return;const _0x5219c9=_0xfe74a4();document['getElementById'](_0x11959f(0x10b))['textContent']=_0x5219c9['title'],document['getElementById']('champ-close')[_0x11959f(0x1c9)]=_0x5219c9[_0x11959f(0x22f)],_0x3935c7[_0x11959f(0x1a0)]['display']=_0x11959f(0x215),_0x38b800[_0x11959f(0x205)]='<div\x20style=\x22text-align:center;color:#aaa;padding:15px;\x22>⏳\x20...</div>';const _0xbe8ba7=document[_0x11959f(0x19c)]('inp-name')?.[_0x11959f(0x289)][_0x11959f(0x150)]()||localStorage['getItem']('tp_player_name')||_0x11959f(0x29d);if(!ONLINE_CONFIG||!ONLINE_CONFIG[_0x11959f(0x120)]||!ONLINE_CONFIG['databaseURL']){_0x38b800[_0x11959f(0x205)]='<div\x20style=\x22text-align:center;color:#aaa;\x22>'[_0x11959f(0x1e0)](_0x5219c9[_0x11959f(0x17d)],_0x11959f(0x2b0));return;}const _0x419c82=ONLINE_CONFIG['databaseURL'][_0x11959f(0x211)](/\/$/,''),_0x474056=_0x158392();try{const _0x58d875=await fetch(''[_0x11959f(0x1e0)](_0x419c82,_0x11959f(0x2ae))['concat'](_0x474056,'.json')),_0x369f32=await _0x58d875['json']();if(!_0x369f32){_0x38b800['innerHTML']='<div\x20style=\x22text-align:center;color:#aaa;padding:15px;\x22>'['concat'](_0x5219c9['empty'],'</div>'),_0x431c25[_0x11959f(0x205)]='📱\x20<strong>'['concat'](_0xbe8ba7,'</strong>\x20(')[_0x11959f(0x1e0)](_0x4bcb86,')\x20—\x20')['concat'](_0x5219c9['unranked']);return;}const _0x48d01c=Object[_0x11959f(0x270)](_0x369f32)['sort']((_0x37d95b,_0x38c993)=>(_0x38c993[0x1][_0x11959f(0x285)]||0x0)-(_0x37d95b[0x1][_0x11959f(0x285)]||0x0)),_0x2cfe2d=_0x48d01c['findIndex'](([_0x1f2dbc])=>_0x1f2dbc===_0x5f0dbf);if(_0x2cfe2d>=0x0){const _0x5ab2d4=_0x48d01c[_0x2cfe2d][0x1]['score']||0x0,_0x53fcb1=_0x2cfe2d+0x1;_0x431c25[_0x11959f(0x205)]='\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20'['concat'](_0x53fcb1<=0x3e8?'<div\x20style=\x22color:#2ecc71;margin-bottom:3px;\x22>'[_0x11959f(0x1e0)](_0x5219c9[_0x11959f(0x16c)],'</div>'):'',_0x11959f(0xec))['concat'](_0xbe8ba7,_0x11959f(0x181))['concat'](_0x4bcb86,')</span></div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div>🏅\x20')['concat'](_0x5219c9[_0x11959f(0x21d)],_0x11959f(0x132))[_0x11959f(0x1e0)](_0x53fcb1,_0x11959f(0xe8))[_0x11959f(0x1e0)](_0x5ab2d4,_0x11959f(0x14c))['concat'](_0x5219c9['pts'],_0x11959f(0x238));}else _0x431c25[_0x11959f(0x205)]=_0x11959f(0x167)['concat'](_0xbe8ba7,_0x11959f(0x181))[_0x11959f(0x1e0)](_0x4bcb86,')</span><br>')[_0x11959f(0x1e0)](_0x5219c9[_0x11959f(0x18d)]);_0x38b800['innerHTML']='',_0x48d01c[_0x11959f(0x1e7)](0x0,0x3e8)[_0x11959f(0x1d2)](([_0x3b9dcb,_0x510b0e],_0x414ffb)=>{const _0x3cf81d=_0x11959f,_0x4cc608=_0x3b9dcb===_0x5f0dbf,_0x4d0772=_0x414ffb===0x0?'🥇':_0x414ffb===0x1?'🥈':_0x414ffb===0x2?'🥉':'#'[_0x3cf81d(0x1e0)](_0x414ffb+0x1),_0x22e080=_0x510b0e[_0x3cf81d(0x2ca)]&&typeof getFlagDataUrl===_0x3cf81d(0x16a)&&getFlagDataUrl(_0x510b0e[_0x3cf81d(0x2ca)])?'<img\x20src=\x22'['concat'](getFlagDataUrl(_0x510b0e['flag']),'\x22\x20style=\x22width:18px;height:12px;border-radius:2px;vertical-align:middle;margin:0\x204px;\x22>'):'',_0x49f854=_0x510b0e[_0x3cf81d(0x24a)]||_0x3b9dcb[_0x3cf81d(0x211)](_0x3cf81d(0xf9),'#')['slice'](0x0,0x8),_0x5f57fb=_0x4cc608?_0xbe8ba7:_0x510b0e['name']||_0x3cf81d(0x29d),_0x36c3c0=document['createElement']('div');_0x36c3c0['style']['cssText']=_0x3cf81d(0x108)['concat'](_0x4cc608?'rgba(56,189,248,0.28)':_0x414ffb===0x0?'rgba(241,196,15,0.18)':'rgba(255,255,255,0.05)',_0x3cf81d(0x233))[_0x3cf81d(0x1e0)](_0x4cc608?'#38bdf8':_0x414ffb===0x0?'#f1c40f':_0x3cf81d(0x2ce),';'),_0x36c3c0[_0x3cf81d(0x205)]='\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<span\x20style=\x22display:flex;align-items:center;gap:4px;overflow:hidden;\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<strong>'['concat'](_0x4d0772,'</strong>\x20')[_0x3cf81d(0x1e0)](_0x22e080,_0x3cf81d(0xfa))[_0x3cf81d(0x1e0)](_0x5f57fb,'</span>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<span\x20style=\x22color:#94a3b8;font-size:11px;font-family:monospace;\x22>(')[_0x3cf81d(0x1e0)](_0x49f854,')</span>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</span>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<span\x20style=\x22color:#2ecc71;font-weight:bold;white-space:nowrap;\x22>')[_0x3cf81d(0x1e0)](_0x510b0e[_0x3cf81d(0x285)]||0x0,'\x20')[_0x3cf81d(0x1e0)](_0x5219c9['pts'],_0x3cf81d(0x1da)),_0x38b800['appendChild'](_0x36c3c0);});}catch(_0xa3cea4){_0x38b800[_0x11959f(0x205)]=_0x11959f(0x11e)[_0x11959f(0x1e0)](_0x5219c9[_0x11959f(0x17d)],'</div>');}});}document[_0x4aa1c2(0x19c)]('inp-name')?.['addEventListener'](_0x4aa1c2(0x2c2),_0x3e6151),document[_0x4aa1c2(0x121)]('[data-lang],\x20#sel-lang')[_0x4aa1c2(0x1d2)](_0x2cad85=>{const _0x5a794c=_0x4aa1c2;_0x2cad85['addEventListener'](_0x5a794c(0x191),()=>setTimeout(_0x3da8f9,0x50)),_0x2cad85[_0x5a794c(0x1a8)](_0x5a794c(0x2c2),()=>setTimeout(_0x3da8f9,0x50));}),_0x3da8f9(),setInterval(()=>{typeof gameState!=='undefined'&&gameState==='MENU'&&_0x3da8f9();},0x3a98);}(),setInterval(()=>{const _0x379553=a0_0x4b8177,_0x43ba62=typeof getLangCode==='function'?getLangCode():'ar',_0x4bffd2=document[_0x379553(0x19c)](_0x379553(0x122));if(_0x4bffd2){const _0x4cbffd=_0x43ba62==='tr'?_0x379553(0xe4):_0x43ba62==='en'?_0x379553(0x25e):'🏆\x20بطل\x20الأسبوع';_0x4bffd2['textContent']!==_0x4cbffd&&(_0x4bffd2['textContent']=_0x4cbffd);}const _0x92bcf=document['getElementById']('my-rank-badge');if(_0x92bcf&&_0x92bcf['innerHTML'][_0x379553(0x228)](_0x379553(0x1b2))){const _0x38fdc6=_0x43ba62==='tr'?'Sıran':_0x43ba62==='en'?_0x379553(0x2a9):_0x379553(0x100),_0x219419=_0x43ba62==='tr'?_0x379553(0xfb):_0x43ba62==='en'?'Pts':_0x379553(0x225);_0x92bcf[_0x379553(0x205)]=_0x92bcf[_0x379553(0x205)][_0x379553(0x211)](_0x379553(0x1b2),_0x38fdc6+':')[_0x379553(0x211)]('Puan',_0x219419);}},0xc8),function stabilizeBadgeAndMigratePoints(){const _0x1cd7ba=a0_0x4b8177,_0x39bff1=localStorage['getItem']('ew_device_id');if(!_0x39bff1)return;const _0x470569=_0x39bff1[_0x1cd7ba(0x211)]('DEV-','#'),_0x27471d=document['getElementById'](_0x1cd7ba(0x23a));let _0x13858e=document[_0x1cd7ba(0x19c)](_0x1cd7ba(0x1b1));_0x27471d&&!_0x13858e&&(_0x27471d['style']['display']=_0x1cd7ba(0xbc),_0x13858e=document['createElement'](_0x1cd7ba(0x264)),_0x13858e['id']='clean-device-badge',_0x13858e[_0x1cd7ba(0x1a0)][_0x1cd7ba(0x1a7)]=_0x27471d['style'][_0x1cd7ba(0x1a7)]+';display:block\x20!important;',_0x27471d[_0x1cd7ba(0x269)][_0x1cd7ba(0x2b1)](_0x13858e,_0x27471d[_0x1cd7ba(0x16b)]));function _0x4ae642(){const _0x10ffa8=_0x1cd7ba,_0xad9f0a=new Date(Date[_0x10ffa8(0x129)](new Date()[_0x10ffa8(0x2c7)](),new Date()[_0x10ffa8(0x212)](),new Date()['getDate']()));_0xad9f0a['setUTCDate'](_0xad9f0a['getUTCDate']()+0x4-(_0xad9f0a[_0x10ffa8(0x28f)]()||0x7));const _0xd7a378=new Date(Date[_0x10ffa8(0x129)](_0xad9f0a[_0x10ffa8(0x19d)](),0x0,0x1)),_0x1cb6ae=Math[_0x10ffa8(0x20a)](((_0xad9f0a-_0xd7a378)/0x5265c00+0x1)/0x7);return''['concat'](_0xad9f0a['getUTCFullYear'](),'_W')['concat'](String(_0x1cb6ae)['padStart'](0x2,'0'));}let _0x3c4945='';async function _0x5e9d3a(){const _0x8fe861=_0x1cd7ba,_0xe0003f=typeof getLangCode==='function'?getLangCode():'ar',_0x3934f2=_0xe0003f==='tr'?_0x8fe861(0xf0):_0xe0003f==='en'?'Rank':'مركزك',_0x38d30a=_0xe0003f==='tr'?_0x8fe861(0xfb):_0xe0003f==='en'?'Pts':'نقطة',_0x2ad968=document['getElementById'](_0x8fe861(0x1ca))?.[_0x8fe861(0x289)][_0x8fe861(0x150)]()||localStorage[_0x8fe861(0x11c)]('tp_player_name')||_0x8fe861(0x29d),_0x5f0577=localStorage['getItem']('tp_player_flag')||'';if(!ONLINE_CONFIG||!ONLINE_CONFIG[_0x8fe861(0x120)]||!ONLINE_CONFIG['databaseURL']){_0x3c4945='📱\x20<strong>'[_0x8fe861(0x1e0)](_0x2ad968,_0x8fe861(0x181))[_0x8fe861(0x1e0)](_0x470569,')</span>\x20|\x20🏅\x20')['concat'](_0x3934f2,_0x8fe861(0x2e4))[_0x8fe861(0x1e0)](_0x38d30a);return;}const _0x11105f=ONLINE_CONFIG['databaseURL']['replace'](/\/$/,''),_0x9c4a85=_0x4ae642();try{const _0x36aed9=await fetch(''['concat'](_0x11105f,'/weekly_ranks/')[_0x8fe861(0x1e0)](_0x9c4a85,_0x8fe861(0x1b4)));let _0x475a51=await _0x36aed9[_0x8fe861(0x266)]()||{};const _0x153b8a=''[_0x8fe861(0x1e0)](_0x2ad968,'_')[_0x8fe861(0x1e0)](_0x5f0577||'XX')[_0x8fe861(0x211)](/[.#$\[\]\/]/g,'_');if(!localStorage['getItem'](_0x8fe861(0x2d0)+_0x9c4a85)&&_0x475a51[_0x153b8a]&&!_0x475a51[_0x39bff1]){const _0x3db0cc=Number(_0x475a51[_0x153b8a]['score']||0x0);if(_0x3db0cc>0x0){await fetch(''['concat'](_0x11105f,_0x8fe861(0x2ae))['concat'](_0x9c4a85,'/')[_0x8fe861(0x1e0)](_0x39bff1,_0x8fe861(0x1b4)),{'method':_0x8fe861(0x22d),'body':JSON['stringify']({'deviceId':_0x39bff1,'shortId':_0x470569,'name':_0x2ad968,'flag':_0x5f0577,'score':_0x3db0cc,'updatedAt':Date['now']()})}),await fetch(''[_0x8fe861(0x1e0)](_0x11105f,_0x8fe861(0x2ae))[_0x8fe861(0x1e0)](_0x9c4a85,'/')[_0x8fe861(0x1e0)](_0x153b8a,_0x8fe861(0x1b4)),{'method':'DELETE'}),localStorage[_0x8fe861(0x2ea)]('ew_migrated_'+_0x9c4a85,'1');const _0x1daf1c=await fetch(''[_0x8fe861(0x1e0)](_0x11105f,'/weekly_ranks/')[_0x8fe861(0x1e0)](_0x9c4a85,'.json'));_0x475a51=await _0x1daf1c[_0x8fe861(0x266)]()||{};}}const _0x239b0f=Object[_0x8fe861(0x270)](_0x475a51)['sort']((_0x28b01e,_0x4b70b7)=>(_0x4b70b7[0x1][_0x8fe861(0x285)]||0x0)-(_0x28b01e[0x1]['score']||0x0)),_0x283d8f=_0x239b0f[_0x8fe861(0x2a5)](([_0x30a0e2])=>_0x30a0e2===_0x39bff1);if(_0x283d8f>=0x0){const _0x20ac31=_0x239b0f[_0x283d8f][0x1][_0x8fe861(0x285)]||0x0;_0x3c4945='📱\x20<strong>'[_0x8fe861(0x1e0)](_0x2ad968,_0x8fe861(0x181))['concat'](_0x470569,')</span>\x20|\x20🏅\x20<strong>#')[_0x8fe861(0x1e0)](_0x283d8f+0x1,'</strong>\x20|\x20<span\x20style=\x22color:#2ecc71;\x22>')[_0x8fe861(0x1e0)](_0x20ac31,'\x20')[_0x8fe861(0x1e0)](_0x38d30a,'</span>');}else _0x3c4945=_0x8fe861(0x167)[_0x8fe861(0x1e0)](_0x2ad968,'</strong>\x20<span\x20style=\x22color:#38bdf8;\x22>(')[_0x8fe861(0x1e0)](_0x470569,')</span>\x20|\x20🏅\x20')['concat'](_0x3934f2,_0x8fe861(0x2e4))[_0x8fe861(0x1e0)](_0x38d30a);}catch(_0x23af70){}}setInterval(()=>{const _0x36c606=_0x1cd7ba,_0x165fa5=typeof getLangCode===_0x36c606(0x16a)?getLangCode():'ar',_0x2a5020=document[_0x36c606(0x19c)]('btn-weekly-champ');if(_0x2a5020){const _0x56a74f=_0x165fa5==='tr'?_0x36c606(0xe4):_0x165fa5==='en'?_0x36c606(0x25e):'🏆\x20بطل\x20الأسبوع';if(_0x2a5020[_0x36c606(0x1c9)]!==_0x56a74f)_0x2a5020['textContent']=_0x56a74f;}_0x13858e&&_0x3c4945&&_0x13858e['innerHTML']!==_0x3c4945&&(_0x13858e[_0x36c606(0x205)]=_0x3c4945);},0xfa),document['getElementById'](_0x1cd7ba(0x1ca))?.['addEventListener']('change',_0x5e9d3a),document[_0x1cd7ba(0x121)]('[data-lang],\x20#sel-lang')['forEach'](_0x23078b=>{const _0x1559b=_0x1cd7ba;_0x23078b['addEventListener']('click',()=>setTimeout(_0x5e9d3a,0x64)),_0x23078b[_0x1559b(0x1a8)]('change',()=>setTimeout(_0x5e9d3a,0x64));}),_0x5e9d3a(),setInterval(()=>{const _0x44786a=_0x1cd7ba;if(typeof gameState!==_0x44786a(0x1ab)&&gameState==='MENU')_0x5e9d3a();},0x2ee0);}(),function enableLeaderboardTouchScroll(){const _0x18714c=a0_0x4b8177,_0x1b243f=document['getElementById']('champ-list');if(!_0x1b243f)return;_0x1b243f['style'][_0x18714c(0x11d)]='pan-y',_0x1b243f['style']['webkitOverflowScrolling']='touch';let _0x5e60f6=0x0;_0x1b243f['addEventListener']('touchstart',_0x239982=>{const _0x3f1bd8=_0x18714c;_0x239982['stopPropagation']();if(_0x239982['touches']['length']===0x1)_0x5e60f6=_0x239982[_0x3f1bd8(0x14d)][0x0][_0x3f1bd8(0x258)];},{'passive':!![]}),_0x1b243f[_0x18714c(0x1a8)]('touchmove',_0x57472c=>{const _0x2137bc=_0x18714c;_0x57472c['stopPropagation']();if(_0x57472c['touches']['length']===0x1){const _0xf7f704=_0x57472c['touches'][0x0][_0x2137bc(0x258)];_0x1b243f[_0x2137bc(0x261)]+=_0x5e60f6-_0xf7f704,_0x5e60f6=_0xf7f704;}},{'passive':!![]});}(),function fixIslandNavalLanding(){const _0x10e3cf=a0_0x4b8177;function _0x1b91c1(_0x4921d1,_0xf0c525,_0x54ee58){let _0x423675=null,_0x1366ea=Infinity;for(let _0x2a56a1=0x1;_0x2a56a1<MAP_H-0x1;_0x2a56a1++){for(let _0x506f0d=0x1;_0x506f0d<MAP_W-0x1;_0x506f0d++){const _0x4bdfc1=_0x2a56a1*MAP_W+_0x506f0d;if(mapGrid[_0x4bdfc1]!==LAND||ownerGrid[_0x4bdfc1]!==_0x4921d1)continue;const _0x45694a=mapGrid[_0x4bdfc1-0x1]===SEA||mapGrid[_0x4bdfc1+0x1]===SEA||mapGrid[_0x4bdfc1-MAP_W]===SEA||mapGrid[_0x4bdfc1+MAP_W]===SEA;if(_0x45694a){const _0x2b14f6=Math['hypot'](_0x506f0d-_0xf0c525,_0x2a56a1-_0x54ee58);_0x2b14f6<_0x1366ea&&(_0x1366ea=_0x2b14f6,_0x423675={'x':_0x506f0d,'y':_0x2a56a1});}}}return _0x423675;}function _0x4699d1(_0x5b2d53,_0x465371,_0x5c0eac){const _0x38dfb0=a0_0x3aee;let _0x53f861=null,_0x1cc566=Infinity;for(let _0x4f1761=0x1;_0x4f1761<MAP_H-0x1;_0x4f1761+=0x2){for(let _0x132905=0x1;_0x132905<MAP_W-0x1;_0x132905+=0x2){const _0x37d6fa=_0x4f1761*MAP_W+_0x132905;if(ownerGrid[_0x37d6fa]!==_0x5b2d53)continue;const _0x5c9d1e=mapGrid[_0x37d6fa-0x1]===SEA||mapGrid[_0x37d6fa+0x1]===SEA||mapGrid[_0x37d6fa-MAP_W]===SEA||mapGrid[_0x37d6fa+MAP_W]===SEA;if(_0x5c9d1e){const _0x4882fe=Math[_0x38dfb0(0xb7)](_0x132905-_0x465371,_0x4f1761-_0x5c0eac);_0x4882fe<_0x1cc566&&(_0x1cc566=_0x4882fe,_0x53f861={'x':_0x132905,'y':_0x4f1761});}}}return _0x53f861;}const _0x2c46af=window['executeAttackAt'];window[_0x10e3cf(0x1de)]=function(_0x12e36e,_0x4c8071){const _0x4a2989=_0x10e3cf,_0x58ac20=factionMap['get'](0x1);if(!_0x58ac20||_0x58ac20['tiles']===0x0)return;const _0x94a16e=mapGrid[_0x4c8071*MAP_W+_0x12e36e],_0x119f27=ownerGrid[_0x4c8071*MAP_W+_0x12e36e];if(_0x94a16e===LAND&&_0x119f27!==0x1&&!isBorderingTarget(_0x58ac20,_0x119f27)){const _0x4199be=Math['floor'](_0x58ac20['troops']*(attackPercent/0x64));if(_0x4199be<0x2)return;const _0x5c2994=_0x119f27>0x0?factionMap[_0x4a2989(0x1b0)](_0x119f27):null;if(_0x5c2994){if(_0x5c2994['teamId']===_0x58ac20['teamId'])return;_0x58ac20['allies'][_0x4a2989(0x124)](_0x119f27)&&(_0x58ac20[_0x4a2989(0xe1)]['delete'](_0x119f27),_0x5c2994[_0x4a2989(0xe1)]['delete'](0x1),spawnEmote(_0x5c2994['centerX'],_0x5c2994['centerY'],'💔'));}const _0x2197ae=_0x119f27>0x0?_0x1b91c1(_0x119f27,_0x12e36e,_0x4c8071):_0x1b91c1(0x0,_0x12e36e,_0x4c8071);if(_0x2197ae){const _0x20b072=_0x4699d1(0x1,_0x2197ae['x'],_0x2197ae['y']);if(_0x20b072){_0x58ac20[_0x4a2989(0x1e9)]-=_0x4199be,ships['push']({'ownerId':0x1,'color':_0x58ac20['color'],'troops':_0x4199be,'x':_0x20b072['x'],'y':_0x20b072['y'],'tx':_0x2197ae['x'],'ty':_0x2197ae['y']});return;}}}typeof _0x2c46af==='function'&&_0x2c46af(_0x12e36e,_0x4c8071);},setInterval(()=>{const _0x1b80a1=_0x10e3cf;if(typeof gameState===_0x1b80a1(0x1ab)||gameState!=='PLAYING')return;for(let _0xc8e508 of factions){if(!_0xc8e508[_0x1b80a1(0x282)]||_0xc8e508[_0x1b80a1(0x149)]||_0xc8e508['tiles']===0x0)continue;if(_0xc8e508[_0x1b80a1(0x2cd)]>0x0||ships['some'](_0xc80735=>_0xc80735[_0x1b80a1(0x2a3)]===_0xc8e508['id']))continue;if(_0xc8e508['troops']<0x50)continue;let _0x591213=null,_0x2e5005=Infinity;for(let _0x54c85e of factions){if(_0x54c85e['id']===_0xc8e508['id']||_0x54c85e['tiles']===0x0)continue;if(_0x54c85e['teamId']===_0xc8e508['teamId']||_0xc8e508[_0x1b80a1(0xe1)]['has'](_0x54c85e['id']))continue;const _0x590bbb=Math[_0x1b80a1(0xb7)](_0x54c85e['centerX']-_0xc8e508['centerX'],_0x54c85e[_0x1b80a1(0x12b)]-_0xc8e508[_0x1b80a1(0x12b)]);_0x590bbb<_0x2e5005&&(_0x2e5005=_0x590bbb,_0x591213=_0x54c85e);}if(_0x591213&&Math['random']()<0.35){const _0xc3fb3d=_0x1b91c1(_0x591213['id'],_0xc8e508['centerX'],_0xc8e508[_0x1b80a1(0x12b)]);if(_0xc3fb3d){const _0x2ba667=_0x4699d1(_0xc8e508['id'],_0xc3fb3d['x'],_0xc3fb3d['y']);if(_0x2ba667){const _0x3d55b5=Math['floor'](_0xc8e508['troops']*0.25);_0x3d55b5>=0xa&&(_0xc8e508['troops']-=_0x3d55b5,ships[_0x1b80a1(0x22c)]({'ownerId':_0xc8e508['id'],'color':_0xc8e508['color'],'troops':_0x3d55b5,'x':_0x2ba667['x'],'y':_0x2ba667['y'],'tx':_0xc3fb3d['x'],'ty':_0xc3fb3d['y']}));}}}}},0x9c4);}();
+// === الجزء 1: مكتبة الأعلام وتحديث الأيقونات ===
+const ONLINE_CONFIG = {
+  enabled: true,
+  databaseURL: 'https://empire-wars-dbcf4-default-rtdb.firebaseio.com/',
+  waitSeconds: 12
+};
+
+const FLAGS_DATA = {
+  TR: { t: 'tr', c: ['#e30a17'] },
+  SA: { t: 'sa', c: ['#006c35'] },
+  EG: { t: 'h3', c: ['#ce1126', '#ffffff', '#000000'], s: '#c09300' },
+  IQ: { t: 'h3', c: ['#ce1126', '#ffffff', '#000000'], s: '#007a3d' },
+  JO: { t: 'tri', c: ['#000000', '#ffffff', '#007a3d'], tr: '#ce1126', st: true },
+  PS: { t: 'tri', c: ['#000000', '#ffffff', '#007a3d'], tr: '#ce1126', st: false },
+  LB: { t: 'lb', c: ['#ed1c24', '#ffffff', '#ed1c24'] },
+  AE: { t: 'ae', c: ['#00732f', '#ffffff', '#000000'], v: '#ff0000' },
+  KW: { t: 'kw', c: ['#007a3d', '#ffffff', '#ce1126'] },
+  QA: { t: 'qa', c: ['#8d1b3d'] },
+  YE: { t: 'h3', c: ['#ce1126', '#ffffff', '#000000'] },
+  MA: { t: 'ma', c: ['#c1272d'] },
+  DZ: { t: 'dz', c: ['#006233', '#ffffff'] },
+  TN: { t: 'tn', c: ['#e70013'] },
+  LY: { t: 'ly', c: ['#e70013', '#000000', '#239e46'] },
+  SD: { t: 'tri', c: ['#d21034', '#ffffff', '#000000'], tr: '#007229', st: false },
+  SY: { t: 'sy', c: ['#007a3d', '#ffffff', '#000000'] },
+  DE: { t: 'h3', c: ['#000000', '#dd0000', '#ffce00'] },
+  FR: { t: 'v3', c: ['#002395', '#ffffff', '#ed2939'] },
+  RU: { t: 'h3', c: ['#ffffff', '#0039a6', '#d52b1e'] },
+  UA: { t: 'h2', c: ['#0057b7', '#ffd700'] },
+  US: { t: 'us', c: ['#b22234', '#ffffff', '#3c3b6e'] },
+  GB: { t: 'gb', c: ['#012169', '#ffffff', '#c8102e'] },
+  AZ: { t: 'h3', c: ['#00b5e2', '#ef3340', '#509e2f'], s: '#ffffff' }
+};
+const FLAGS_SVG = FLAGS_DATA;
+
+function renderFlagToCanvas(cvs, code) {
+  const f = FLAGS_DATA[code];
+  if (!f || !cvs) return;
+  const w = cvs.width, h = cvs.height, g = cvs.getContext('2d');
+  g.clearRect(0, 0, w, h);
+  if (f.t === 'h3' || f.t === 'tri' || f.t === 'sy' || f.t === 'ae' || f.t === 'kw') {
+    g.fillStyle = f.c[0]; g.fillRect(0, 0, w, h / 3);
+    g.fillStyle = f.c[1]; g.fillRect(0, h / 3, w, h / 3);
+    g.fillStyle = f.c[2]; g.fillRect(0, (h * 2) / 3, w, h / 3);
+    if (f.s) { g.fillStyle = f.s; g.beginPath(); g.arc(w / 2, h / 2, h * 0.12, 0, Math.PI * 2); g.fill(); }
+    if (f.t === 'tri') { g.fillStyle = f.tr; g.beginPath(); g.moveTo(0, 0); g.lineTo(w * 0.42, h / 2); g.lineTo(0, h); g.fill(); }
+    if (f.t === 'ae') { g.fillStyle = f.v; g.fillRect(0, 0, w * 0.25, h); }
+    if (f.t === 'kw') { g.fillStyle = '#000'; g.beginPath(); g.moveTo(0, 0); g.lineTo(w * 0.3, h / 3); g.lineTo(w * 0.3, (h * 2) / 3); g.lineTo(0, h); g.fill(); }
+    if (f.t === 'sy') {
+      g.fillStyle = '#ce1126';
+      [0.25, 0.5, 0.75].forEach(px => { g.beginPath(); g.arc(w * px, h / 2, h * 0.1, 0, Math.PI * 2); g.fill(); });
+    }
+  } else if (f.t === 'h2') {
+    g.fillStyle = f.c[0]; g.fillRect(0, 0, w, h / 2); g.fillStyle = f.c[1]; g.fillRect(0, h / 2, w, h / 2);
+  } else if (f.t === 'v3') {
+    g.fillStyle = f.c[0]; g.fillRect(0, 0, w / 3, h); g.fillStyle = f.c[1]; g.fillRect(w / 3, 0, w / 3, h); g.fillStyle = f.c[2]; g.fillRect((w * 2) / 3, 0, w / 3, h);
+  } else if (f.t === 'tr' || f.t === 'tn') {
+    g.fillStyle = f.c[0]; g.fillRect(0, 0, w, h);
+    const cx = f.t === 'tr' ? w * 0.38 : w * 0.5;
+    g.fillStyle = '#fff'; g.beginPath(); g.arc(cx, h / 2, h * 0.26, 0, Math.PI * 2); g.fill();
+    g.fillStyle = f.c[0]; g.beginPath(); g.arc(cx + h * 0.07, h / 2, h * 0.21, 0, Math.PI * 2); g.fill();
+    g.fillStyle = f.t === 'tr' ? '#fff' : f.c[0]; g.beginPath(); g.arc(cx + h * 0.24, h / 2, h * 0.08, 0, Math.PI * 2); g.fill();
+  } else if (f.t === 'sa') {
+    g.fillStyle = f.c[0]; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#fff'; g.fillRect(w * 0.2, h * 0.35, w * 0.6, h * 0.14); g.fillRect(w * 0.25, h * 0.65, w * 0.5, h * 0.08);
+  } else if (f.t === 'lb') {
+    g.fillStyle = f.c[0]; g.fillRect(0, 0, w, h * 0.25); g.fillRect(0, h * 0.75, w, h * 0.25);
+    g.fillStyle = '#fff'; g.fillRect(0, h * 0.25, w, h * 0.5);
+    g.fillStyle = '#00a651'; g.beginPath(); g.moveTo(w / 2, h * 0.3); g.lineTo(w * 0.36, h * 0.68); g.lineTo(w * 0.64, h * 0.68); g.fill();
+  } else if (f.t === 'qa') {
+    g.fillStyle = '#fff'; g.fillRect(0, 0, w * 0.35, h); g.fillStyle = f.c[0]; g.fillRect(w * 0.32, 0, w * 0.68, h);
+  } else if (f.t === 'ma') {
+    g.fillStyle = f.c[0]; g.fillRect(0, 0, w, h); g.strokeStyle = '#006233'; g.lineWidth = 1.5; g.strokeRect(w * 0.38, h * 0.3, w * 0.24, h * 0.4);
+  } else if (f.t === 'dz') {
+    g.fillStyle = f.c[0]; g.fillRect(0, 0, w / 2, h); g.fillStyle = '#fff'; g.fillRect(w / 2, 0, w / 2, h);
+    g.fillStyle = '#d21034'; g.beginPath(); g.arc(w / 2, h / 2, h * 0.25, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#fff'; g.beginPath(); g.arc(w / 2 + h * 0.07, h / 2, h * 0.2, 0, Math.PI * 2); g.fill();
+  } else if (f.t === 'ly') {
+    g.fillStyle = f.c[0]; g.fillRect(0, 0, w, h * 0.25); g.fillStyle = '#000'; g.fillRect(0, h * 0.25, w, h * 0.5);
+    g.fillStyle = f.c[2]; g.fillRect(0, h * 0.75, w, h * 0.25); g.fillStyle = '#fff'; g.beginPath(); g.arc(w / 2, h / 2, h * 0.16, 0, Math.PI * 2); g.fill();
+  } else if (f.t === 'us') {
+    g.fillStyle = f.c[0]; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#fff'; g.fillRect(0, h * 0.2, w, h * 0.15); g.fillRect(0, h * 0.5, w, h * 0.15); g.fillRect(0, h * 0.8, w, h * 0.15);
+    g.fillStyle = f.c[2]; g.fillRect(0, 0, w * 0.45, h * 0.55);
+  } else if (f.t === 'gb') {
+    g.fillStyle = f.c[0]; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#fff'; g.fillRect(w * 0.42, 0, w * 0.16, h); g.fillRect(0, h * 0.38, w, h * 0.24);
+    g.fillStyle = f.c[2]; g.fillRect(w * 0.45, 0, w * 0.1, h); g.fillRect(0, h * 0.43, w, h * 0.14);
+  }
+}
+
+const FLAG_IMGS = {};
+function getFlagDataUrl(code) {
+  if (!FLAGS_DATA[code]) return '';
+  const c = document.createElement('canvas'); c.width = 36; c.height = 24;
+  renderFlagToCanvas(c, code); return c.toDataURL('image/png');
+}
+Object.keys(FLAGS_DATA).forEach(code => {
+  const c = document.createElement('canvas'); c.width = 36; c.height = 24;
+  renderFlagToCanvas(c, code); FLAG_IMGS[code] = c;
+});
+
+function refreshFlagIcons() {
+  const code = localStorage.getItem('tp_player_flag') || '';
+  const url = getFlagDataUrl(code);
+  const lang = typeof getLangCode === 'function' ? getLangCode() : 'ar';
+  const lbl = url
+    ? (lang === 'tr' ? 'Bayrağı Değiştir' : lang === 'en' ? 'Change Flag' : 'تغيير العلم')
+    : (lang === 'tr' ? 'Ülke Bayrağı Seç' : lang === 'en' ? 'Choose Country Flag' : 'اختر علم الدولة');
+  const lobbyBtn = document.getElementById('lobby-flag-btn');
+  if (lobbyBtn) lobbyBtn.innerHTML = url ? `<img src="${url}" style="width:22px;height:15px;border-radius:2px;"> <span>${lbl}</span>` : `🏳️ <span>${lbl}</span>`;
+  const commsBtn = document.getElementById('btn-open-comms');
+  if (commsBtn) commsBtn.innerHTML = url ? `<img src="${url}" style="width:24px;height:16px;border-radius:2px;pointer-events:none;">` : '🏳️';
+}
+// === الجزء 2: بناء واجهة اللوبي والأزرار والشريط السفلي ===
+(function buildMissingUI() {
+  const savedName = localStorage.getItem('tp_player_name') || 'user';
+  const nameInput = document.getElementById('inp-name');
+  if (nameInput) {
+    nameInput.value = savedName;
+    nameInput.placeholder = 'user';
+    nameInput.addEventListener('input', () => {
+      localStorage.setItem('tp_player_name', nameInput.value.trim() || 'user');
+    });
+  }
+
+  if (nameInput && nameInput.parentElement && !document.getElementById('lobby-flag-btn')) {
+    const fWrap = document.createElement('div');
+    fWrap.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;';
+    const fBtn = document.createElement('button');
+    fBtn.id = 'lobby-flag-btn'; fBtn.type = 'button';
+    fBtn.style.cssText = 'padding:6px 14px;background:#081826;border:1px solid #38bdf8;border-radius:6px;color:#fff;font-size:13px;display:flex;align-items:center;gap:6px;cursor:pointer;';
+
+    const fGrid = document.createElement('div');
+    fGrid.id = 'lobby-flag-grid'; fGrid.className = 'hidden';
+    fGrid.style.cssText = 'display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px;padding:8px;background:#05101a;border:1px solid #1e4d6b;border-radius:8px;max-height:130px;overflow-y:auto;';
+
+    const clrItem = document.createElement('button');
+    clrItem.type = 'button'; clrItem.textContent = '🧹';
+    clrItem.style.cssText = 'background:#334155;border:1px solid #64748b;border-radius:4px;padding:4px;font-size:14px;';
+    clrItem.addEventListener('click', () => {
+      playerFlag = ''; localStorage.removeItem('tp_player_flag');
+      refreshFlagIcons(); fGrid.classList.add('hidden');
+    });
+    fGrid.appendChild(clrItem);
+
+    Object.keys(FLAGS_SVG).forEach(code => {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.style.cssText = 'background:#0f2940;border:1px solid #1e4d6b;border-radius:4px;padding:4px;display:flex;justify-content:center;align-items:center;';
+      item.innerHTML = `<img src="${getFlagDataUrl(code)}" style="width:24px;height:16px;">`;
+      item.addEventListener('click', () => {
+        playerFlag = code; localStorage.setItem('tp_player_flag', code);
+        refreshFlagIcons(); fGrid.classList.add('hidden');
+      });
+      fGrid.appendChild(item);
+    });
+    fBtn.addEventListener('click', () => fGrid.classList.toggle('hidden'));
+    fWrap.appendChild(fBtn);
+    nameInput.parentElement.append(fWrap, fGrid);
+  }
+
+  const mini = document.querySelector('.mini-stats');
+  if (mini) {
+    mini.innerHTML = '';
+    const d1 = document.createElement('div');
+    const s1 = document.createElement('span'); s1.id = 'lbl-ctrl'; s1.textContent = 'السيطرة: ';
+    const b1 = document.createElement('strong'); b1.id = 'hud-pct'; b1.textContent = '0.0%';
+    d1.append(s1, b1);
+
+    const d2 = document.createElement('div');
+    const s2 = document.createElement('span'); s2.id = 'lbl-enem'; s2.textContent = 'الأعداء: ';
+    const b2 = document.createElement('strong'); b2.id = 'hud-bots'; b2.textContent = '0';
+    d2.append(s2, b2);
+    mini.append(d1, d2);
+  }
+
+  const zBox = document.createElement('div'); zBox.id = 'zoom-box'; zBox.className = 'hidden';
+  const zIn = document.createElement('button'); zIn.className = 'z-btn'; zIn.id = 'z-in'; zIn.textContent = '+';
+  const zOut = document.createElement('button'); zOut.className = 'z-btn'; zOut.id = 'z-out'; zOut.textContent = '−';
+  zBox.append(zIn, zOut);
+
+  const sMsg = document.createElement('div'); sMsg.id = 'spawn-msg'; sMsg.className = 'hidden';
+  sMsg.style.cssText = 'position:fixed;bottom:75px;top:auto;left:50%;transform:translateX(-50%);width:88vw;max-width:360px;background:rgba(8,22,36,0.95);border:1.5px solid #38bdf8;border-radius:14px;padding:12px;text-align:center;z-index:95;box-shadow:0 8px 25px rgba(0,0,0,0.85);';
+  const tSp = document.createElement('div'); tSp.id = 'txt-spawn'; tSp.textContent = 'اختر موقع البداية على الخريطة!';
+  const bSt = document.createElement('button'); bSt.id = 'btn-start-now'; bSt.className = 'hidden'; bSt.textContent = 'بدء اللعب الآن ▶';
+  bSt.style.cssText = 'margin-top:10px;width:100%;padding:12px;background:linear-gradient(135deg,#22c55e,#16a34a);color:#ffffff;border:none;border-radius:10px;font-weight:900;font-size:16px;box-shadow:0 4px 15px rgba(34,197,94,0.45);cursor:pointer;';
+  sMsg.append(tSp, bSt);
+
+  const dBar = document.createElement('div'); dBar.id = 'diplo-bar'; dBar.className = 'hidden';
+  dBar.style.cssText = 'position:fixed;bottom:165px;left:50%;transform:translateX(-50%);width:92vw;max-width:380px;background:rgba(8,20,32,0.97);border:1px solid #38bdf8;border-radius:12px;padding:10px;z-index:92;box-shadow:0 8px 30px rgba(0,0,0,0.92);';
+  const topRow = document.createElement('div');
+  topRow.style.cssText = 'display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;border-bottom:1px solid #1e4d6b;padding-bottom:6px;';
+  const dName = document.createElement('span'); dName.id = 'diplo-target-name'; dName.textContent = '';
+  dName.style.cssText = 'font-weight:bold;color:#38bdf8;font-size:13px;';
+  const bCl = document.createElement('button'); bCl.id = 'btn-close-diplo'; bCl.textContent = '✕';
+  bCl.style.cssText = 'background:#c0392b;color:#fff;border:none;border-radius:6px;padding:4px 10px;font-weight:bold;';
+  topRow.append(dName, bCl);
+  const dynBody = document.createElement('div'); dynBody.id = 'diplo-dynamic-body';
+  dynBody.style.cssText = 'max-height:165px;overflow-y:auto;';
+  dBar.append(topRow, dynBody);
+
+  const bBar = document.createElement('div'); bBar.id = 'bottom-bar'; bBar.className = 'hidden';
+  bBar.style.cssText = 'bottom:65px;direction:ltr;';
+  const bEx = document.createElement('button'); bEx.className = 'bar-side-btn'; bEx.id = 'btn-exit'; bEx.textContent = '🚪';
+  const bMn = document.createElement('button'); bMn.className = 'bar-side-btn'; bMn.id = 'btn-pct-minus'; bMn.textContent = '−';
+  const trk = document.createElement('div'); trk.id = 'slider-track';
+  const fil = document.createElement('div'); fil.id = 'slider-fill';
+  const stx = document.createElement('span'); stx.id = 'slider-text'; stx.textContent = '68 (11%)';
+  trk.append(fil, stx);
+  const bPl = document.createElement('button'); bPl.className = 'bar-side-btn'; bPl.id = 'btn-pct-plus'; bPl.textContent = '+';
+  bBar.append(bPl, trk, bMn, bEx);
+
+  const goMod = document.createElement('div'); goMod.id = 'gameover-modal'; goMod.className = 'hidden';
+  const goCard = document.createElement('div'); goCard.className = 'lobby-card'; goCard.style.textAlign = 'center';
+  const goT = document.createElement('h1'); goT.id = 'go-title'; goT.style.cssText = 'color:#f1c40f;margin-bottom:8px;';
+  const goD = document.createElement('p'); goD.id = 'go-desc'; goD.style.cssText = 'color:#bdc3c7;margin-bottom:14px;';
+  const goB = document.createElement('button'); goB.id = 'btn-go-lobby'; goB.textContent = 'العودة للوبي';
+  goB.style.cssText = 'width:100%;padding:10px;background:#2ecc71;border:none;border-radius:6px;font-weight:bold;font-size:15px;';
+  goCard.append(goT, goD, goB); goMod.append(goCard);
+
+  document.body.append(zBox, sMsg, dBar, bBar, goMod);
+  const fixStyle = document.createElement('style');
+    fixStyle.textContent = `
+    .lobby-card, #lobby-screen > div { padding: 8px 12px !important; max-height: 96vh !important; overflow-y: auto !important; }
+        #diplo-bar { position: fixed !important; left: 50% !important; top: 55% !important; bottom: auto !important; transform: translate(-50%, -50%) !important; background: transparent !important; border: none !important; box-shadow: none !important; display: flex !important; flex-direction: column !important; align-items: center !important; width: auto !important; max-width: 90vw !important; padding: 0 !important; pointer-events: none !important; z-index: 95 !important; }
+    #diplo-bar.hidden { display: none !important; }
+    #diplo-bar > div:first-child, #btn-close-diplo, #diplo-target-name { display: none !important; }
+    #diplo-dynamic-body { width: auto !important; max-height: none !important; overflow: visible !important; pointer-events: auto !important; }
+    .circle-sub-grid { display: grid !important; grid-template-columns: repeat(6, 1fr) !important; gap: 6px !important; width: auto !important; max-height: 92px !important; overflow-y: auto !important; -webkit-overflow-scrolling: touch !important; touch-action: pan-y !important; justify-items: center !important; padding: 4px !important; background: transparent !important; pointer-events: auto !important; }
+    .circle-sub-grid.hidden-grid { display: none !important; }
+
+    #spawn-msg { top: 12px !important; bottom: auto !important; padding: 8px 14px !important; width: 88vw !important; max-width: 340px !important; border-radius: 12px !important; }
+    #spawn-msg #btn-start-now { margin-top: 6px !important; padding: 8px !important; font-size: 14px !important; }
+    #bottom-bar { position: fixed !important; left: 6px !important; right: auto !important; top: 46% !important; bottom: auto !important; transform: translateY(-50%) !important; flex-direction: column !important; width: 24px !important; height: auto !important; max-height: none !important; padding: 4px 2px !important; gap: 4px !important; opacity: 0.35 !important; transition: opacity 0.25s ease !important; z-index: 90 !important; border-radius: 10px !important; }
+    #bottom-bar.bar-active { opacity: 0.96 !important; }
+    #bottom-bar #slider-track { width: 18px !important; height: 235px !important; min-height: 235px !important; max-height: none !important; flex: none !important; position: relative !important; overflow: hidden !important; border-radius: 6px !important; }
+    #bottom-bar #slider-text { writing-mode: vertical-rl !important; transform: rotate(180deg) !important; font-size: 9.5px !important; white-space: nowrap !important; }
+    #bottom-bar .bar-side-btn { width: 20px !important; height: 22px !important; flex: none !important; padding: 0 !important; font-size: 12px !important; line-height: 1 !important; }
+    #zoom-box { right: 8px !important; top: 52% !important; transform: translateY(-50%) !important; display: flex !important; flex-direction: column !important; gap: 68px !important; }
+    #zoom-box.hidden { display: none !important; }
+    @media (orientation: landscape) {
+      .lobby-card, #lobby-screen > div { max-height: 94vh !important; padding: 6px 12px !important; }
+      #bottom-bar { top: 41% !important; }
+      #bottom-bar #slider-track { height: 132px !important; min-height: 132px !important; }
+      #zoom-box { top: 44% !important; gap: 32px !important; }
+      #diplo-bar { bottom: 6px !important; max-width: 380px !important; padding: 6px 10px !important; }
+    }
+  `;
+  document.head.appendChild(fixStyle);
+})();
+
+// === الجزء 3: المتغيرات الأساسية، اللغات، والمستويات الإضافية ===
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+const pieCanvas = document.getElementById('pieCanvas');
+const pieCtx = pieCanvas.getContext('2d');
+
+const MAP_W = 720, MAP_H = 960, SEA = 0, LAND = 1;
+let mapGrid = new Uint8Array(MAP_W * MAP_H);
+let ownerGrid = new Int16Array(MAP_W * MAP_H);
+let totalLandTiles = 0;
+
+let mapCanvas = document.createElement('canvas');
+mapCanvas.width = MAP_W; mapCanvas.height = MAP_H;
+let mapCtx = mapCanvas.getContext('2d');
+let baseImgData = null;
+
+let cam = { x: 0, y: 0, zoom: 1, minZoom: 0.4, maxZoom: 10 };
+let gameState = 'MENU';
+let playerColor = '#2ecc71';
+let playerName = localStorage.getItem('tp_player_name') || 'user';
+let playerFlag = localStorage.getItem('tp_player_flag') || '';
+let gameMode = 'br', selectedMapType = 'arab', difficulty = 'easy';
+let spawnPoint = null, attackPercent = 11;
+
+let factions = [], factionMap = new Map(), ships = [], emotes = [];
+let selectedTargetId = 0;
+var currentLang = 'auto';
+let lastTapInfo = { type: '', ownerId: -1, x: 0, y: 0, time: 0 };
+
+var I18N = {
+  ar: {
+    dir: 'rtl', modeLbl: 'نمط المباراة:', mapLbl: 'الخريطة الجغرافية:', diffLbl: 'مستوى الذكاء:',
+    br: '⚔️ 10 ألوان (BR)', teams2: '👥 فريقين (2)', teams3: '🔱 3 فرق', teams4: '🛡️ 4 فرق',
+    zombie: '🧟 أبيض ضد أسود', m1v1: '🥊 1 ضد 1',
+    med: '🌊 البحر المتوسط', cau: '⛰️ القوقاز', wor: '🌍 العالم', eur: '🌲 أوروبا', ara: '🏜️ الوطن العربي',
+    easy: 'سهل', medium: 'متوسط', hard: 'صعب 🔥', vhard: 'صعب جداً 🔥🔥', extreme: 'مستحيل 💀',
+    play: 'دخول المعركة ⚔️', lb: 'جدول الصدارة', ctrl: 'السيطرة:', enem: 'الأعداء:',
+    spawn: 'اختر موقع البداية على الخريطة!', startNow: 'بدء اللعب الآن ▶',
+    all: 'الجميع', win: '👑 انتصار ملكي!', lose: '💀 تمت هزيمتك!', lobby: 'العودة للوبي'
+  },
+  tr: {
+    dir: 'ltr', modeLbl: 'Oyun Modu:', mapLbl: 'Harita Seçimi:', diffLbl: 'Zorluk Seviyesi:',
+    br: '⚔️ 10 Renk (BR)', teams2: '👥 2 Takım', teams3: '🔱 3 Takım', teams4: '🛡️ 4 Takım',
+    zombie: '🧟 Beyaz vs Siyah', m1v1: '🥊 1 vs 1',
+    med: '🌊 Akdeniz', cau: '⛰️ Kafkasya', wor: '🌍 Dünya', eur: '🌲 Avrupa', ara: '🏜️ Orta Doğu',
+    easy: 'Kolay', medium: 'Orta', hard: 'Zor 🔥', vhard: 'Çok Zor 🔥🔥', extreme: 'İmkansız 💀',
+    play: 'Savaşa Gir ⚔️', lb: 'LİDER TABLOSU', ctrl: 'Kontrol:', enem: 'Düşman:',
+    spawn: 'Haritada başlangıç noktası seç!', startNow: 'Oyuna Başla ▶',
+    all: 'Herkes', win: '👑 ZAFER!', lose: '💀 YENİLDİN!', lobby: 'Lobiye Dön'
+  },
+  en: {
+    dir: 'ltr', modeLbl: 'Game Mode:', mapLbl: 'Select Map:', diffLbl: 'Difficulty:',
+    br: '⚔️ 10 Colors (BR)', teams2: '👥 2 Teams', teams3: '🔱 3 Teams', teams4: '🛡️ 4 Teams',
+    zombie: '🧟 White vs Black', m1v1: '🥊 1 vs 1',
+    med: '🌊 Mediterranean', cau: '⛰️ Caucasia', wor: '🌍 World', eur: '🌲 Europe', ara: '🏜️ Arab World',
+    easy: 'Easy', medium: 'Medium', hard: 'Hard 🔥', vhard: 'Very Hard 🔥🔥', extreme: 'Extreme 💀',
+    play: 'Enter Battle ⚔️', lb: 'LEADERBOARD', ctrl: 'Territory:', enem: 'Enemies:',
+    spawn: 'Tap land to choose spawn!', startNow: 'Start Battle ▶',
+    all: 'Everyone', win: '👑 VICTORY!', lose: '💀 DEFEATED!', lobby: 'Back to Lobby'
+  }
+};
+
+function getLangCode() {
+  if (typeof currentLang !== 'undefined' && currentLang !== 'auto') return currentLang;
+  const sys = (navigator.language || 'ar').slice(0, 2).toLowerCase();
+  return I18N[sys] ? sys : 'en';
+}
+function t(key) { return I18N[getLangCode()][key] || I18N.en[key] || key; }
+
+(function injectExtraDifficulties() {
+  const hardBtn = document.getElementById('d-hard') || document.querySelector('[data-diff="hard"]');
+  if (hardBtn && hardBtn.parentElement && !document.getElementById('d-vhard')) {
+    const parent = hardBtn.parentElement;
+    const btn4 = hardBtn.cloneNode(true); btn4.id = 'd-vhard'; btn4.dataset.diff = 'vhard'; btn4.classList.remove('active'); btn4.textContent = t('vhard');
+    const btn5 = hardBtn.cloneNode(true); btn5.id = 'd-extreme'; btn5.dataset.diff = 'extreme'; btn5.classList.remove('active'); btn5.textContent = t('extreme');
+    parent.append(btn4, btn5);
+  }
+})();
+
+function applyLanguage() {
+  const dict = I18N[getLangCode()];
+  document.documentElement.dir = dict.dir;
+  const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  setTxt('lbl-mode', dict.modeLbl); setTxt('lbl-map', dict.mapLbl); setTxt('lbl-diff', dict.diffLbl);
+  setTxt('m-br', dict.br); setTxt('m-teams2', dict.teams2); setTxt('m-teams3', dict.teams3);
+  setTxt('m-teams4', dict.teams4); setTxt('m-zombie', dict.zombie); setTxt('m-1v1', dict.m1v1);
+  setTxt('map-med', dict.med); setTxt('map-cau', dict.cau); setTxt('map-wor', dict.wor);
+  setTxt('map-eur', dict.eur); setTxt('map-ara', dict.ara);
+  setTxt('d-easy', dict.easy); setTxt('d-medium', dict.medium); setTxt('d-hard', dict.hard);
+  setTxt('d-vhard', dict.vhard); setTxt('d-extreme', dict.extreme);
+  setTxt('btn-play', dict.play); setTxt('lb-head', dict.lb);
+  setTxt('lbl-ctrl', dict.ctrl); setTxt('lbl-enem', dict.enem);
+  setTxt('txt-spawn', dict.spawn); setTxt('btn-start-now', dict.startNow);
+  setTxt('btn-go-lobby', dict.lobby);
+  refreshFlagIcons();
+}
+
+const DIFFICULTY_CFG = {
+  easy:    { botGrowthMult: 0.55, aiIntervalMin: 2200, aiIntervalRand: 1500, sendPctMin: 10, sendPctMax: 14, shipChance: 0.25, aggression: 0.35, defendChance: 0.40, targetPlayerBonus: 0 },
+  medium:  { botGrowthMult: 0.80, aiIntervalMin: 1600, aiIntervalRand: 1200, sendPctMin: 12, sendPctMax: 16, shipChance: 0.45, aggression: 0.55, defendChance: 0.60, targetPlayerBonus: 100 },
+  hard:    { botGrowthMult: 1.00, aiIntervalMin: 1100, aiIntervalRand: 900,  sendPctMin: 14, sendPctMax: 18, shipChance: 0.65, aggression: 0.72, defendChance: 0.78, targetPlayerBonus: 300 },
+  vhard:   { botGrowthMult: 1.18, aiIntervalMin: 850,  aiIntervalRand: 700,  sendPctMin: 16, sendPctMax: 21, shipChance: 0.80, aggression: 0.85, defendChance: 0.88, targetPlayerBonus: 550 },
+  extreme: { botGrowthMult: 1.35, aiIntervalMin: 650,  aiIntervalRand: 500,  sendPctMin: 18, sendPctMax: 24, shipChance: 0.92, aggression: 0.95, defendChance: 0.96, targetPlayerBonus: 850 }
+};
+
+function hexToRgb(hex) {
+  const num = parseInt(hex.replace('#', ''), 16);
+  return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+}
+function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; centerCamera(); }
+window.addEventListener('resize', resizeCanvas);
+function centerCamera() {
+  cam.zoom = Math.min(canvas.width / MAP_W, canvas.height / MAP_H) * 0.94;
+  cam.minZoom = cam.zoom * 0.6;
+  cam.x = (canvas.width - MAP_W * cam.zoom) / 2;
+  cam.y = (canvas.height - MAP_H * cam.zoom) / 2;
+}
+function pList(str) { return str.split(',').map(Number); }
+// === الجزء 4: الخرائط الجغرافية والفرق والفصائل ===
+const REAL_MAPS = {
+  arab: [
+    pList('82,360,115,342,148,345,185,332,218,325,235,348,255,368,288,365,305,382,342,380,378,378,388,392,396,385,405,392,394,412,418,455,442,498,465,532,502,535,515,552,475,585,462,618,435,612,418,582,398,585,385,548,355,545,325,522,282,518,242,495,185,495,145,515,95,512,55,532,32,515,38,472,58,435,65,395'),
+    pList('406,382,422,362,432,340,455,338,482,352,508,378,518,395,505,408,522,425,545,432,568,452,588,468,575,495,545,515,502,528,468,538,452,522,438,488,418,448,402,412'),
+    pList('522,416,527,416,527,426,522,426'),
+    pList('542,542,554,542,552,548,542,547')
+  ],
+  mediterranean: [
+    pList('0,0,720,0,720,335,655,328,595,335,545,342,505,332,485,355,468,382,448,372,435,345,412,325,385,318,358,342,375,385,392,418,372,428,352,395,328,355,312,322,285,312,255,325,225,322,195,345,165,368,125,362,108,335,142,295,175,265,145,215,85,205,0,195'),
+    pList('282,345,296,345,295,368,282,368'),
+    pList('278,375,296,375,295,408,278,408'),
+    pList('342,425,368,425,362,442,342,436'),
+    pList('462,415,495,415,495,424,462,424'),
+    pList('565,395,592,392,588,404,565,404'),
+    pList('0,382,112,368,175,365,228,358,252,382,288,385,312,415,358,425,415,428,478,425,528,428,588,422,612,392,625,345,720,345,720,960,0,960')
+  ],
+  caucasia: [pList('0,0,720,0,720,960,0,960')],
+  europe: [
+    pList('115,645,165,642,215,585,265,535,315,465,385,415,485,365,585,285,685,215,720,215,720,745,585,735,535,795,495,785,485,695,435,695,455,795,415,815,385,695,315,685,255,755,155,755,135,695'),
+    pList('325,395,355,235,435,145,515,165,495,325,445,345,425,255,375,395'),
+    pList('185,475,235,465,245,555,175,565'),
+    pList('135,505,168,495,168,545,135,545'),
+    pList('85,215,145,210,150,255,85,255')
+  ],
+  world: [
+    pList('25,245,145,215,235,275,205,405,155,475,115,415,65,345'),
+    pList('225,135,305,130,295,215,235,210'),
+    pList('175,515,245,535,285,645,225,815,195,805,165,635'),
+    pList('325,255,425,235,445,345,335,355'),
+    pList('335,375,425,385,445,425,475,515,425,695,385,690,355,525,315,475'),
+    pList('435,365,485,375,505,435,465,445'),
+    pList('445,215,665,235,695,395,595,485,515,455,445,355'),
+    pList('585,575,675,580,670,670,585,660')
+  ]
+};
+
+function drawPolygon(pts) {
+  if (!pts || pts.length < 4) return;
+  mapCtx.beginPath(); mapCtx.moveTo(pts[0], pts[1]);
+  for (let i = 2; i < pts.length; i += 2) mapCtx.lineTo(pts[i], pts[i + 1]);
+  mapCtx.closePath(); mapCtx.fill();
+}
+
+function generateMap() {
+  mapGrid.fill(SEA); ownerGrid.fill(0); factions = []; factionMap.clear();
+  ships = []; emotes = []; selectedTargetId = 0; totalLandTiles = 0;
+  mapCtx.fillStyle = '#081b2e'; mapCtx.fillRect(0, 0, MAP_W, MAP_H);
+  mapCtx.fillStyle = '#ffffff'; mapCtx.lineJoin = 'round';
+  const list = REAL_MAPS[selectedMapType] || REAL_MAPS.arab;
+  for (let pts of list) drawPolygon(pts);
+  if (selectedMapType === 'caucasia') {
+    mapCtx.fillStyle = '#081b2e';
+    drawPolygon(pList('0,290,230,330,250,560,0,580'));
+    drawPolygon(pList('530,220,720,240,720,740,545,710,515,490'));
+  }
+  const raw = mapCtx.getImageData(0, 0, MAP_W, MAP_H).data;
+  baseImgData = mapCtx.createImageData(MAP_W, MAP_H);
+  const data = baseImgData.data;
+  for (let y = 0; y < MAP_H; y++) {
+    for (let x = 0; x < MAP_W; x++) {
+      const idx = y * MAP_W + x, p = idx * 4, isLand = raw[p] > 200;
+      const ridge = (Math.sin(x * 0.025 + y * 0.018) + Math.cos(x * 0.015 - y * 0.028)) * 7;
+      if (!isLand) {
+        mapGrid[idx] = SEA;
+        const nearLand = (x > 3 && raw[(idx - 3) * 4] > 200) || (x < MAP_W - 4 && raw[(idx + 3) * 4] > 200) ||
+                         (y > 3 && raw[(idx - MAP_W * 3) * 4] > 200) || (y < MAP_H - 4 && raw[(idx + MAP_W * 3) * 4] > 200);
+        data[p] = nearLand ? 24 : 10; data[p + 1] = nearLand ? 78 : 32; data[p + 2] = nearLand ? 118 : 56;
+      } else {
+        mapGrid[idx] = LAND; totalLandTiles++;
+        const isCoast = (x > 1 && raw[(idx - 1) * 4] < 200) || (x < MAP_W - 2 && raw[(idx + 1) * 4] < 200) ||
+                        (y > 1 && raw[(idx - MAP_W) * 4] < 200) || (y < MAP_H - 2 && raw[(idx + MAP_W) * 4] < 200);
+        if (isCoast) { data[p] = 138; data[p + 1] = 128; data[p + 2] = 96; }
+        else if (selectedMapType === 'arab') {
+          const isFertile = (y < 385 && x > 380 && x < 480) || (y > 375 && y < 445 && x > 385 && x < 410);
+          data[p] = (isFertile ? 74 : 204) + ridge; data[p + 1] = (isFertile ? 122 : 174) + ridge; data[p + 2] = isFertile ? 66 : 116;
+        } else { data[p] = 56 + ridge; data[p + 1] = 108 + ridge; data[p + 2] = 62; }
+      }
+      data[p + 3] = 255;
+    }
+  }
+  mapCtx.putImageData(baseImgData, 0, 0);
+}
+
+const TEAM_PALETTES = {
+  br10: ['#2ecc71', '#27ae60', '#e74c3c', '#c0392b', '#3498db', '#2980b9', '#f1c40f', '#f39c12', '#9b59b6', '#8e44ad', '#1abc9c', '#16a085', '#e67e22', '#d35400', '#e84393', '#fd79a8', '#00cec9', '#0984e3', '#6c5ce7', '#fdcb6e'],
+  teams2: ['#2ecc71', '#e74c3c'], teams3: ['#2ecc71', '#e74c3c', '#3498db'], teams4: ['#2ecc71', '#e74c3c', '#3498db', '#f1c40f'],
+  whiteShades: ['#ffffff', '#f5f6fa', '#dcdde1', '#ecf0f1', '#dfe4ea'],
+  blackShades: ['#1e272e', '#2f3640', '#192a56', '#2c3e50', '#111111']
+};
+const BOT_NAMES = ['Emre', 'Mehmet', 'Burak', 'Kerem', 'Deniz', 'Mert', 'Omar', 'Tariq', 'Zaid', 'Kareem', 'Sami', 'Youssef', 'Liam', 'Noah', 'Mason', 'Logan', 'Tyler', 'Ethan', 'Lukas', 'Matteo', 'Hugo', 'Leon', 'Enzo', 'Felix'];
+function createFaction(id, name, color, teamId, x, y, isBot, isMinor, flagCode = '') {
+  const f = {
+    id, name, color, teamId, rgb: hexToRgb(color),
+    flag: id === 1 ? playerFlag : flagCode,
+    troops: isMinor ? (120 + Math.floor(Math.random() * 100)) : 624,
+    lastGain: 0, tiles: 0, frontier: [],
+    inFrontier: new Uint8Array(MAP_W * MAP_H),
+    attackTroops: 0, targetId: 0, lastAttackerId: 0,
+    attackedAt: 0, allies: new Set(),
+    centerX: x, centerY: y, sumX: 0, sumY: 0,
+    isBot, isMinor,
+    aiTimer: isMinor ? (2200 + Math.random() * 2500) : (600 + Math.random() * 1000)
+  };
+  factions.push(f); factionMap.set(id, f);
+  const r = isMinor ? 2 : 3;
+  for (let dy = -r; dy <= r; dy++) {
+    for (let dx = -r; dx <= r; dx++) {
+      if (dx * dx + dy * dy <= r * r) {
+        const nx = x + dx, ny = y + dy;
+        if (nx >= 0 && nx < MAP_W && ny >= 0 && ny < MAP_H) {
+          const idx = ny * MAP_W + nx;
+          if (mapGrid[idx] === LAND && ownerGrid[idx] === 0) assignTile(f, nx, ny);
+        }
+      }
+    }
+  }
+  return f;
+}
+
+function addToFrontier(f, idx) {
+  if (f.inFrontier[idx] === 0) { f.inFrontier[idx] = 1; f.frontier.push(idx); }
+}
+
+function assignTile(f, x, y) {
+  const idx = y * MAP_W + x, prevOwner = ownerGrid[idx];
+  if (prevOwner === f.id) return;
+  if (prevOwner > 0) {
+    const enemy = factionMap.get(prevOwner);
+    if (enemy && enemy.tiles > 0) {
+      enemy.tiles--; enemy.sumX -= x; enemy.sumY -= y;
+      enemy.inFrontier[idx] = 0; enemy.lastAttackerId = f.id; enemy.attackedAt = performance.now();
+      if (enemy.tiles > 0) { enemy.centerX = enemy.sumX / enemy.tiles; enemy.centerY = enemy.sumY / enemy.tiles; }
+      const dxList = [1, -1, 0, 0], dyList = [0, 0, 1, -1];
+      for (let d = 0; d < 4; d++) {
+        const ex = x + dxList[d], ey = y + dyList[d];
+        if (ex >= 0 && ex < MAP_W && ey >= 0 && ey < MAP_H) {
+          const eIdx = ey * MAP_W + ex;
+          if (ownerGrid[eIdx] === enemy.id) addToFrontier(enemy, eIdx);
+        }
+      }
+    }
+  }
+  ownerGrid[idx] = f.id; f.tiles++; f.sumX += x; f.sumY += y;
+  f.centerX = f.sumX / f.tiles; f.centerY = f.sumY / f.tiles;
+  addToFrontier(f, idx);
+}
+
+function findRandomLand(minDistFromSpawn) {
+  for (let tries = 0; tries < 300; tries++) {
+    const rx = 25 + Math.floor(Math.random() * (MAP_W - 50));
+    const ry = 25 + Math.floor(Math.random() * (MAP_H - 50));
+    if (mapGrid[ry * MAP_W + rx] === LAND && ownerGrid[ry * MAP_W + rx] === 0) {
+      if (!spawnPoint || Math.hypot(rx - spawnPoint.x, ry - spawnPoint.y) > minDistFromSpawn) return { x: rx, y: ry };
+    }
+  }
+  return null;
+}
+
+function initBattle(remotePlayers = []) {
+  factions = []; factionMap.clear(); ships = []; emotes = []; selectedTargetId = 0; ownerGrid.fill(0);
+  const savedCol = localStorage.getItem('tp_player_color') || playerColor;
+  let pTeam = 1, pCol = gameMode === 'zombie' ? '#ffffff' : savedCol;
+  createFaction(1, playerName, pCol, pTeam, spawnPoint.x, spawnPoint.y, false, false, playerFlag);
+  let nextId = 2;
+
+  remotePlayers.forEach(rp => {
+    const pt = rp.spawn || findRandomLand(30);
+    if (pt) createFaction(nextId++, rp.name || 'Player', rp.color || '#3498db', rp.teamId || nextId, pt.x, pt.y, false, false, rp.flag || '');
+  });
+
+  const humanCount = 1 + remotePlayers.length;
+  if (gameMode === '1v1') {
+    if (humanCount < 2) {
+      const pt = findRandomLand(120);
+      if (pt) createFaction(nextId++, BOT_NAMES[0], '#e74c3c', 2, pt.x, pt.y, true, false);
+    }
+  } else if (gameMode === 'zombie') {
+    for (let i = 0; i < Math.max(0, 7 - humanCount); i++) {
+      const pt = findRandomLand(20);
+      if (pt) createFaction(nextId++, 'Guard ' + (i + 1), TEAM_PALETTES.whiteShades[i % 5], 1, pt.x, pt.y, true, false);
+    }
+    for (let i = 0; i < 18; i++) {
+      const pt = findRandomLand(45);
+      if (pt) createFaction(nextId++, 'Shadow ' + (i + 1), TEAM_PALETTES.blackShades[i % 5], 2, pt.x, pt.y, true, false);
+    }
+  } else if (gameMode.startsWith('teams')) {
+    const pal = [...TEAM_PALETTES[gameMode]];
+    const conflictIdx = pal.indexOf(pCol);
+    if (conflictIdx > 0) pal[conflictIdx] = pal[0];
+    pal[0] = pCol;
+    for (let i = 0; i < Math.max(0, 24 - humanCount); i++) {
+      const tIdx = (i + 1) % pal.length, pt = findRandomLand(30);
+      if (pt) createFaction(nextId++, BOT_NAMES[i % BOT_NAMES.length], pal[tIdx], tIdx + 1, pt.x, pt.y, true, false);
+    }
+  } else {
+    for (let i = 0; i < Math.max(0, 25 - humanCount); i++) {
+      const pt = findRandomLand(32);
+      if (pt) createFaction(nextId++, BOT_NAMES[i % BOT_NAMES.length], TEAM_PALETTES.br10[i % 20], nextId, pt.x, pt.y, true, false);
+    }
+  }
+
+  if (gameMode !== '1v1') {
+    for (let i = 0; i < 140; i++) {
+      const pt = findRandomLand(12);
+      if (pt) createFaction(nextId++, 'Bot', '#7f8c8d', 999 + i, pt.x, pt.y, true, true);
+    }
+  }
+  for (let a of factions) {
+    for (let b of factions) {
+      if (a.id !== b.id && !a.isMinor && !b.isMinor && a.teamId === b.teamId) a.allies.add(b.id);
+    }
+  }
+  updateMapVisuals();
+}
+// === الجزء 6: اللمس، الإنزال البحري، والدوائر العائمة بالأيقونات ===
+function screenToMap(sx, sy) {
+  const rect = canvas.getBoundingClientRect();
+  return { x: Math.floor((sx - rect.left - cam.x) / cam.zoom), y: Math.floor((sy - rect.top - cam.y) / cam.zoom) };
+}
+
+let isDragging = false, lastTouch = { x: 0, y: 0 }, startTouch = { x: 0, y: 0 };
+let initialPinchDist = 0, initialZoom = 1, wasPinching = false;
+
+canvas.addEventListener('touchstart', (e) => {
+  if (e.touches.length === 1) {
+    isDragging = true; wasPinching = false;
+    const t = e.touches.item(0);
+    lastTouch = { x: t.clientX, y: t.clientY }; startTouch = { x: t.clientX, y: t.clientY };
+  } else if (e.touches.length === 2) {
+    isDragging = false; wasPinching = true;
+    const t1 = e.touches.item(0), t2 = e.touches.item(1);
+    initialPinchDist = Math.hypot(t1.clientX - t2.clientX, t1.clientY - t2.clientY);
+    initialZoom = cam.zoom;
+  }
+}, { passive: true });
+
+canvas.addEventListener('touchmove', (e) => {
+  e.preventDefault();
+  if (e.touches.length === 1 && isDragging && !wasPinching) {
+    const t = e.touches.item(0);
+    cam.x += t.clientX - lastTouch.x; cam.y += t.clientY - lastTouch.y;
+    lastTouch = { x: t.clientX, y: t.clientY };
+  } else if (e.touches.length === 2) {
+    wasPinching = true;
+    const t1 = e.touches.item(0), t2 = e.touches.item(1);
+    const dist = Math.hypot(t1.clientX - t2.clientX, t1.clientY - t2.clientY);
+    if (initialPinchDist > 10) {
+      const midX = (t1.clientX + t2.clientX) / 2, midY = (t1.clientY + t2.clientY) / 2;
+      const newZoom = Math.min(cam.maxZoom, Math.max(cam.minZoom, initialZoom * (dist / initialPinchDist)));
+      cam.x = midX - (midX - cam.x) * (newZoom / cam.zoom);
+      cam.y = midY - (midY - cam.y) * (newZoom / cam.zoom);
+      cam.zoom = newZoom;
+    }
+  }
+}, { passive: false });
+
+canvas.addEventListener('touchend', (e) => {
+  if (e.touches.length === 0 && !wasPinching) {
+    if (Math.hypot(lastTouch.x - startTouch.x, lastTouch.y - startTouch.y) < 22) {
+      const pos = screenToMap(startTouch.x, startTouch.y);
+      if (pos.x >= 0 && pos.x < MAP_W && pos.y >= 0 && pos.y < MAP_H) {
+        if (gameState === 'SPAWN' && mapGrid[pos.y * MAP_W + pos.x] === LAND) {
+          spawnPoint = pos;
+          const bStart = document.getElementById('btn-start-now');
+          if (bStart) bStart.classList.remove('hidden');
+        } else if (gameState === 'PLAYING') handleMapTap(pos.x, pos.y);
+      }
+    }
+  }
+  if (e.touches.length === 0) { isDragging = false; wasPinching = false; }
+});
+
+function spawnEmote(x, y, text, ownerId = 0) {
+  // إذا لم يُمرر رقم الدولة، نبحث عن أقرب دولة لموقع الإشارة
+  let targetOwner = ownerId;
+  if (!targetOwner) {
+    let bestD = 999999;
+    for (let f of factions) {
+      if (f.tiles > 0) {
+        const d = Math.hypot(f.centerX - x, f.centerY - y);
+        if (d < bestD) { bestD = d;
+          targetOwner = f.id; }
+      }
+    }
+  }
+  // حذف أي سمايل أو إشارة سابقة لنفس الدولة فوراً ليحل الجديد مكانه
+  if (targetOwner > 0) {
+    emotes = emotes.filter(e => e.ownerId !== targetOwner);
+  }
+  emotes.push({ x, y, text, ownerId: targetOwner, born: performance.now() });
+}
+
+function isBorderingTarget(f, targetId) {
+  const dxList = [1, -1, 0, 0], dyList = [0, 0, 1, -1];
+  for (let i = 0; i < f.frontier.length; i++) {
+    const idx = f.frontier[i];
+    if (ownerGrid[idx] !== f.id) continue;
+    const cx = idx % MAP_W, cy = Math.floor(idx / MAP_W);
+    for (let d = 0; d < 4; d++) {
+      const nx = cx + dxList[d], ny = cy + dyList[d];
+      if (nx >= 0 && nx < MAP_W && ny >= 0 && ny < MAP_H) {
+        const nIdx = ny * MAP_W + nx;
+        if (mapGrid[nIdx] === LAND && ownerGrid[nIdx] === targetId) return true;
+      }
+    }
+  }
+  return false;
+}
+
+function findSmartLandingAndCoast(player, rawTx, rawTy) {
+  let tx = rawTx, ty = rawTy;
+  if (mapGrid[ty * MAP_W + tx] === SEA) {
+    let bestLand = null, bestD = 26;
+    for (let dy = -25; dy <= 25; dy++) {
+      for (let dx = -25; dx <= 25; dx++) {
+        const nx = tx + dx, ny = ty + dy;
+        if (nx >= 0 && nx < MAP_W && ny >= 0 && ny < MAP_H) {
+          const idx = ny * MAP_W + nx;
+          if (mapGrid[idx] === LAND && ownerGrid[idx] !== player.id) {
+            const d = Math.hypot(dx, dy);
+            if (d < bestD) { bestD = d; bestLand = { x: nx, y: ny }; }
+          }
+        }
+      }
+    }
+    if (!bestLand) return null;
+    tx = bestLand.x; ty = bestLand.y;
+  }
+  const coasts = [];
+  for (let y = 1; y < MAP_H - 1; y += 2) {
+    for (let x = 1; x < MAP_W - 1; x += 2) {
+      const idx = y * MAP_W + x;
+      if (ownerGrid[idx] !== player.id) continue;
+      if (mapGrid[idx - 1] === SEA || mapGrid[idx + 1] === SEA || mapGrid[idx - MAP_W] === SEA || mapGrid[idx + MAP_W] === SEA) {
+        coasts.push({ x, y, dist: Math.hypot(tx - x, ty - y) });
+      }
+    }
+  }
+  if (coasts.length === 0) return null;
+  coasts.sort((a, b) => a.dist - b.dist);
+  for (let i = 0; i < Math.min(coasts.length, 150); i++) {
+    const c = coasts[i], dx = tx - c.x, dy = ty - c.y, steps = Math.ceil(Math.hypot(dx, dy));
+    let enteredSea = false, hitOwnLand = false;
+    for (let s = 1; s <= steps; s++) {
+      const px = Math.round(c.x + (dx * s) / steps), py = Math.round(c.y + (dy * s) / steps);
+      if (px < 0 || px >= MAP_W || py < 0 || py >= MAP_H) { hitOwnLand = true; break; }
+      const pIdx = py * MAP_W + px, cell = mapGrid[pIdx];
+      if (cell === SEA) enteredSea = true;
+      else if (enteredSea && cell === LAND) {
+        if (ownerGrid[pIdx] === player.id) { hitOwnLand = true; break; }
+        return { coast: { x: c.x, y: c.y }, landing: { x: px, y: py } };
+      }
+    }
+    if (!hitOwnLand && enteredSea) return { coast: { x: c.x, y: c.y }, landing: { x: tx, y: ty } };
+  }
+  return { coast: { x: coasts[0].x, y: coasts[0].y }, landing: { x: tx, y: ty } };
+}
+function executeAttackAt(tx, ty) {
+  const player = factionMap.get(1);
+  if (!player || player.tiles === 0) return;
+  const clickedType = mapGrid[ty * MAP_W + tx], clickedOwner = ownerGrid[ty * MAP_W + tx];
+  const sendAmount = Math.floor(player.troops * (attackPercent / 100));
+  if (sendAmount < 2) return;
+
+  if (clickedType === LAND && clickedOwner > 1 && player.allies.has(clickedOwner)) {
+    const allyObj = factionMap.get(clickedOwner);
+    if (allyObj && allyObj.teamId !== player.teamId) {
+      player.allies.delete(clickedOwner); allyObj.allies.delete(1);
+      spawnEmote(allyObj.centerX, allyObj.centerY, '💔');
+    }
+  }
+  if (clickedType === LAND && isBorderingTarget(player, clickedOwner)) {
+    player.troops -= sendAmount;
+    if (player.targetId === clickedOwner && player.attackTroops > 0) player.attackTroops += sendAmount;
+    else {
+      if (player.attackTroops > 0) player.troops += Math.floor(player.attackTroops * 0.85);
+      player.attackTroops = sendAmount; player.targetId = clickedOwner;
+    }
+    return;
+  }
+  const naval = findSmartLandingAndCoast(player, tx, ty);
+  if (naval) {
+    const targetOwner = ownerGrid[naval.landing.y * MAP_W + naval.landing.x];
+    if (targetOwner > 0 && player.allies.has(targetOwner)) {
+      const allyObj = factionMap.get(targetOwner);
+      if (allyObj && allyObj.teamId !== player.teamId) {
+        player.allies.delete(targetOwner); allyObj.allies.delete(1);
+        spawnEmote(allyObj.centerX, allyObj.centerY, '💔');
+      } else return;
+    } else if (targetOwner > 0 && factionMap.get(targetOwner)?.teamId === player.teamId) return;
+    player.troops -= sendAmount;
+    ships.push({ ownerId: 1, color: player.color, troops: sendAmount, x: naval.coast.x, y: naval.coast.y, tx: naval.landing.x, ty: naval.landing.y });
+  }
+}
+
+function buildSignalsGrid(targetX, targetY) {
+  const grid = document.createElement('div');
+  grid.className = 'circle-sub-grid hidden-grid';
+  grid.style.cssText = 'grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px;justify-items:center;';
+  ['🔥', '⚔️', '🛡️', '🏹', '💣', '💥', '⬆️', '⬇️', '⬅️', '➡️', '🎯', '🆘'].forEach(sig => {
+    const sb = document.createElement('button');
+    sb.type = 'button'; sb.className = 'circle-item-btn'; sb.textContent = sig;
+    sb.style.cssText = 'width:35px;height:35px;border-radius:50%;border:1.5px solid #38bdf8;background:#0f2940;color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;';
+    sb.addEventListener('click', () => {
+      spawnEmote(targetX, targetY, sig);
+      document.getElementById('diplo-bar').classList.add('hidden');
+    });
+    grid.appendChild(sb);
+  });
+  return grid;
+}
+function openContextMenu(mode, tx, ty, targetId) {
+  const dBar = document.getElementById('diplo-bar');
+  const body = document.getElementById('diplo-dynamic-body');
+  const player = factionMap.get(1);
+  if (!dBar || !body || !player) return;
+
+  body.innerHTML = '';
+  dBar.classList.remove('hidden');
+
+  const sx = Math.min(window.innerWidth - 95, Math.max(95, tx * cam.zoom + cam.x));
+  const sy = Math.min(window.innerHeight - 110, Math.max(95, ty * cam.zoom + cam.y));
+  dBar.style.left = sx + 'px';
+  dBar.style.top = sy + 'px';
+
+  const mainBtnStyle = 'width:46px;height:46px;border-radius:50%;border:2.5px solid #ffffff;color:#fff;font-size:21px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 4px 12px rgba(0,0,0,0.85);';
+  const subBtnStyle = 'width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.85);color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 3px 8px rgba(0,0,0,0.85);';
+
+  if (mode === 'SELF') {
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;justify-content:center;gap:12px;';
+
+    const bMainFace = document.createElement('button');
+    bMainFace.type = 'button'; bMainFace.className = 'circle-main-btn'; bMainFace.textContent = '😊';
+    bMainFace.style.cssText = mainBtnStyle + 'background:#f59e0b;';
+
+    const subChoiceRow = document.createElement('div');
+    subChoiceRow.style.cssText = 'display:none;justify-content:center;gap:12px;margin-top:8px;';
+
+    const tFlags = document.createElement('button');
+    tFlags.type = 'button'; tFlags.className = 'circle-main-btn'; tFlags.textContent = '🏳️';
+    tFlags.style.cssText = mainBtnStyle + 'background:#0284c7;';
+
+    const tFaces = document.createElement('button');
+    tFaces.type = 'button'; tFaces.className = 'circle-main-btn'; tFaces.textContent = '😀';
+    tFaces.style.cssText = mainBtnStyle + 'background:#16a34a;';
+
+    const pFlags = document.createElement('div');
+    pFlags.className = 'circle-sub-grid hidden-grid';
+
+    const clr = document.createElement('button');
+    clr.type = 'button'; clr.className = 'circle-item-btn'; clr.textContent = '🧹';
+    clr.style.cssText = subBtnStyle + 'background:#334155;';
+    clr.addEventListener('click', () => {
+      playerFlag = ''; localStorage.removeItem('tp_player_flag'); player.flag = '';
+      refreshFlagIcons(); updateUI(); dBar.classList.add('hidden'); lastTapInfo.ownerId = -1;
+    });
+    pFlags.appendChild(clr);
+
+    Object.keys(FLAGS_SVG).forEach(code => {
+      const fb = document.createElement('button');
+      fb.type = 'button'; fb.className = 'circle-item-btn';
+      fb.style.cssText = subBtnStyle + 'background:#0f2940;';
+      fb.innerHTML = `<img src="${getFlagDataUrl(code)}" style="width:22px;height:14px;border-radius:2px;pointer-events:none;">`;
+      fb.addEventListener('click', () => {
+        playerFlag = code; localStorage.setItem('tp_player_flag', code); player.flag = code;
+        refreshFlagIcons(); updateUI(); dBar.classList.add('hidden'); lastTapInfo.ownerId = -1;
+      });
+      pFlags.appendChild(fb);
+    });
+
+    const pFaces = document.createElement('div');
+    pFaces.className = 'circle-sub-grid hidden-grid';
+    ['😀', '😂', '😎', '😡', '😭', '😱', '🤔', '🥳', '😈', '💀', '👑', '❤️'].forEach(em => {
+      const eb = document.createElement('button');
+      eb.type = 'button'; eb.className = 'circle-item-btn'; eb.textContent = em;
+      eb.style.cssText = subBtnStyle + 'background:#0f2940;';
+      eb.addEventListener('click', () => {
+        spawnEmote(player.centerX, player.centerY, em);
+        dBar.classList.add('hidden'); lastTapInfo.ownerId = -1;
+      });
+      pFaces.appendChild(eb);
+    });
+
+    bMainFace.addEventListener('click', () => {
+      subChoiceRow.style.display = subChoiceRow.style.display === 'none' ? 'flex' : 'none';
+      pFlags.classList.add('hidden-grid'); pFaces.classList.add('hidden-grid');
+    });
+    tFlags.addEventListener('click', () => { pFlags.classList.remove('hidden-grid'); pFaces.classList.add('hidden-grid'); });
+    tFaces.addEventListener('click', () => { pFaces.classList.remove('hidden-grid'); pFlags.classList.add('hidden-grid'); });
+
+    subChoiceRow.append(tFlags, tFaces); row.appendChild(bMainFace);
+    body.append(row, subChoiceRow, pFlags, pFaces);
+    return;
+  }
+  if (mode === 'EMPTY') {
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;justify-content:center;';
+    const bAtk = document.createElement('button');
+    bAtk.type = 'button'; bAtk.className = 'circle-main-btn'; bAtk.textContent = '⚔️';
+    bAtk.style.cssText = mainBtnStyle + 'background:#22c55e;';
+    bAtk.addEventListener('click', () => { executeAttackAt(tx, ty); dBar.classList.add('hidden'); lastTapInfo.ownerId = -1; });
+    row.appendChild(bAtk); body.appendChild(row);
+    return;
+  }
+
+  const target = factionMap.get(targetId);
+  if (!target) return;
+
+  if (mode === 'ENEMY') {
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;justify-content:center;gap:12px;';
+
+    const bAtk = document.createElement('button');
+    bAtk.type = 'button'; bAtk.className = 'circle-main-btn'; bAtk.textContent = '⚔️';
+    bAtk.style.cssText = mainBtnStyle + 'background:#dc2626;';
+    bAtk.addEventListener('click', () => { executeAttackAt(tx, ty); dBar.classList.add('hidden'); lastTapInfo.ownerId = -1; });
+
+    const bAlly = document.createElement('button');
+    bAlly.type = 'button'; bAlly.className = 'circle-main-btn'; bAlly.textContent = '🤝';
+    bAlly.style.cssText = mainBtnStyle + 'background:#16a34a;';
+    bAlly.addEventListener('click', () => {
+      if ((player.troops / (target.troops + 1)) >= 0.65 && Math.random() < 0.75) {
+        player.allies.add(target.id); target.allies.add(1); spawnEmote(target.centerX, target.centerY, '🤝');
+      } else spawnEmote(target.centerX, target.centerY, '❌');
+      dBar.classList.add('hidden'); lastTapInfo.ownerId = -1;
+    });
+
+    const bSig = document.createElement('button');
+    bSig.type = 'button'; bSig.className = 'circle-main-btn'; bSig.textContent = '😊';
+    bSig.style.cssText = mainBtnStyle + 'background:#f59e0b;';
+    const sigBox = buildSignalsGrid(target.centerX, target.centerY);
+    bSig.addEventListener('click', () => { sigBox.classList.toggle('hidden-grid'); });
+
+    row.append(bAtk, bAlly, bSig); body.append(row, sigBox);
+    return;
+  }
+
+  if (mode === 'FRIEND') {
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;justify-content:center;gap:12px;';
+
+    const bSup = document.createElement('button');
+    bSup.type = 'button'; bSup.className = 'circle-main-btn'; bSup.textContent = '💰';
+    bSup.style.cssText = mainBtnStyle + 'background:#d97706;';
+    bSup.addEventListener('click', () => {
+      const gift = Math.floor(player.troops * (attackPercent / 100));
+      if (gift >= 5 && player.troops > gift) {
+        player.troops -= gift; target.troops += gift; spawnEmote(target.centerX, target.centerY, `💰+${gift}`); updateUI();
+      } else spawnEmote(player.centerX, player.centerY, '⚠️');
+      dBar.classList.add('hidden'); lastTapInfo.ownerId = -1;
+    });
+
+    const bSig = document.createElement('button');
+    bSig.type = 'button'; bSig.className = 'circle-main-btn'; bSig.textContent = '😊';
+    bSig.style.cssText = mainBtnStyle + 'background:#f59e0b;';
+    const sigBox = buildSignalsGrid(target.centerX, target.centerY);
+    bSig.addEventListener('click', () => { sigBox.classList.toggle('hidden-grid'); });
+
+    row.append(bSup, bSig);
+    if (target.teamId !== player.teamId) {
+      const bBreak = document.createElement('button');
+      bBreak.type = 'button'; bBreak.className = 'circle-main-btn'; bBreak.textContent = '💔';
+      bBreak.style.cssText = mainBtnStyle + 'background:#dc2626;';
+      bBreak.addEventListener('click', () => { executeAttackAt(tx, ty); dBar.classList.add('hidden'); lastTapInfo.ownerId = -1; });
+      row.appendChild(bBreak);
+    }
+    body.append(row, sigBox);
+  }
+}
+
+
+function handleMapTap(tx, ty) {
+  const player = factionMap.get(1);
+  if (!player || player.tiles === 0) return;
+  const clickedType = mapGrid[ty * MAP_W + tx], clickedOwner = ownerGrid[ty * MAP_W + tx];
+  const dBar = document.getElementById('diplo-bar');
+  const isMenuOpen = dBar && !dBar.classList.contains('hidden');
+  const now = performance.now();
+
+  if (clickedType === LAND && clickedOwner === 1) {
+    if (player.attackTroops > 0) { player.troops += Math.floor(player.attackTroops * 0.9); player.attackTroops = 0; player.targetId = 0; }
+    lastTapInfo = { type: 'SELF', ownerId: 1, x: tx, y: ty, time: now };
+    openContextMenu('SELF', tx, ty, 1); return;
+  }
+  if (clickedType === LAND && clickedOwner === 0) {
+    if (isMenuOpen && lastTapInfo.type === 'EMPTY' && (now - lastTapInfo.time < 4000)) {
+      executeAttackAt(tx, ty); dBar.classList.add('hidden'); lastTapInfo.ownerId = -1;
+    } else { lastTapInfo = { type: 'EMPTY', ownerId: 0, x: tx, y: ty, time: now }; openContextMenu('EMPTY', tx, ty, 0); }
+    return;
+  }
+  if (clickedType === LAND && clickedOwner > 1) {
+    const target = factionMap.get(clickedOwner);
+    if (!target) return;
+    const isFriend = player.allies.has(clickedOwner) || target.teamId === player.teamId;
+    if (isFriend) {
+      if (isMenuOpen && lastTapInfo.type === 'FRIEND' && lastTapInfo.ownerId === clickedOwner && (now - lastTapInfo.time < 4000)) {
+        const gift = Math.floor(player.troops * (attackPercent / 100));
+        if (gift >= 5 && player.troops > gift) { player.troops -= gift; target.troops += gift; spawnEmote(target.centerX, target.centerY, `💰+${gift}`); updateUI(); }
+        dBar.classList.add('hidden'); lastTapInfo.ownerId = -1;
+      } else { lastTapInfo = { type: 'FRIEND', ownerId: clickedOwner, x: tx, y: ty, time: now }; openContextMenu('FRIEND', tx, ty, clickedOwner); }
+    } else {
+      if (isMenuOpen && lastTapInfo.type === 'ENEMY' && lastTapInfo.ownerId === clickedOwner && (now - lastTapInfo.time < 4000)) {
+        executeAttackAt(tx, ty); dBar.classList.add('hidden'); lastTapInfo.ownerId = -1;
+      } else { lastTapInfo = { type: 'ENEMY', ownerId: clickedOwner, x: tx, y: ty, time: now }; openContextMenu('ENEMY', tx, ty, clickedOwner); }
+    }
+    return;
+  }
+  if (clickedType === SEA) {
+    if (isMenuOpen && lastTapInfo.type === 'SEA' && (now - lastTapInfo.time < 4000)) {
+      executeAttackAt(tx, ty); dBar.classList.add('hidden'); lastTapInfo.ownerId = -1;
+    } else { lastTapInfo = { type: 'SEA', ownerId: 0, x: tx, y: ty, time: now }; openContextMenu('EMPTY', tx, ty, 0); }
+  }
+}
+
+document.getElementById('btn-close-diplo').addEventListener('click', () => {
+  document.getElementById('diplo-bar').classList.add('hidden');
+  lastTapInfo.ownerId = -1;
+});
+(function enableDiploTouchScroll() {
+  const dBar = document.getElementById('diplo-bar');
+  if (!dBar) return;
+  let startY = 0,
+    activeGrid = null;
+  dBar.addEventListener('touchstart', (e) => {
+    e.stopPropagation();
+    activeGrid = e.target.closest('.circle-sub-grid');
+    if (activeGrid && e.touches.length === 1) startY = e.touches[0].clientY;
+  }, { passive: true });
+  dBar.addEventListener('touchmove', (e) => {
+    e.stopPropagation();
+    if (activeGrid && e.touches.length === 1) {
+      const curY = e.touches[0].clientY;
+      activeGrid.scrollTop += (startY - curY);
+      startY = curY;
+    }
+  }, { passive: true });
+})();
+// === الجزء 8 ب: الذكاء الاصطناعي وتوسع الحدود ===
+function updateBotAI(f, dt) {
+  if (!f.isBot || f.tiles === 0) return;
+  f.aiTimer -= dt;
+  if (f.aiTimer > 0) return;
+
+  const cfg = DIFFICULTY_CFG[difficulty] || DIFFICULTY_CFG.easy;
+  f.aiTimer = f.isMinor ? (2400 + Math.random() * 2000) : (cfg.aiIntervalMin + Math.random() * cfg.aiIntervalRand);
+
+  if (!f.isMinor && (f.teamId === 1 || f.allies.has(1))) {
+    const player = factionMap.get(1);
+    if (player && player.tiles > 0 && player.troops < player.tiles * 6 && f.troops > f.tiles * 14 && Math.random() < 0.22) {
+      const aid = Math.floor(f.troops * 0.15);
+      if (aid >= 25) { f.troops -= aid; player.troops += aid; spawnEmote(player.centerX, player.centerY, '💰+' + aid); return; }
+    }
+  }
+
+  const minTroops = f.isMinor ? 95 : 150;
+  if (f.troops < minTroops || f.attackTroops > f.troops * 0.30) return;
+
+  const pctRange = cfg.sendPctMax - cfg.sendPctMin + 1;
+  let pct = f.isMinor ? (6 + Math.floor(Math.random() * 4)) : (cfg.sendPctMin + Math.floor(Math.random() * pctRange));
+  if (!f.isMinor && f.troops > f.tiles * 35) pct = Math.max(pct, 25);
+
+  const sendAmount = Math.floor(f.troops * (pct / 100));
+  if (sendAmount < 5) return;
+
+  if (!f.isMinor && f.lastAttackerId > 0 && Math.random() < cfg.defendChance) {
+    const attacker = factionMap.get(f.lastAttackerId);
+    if (attacker && attacker.tiles > 0 && !f.allies.has(attacker.id) && attacker.teamId !== f.teamId) {
+      f.troops -= sendAmount; f.attackTroops += sendAmount; f.targetId = attacker.id; f.lastAttackerId = 0; return;
+    }
+  }
+
+  const neighbors = new Set();
+  let hasEmpty = false;
+  const dxList = [1, -1, 0, 0], dyList = [0, 0, 1, -1];
+
+  for (let i = 0; i < f.frontier.length; i += 2) {
+    const idx = f.frontier[i];
+    if (ownerGrid[idx] !== f.id) continue;
+    const cx = idx % MAP_W, cy = Math.floor(idx / MAP_W);
+    for (let d = 0; d < 4; d++) {
+      const nx = cx + dxList[d], ny = cy + dyList[d];
+      if (nx >= 0 && nx < MAP_W && ny >= 0 && ny < MAP_H) {
+        const nIdx = ny * MAP_W + nx;
+        if (mapGrid[nIdx] === LAND) {
+          const own = ownerGrid[nIdx];
+          if (own === 0) hasEmpty = true;
+          else if (own !== f.id) neighbors.add(own);
+        }
+      }
+    }
+  }
+
+  if (hasEmpty) {
+    f.troops -= sendAmount; f.attackTroops += sendAmount; f.targetId = 0;
+  } else if (neighbors.size > 0) {
+    let bestTarget = null, bestScore = -Infinity;
+    neighbors.forEach(nid => {
+      const enemy = factionMap.get(nid);
+      if (enemy && enemy.tiles > 0 && !f.allies.has(nid) && enemy.teamId !== f.teamId) {
+        let score = (f.troops - enemy.troops) + (enemy.isMinor ? 800 : 0);
+        if (!f.isMinor && enemy.id === 1) score += (cfg.targetPlayerBonus || 0);
+        if (score > bestScore) { bestScore = score; bestTarget = enemy; }
+      }
+    });
+    if (bestTarget && (bestTarget.isMinor || f.troops > bestTarget.troops * 1.4 || Math.random() < cfg.aggression)) {
+      f.troops -= sendAmount; f.attackTroops += sendAmount; f.targetId = bestTarget.id;
+    }
+  } else if (!f.isMinor && Math.random() < cfg.shipChance) {
+    const pt = findRandomLand(20);
+    if (pt && ownerGrid[pt.y * MAP_W + pt.x] !== f.id) {
+      const naval = findSmartLandingAndCoast(f, pt.x, pt.y);
+      if (naval) {
+        f.troops -= sendAmount;
+        ships.push({ ownerId: f.id, color: f.color, troops: sendAmount, x: naval.coast.x, y: naval.coast.y, tx: naval.landing.x, ty: naval.landing.y });
+      }
+    }
+  }
+}
+function expandBorders(f) {
+  if (f.attackTroops < 1 || f.tiles === 0) { f.attackTroops = 0; return; }
+
+  // 1. تصادم الهجمات المباشر: يموت من جنودك بقدر ما أرسله العدو لصدك
+  if (f.targetId > 0) {
+    const targetEnemy = factionMap.get(f.targetId);
+    if (targetEnemy && targetEnemy.attackTroops > 0 && targetEnemy.targetId === f.id) {
+      const clash = Math.min(f.attackTroops, targetEnemy.attackTroops);
+      f.attackTroops -= clash;
+      targetEnemy.attackTroops -= clash;
+      if (targetEnemy.attackTroops <= 0) { targetEnemy.attackTroops = 0; targetEnemy.targetId = 0; }
+      if (f.attackTroops <= 0) { f.attackTroops = 0; f.targetId = 0; return; }
+    }
+  }
+
+  // 2. حساب السرعة الطردية المباشرة حسب عدد الجنود المتبقي في الهجوم (f.attackTroops)
+  let maxSteps = Math.min(Math.ceil(f.attackTroops * 0.45), 80); // للأراضي الفارغة
+  if (f.targetId > 0) {
+    const enemy = factionMap.get(f.targetId);
+    if (enemy && enemy.tiles > 0) {
+      // تناسب طردي مباشر: 200 ألف تعطي ضعف سرعة 100 ألف، وتنخفض فوراً إذا أصبحت 150 ألف
+      const directPowerRatio = f.attackTroops / Math.max(50, enemy.troops * 0.45);
+      const dynamicSteps = (enemy.tiles / 576) * directPowerRatio;
+      maxSteps = Math.max(1, Math.min(Math.ceil(dynamicSteps), 350));
+    }
+  }
+
+  let stepsDone = 0;
+  const dxList = [1, -1, 0, 0], dyList = [0, 0, 1, -1];
+  const newFrontier = [];
+
+  for (let i = 0; i < f.frontier.length; i++) {
+    const idx = f.frontier[i];
+    if (ownerGrid[idx] !== f.id) { f.inFrontier[idx] = 0; continue; }
+    const cx = idx % MAP_W, cy = Math.floor(idx / MAP_W);
+    let hasValidNeighbor = false;
+
+    for (let d = 0; d < 4; d++) {
+      const nx = cx + dxList[d], ny = cy + dyList[d];
+      if (nx < 0 || nx >= MAP_W || ny < 0 || ny >= MAP_H) continue;
+      const nIdx = ny * MAP_W + nx;
+      if (mapGrid[nIdx] !== LAND) continue;
+      const targetOwner = ownerGrid[nIdx];
+      if (targetOwner === f.id) continue;
+      hasValidNeighbor = true;
+
+      if (stepsDone < maxSteps && f.attackTroops >= 1) {
+        const canAttack = (f.targetId === 0 && targetOwner === 0) || (f.targetId > 0 && targetOwner === f.targetId);
+        if (canAttack) {
+          if (targetOwner === 0) {
+            assignTile(f, nx, ny); f.attackTroops -= 1; stepsDone++;
+          } else {
+            const enemy = factionMap.get(targetOwner);
+            if (enemy && !f.allies.has(enemy.id) && enemy.teamId !== f.teamId) {
+              const enemyPerTile = enemy.troops / Math.max(enemy.tiles, 1);
+              const cost = Math.max(1.0, enemyPerTile * 0.55);
+
+              if (f.attackTroops >= cost) {
+                f.attackTroops -= cost;
+                const enemyLoss = Math.min(enemy.troops, enemyPerTile * 0.85);
+                enemy.troops = Math.max(0, enemy.troops - enemyLoss);
+                assignTile(f, nx, ny);
+                stepsDone++;
+              } else {
+                f.attackTroops = 0;
+              }
+            }
+          }
+        }
+      }
+    }
+    if (hasValidNeighbor) newFrontier.push(idx);
+    else f.inFrontier[idx] = 0;
+  }
+  f.frontier = newFrontier;
+  if (stepsDone === 0) { f.troops += Math.floor(f.attackTroops * 0.85); f.attackTroops = 0; f.targetId = 0; }
+}
+
+// === الجزء 8 ج: حلقة التحديث وتلوين الخريطة والرسم الهندسي ===
+let growthTickTimer = 0;
+
+function updateGame(dt) {
+  if (gameState !== 'PLAYING') return;
+  const cfg = DIFFICULTY_CFG[difficulty] || DIFFICULTY_CFG.easy;
+
+  for (let i = ships.length - 1; i >= 0; i--) {
+    const s = ships[i];
+    const dx = s.tx - s.x, dy = s.ty - s.y, dist = Math.hypot(dx, dy);
+    if (dist < 1.8) {
+      const lx = Math.floor(s.tx), ly = Math.floor(s.ty);
+      if (lx >= 0 && lx < MAP_W && ly >= 0 && ly < MAP_H && mapGrid[ly * MAP_W + lx] === LAND) {
+        const f = factionMap.get(s.ownerId);
+        if (f && f.tiles > 0) {
+          const targetOwner = ownerGrid[ly * MAP_W + lx];
+          if (targetOwner === 0) { assignTile(f, lx, ly); f.attackTroops += s.troops; f.targetId = 0; }
+          else if (targetOwner !== f.id) {
+            const enemy = factionMap.get(targetOwner);
+            if (enemy && !f.allies.has(enemy.id) && enemy.teamId !== f.teamId) {
+              assignTile(f, lx, ly); f.attackTroops += s.troops; f.targetId = enemy.id;
+            } else f.troops += s.troops;
+          } else f.troops += s.troops;
+        }
+      }
+      ships.splice(i, 1);
+    } else {
+      const speed = 0.026 * dt;
+      s.x += (dx / dist) * speed; s.y += (dy / dist) * speed;
+    }
+  }
+
+  growthTickTimer += dt;
+  const shouldGrow = growthTickTimer >= 650;
+  if (shouldGrow) growthTickTimer = 0;
+
+  for (let f of factions) {
+    if (f.tiles === 0) continue;
+    if (shouldGrow) {
+      const savingsBonus = f.troops > f.tiles * 12 ? 1.25 : 1.0;
+      const baseGrowth = Math.max(2, Math.floor((f.tiles * 0.14 + f.troops * 0.024) * savingsBonus));
+      const finalGrowth = f.isMinor
+        ? Math.max(1, Math.floor(baseGrowth * 0.35))
+        : (f.isBot ? Math.max(1, Math.floor(baseGrowth * cfg.botGrowthMult)) : baseGrowth);
+      const maxCap = Math.max(2500, f.tiles * 120);
+      f.troops = Math.min(f.troops + finalGrowth, maxCap);
+      f.lastGain = finalGrowth;
+    }
+    updateBotAI(f, dt);
+    if (f.attackTroops > 0) expandBorders(f);
+  }
+}
+
+function updateMapVisuals() {
+  if (!baseImgData) return;
+  const imgData = mapCtx.createImageData(MAP_W, MAP_H);
+  const dst = imgData.data, src = baseImgData.data;
+
+  for (let y = 0; y < MAP_H; y++) {
+    for (let x = 0; x < MAP_W; x++) {
+      const idx = y * MAP_W + x, p = idx * 4, own = ownerGrid[idx];
+      if (own === 0) {
+        dst[p] = src[p]; dst[p + 1] = src[p + 1]; dst[p + 2] = src[p + 2]; dst[p + 3] = 255;
+      } else {
+        const f = factionMap.get(own);
+        if (!f) continue;
+        const isBorder = (x > 0 && ownerGrid[idx - 1] !== own && mapGrid[idx - 1] === LAND) ||
+                         (x < MAP_W - 1 && ownerGrid[idx + 1] !== own && mapGrid[idx + 1] === LAND) ||
+                         (y > 0 && ownerGrid[idx - MAP_W] !== own && mapGrid[idx - MAP_W] === LAND) ||
+                         (y < MAP_H - 1 && ownerGrid[idx + MAP_W] !== own && mapGrid[idx + MAP_W] === LAND);
+        const isCoast = (x > 0 && mapGrid[idx - 1] === SEA) || (x < MAP_W - 1 && mapGrid[idx + 1] === SEA) ||
+                        (y > 0 && mapGrid[idx - MAP_W] === SEA) || (y < MAP_H - 1 && mapGrid[idx + MAP_W] === SEA);
+
+        if (isBorder || isCoast) {
+          dst[p] = Math.floor(f.rgb.r * 0.42); dst[p + 1] = Math.floor(f.rgb.g * 0.42); dst[p + 2] = Math.floor(f.rgb.b * 0.42);
+        } else {
+          dst[p] = Math.floor(src[p] * 0.35 + f.rgb.r * 0.65); dst[p + 1] = Math.floor(src[p + 1] * 0.35 + f.rgb.g * 0.65); dst[p + 2] = Math.floor(src[p + 2] * 0.35 + f.rgb.b * 0.65);
+        }
+        dst[p + 3] = 255;
+      }
+    }
+  }
+  mapCtx.putImageData(imgData, 0, 0);
+}
+
+function formatTroops(n) {
+  if (n >= 1000000) return (n / 1000000).toFixed(2) + 'M';
+  if (n >= 1000) return (n / 1000).toFixed(1) + 'K';
+  return Math.floor(n).toString();
+}
+
+function render() {
+  ctx.fillStyle = '#040d17';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.save(); ctx.translate(cam.x, cam.y); ctx.scale(cam.zoom, cam.zoom);
+  ctx.imageSmoothingEnabled = false; ctx.drawImage(mapCanvas, 0, 0);
+
+  if (gameState === 'SPAWN' && spawnPoint) {
+    ctx.beginPath(); ctx.arc(spawnPoint.x, spawnPoint.y, 4.5, 0, Math.PI * 2);
+    ctx.fillStyle = '#f1c40f'; ctx.fill(); ctx.lineWidth = 1.2; ctx.strokeStyle = '#000'; ctx.stroke();
+  }
+  for (let s of ships) {
+    ctx.beginPath(); ctx.arc(s.x, s.y, 2.4, 0, Math.PI * 2);
+    ctx.fillStyle = s.color; ctx.fill(); ctx.lineWidth = 0.7; ctx.strokeStyle = '#ffffff'; ctx.stroke();
+  }
+
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  for (let f of factions) {
+    if ((f.tiles < 15 && f.id !== 1) || f.tiles === 0) continue;
+    const radius = Math.sqrt(f.tiles / Math.PI);
+    let fontSize = Math.max(3.5, Math.min(radius * 0.42, 22));
+    if (f.id === 1 && f.tiles < 60) fontSize = 4.2;
+    if (fontSize * cam.zoom < 4.5 && f.id !== 1) continue;
+
+    const showTag = (f.id === 1 || !f.isMinor);
+    const numY = showTag ? f.centerY + fontSize * 0.62 : f.centerY;
+
+    if (showTag) {
+      const myPower = f.tiles * 10 + f.troops;
+      let isLeader = true;
+      for (let other of factions) {
+        if (other.id !== f.id && other.tiles > 0 && (other.tiles * 10 + other.troops) > myPower) { isLeader = false; break; }
+      }
+      ctx.font = `900 ${fontSize}px sans-serif`;
+      const nameY = f.centerY - fontSize * 0.48;
+      ctx.lineWidth = Math.max(0.5, fontSize * 0.14); ctx.strokeStyle = 'rgba(0,0,0,0.92)';
+      ctx.strokeText(f.name, f.centerX, nameY);
+      ctx.fillStyle = f.id === 1 ? '#ffeaa7' : '#ffffff'; ctx.fillText(f.name, f.centerX, nameY);
+
+      let topOffset = nameY - fontSize * 0.65;
+      if (f.flag && FLAG_IMGS[f.flag]) {
+        const fw = fontSize * 1.45, fh = fontSize * 0.96, fy = topOffset - fh;
+        ctx.drawImage(FLAG_IMGS[f.flag], f.centerX - fw / 2, fy, fw, fh);
+        ctx.lineWidth = 0.35; ctx.strokeStyle = '#000'; ctx.strokeRect(f.centerX - fw / 2, fy, fw, fh);
+        topOffset = fy - fontSize * 0.25;
+      }
+      if (isLeader) { ctx.font = `${Math.max(5.5, fontSize * 1.15)}px sans-serif`; ctx.fillText('👑', f.centerX, topOffset - fontSize * 0.45); }
+    }
+    const numFont = fontSize * (showTag ? 0.85 : 1.0);
+    ctx.font = `700 ${numFont}px monospace`;
+    const numStr = formatTroops(f.troops);
+    ctx.lineWidth = Math.max(0.45, numFont * 0.14); ctx.strokeStyle = 'rgba(0,0,0,0.92)';
+    ctx.strokeText(numStr, f.centerX, numY);
+    ctx.fillStyle = f.id === 1 ? '#55efc4' : '#e0f7fa'; ctx.fillText(numStr, f.centerX, numY);
+  }
+
+    const now = performance.now();
+  for (let i = emotes.length - 1; i >= 0; i--) {
+    const em = emotes[i], age = now - em.born;
+    // البقاء لمدة 10 ثوانٍ (10000 مللي ثانية)
+    if (age > 10000) { emotes.splice(i, 1); continue; }
+
+    let drawX = em.x, drawY = em.y, emSize = 11;
+    const owner = em.ownerId ? factionMap.get(em.ownerId) : null;
+
+    if (owner && owner.tiles > 0) {
+      // حساب حجم السمايل طردياً مع مساحة الدولة (مثل الاسم تماماً)
+      const radius = Math.sqrt(owner.tiles / Math.PI);
+      let fontSize = Math.max(3.5, Math.min(radius * 0.42, 22));
+      if (owner.id === 1 && owner.tiles < 60) fontSize = 4.2;
+
+      emSize = Math.max(5.5, fontSize * 1.35);
+      drawX = owner.centerX;
+
+      // وضعه فوق الاسم والعلم والتاج مباشرة
+      const nameY = owner.centerY - fontSize * 0.48;
+      let topY = nameY - fontSize * 0.85;
+      if (owner.flag && FLAG_IMGS[owner.flag]) topY -= fontSize * 1.15;
+
+      const myPower = owner.tiles * 10 + owner.troops;
+      let isLeader = true;
+      for (let other of factions) {
+        if (other.id !== owner.id && other.tiles > 0 && (other.tiles * 10 + other.troops) > myPower) {
+          isLeader = false; break;
+        }
+      }
+      if (isLeader) topY -= fontSize * 1.15;
+      drawY = topY - emSize * 0.35;
+    }
+
+    // يظل واضحاً بالكامل لمدة 9 ثوانٍ ثم يتلاشى في الثانية الأخيرة
+    ctx.globalAlpha = age > 9000 ? 1 - ((age - 9000) / 1000) : 1;
+    ctx.font = `bold ${emSize}px sans-serif`;
+    ctx.lineWidth = Math.max(0.6, emSize * 0.14);
+    ctx.strokeStyle = 'rgba(0,0,0,0.85)';
+    ctx.strokeText(em.text, drawX, drawY);
+    ctx.fillStyle = '#fff';
+    ctx.fillText(em.text, drawX, drawY);
+    ctx.globalAlpha = 1;
+  }
+
+  ctx.restore();
+}
+// === الجزء 8 د: واجهة المعلومات وجدول الصدارة والأونلاين والأزرار ===
+function updateUI() {
+  const player = factionMap.get(1);
+  if (!player) return;
+
+  const pct = totalLandTiles > 0 ? ((player.tiles / totalLandTiles) * 100).toFixed(1) : '0.0';
+  const elPct = document.getElementById('hud-pct');
+  if (elPct) elPct.textContent = pct + '%';
+
+  const sendCount = Math.floor(player.troops * (attackPercent / 100));
+  const elSlTxt = document.getElementById('slider-text');
+  if (elSlTxt) elSlTxt.textContent = `${formatTroops(sendCount)} (${attackPercent}%)`;
+
+  const elSlFill = document.getElementById('slider-fill');
+  if (elSlFill) {
+    elSlFill.style.top = 'auto'; elSlFill.style.bottom = '0px';
+    elSlFill.style.width = '100%'; elSlFill.style.height = attackPercent + '%';
+  }
+
+  const elTrk = document.getElementById('hud-troops');
+  if (elTrk) elTrk.textContent = `${formatTroops(player.troops)} (+${formatTroops(player.lastGain)})`;
+
+  const activeFactions = factions.filter(f => f.tiles > 0).sort((a, b) => b.tiles - a.tiles);
+  const enemiesCount = activeFactions.filter(f => f.id !== 1 && f.teamId !== player.teamId && !player.allies.has(f.id)).length;
+  const elBots = document.getElementById('hud-bots');
+  if (elBots) elBots.textContent = enemiesCount;
+
+  const lbList = document.getElementById('lb-list');
+  if (lbList) {
+    lbList.innerHTML = '';
+    activeFactions.slice(0, 5).forEach((f, idx) => {
+      const fPct = totalLandTiles > 0 ? ((f.tiles / totalLandTiles) * 100).toFixed(1) : '0.0';
+      const row = document.createElement('div');
+      row.className = 'lb-row'; row.style.color = f.id === 1 ? '#f1c40f' : '#ffffff';
+      const nameSpan = document.createElement('span');
+      nameSpan.style.cssText = 'display:flex;align-items:center;gap:4px;overflow:hidden;';
+      if (f.flag && FLAGS_SVG[f.flag]) {
+        const fImg = document.createElement('img'); fImg.src = getFlagDataUrl(f.flag);
+        fImg.style.cssText = 'width:15px;height:10px;border-radius:1px;flex-shrink:0;'; nameSpan.appendChild(fImg);
+      }
+      const txtNode = document.createElement('span'); txtNode.textContent = `${idx + 1}. ${f.name.slice(0, 9)}`;
+      nameSpan.appendChild(txtNode);
+      const pctSpan = document.createElement('span'); pctSpan.textContent = fPct + '%';
+      row.append(nameSpan, pctSpan); lbList.appendChild(row);
+    });
+  }
+
+  if (pieCtx) {
+    pieCtx.clearRect(0, 0, 44, 44);
+    let startAngle = -Math.PI / 2, usedTiles = 0;
+    activeFactions.slice(0, 10).forEach(f => {
+      const sliceAngle = (f.tiles / Math.max(totalLandTiles, 1)) * Math.PI * 2;
+      pieCtx.beginPath(); pieCtx.moveTo(22, 22); pieCtx.arc(22, 22, 20, startAngle, startAngle + sliceAngle);
+      pieCtx.closePath(); pieCtx.fillStyle = f.color; pieCtx.fill(); startAngle += sliceAngle; usedTiles += f.tiles;
+    });
+    const remTiles = Math.max(0, totalLandTiles - usedTiles);
+    if (remTiles > 0) {
+      const remAngle = (remTiles / Math.max(totalLandTiles, 1)) * Math.PI * 2;
+      pieCtx.beginPath(); pieCtx.moveTo(22, 22); pieCtx.arc(22, 22, 20, startAngle, startAngle + remAngle);
+      pieCtx.closePath(); pieCtx.fillStyle = '#34495e'; pieCtx.fill();
+    }
+  }
+
+  if (gameState === 'PLAYING') {
+    const numPct = parseFloat(pct);
+    if (player.tiles === 0) endGame(false);
+    else if ((enemiesCount === 0 && activeFactions.length > 0) || numPct >= 98.0) endGame(true);
+  }
+}
+
+function endGame(isWin) {
+  if (gameState === 'GAMEOVER') return;
+  gameState = 'GAMEOVER';
+  const title = document.getElementById('go-title'), desc = document.getElementById('go-desc'), player = factionMap.get(1);
+  if (title) { title.textContent = isWin ? t('win') : t('lose'); title.style.color = isWin ? '#2ecc71' : '#e74c3c'; }
+  if (desc) {
+    const pct = player && totalLandTiles > 0 ? ((player.tiles / totalLandTiles) * 100).toFixed(1) : '0.0';
+    desc.textContent = `${t('ctrl')} ${pct}%`;
+  }
+  if (player && totalLandTiles > 0) {
+    const pct = (player.tiles / totalLandTiles) * 100;
+    const mult = difficulty === 'extreme' ? 3.0 : difficulty === 'vhard' ? 2.2 : difficulty === 'hard' ? 1.5 : difficulty === 'medium' ? 1.2 : 1.0;
+    const earned = Math.round((pct * 10 + (isWin || pct >= 98 ? 500 : 0)) * mult);
+    if (earned > 15 && typeof window.saveWeeklyPoints === 'function') window.saveWeeklyPoints(earned);
+  }
+  document.getElementById('gameover-modal')?.classList.remove('hidden');
+}
+function focusCameraOnSpawn(pt) {
+  if (!pt) return;
+  cam.zoom = Math.min(cam.maxZoom, Math.max(cam.minZoom, 3.2));
+  cam.x = (canvas.width / 2) - (pt.x * cam.zoom); cam.y = (canvas.height / 2) - (pt.y * cam.zoom);
+}
+
+function showBattleControls(show) {
+  ['hud', 'zoom-box', 'bottom-bar', 'btn-open-comms'].forEach(id => document.getElementById(id)?.classList.toggle('hidden', !show));
+  if (!show) document.getElementById('diplo-bar')?.classList.add('hidden');
+}
+
+function beginActualMatch(remotePlayers = []) {
+  document.getElementById('spawn-msg')?.classList.add('hidden');
+  initBattle(remotePlayers); gameState = 'PLAYING';
+  showBattleControls(true); refreshFlagIcons(); focusCameraOnSpawn(spawnPoint); updateUI();
+}
+
+async function startMatchFlow() {
+  if (!spawnPoint) return;
+  if (!ONLINE_CONFIG.enabled || !ONLINE_CONFIG.databaseURL) { beginActualMatch([]); return; }
+  const txt = document.getElementById('txt-spawn');
+  document.getElementById('btn-start-now')?.classList.add('hidden');
+  const dbUrl = ONLINE_CONFIG.databaseURL.replace(/\/$/, ''), roomKey = `${gameMode}_${selectedMapType}`;
+  const myId = 'p_' + Date.now() + '_' + Math.floor(Math.random() * 9999);
+  const myData = { id: myId, name: playerName, color: localStorage.getItem('tp_player_color') || playerColor, flag: playerFlag || '', spawn: spawnPoint, ts: Date.now() };
+  try { await fetch(`${dbUrl}/rooms/${roomKey}/${myId}.json`, { method: 'PUT', body: JSON.stringify(myData) }); } catch (e) {}
+
+  let left = ONLINE_CONFIG.waitSeconds || 12, foundPlayers = [];
+  const timer = setInterval(async () => {
+    if (left % 2 === 0) {
+      try {
+        const res = await fetch(`${dbUrl}/rooms/${roomKey}.json`), data = await res.json();
+        if (data) foundPlayers = Object.values(data).filter(p => p && p.id !== myId && (Date.now() - p.ts) < 25000);
+      } catch (e) {}
+    }
+    if (txt) {
+      const lang = getLangCode();
+      txt.textContent = lang === 'tr'
+        ? `Çevrimiçi oyuncu aranıyor... (${left}s) | ${foundPlayers.length} oyuncu`
+        : lang === 'en' ? `Searching online players... (${left}s) | ${foundPlayers.length} player(s)`
+        : `جاري البحث عن لاعبين أونلاين... (${left}s) | ${foundPlayers.length} لاعب`;
+    }
+    if (--left < 0) {
+      clearInterval(timer);
+      fetch(`${dbUrl}/rooms/${roomKey}/${myId}.json`, { method: 'DELETE' }).catch(() => {});
+      beginActualMatch(foundPlayers);
+    }
+  }, 1000);
+}
+// === الجزء 8 هـ: أزرار التحكم، السحب العمودي، وحلقة التشغيل ===
+document.querySelectorAll('.color-btn, [data-color]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.color-btn, [data-color]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    playerColor = btn.dataset.color || '#2ecc71';
+    localStorage.setItem('tp_player_color', playerColor);
+  });
+});
+
+document.querySelectorAll('[data-mode]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-mode]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active'); gameMode = btn.dataset.mode || 'br';
+  });
+});
+
+document.querySelectorAll('[data-map]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-map]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active'); selectedMapType = btn.dataset.map || 'arab';
+  });
+});
+
+document.querySelectorAll('[data-diff]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-diff]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active'); difficulty = btn.dataset.diff || 'easy';
+  });
+});
+
+document.querySelectorAll('[data-lang]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-lang]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active'); currentLang = btn.dataset.lang || 'auto'; applyLanguage();
+  });
+});
+
+document.getElementById('sel-lang')?.addEventListener('change', (e) => {
+  currentLang = e.target.value; applyLanguage();
+});
+
+document.getElementById('btn-play')?.addEventListener('click', () => {
+  const inp = document.getElementById('inp-name');
+  playerName = (inp && inp.value.trim()) ? inp.value.trim() : 'user';
+  localStorage.setItem('tp_player_name', playerName);
+  generateMap(); centerCamera(); spawnPoint = null; gameState = 'SPAWN';
+  document.querySelectorAll('.overlay, #lobby-screen, #lobby').forEach(el => el.classList.add('hidden'));
+  showBattleControls(false);
+  document.getElementById('zoom-box')?.classList.remove('hidden');
+  document.getElementById('spawn-msg')?.classList.remove('hidden');
+  document.getElementById('btn-start-now')?.classList.add('hidden');
+});
+
+document.getElementById('btn-start-now')?.addEventListener('click', startMatchFlow);
+
+document.getElementById('z-in')?.addEventListener('click', () => {
+  const nz = Math.min(cam.maxZoom, cam.zoom * 1.35);
+  cam.x = canvas.width / 2 - (canvas.width / 2 - cam.x) * (nz / cam.zoom);
+  cam.y = canvas.height / 2 - (canvas.height / 2 - cam.y) * (nz / cam.zoom); cam.zoom = nz;
+});
+
+document.getElementById('z-out')?.addEventListener('click', () => {
+  const nz = Math.max(cam.minZoom, cam.zoom / 1.35);
+  cam.x = canvas.width / 2 - (canvas.width / 2 - cam.x) * (nz / cam.zoom);
+  cam.y = canvas.height / 2 - (canvas.height / 2 - cam.y) * (nz / cam.zoom); cam.zoom = nz;
+});
+(function setupBottomBarControls() {
+  const bBar = document.getElementById('bottom-bar');
+  let fadeTimer = null;
+  const wakeBar = () => {
+    if (!bBar) return;
+    bBar.classList.add('bar-active');
+    clearTimeout(fadeTimer);
+  };
+  const sleepBar = () => {
+    if (!bBar) return;
+    clearTimeout(fadeTimer);
+    fadeTimer = setTimeout(() => bBar.classList.remove('bar-active'), 400);
+  };
+  if (bBar) {
+    bBar.addEventListener('touchstart', wakeBar, { passive: true });
+    bBar.addEventListener('touchend', sleepBar, { passive: true });
+    bBar.addEventListener('touchcancel', sleepBar, { passive: true });
+  }
+
+  const vTrack = document.getElementById('slider-track');
+  if (vTrack) {
+    const updateVerticalSlider = (clientY) => {
+      wakeBar();
+      const rect = vTrack.getBoundingClientRect();
+      const ratio = (rect.bottom - clientY) / rect.height;
+      attackPercent = Math.max(1, Math.min(100, Math.round(ratio * 100)));
+      updateUI();
+    };
+    vTrack.addEventListener('touchstart', (e) => { e.stopPropagation(); updateVerticalSlider(e.touches[0].clientY); }, { passive: true });
+    vTrack.addEventListener('touchmove', (e) => { e.stopPropagation(); updateVerticalSlider(e.touches[0].clientY); }, { passive: true });
+    vTrack.addEventListener('touchend', (e) => { e.stopPropagation(); sleepBar(); }, { passive: true });
+    vTrack.addEventListener('click', (e) => { e.stopPropagation(); updateVerticalSlider(e.clientY); sleepBar(); });
+  }
+  document.getElementById('btn-pct-minus')?.addEventListener('click', () => { wakeBar(); attackPercent = Math.max(1, attackPercent - 5); updateUI(); sleepBar(); });
+  document.getElementById('btn-pct-plus')?.addEventListener('click', () => { wakeBar(); attackPercent = Math.min(100, attackPercent + 5); updateUI(); sleepBar(); });
+})();
+
+function backToLobby() {
+  gameState = 'MENU'; showBattleControls(false);
+  document.getElementById('spawn-msg')?.classList.add('hidden');
+  document.getElementById('gameover-modal')?.classList.add('hidden');
+  document.querySelectorAll('.overlay, #lobby-screen, #lobby').forEach(el => el.classList.remove('hidden'));
+}
+document.getElementById('btn-exit')?.addEventListener('click', backToLobby);
+document.getElementById('btn-go-lobby')?.addEventListener('click', backToLobby);
+document.querySelector('.overlay, #lobby-screen, #lobby')?.addEventListener('touchmove', (e) => e.stopPropagation(), { passive: true });
+
+let lastFrameTime = performance.now(), visualTimer = 0;
+function gameLoop(now) {
+  const dt = Math.min(now - lastFrameTime, 100); lastFrameTime = now;
+  if (gameState === 'PLAYING') {
+    updateGame(dt); visualTimer += dt;
+    if (visualTimer >= 90) { visualTimer = 0; updateMapVisuals(); updateUI(); }
+  }
+  render(); requestAnimationFrame(gameLoop);
+}
+resizeCanvas(); applyLanguage(); requestAnimationFrame(gameLoop);
+// === الجزء 8 و: ذكاء البطل (90ث) الأصلي ===
+(function setupChampionAI() {
+  let autoActive = false, autoEndTime = 0, shipCooldown = 0;
+
+  const getAiLabel = (sec) => {
+    const lang = typeof getLangCode === 'function' ? getLangCode() : 'ar';
+    if (sec === null) return lang === 'tr' ? '👑 Şampiyon AI (90s)' : lang === 'en' ? '👑 Champion AI (90s)' : '👑 ذكاء البطل (90ث)';
+    return lang === 'tr' ? `👑 Şampiyon (${sec}s)` : lang === 'en' ? `👑 Champion (${sec}s)` : `👑 البطل (${sec}ث)`;
+  };
+
+  const btnAuto = document.createElement('button');
+  btnAuto.id = 'btn-autopilot';
+  btnAuto.textContent = getAiLabel(null);
+  btnAuto.style.cssText = 'position:fixed;top:64px;right:8px;left:auto;z-index:9998;padding:4px 8px;background:rgba(30,39,46,0.9);color:#f1c40f;border:1px solid #f1c40f;border-radius:7px;font-weight:bold;font-size:11px;display:none;box-shadow:0 2px 8px rgba(0,0,0,0.5);';
+
+  document.body.appendChild(btnAuto);
+
+  btnAuto.addEventListener('click', () => {
+    autoActive = !autoActive;
+    if (autoActive) {
+      autoEndTime = performance.now() + 90000;
+      btnAuto.style.background = '#27ae60'; btnAuto.style.color = '#ffffff';
+    } else {
+      btnAuto.style.background = '#1e272e'; btnAuto.style.color = '#f1c40f';
+      btnAuto.textContent = getAiLabel(null);
+    }
+  });
+
+  function findBackdoorNavalTarget(player) {
+    let bestPt = null, maxDist = -1;
+    for (let i = 0; i < 80; i++) {
+      const rx = 15 + Math.floor(Math.random() * (MAP_W - 30));
+      const ry = 15 + Math.floor(Math.random() * (MAP_H - 30));
+      const idx = ry * MAP_W + rx;
+      if (mapGrid[idx] !== LAND) continue;
+      const own = ownerGrid[idx];
+      if (own === player.id) continue;
+      if (own === 0) return { x: rx, y: ry };
+      const enemy = factionMap.get(own);
+      if (enemy && enemy.tiles > 0 && !player.allies.has(own) && enemy.teamId !== player.teamId) {
+        const d = Math.hypot(rx - player.centerX, ry - player.centerY);
+        if (d > maxDist) { maxDist = d; bestPt = { x: rx, y: ry }; }
+      }
+    }
+    return bestPt;
+  }
+
+  setInterval(() => {
+    if (gameState !== 'PLAYING') { btnAuto.style.display = 'none'; autoActive = false; return; }
+    btnAuto.style.display = 'block';
+    if (!autoActive) { btnAuto.textContent = getAiLabel(null); return; }
+
+    const now = performance.now(), remaining = Math.ceil((autoEndTime - now) / 1000);
+    if (remaining <= 0) {
+      autoActive = false; btnAuto.style.background = '#1e272e'; btnAuto.style.color = '#f1c40f';
+      btnAuto.textContent = getAiLabel(null); return;
+    }
+    btnAuto.textContent = getAiLabel(remaining);
+
+    const player = factionMap.get(1);
+    if (!player || player.tiles === 0 || player.attackTroops > player.troops * 0.18) return;
+
+    let hasEmpty = false, minorTarget = null, weakestMajor = null;
+    const neighbors = new Set(), dxList = [1, -1, 0, 0], dyList = [0, 0, 1, -1];
+
+    for (let i = 0; i < player.frontier.length; i++) {
+      const idx = player.frontier[i];
+      if (ownerGrid[idx] !== 1) continue;
+      const cx = idx % MAP_W, cy = Math.floor(idx / MAP_W);
+      for (let d = 0; d < 4; d++) {
+        const nx = cx + dxList[d], ny = cy + dyList[d];
+        if (nx >= 0 && nx < MAP_W && ny >= 0 && ny < MAP_H) {
+          const nIdx = ny * MAP_W + nx;
+          if (mapGrid[nIdx] === LAND) {
+            const own = ownerGrid[nIdx];
+            if (own === 0) hasEmpty = true;
+            else if (own !== 1) {
+              neighbors.add(own);
+              const enemy = factionMap.get(own);
+              if (enemy && enemy.tiles > 0 && !player.allies.has(own) && enemy.teamId !== player.teamId) {
+                if (enemy.isMinor) { if (!minorTarget || enemy.troops < minorTarget.troops) minorTarget = enemy; }
+                else { if (!weakestMajor || enemy.troops < weakestMajor.troops) weakestMajor = enemy; }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    if (hasEmpty && player.troops > 65) {
+      const send = Math.floor(player.troops * 0.19);
+      player.troops -= send; player.attackTroops += send; player.targetId = 0; return;
+    }
+    if (minorTarget && player.troops > minorTarget.troops * 1.8 && player.troops > player.tiles * 7) {
+      const send = Math.floor(player.troops * 0.18);
+      player.troops -= send; player.attackTroops += send; player.targetId = minorTarget.id; return;
+    }
+    const activeEnemiesCount = factions.filter(f => f.tiles > 0 && !f.isMinor && f.teamId !== player.teamId).length;
+    if (gameMode === 'br' && activeEnemiesCount > 2 && player.allies.size < 2) {
+      for (let nid of neighbors) {
+        const nb = factionMap.get(nid);
+        if (nb && !nb.isMinor && !player.allies.has(nid) && nb.troops >= player.troops * 0.9) {
+          player.allies.add(nid); nb.allies.add(1); spawnEmote(nb.centerX, nb.centerY, '🤝'); break;
+        }
+      }
+    } else if (activeEnemiesCount <= 1 && player.allies.size > 0) player.allies.clear();
+
+    if (weakestMajor) {
+      const maxCap = Math.max(2500, player.tiles * 120);
+      if ((player.troops > weakestMajor.troops * 1.35 && player.troops > player.tiles * 13) || player.troops > maxCap * 0.70) {
+        const send = Math.floor(player.troops * 0.32);
+        player.troops -= send; player.attackTroops += send; player.targetId = weakestMajor.id; return;
+      }
+    }
+    if (now > shipCooldown && ships.length < 3 && player.troops > player.tiles * 14) {
+      const backTarget = findBackdoorNavalTarget(player);
+      if (backTarget) {
+        const naval = findSmartLandingAndCoast(player, backTarget.x, backTarget.y);
+        if (naval) {
+          const send = Math.floor(player.troops * 0.16);
+          if (send >= 40) {
+            player.troops -= send;
+            ships.push({ ownerId: 1, color: player.color, troops: send, x: naval.coast.x, y: naval.coast.y, tx: naval.landing.x, ty: naval.landing.y });
+            shipCooldown = now + 3500;
+          }
+        }
+      }
+    }
+  }, 340);
+})();
+// === الجزء 8 و - 2: قائمة بطل الأسبوع ومركز اللاعب (ضمن أفضل 1000) ===
+(function setupWeeklyChampion() {
+  const getWeekId = () => {
+  const d = new Date(Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()));
+  d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7));
+  const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+  const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+  return `${d.getUTCFullYear()}_W${String(weekNo).padStart(2, '0')}`;
+};
+    
+    const getLangTexts = () => {
+      const lang = typeof getLangCode === 'function' ? getLangCode() : 'ar';
+      if (lang === 'tr') return { btn: '🏆 Haftanın Şampiyonu', title: '🏆 En İyi 1000 Sıralaması', empty: 'Henüz puan yok! İlk sen ol!', pts: 'Puan', close: 'Kapat', myRank: 'Sıran', unranked: 'Henüz sıralamada değilsin', top1000: '🔥 İlk 1000 İçindesin!' };
+      if (lang === 'en') return { btn: '🏆 Weekly Champion', title: '🏆 Top 1000 Leaderboard', empty: 'No scores yet! Be the first!', pts: 'Pts', close: 'Close', myRank: 'Your Rank', unranked: 'Play to get ranked!', top1000: '🔥 You are in Top 1000!' };
+      return { btn: '🏆 بطل الأسبوع', title: '🏆 قائمة أفضل 1000 لاعب', empty: 'لا توجد نقاط بعد! كن أول الأبطال!', pts: 'نقطة', close: 'إغلاق', myRank: 'مركزك', unranked: 'العب لدخول التصنيف!', top1000: '🔥 أنت ضمن أفضل 1000 لاعب!' };
+    };
+    
+    let scoreSavedForMatch = false,
+      cachedRankText = '';
+    
+    const wrapBottom = document.createElement('div');
+    wrapBottom.id = 'weekly-bottom-wrap';
+    wrapBottom.style.cssText = 'margin-top:10px;display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;';
+    
+    const btnChamp = document.createElement('button');
+    btnChamp.id = 'btn-weekly-champ';
+    btnChamp.style.cssText = 'padding:8px 20px;background:linear-gradient(135deg,#f1c40f,#d35400);color:#000;border:none;border-radius:20px;font-weight:bold;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,0.6);cursor:pointer;';
+    
+    const myBadge = document.createElement('div');
+    myBadge.id = 'my-rank-badge';
+    myBadge.style.cssText = 'background:rgba(8,22,36,0.92);border:1px solid #38bdf8;color:#e0f7fa;padding:4px 14px;border-radius:14px;font-size:12px;font-weight:bold;box-shadow:0 2px 8px rgba(0,0,0,0.5);';
+    wrapBottom.append(btnChamp, myBadge);
+    
+    const modal = document.createElement('div');
+    modal.id = 'champ-modal';
+    modal.style.cssText = 'position:fixed;inset:0;background:rgba(4,13,23,0.92);z-index:10000;display:none;align-items:center;justify-content:center;padding:16px;';
+    modal.innerHTML = `<div style="background:#0a1929;border:1.5px solid #f1c40f;border-radius:14px;width:100%;max-width:360px;padding:16px;color:#fff;text-align:center;">
+    <h2 id="champ-title" style="color:#f1c40f;margin:0 0 10px;font-size:18px;"></h2>
+    <div id="champ-list" style="max-height:240px;overflow-y:auto;text-align:start;margin-bottom:10px;"></div>
+    <div id="champ-my-box" style="background:rgba(56,189,248,0.15);border:1px solid #38bdf8;border-radius:10px;padding:8px;margin-bottom:12px;font-size:13px;font-weight:bold;color:#fff;"></div>
+    <button id="champ-close" style="width:100%;padding:9px;background:#e74c3c;color:#fff;border:none;border-radius:8px;font-weight:bold;font-size:14px;"></button>
+  </div>`;
+      const playBtn = document.getElementById('btn-play');
+  if (playBtn && playBtn.parentElement) {
+    playBtn.parentElement.style.maxHeight = '92vh';
+    playBtn.parentElement.style.overflowY = 'auto';
+    playBtn.parentElement.appendChild(wrapBottom);
+  } else document.body.appendChild(wrapBottom);
+  document.body.appendChild(modal);
+    
+    const getMySafeKey = () => {
+      const curName = (document.getElementById('inp-name')?.value.trim()) || playerName || 'user';
+      const curFlag = localStorage.getItem('tp_player_flag') || playerFlag || 'XX';
+      return (curName + '_' + curFlag).replace(/[.#$\[\]\/]/g, '_');
+    };
+      const getFirebaseUid = () => localStorage.getItem('ew_uid') || localStorage.getItem('userId') || '';
+
+  async function saveOnlineScore(points) {
+    if (!ONLINE_CONFIG.enabled || !ONLINE_CONFIG.databaseURL || points <= 0) return;
+    const dbUrl = ONLINE_CONFIG.databaseURL.replace(/\/$/, ''), weekId = getWeekId();
+    const url = `${dbUrl}/weekly_ranks/${weekId}/${getMySafeKey()}.json`;
+    try {
+      const res = await fetch(url), prev = await res.json();
+      const newPts = Number((prev && prev.score) || 0) + Number(points);
+      await fetch(url, {
+        method: 'PUT',
+        body: JSON.stringify({ name: playerName, flag: playerFlag || '', score: newPts, updatedAt: Date.now() })
+      });
+      fetchMyHomeRank();
+    } catch (e) {}
+  }
+window.saveWeeklyPoints = saveOnlineScore;
+
+  async function fetchMyHomeRank() {
+    const txt = getLangTexts();
+    if (!ONLINE_CONFIG.enabled || !ONLINE_CONFIG.databaseURL) { cachedRankText = `🏅 ${txt.myRank}: -- | 0 ${txt.pts}`; return; }
+    const dbUrl = ONLINE_CONFIG.databaseURL.replace(/\/$/, ''), weekId = getWeekId(), myKey = getFirebaseUid();
+    try {
+      const res = await fetch(`${dbUrl}/weekly_ranks/${weekId}.json`), data = await res.json();
+      if (!data) { cachedRankText = `🏅 ${txt.myRank}: -- | 0 ${txt.pts}`; return; }
+      const entries = Object.entries(data).sort((a, b) => (b[1].score || 0) - (a[1].score || 0));
+      const idx = entries.findIndex(([k]) => k === myKey);
+      if (idx >= 0) {
+        const myPts = entries[idx][1].score || 0;
+        const rankNum = idx + 1;
+        cachedRankText = rankNum <= 1000
+          ? `🏅 ${txt.myRank}: #${rankNum} (Top 1000) | ${myPts} ${txt.pts}`
+          : `🏅 ${txt.myRank}: #${rankNum} | ${myPts} ${txt.pts}`;
+      } else {
+        cachedRankText = `🏅 ${txt.myRank}: -- | 0 ${txt.pts}`;
+      }
+    } catch (e) {}
+  }
+  async function loadWeeklyLeaderboard() {
+    const txt = getLangTexts(), listEl = document.getElementById('champ-list'), myBox = document.getElementById('champ-my-box');
+    document.getElementById('champ-title').textContent = txt.title;
+    document.getElementById('champ-close').textContent = txt.close;
+    listEl.innerHTML = '<div style="text-align:center;color:#aaa;padding:15px;">⏳ ...</div>';
+    myBox.textContent = cachedRankText || txt.unranked;
+    if (!ONLINE_CONFIG.enabled || !ONLINE_CONFIG.databaseURL) { listEl.innerHTML = `<div style="text-align:center;color:#aaa;">${txt.empty}</div>`; return; }
+    const dbUrl = ONLINE_CONFIG.databaseURL.replace(/\/$/, ''), weekId = getWeekId(), myKey = getFirebaseUid();
+    try {
+      const res = await fetch(`${dbUrl}/weekly_ranks/${weekId}.json`), data = await res.json();
+      if (!data) { listEl.innerHTML = `<div style="text-align:center;color:#aaa;padding:15px;">${txt.empty}</div>`; return; }
+      const entries = Object.entries(data).sort((a, b) => (b[1].score || 0) - (a[1].score || 0));
+      const myIdx = entries.findIndex(([k]) => k === myKey);
+      if (myIdx >= 0) {
+        const myPts = entries[myIdx][1].score || 0, rNum = myIdx + 1;
+        myBox.innerHTML = rNum <= 1000
+          ? `<div style="color:#2ecc71;">${txt.top1000}</div><div>🏅 ${txt.myRank}: <strong>#${rNum}</strong> | <strong>${myPts}</strong> ${txt.pts}</div>`
+          : `<div>🏅 ${txt.myRank}: <strong>#${rNum}</strong> | <strong>${myPts}</strong> ${txt.pts}</div>`;
+      } else {
+        myBox.textContent = txt.unranked;
+      }
+      listEl.innerHTML = '';
+      entries.slice(0, 1000).forEach(([k, p], idx) => {
+        const isMe = k === myKey;
+        const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
+        const flagHtml = (p.flag && typeof getFlagDataUrl === 'function' && getFlagDataUrl(p.flag))
+          ? `<img src="${getFlagDataUrl(p.flag)}" style="width:18px;height:12px;border-radius:2px;vertical-align:middle;margin:0 5px;">` : '';
+        const row = document.createElement('div');
+        row.style.cssText = `display:flex;justify-content:space-between;align-items:center;padding:7px 10px;margin-bottom:5px;border-radius:8px;background:${isMe ? 'rgba(56,189,248,0.28)' : idx === 0 ? 'rgba(241,196,15,0.18)' : 'rgba(255,255,255,0.05)'};border:1px solid ${isMe ? '#38bdf8' : idx === 0 ? '#f1c40f' : 'transparent'};`;
+        row.innerHTML = `<span><strong>${medal}</strong> ${flagHtml} ${p.name}</span><span style="color:#2ecc71;font-weight:bold;">${p.score} ${txt.pts}</span>`;
+        listEl.appendChild(row);
+      });
+    } catch (e) { listEl.innerHTML = `<div style="text-align:center;color:#aaa;">${txt.empty}</div>`; }
+  }
+
+  btnChamp.addEventListener('click', () => { modal.style.display = 'flex'; loadWeeklyLeaderboard(); });
+  document.getElementById('champ-close').addEventListener('click', () => { modal.style.display = 'none'; });
+  document.getElementById('inp-name')?.addEventListener('change', fetchMyHomeRank);
+  fetchMyHomeRank();
+
+  setInterval(() => {
+    const txt = getLangTexts();
+    btnChamp.textContent = txt.btn;
+    myBadge.textContent = cachedRankText || `🏅 ${txt.myRank}: -- | 0 ${txt.pts}`;
+    wrapBottom.style.display = (gameState === 'MENU') ? 'flex' : 'none';
+    if (gameState === 'PLAYING') scoreSavedForMatch = false;
+    else if (gameState === 'GAMEOVER' && !scoreSavedForMatch) {
+      scoreSavedForMatch = true;
+      const player = factionMap.get(1);
+      if (player && totalLandTiles > 0) {
+        const pct = (player.tiles / totalLandTiles) * 100;
+        const mult = difficulty === 'extreme' ? 3.0 : difficulty === 'vhard' ? 2.2 : difficulty === 'hard' ? 1.5 : difficulty === 'medium' ? 1.2 : 1.0;
+        const earned = Math.round((pct * 10 + (pct >= 98 ? 500 : 0)) * mult);
+        if (earned > 15) saveOnlineScore(earned);
+      }
+    }
+  }, 600);
+})();
+// === الجزء 9: التحديث الشامل لمحاكاة واجهة وتجربة اللعبة الأصلية ===
+(function setupProTerritorialUI() {
+  let isMatchPanelOpen = true;
+  let globalOnlineCount = 1;
+  let activeLobbyPlayers = [];
+  let previewBotDots = [];
+  let isWaitingRoom = false;
+
+  const oldLb = document.getElementById('leaderboard');
+  if (oldLb) oldLb.style.display = 'none';
+
+  const proStyle = document.createElement('style');
+  proStyle.textContent = `
+    #lobby-global-online {
+      margin: 10px auto 2px auto;
+      padding: 5px 16px;
+      background: rgba(8, 22, 36, 0.85);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      border-radius: 999px;
+      color: #e0f2fe;
+      font-size: 12.5px;
+      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    #pro-leaderboard {
+      position: fixed;
+      left: 8px;
+      top: 8px;
+      width: 205px;
+      z-index: 95;
+      background: rgba(12, 20, 28, 0.82);
+      backdrop-filter: blur(5px);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      transition: width 0.2s ease;
+    }
+
+    #pro-leaderboard.hidden { display: none !important; }
+    #pro-leaderboard.collapsed { width: auto; min-width: 115px; }
+
+    #pro-lb-header {
+      background: linear-gradient(180deg, #24476e, #16304d);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 12.5px;
+      padding: 5px 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      letter-spacing: 0.4px;
+    }
+
+    #pro-leaderboard.collapsed #pro-lb-header { border-bottom: none; }
+    #pro-leaderboard.collapsed #pro-lb-body { display: none; }
+
+    .pro-lb-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 3.5px 8px;
+      font-size: 11.5px;
+      color: #f1f5f9;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .pro-lb-row.is-me {
+      background: rgba(22, 163, 74, 0.78);
+      color: #ffffff;
+      font-weight: bold;
+      border-top: 1px solid rgba(74, 222, 128, 0.5);
+    }
+
+    .pro-lb-left {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      max-width: 140px;
+    }
+
+    .pro-real-dot {
+      width: 7px;
+      height: 7px;
+      min-width: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 6px #22c55e;
+      display: inline-block;
+    }
+
+    .pro-lb-score {
+      font-family: monospace;
+      font-weight: bold;
+      font-size: 11.5px;
+      color: #fde047;
+    }
+
+    #bottom-bar {
+      top: 58% !important;
+    }
+    #bottom-bar #slider-track {
+      height: 185px !important;
+      min-height: 185px !important;
+    }
+
+    #active-attack-hud {
+      position: fixed;
+      top: 102px;
+      right: 8px;
+      width: 175px;
+      height: 26px;
+      z-index: 94;
+      background: rgba(15, 23, 32, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7);
+    }
+
+    #active-attack-hud.hidden { display: none !important; }
+
+    #atk-cancel-btn, #atk-boost-btn {
+      width: 26px;
+      height: 100%;
+      border: none;
+      font-weight: 900;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      padding: 0;
+    }
+
+    #atk-cancel-btn {
+      background: rgba(220, 38, 38, 0.9);
+      color: #ffffff;
+    }
+
+    #atk-boost-btn {
+      background: rgba(22, 163, 74, 0.9);
+      color: #ffffff;
+    }
+
+    #atk-progress-fill {
+      position: absolute;
+      left: 26px;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      background: #2ecc71;
+      opacity: 0.75;
+      transition: width 0.1s linear;
+      z-index: 1;
+    }
+
+    #atk-troops-label {
+      position: relative;
+      z-index: 2;
+      font-family: monospace;
+      font-weight: 900;
+      font-size: 12px;
+      color: #ffffff;
+      text-shadow: 0 1px 3px #000;
+      pointer-events: none;
+    }
+
+    #spawn-msg {
+      top: 10px !important;
+      left: 50% !important;
+      transform: translateX(-50%) !important;
+      width: 92vw !important;
+      max-width: 390px !important;
+      background: rgba(8, 20, 34, 0.92) !important;
+      border: 1.5px solid #38bdf8 !important;
+      border-radius: 14px !important;
+      padding: 10px 14px !important;
+      flex-direction: column !important;
+      gap: 8px !important;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.85) !important;
+    }
+
+    #wait-progress-wrap {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+      display: none;
+    }
+
+    #wait-progress-bar {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #38bdf8, #22c55e);
+      transition: width 0.25s linear;
+    }
+
+    #wait-players-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 5px;
+      max-height: 54px;
+      overflow-y: auto;
+    }
+
+    .wait-pill {
+      background: rgba(34, 197, 94, 0.18);
+      border: 1px solid rgba(34, 197, 94, 0.6);
+      color: #dcfce7;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    #map-intel-card {
+      position: fixed;
+      right: 10px;
+      bottom: 72px;
+      z-index: 90;
+      background: rgba(10, 18, 26, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      padding: 7px 10px;
+      color: #e2e8f0;
+      font-size: 11px;
+      text-align: end;
+      pointer-events: none;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+    }
+    #map-intel-card.hidden { display: none !important; }
+  `;
+  document.head.appendChild(proStyle);
+
+  function getProTexts() {
+    const lang = typeof getLangCode === 'function' ? getLangCode() : 'ar';
+    if (lang === 'tr') {
+      return {
+        globalOnline: `${globalOnlineCount} Çevrimiçi Oyuncu`,
+        lbTitle: 'LİDER TABLOSU',
+        onlineOnly: 'Çevrimiçi',
+        waitTitle: 'Savaş Başlıyor...',
+        joined: 'Katılan Oyuncular',
+        mapSize: 'Harita Boyutu',
+        realHumans: 'Gerçek Oyuncu'
+      };
+    }
+    if (lang === 'en') {
+      return {
+        globalOnline: `${globalOnlineCount} Players Online`,
+        lbTitle: 'LEADERBOARD',
+        onlineOnly: 'Online',
+        waitTitle: 'Battle Starting...',
+        joined: 'Players Joined',
+        mapSize: 'Map Size',
+        realHumans: 'Real Players'
+      };
+    }
+    return {
+      globalOnline: `${globalOnlineCount} لاعب أونلاين`,
+      lbTitle: 'جدول الصدارة',
+      onlineOnly: 'أونلاين',
+      waitTitle: 'تبدأ المعركة خلال',
+      joined: 'المنضمون للمعركة',
+      mapSize: 'أبعاد الخريطة',
+      realHumans: 'لاعبون حقيقيون'
+    };
+  }
+
+  const lobbyBadge = document.createElement('div');
+  lobbyBadge.id = 'lobby-global-online';
+  const playBtn = document.getElementById('btn-play');
+  if (playBtn && playBtn.parentElement) {
+    const weeklyWrap = document.getElementById('weekly-bottom-wrap');
+    if (weeklyWrap) playBtn.parentElement.insertBefore(lobbyBadge, weeklyWrap);
+    else playBtn.parentElement.appendChild(lobbyBadge);
+  }
+
+  const proLb = document.createElement('div');
+  proLb.id = 'pro-leaderboard';
+  proLb.className = 'hidden';
+  proLb.innerHTML = `
+    <div id="pro-lb-header">
+      <span id="pro-lb-title">جدول الصدارة</span>
+      <span id="pro-lb-arrow">▲</span>
+    </div>
+    <div id="pro-lb-body"></div>
+  `;
+  document.body.appendChild(proLb);
+
+  proLb.addEventListener('touchstart', (e) => e.stopPropagation(), { passive: true });
+  proLb.addEventListener('touchmove', (e) => e.stopPropagation(), { passive: true });
+  document.getElementById('pro-lb-header').addEventListener('click', (e) => {
+    e.stopPropagation();
+    isMatchPanelOpen = !isMatchPanelOpen;
+    proLb.classList.toggle('collapsed', !isMatchPanelOpen);
+    document.getElementById('pro-lb-arrow').textContent = isMatchPanelOpen ? '▲' : '▼';
+    updateProLeaderboard();
+  });
+
+  const atkHud = document.createElement('div');
+  atkHud.id = 'active-attack-hud';
+  atkHud.className = 'hidden';
+  atkHud.innerHTML = `
+    <button id="atk-cancel-btn" type="button">✕</button>
+    <div id="atk-progress-fill"></div>
+    <span id="atk-troops-label">0</span>
+    <button id="atk-boost-btn" type="button">+</button>
+  `;
+  document.body.appendChild(atkHud);
+
+  let initialAttackBatch = 1;
+  document.getElementById('atk-cancel-btn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    const player = factionMap.get(1);
+    if (player && player.attackTroops > 0) {
+      player.troops += Math.floor(player.attackTroops * 0.92);
+      player.attackTroops = 0;
+      player.targetId = 0;
+      atkHud.classList.add('hidden');
+      if (typeof updateUI === 'function') updateUI();
+    }
+  });
+
+  document.getElementById('atk-boost-btn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    const player = factionMap.get(1);
+    if (player && player.attackTroops > 0 && player.troops > 10) {
+      const extra = Math.floor(player.troops * (attackPercent / 100));
+      if (extra >= 2) {
+        player.troops -= extra;
+        player.attackTroops += extra;
+        initialAttackBatch += extra;
+      }
+    }
+  });
+
+  const spawnMsg = document.getElementById('spawn-msg');
+  const waitProgWrap = document.createElement('div');
+  waitProgWrap.id = 'wait-progress-wrap';
+  waitProgWrap.innerHTML = `<div id="wait-progress-bar"></div>`;
+  const waitPills = document.createElement('div');
+  waitPills.id = 'wait-players-pills';
+  if (spawnMsg) spawnMsg.append(waitProgWrap, waitPills);
+
+  const mapIntel = document.createElement('div');
+  mapIntel.id = 'map-intel-card';
+  mapIntel.className = 'hidden';
+  document.body.appendChild(mapIntel);
+
+  function generatePreviewDots() {
+    previewBotDots = [];
+    if (typeof mapGrid === 'undefined') return;
+    for (let i = 0; i < 130; i++) {
+      const rx = 25 + Math.floor(Math.random() * (MAP_W - 50));
+      const ry = 25 + Math.floor(Math.random() * (MAP_H - 50));
+      if (mapGrid[ry * MAP_W + rx] === LAND) previewBotDots.push({ x: rx, y: ry });
+    }
+  }
+
+  const origRender = window.render;
+  if (typeof origRender === 'function') {
+    window.render = function () {
+      origRender();
+      if (gameState === 'SPAWN') {
+        ctx.save();
+        ctx.translate(cam.x, cam.y);
+        ctx.scale(cam.zoom, cam.zoom);
+
+        for (let d of previewBotDots) {
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, 2.2, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(203, 213, 225, 0.45)';
+          ctx.fill();
+        }
+
+        const pulse = 3.8 + Math.sin(performance.now() * 0.008) * 1.1;
+        activeLobbyPlayers.forEach(rp => {
+          if (rp && rp.spawn) {
+            ctx.beginPath();
+            ctx.arc(rp.spawn.x, rp.spawn.y, pulse, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(250, 204, 21, 0.35)';
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(rp.spawn.x, rp.spawn.y, 2.8, 0, Math.PI * 2);
+            ctx.fillStyle = '#facc15';
+            ctx.fill();
+          }
+        });
+        ctx.restore();
+      }
+    };
+  }
+
+  window.handleMapTap = function (tx, ty) {
+    const player = factionMap.get(1);
+    if (!player || player.tiles === 0) return;
+    const clickedType = mapGrid[ty * MAP_W + tx];
+    const clickedOwner = ownerGrid[ty * MAP_W + tx];
+
+    if (player.attackTroops > 0 && clickedOwner > 1 && player.targetId === clickedOwner) {
+      executeAttackAt(tx, ty);
+      return;
+    }
+
+    if (clickedType === LAND && clickedOwner === 1) {
+      openContextMenu('SELF', tx, ty, 1);
+    } else if (clickedType === LAND && clickedOwner === 0) {
+      openContextMenu('EMPTY', tx, ty, 0);
+    } else if (clickedType === LAND && clickedOwner > 1) {
+      const target = factionMap.get(clickedOwner);
+      if (!target) return;
+      const isFriend = player.allies.has(clickedOwner) || target.teamId === player.teamId;
+      openContextMenu(isFriend ? 'FRIEND' : 'ENEMY', tx, ty, clickedOwner);
+    } else if (clickedType === SEA) {
+      openContextMenu('EMPTY', tx, ty, 0);
+    }
+  };
+
+  function updateProLeaderboard() {
+    const txt = getProTexts();
+    lobbyBadge.textContent = txt.globalOnline;
+
+    if (gameState === 'SPAWN') {
+      mapIntel.classList.remove('hidden');
+      const onlineInRoom = 1 + activeLobbyPlayers.length;
+      mapIntel.innerHTML = `<div style="color:#38bdf8;font-weight:bold;">${txt.mapSize}: ${MAP_W}x${MAP_H}</div><div style="color:#22c55e;font-weight:bold;">🟢 ${txt.realHumans}: ${onlineInRoom}</div>`;
+    } else {
+      mapIntel.classList.add('hidden');
+    }
+
+    if (gameState !== 'PLAYING') {
+      proLb.classList.add('hidden');
+      atkHud.classList.add('hidden');
+      return;
+    }
+
+    proLb.classList.remove('hidden');
+    const active = factions.filter(f => f.tiles > 0).sort((a, b) => (b.tiles * 10 + b.troops) - (a.tiles * 10 + a.troops));
+    const realPlayersCount = active.filter(f => !f.isBot).length;
+
+    const headerTitle = document.getElementById('pro-lb-title');
+    if (!isMatchPanelOpen) {
+      headerTitle.textContent = `🟢 ${realPlayersCount} ${txt.onlineOnly}`;
+    } else {
+      headerTitle.textContent = `${txt.lbTitle} (${realPlayersCount})`;
+      const bodyEl = document.getElementById('pro-lb-body');
+      const top5 = active.slice(0, 5);
+      const myRankIdx = active.findIndex(f => f.id === 1);
+      const listToShow = [...top5];
+      if (myRankIdx >= 5) listToShow.push(active[myRankIdx]);
+
+      bodyEl.innerHTML = listToShow.map((f) => {
+        const rank = active.findIndex(x => x.id === f.id) + 1;
+        const isMe = f.id === 1;
+        const isReal = !f.isBot;
+        const crown = rank === 1 ? '👑 ' : '';
+        const dot = isReal ? `<span class="pro-real-dot"></span>` : '';
+        const flagHtml = (f.flag && typeof getFlagDataUrl === 'function' && getFlagDataUrl(f.flag))
+          ? `<img src="${getFlagDataUrl(f.flag)}" style="width:15px;height:10px;border-radius:1px;">` : '';
+        const score = typeof formatTroops === 'function' ? formatTroops(f.troops) : Math.floor(f.troops);
+
+        return `<div class="pro-lb-row ${isMe ? 'is-me' : ''}"><div class="pro-lb-left"><span>${rank}.</span> ${crown}${dot}${flagHtml} <span>${f.name}</span></div><span class="pro-lb-score">${score}</span></div>`;
+      }).join('');
+    }
+
+    const player = factionMap.get(1);
+    if (player && player.attackTroops > 0) {
+      if (player.attackTroops > initialAttackBatch) initialAttackBatch = player.attackTroops;
+      atkHud.classList.remove('hidden');
+      const fillEl = document.getElementById('atk-progress-fill');
+      const lblEl = document.getElementById('atk-troops-label');
+      const pct = Math.max(4, Math.min(100, (player.attackTroops / Math.max(1, initialAttackBatch)) * 100));
+      fillEl.style.width = `calc(${pct}% - 52px)`;
+      fillEl.style.background = player.color || '#2ecc71';
+      lblEl.textContent = typeof formatTroops === 'function' ? formatTroops(player.attackTroops) : Math.floor(player.attackTroops);
+    } else {
+      initialAttackBatch = 1;
+      atkHud.classList.add('hidden');
+    }
+  }
+
+  const oldStartBtn = document.getElementById('btn-start-now');
+  if (oldStartBtn) {
+    const newStartBtn = oldStartBtn.cloneNode(true);
+    oldStartBtn.parentNode.replaceChild(newStartBtn, oldStartBtn);
+    newStartBtn.addEventListener('click', async () => {
+      if (!spawnPoint || isWaitingRoom) return;
+      isWaitingRoom = true;
+      newStartBtn.classList.add('hidden');
+      waitProgWrap.style.display = 'block';
+
+      if (!ONLINE_CONFIG.enabled || !ONLINE_CONFIG.databaseURL) {
+        isWaitingRoom = false;
+        waitProgWrap.style.display = 'none';
+        beginActualMatch([]);
+        return;
+      }
+
+      const dbUrl = ONLINE_CONFIG.databaseURL.replace(/\/$/, '');
+      const roomKey = `${gameMode}_${selectedMapType}`;
+      const myId = 'p_' + Date.now() + '_' + Math.floor(Math.random() * 9999);
+      const myData = {
+        id: myId,
+        name: playerName,
+        color: localStorage.getItem('tp_player_color') || playerColor,
+        flag: playerFlag || '',
+        spawn: spawnPoint,
+        ts: Date.now()
+      };
+
+      try {
+        await fetch(`${dbUrl}/rooms/${roomKey}/${myId}.json`, { method: 'PUT', body: JSON.stringify(myData) });
+      } catch (e) {}
+
+      const totalWait = ONLINE_CONFIG.waitSeconds || 12;
+      let left = totalWait;
+      activeLobbyPlayers = [];
+
+      const timer = setInterval(async () => {
+        const txt = getProTexts();
+        const progBar = document.getElementById('wait-progress-bar');
+        if (progBar) progBar.style.width = `${Math.max(0, (left / totalWait) * 100)}%`;
+
+        if (left % 2 === 0) {
+          try {
+            const res = await fetch(`${dbUrl}/rooms/${roomKey}.json`);
+            const data = await res.json();
+            if (data) {
+              activeLobbyPlayers = Object.values(data).filter(p => p && p.id !== myId && (Date.now() - p.ts) < 25000);
+            }
+          } catch (e) {}
+        }
+
+        const txtEl = document.getElementById('txt-spawn');
+        if (txtEl) {
+          txtEl.innerHTML = `⏳ ${txt.waitTitle} <strong style="color:#facc15;font-size:15px;">${left}s</strong>`;
+        }
+
+        const allJoined = [{ name: playerName, flag: playerFlag }, ...activeLobbyPlayers];
+        waitPills.innerHTML = allJoined.map(p => {
+          const fImg = (p.flag && typeof getFlagDataUrl === 'function' && getFlagDataUrl(p.flag))
+            ? `<img src="${getFlagDataUrl(p.flag)}" style="width:14px;height:10px;border-radius:1px;">` : '';
+          return `<span class="wait-pill">🟢 ${fImg} ${p.name}</span>`;
+        }).join('');
+
+        if (--left < 0) {
+          clearInterval(timer);
+          isWaitingRoom = false;
+          waitProgWrap.style.display = 'none';
+          waitPills.innerHTML = '';
+          const joinedToStart = [...activeLobbyPlayers];
+          activeLobbyPlayers = [];
+          fetch(`${dbUrl}/rooms/${roomKey}/${myId}.json`, { method: 'DELETE' }).catch(() => {});
+          beginActualMatch(joinedToStart);
+        }
+      }, 1000);
+    });
+  }
+
+  document.getElementById('btn-play')?.addEventListener('click', () => {
+    setTimeout(generatePreviewDots, 50);
+  });
+
+  const sessionKey = 'u_' + Date.now() + '_' + Math.floor(Math.random() * 99999);
+  async function syncGlobalPresence() {
+    lobbyBadge.textContent = getProTexts().globalOnline;
+    if (!ONLINE_CONFIG.enabled || !ONLINE_CONFIG.databaseURL) return;
+    const dbUrl = ONLINE_CONFIG.databaseURL.replace(/\/$/, '');
+    try {
+      await fetch(`${dbUrl}/presence/${sessionKey}.json`, {
+        method: 'PUT',
+        body: JSON.stringify({ ts: Date.now() })
+      });
+      const res = await fetch(`${dbUrl}/presence.json`);
+      const data = await res.json();
+      if (data) {
+        const now = Date.now();
+        let activeCount = 0;
+        Object.entries(data).forEach(([k, val]) => {
+          if (val && (now - val.ts) < 25000) activeCount++;
+          else if (val && (now - val.ts) > 60000) fetch(`${dbUrl}/presence/${k}.json`, { method: 'DELETE' }).catch(() => {});
+        });
+        globalOnlineCount = Math.max(1, activeCount);
+        lobbyBadge.textContent = getProTexts().globalOnline;
+      }
+    } catch (e) {}
+  }
+
+  document.querySelectorAll('[data-lang], #sel-lang').forEach(el => {
+    el.addEventListener('click', () => setTimeout(updateProLeaderboard, 50));
+    el.addEventListener('change', () => setTimeout(updateProLeaderboard, 50));
+  });
+
+  syncGlobalPresence();
+  setInterval(syncGlobalPresence, 8000);
+  setInterval(updateProLeaderboard, 150);
+})();
+// === الجزء 10: قواعد الهجوم البري والبحري الدقيقة ومنع القوائم في البحر ===
+(function fixLobbyAndSmartCombatRules() {
+  const lobbyFixStyle = document.createElement('style');
+  lobbyFixStyle.textContent = `
+    .overlay, #lobby-screen, #lobby {
+      overflow-y: auto !important;
+      padding: 12px 10px 110px 10px !important;
+      align-items: flex-start !important;
+    }
+    .overlay .tactical-panel, .overlay .lobby-card,
+    #lobby-screen .tactical-panel, #lobby-screen .lobby-card {
+      padding: 14px 12px !important;
+      margin-bottom: 40px !important;
+    }
+    #lobby-global-online {
+      margin: 6px auto 2px auto !important;
+      padding: 4px 14px !important;
+      font-size: 12px !important;
+    }
+    #weekly-bottom-wrap {
+      margin-top: 6px !important;
+      gap: 4px !important;
+    }
+    #btn-weekly-champ {
+      padding: 6px 18px !important;
+      font-size: 13px !important;
+    }
+  `;
+  document.head.appendChild(lobbyFixStyle);
+
+  function hasSeaAccess(ownerId, nearX = -1, nearY = -1) {
+    if (ownerId > 0) {
+      const f = factionMap.get(ownerId);
+      if (!f || f.tiles === 0) return false;
+      for (let i = 0; i < f.frontier.length; i++) {
+        const idx = f.frontier[i];
+        if (ownerGrid[idx] !== ownerId) continue;
+        const x = idx % MAP_W, y = Math.floor(idx / MAP_W);
+        if ((x > 0 && mapGrid[idx - 1] === SEA) ||
+            (x < MAP_W - 1 && mapGrid[idx + 1] === SEA) ||
+            (y > 0 && mapGrid[idx - MAP_W] === SEA) ||
+            (y < MAP_H - 1 && mapGrid[idx + MAP_W] === SEA)) {
+          return true;
+        }
+      }
+      return false;
+    } else if (nearX >= 0 && nearY >= 0) {
+      for (let dy = -35; dy <= 35; dy++) {
+        for (let dx = -35; dx <= 35; dx++) {
+          const nx = nearX + dx, ny = nearY + dy;
+          if (nx > 0 && nx < MAP_W - 1 && ny > 0 && ny < MAP_H - 1) {
+            const idx = ny * MAP_W + nx;
+            if (mapGrid[idx] === LAND && ownerGrid[idx] === 0) {
+              if (mapGrid[idx - 1] === SEA || mapGrid[idx + 1] === SEA ||
+                  mapGrid[idx - MAP_W] === SEA || mapGrid[idx + MAP_W] === SEA) {
+                return true;
+              }
+            }
+          }
+        }
+      }
+      return false;
+    }
+    return false;
+  }
+
+  function findCoastalTargetPoint(targetOwnerId, clickX, clickY) {
+    let bestPt = null;
+    let bestDist = Infinity;
+
+    if (targetOwnerId > 0) {
+      const target = factionMap.get(targetOwnerId);
+      if (!target) return null;
+      for (let i = 0; i < target.frontier.length; i++) {
+        const idx = target.frontier[i];
+        if (ownerGrid[idx] !== targetOwnerId) continue;
+        const x = idx % MAP_W, y = Math.floor(idx / MAP_W);
+        const isCoast = (x > 0 && mapGrid[idx - 1] === SEA) ||
+                        (x < MAP_W - 1 && mapGrid[idx + 1] === SEA) ||
+                        (y > 0 && mapGrid[idx - MAP_W] === SEA) ||
+                        (y < MAP_H - 1 && mapGrid[idx + MAP_W] === SEA);
+        if (isCoast) {
+          const d = Math.hypot(x - clickX, y - clickY);
+          if (d < bestDist) {
+            bestDist = d;
+            bestPt = { x, y };
+          }
+        }
+      }
+    } else {
+      for (let dy = -45; dy <= 45; dy++) {
+        for (let dx = -45; dx <= 45; dx++) {
+          const x = clickX + dx, y = clickY + dy;
+          if (x > 0 && x < MAP_W - 1 && y > 0 && y < MAP_H - 1) {
+            const idx = y * MAP_W + x;
+            if (mapGrid[idx] === LAND && ownerGrid[idx] === 0) {
+              const isCoast = mapGrid[idx - 1] === SEA || mapGrid[idx + 1] === SEA ||
+                              mapGrid[idx - MAP_W] === SEA || mapGrid[idx + MAP_W] === SEA;
+              if (isCoast) {
+                const d = Math.hypot(dx, dy);
+                if (d < bestDist) {
+                  bestDist = d;
+                  bestPt = { x, y };
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    return bestPt;
+  }
+  window.executeAttackAt = function (tx, ty) {
+    const player = factionMap.get(1);
+    if (!player || player.tiles === 0) return;
+
+    const clickedType = mapGrid[ty * MAP_W + tx];
+    if (clickedType !== LAND) return;
+
+    const clickedOwner = ownerGrid[ty * MAP_W + tx];
+    if (clickedOwner === 1) return;
+
+    const sendAmount = Math.floor(player.troops * (attackPercent / 100));
+    if (sendAmount < 2) return;
+
+    if (clickedOwner > 1 && player.allies.has(clickedOwner)) {
+      const allyObj = factionMap.get(clickedOwner);
+      if (allyObj && allyObj.teamId !== player.teamId) {
+        player.allies.delete(clickedOwner);
+        allyObj.allies.delete(1);
+        spawnEmote(allyObj.centerX, allyObj.centerY, '💔');
+      } else {
+        return;
+      }
+    }
+
+    if (isBorderingTarget(player, clickedOwner)) {
+      player.troops -= sendAmount;
+      if (player.targetId === clickedOwner && player.attackTroops > 0) {
+        player.attackTroops += sendAmount;
+      } else {
+        if (player.attackTroops > 0) player.troops += Math.floor(player.attackTroops * 0.85);
+        player.attackTroops = sendAmount;
+        player.targetId = clickedOwner;
+      }
+      return;
+    }
+
+    if (hasSeaAccess(1) && hasSeaAccess(clickedOwner, tx, ty)) {
+      const coastalLanding = findCoastalTargetPoint(clickedOwner, tx, ty);
+      if (coastalLanding) {
+        const naval = findSmartLandingAndCoast(player, coastalLanding.x, coastalLanding.y);
+        if (naval) {
+          const targetObj = clickedOwner > 0 ? factionMap.get(clickedOwner) : null;
+          if (targetObj && targetObj.teamId === player.teamId) return;
+          player.troops -= sendAmount;
+          ships.push({
+            ownerId: 1,
+            color: player.color,
+            troops: sendAmount,
+            x: naval.coast.x,
+            y: naval.coast.y,
+            tx: naval.landing.x,
+            ty: naval.landing.y
+          });
+          return;
+        }
+      }
+    }
+
+    spawnEmote(tx, ty, '🚫', 1);
+  };
+
+  let lastTapRecord = { x: -1, y: -1, time: 0, owner: -1 };
+
+  window.handleMapTap = function (tx, ty) {
+    const player = factionMap.get(1);
+    if (!player || player.tiles === 0) return;
+
+    const clickedType = mapGrid[ty * MAP_W + tx];
+    const dBar = document.getElementById('diplo-bar');
+
+    if (clickedType === SEA) {
+      if (dBar) dBar.classList.add('hidden');
+      lastTapRecord = { x: -1, y: -1, time: 0, owner: -1 };
+      return;
+    }
+
+    const clickedOwner = ownerGrid[ty * MAP_W + tx];
+    const now = performance.now();
+    const isDoubleTap = (now - lastTapRecord.time < 650) &&
+                        (Math.hypot(tx - lastTapRecord.x, ty - lastTapRecord.y) < 35);
+
+    if (clickedOwner === 1) {
+      lastTapRecord = { x: tx, y: ty, time: now, owner: 1 };
+      openContextMenu('SELF', tx, ty, 1);
+      return;
+    }
+
+    if (isDoubleTap) {
+      if (dBar) dBar.classList.add('hidden');
+      lastTapRecord = { x: -1, y: -1, time: 0, owner: -1 };
+
+      if (clickedOwner > 1) {
+        const target = factionMap.get(clickedOwner);
+        if (target && (player.allies.has(clickedOwner) || target.teamId === player.teamId)) {
+          const gift = Math.floor(player.troops * (attackPercent / 100));
+          if (gift >= 5 && player.troops > gift) {
+            player.troops -= gift;
+            target.troops += gift;
+            spawnEmote(target.centerX, target.centerY, `💰+${gift}`);
+            if (typeof updateUI === 'function') updateUI();
+          }
+          return;
+        }
+      }
+
+      executeAttackAt(tx, ty);
+      return;
+    }
+
+    lastTapRecord = { x: tx, y: ty, time: now, owner: clickedOwner };
+
+    if (clickedOwner === 0) {
+      openContextMenu('EMPTY', tx, ty, 0);
+    } else if (clickedOwner > 1) {
+      const target = factionMap.get(clickedOwner);
+      if (!target) return;
+      const isFriend = player.allies.has(clickedOwner) || target.teamId === player.teamId;
+      openContextMenu(isFriend ? 'FRIEND' : 'ENEMY', tx, ty, clickedOwner);
+    }
+  };
+})();
+// === الجزء 11: عداد الأونلاين العلوي + إظهار أسفل القائمة العربية + شاشة نهاية ملكية ===
+(function polishLobbyAndVictoryModal() {
+  // 1. نقل عداد الأونلاين للزاوية اليسرى العليا وضغط ارتفاع اللوبي ليظهر كاملاً بالعربية
+  const finalUiStyle = document.createElement('style');
+  finalUiStyle.textContent = `
+    /* شارة الأونلاين في الزاوية اليسرى العليا من القائمة الرئيسية */
+    #lobby-global-online {
+      position: fixed !important;
+      top: 10px !important;
+      left: 10px !important;
+      right: auto !important;
+      margin: 0 !important;
+      z-index: 150 !important;
+      padding: 5px 12px !important;
+      background: linear-gradient(135deg, rgba(10, 28, 46, 0.92), rgba(6, 18, 30, 0.95)) !important;
+      backdrop-filter: blur(8px) !important;
+      border: 1px solid rgba(56, 189, 248, 0.6) !important;
+      border-radius: 10px !important;
+      color: #e0f2fe !important;
+      font-size: 11.5px !important;
+      font-weight: 800 !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65), inset 0 0 8px rgba(56, 189, 248, 0.15) !important;
+    }
+
+    /* ضبط ارتفاع عناصر القائمة الرئيسية لتظهر كاملة بدون قص في اللغة العربية */
+    .overlay, #lobby-screen, #lobby {
+      padding: 36px 10px 75px 10px !important;
+      overflow-y: auto !important;
+    }
+    .overlay .tactical-panel, .overlay .lobby-card,
+    #lobby-screen .tactical-panel, #lobby-screen .lobby-card {
+      padding: 10px 12px !important;
+    }
+    .overlay h1, #lobby-screen h1, #lobby h1 {
+      font-size: 21px !important;
+      margin: 4px 0 !important;
+    }
+    .overlay .input-group, #lobby-screen .input-group {
+      margin-bottom: 8px !important;
+    }
+    .overlay button, #lobby-screen button {
+      padding-top: 6px !important;
+      padding-bottom: 6px !important;
+    }
+    #btn-play {
+      padding: 10px !important;
+      margin-top: 6px !important;
+      font-size: 15px !important;
+    }
+    #weekly-bottom-wrap {
+      margin-top: 8px !important;
+      gap: 4px !important;
+    }
+    #btn-weekly-champ {
+      padding: 7px 18px !important;
+      font-size: 13px !important;
+    }
+    #my-rank-badge {
+      padding: 3px 12px !important;
+      font-size: 11.5px !important;
+    }
+
+    /* تصميم نافذة نهاية المباراة الملكية */
+    #gameover-modal {
+      background: radial-gradient(circle at center, rgba(8, 22, 38, 0.88), rgba(2, 8, 16, 0.96)) !important;
+      backdrop-filter: blur(6px) !important;
+      z-index: 9999 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+    #gameover-modal.hidden {
+      display: none !important;
+    }
+    #gameover-modal .lobby-card {
+      background: linear-gradient(160deg, rgba(13, 33, 54, 0.98), rgba(6, 16, 28, 0.99)) !important;
+      border: 2px solid #f1c40f !important;
+      border-radius: 18px !important;
+      padding: 20px 18px !important;
+      max-width: 330px !important;
+      width: 88vw !important;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.9), 0 0 25px rgba(241, 196, 15, 0.25) !important;
+    }
+    .go-crown-hero {
+      font-size: 52px;
+      line-height: 1.1;
+      margin-bottom: 6px;
+      filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.75));
+      animation: crownFloat 2s ease-in-out infinite;
+    }
+    @keyframes crownFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-5px) scale(1.06); }
+    }
+    .go-stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 12px 0 16px 0;
+    }
+    .go-stat-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 10px;
+      padding: 8px 6px;
+    }
+    .go-stat-lbl {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-bottom: 3px;
+    }
+    .go-stat-val {
+      font-size: 16px;
+      font-weight: 900;
+      color: #38bdf8;
+      font-family: monospace;
+    }
+    .go-stat-box.points-box {
+      border-color: rgba(250, 204, 21, 0.55);
+      background: rgba(250, 204, 21, 0.08);
+    }
+    .go-stat-box.points-box .go-stat-val {
+      color: #facc15;
+    }
+  `;
+  document.head.appendChild(finalUiStyle);
+
+  // 2. إظهار شارة الأونلاين العلوية فقط في القائمة الرئيسية وإخفاؤها أثناء اللعب
+  const badgeEl = document.getElementById('lobby-global-online');
+  if (badgeEl) {
+    document.body.appendChild(badgeEl);
+    setInterval(() => {
+      badgeEl.style.display = (typeof gameState !== 'undefined' && gameState === 'MENU') ? 'inline-flex' : 'none';
+    }, 250);
+  }
+
+  // 3. تحديث نافذة نهاية المباراة بتصميم ملكي مع التاج والنقاط المكتسبة
+  window.endGame = function (isWin) {
+    if (gameState === 'GAMEOVER') return;
+    gameState = 'GAMEOVER';
+
+    const modal = document.getElementById('gameover-modal');
+    const card = modal ? modal.querySelector('.lobby-card') : null;
+    const player = factionMap.get(1);
+
+    const rawPct = (player && totalLandTiles > 0) ? (player.tiles / totalLandTiles) * 100 : 0;
+    const pctStr = rawPct.toFixed(1) + '%';
+    const mult = difficulty === 'extreme' ? 3.0 : difficulty === 'vhard' ? 2.2 : difficulty === 'hard' ? 1.5 : difficulty === 'medium' ? 1.2 : 1.0;
+    const earned = Math.round((rawPct * 10 + (isWin || rawPct >= 98 ? 500 : 0)) * mult);
+
+    if (earned > 15 && typeof window.saveWeeklyPoints === 'function') {
+      window.saveWeeklyPoints(earned);
+    }
+
+    const lang = typeof getLangCode === 'function' ? getLangCode() : 'ar';
+    const labels = lang === 'tr'
+      ? { win: 'KRALİYET ZAFERİ!', lose: 'SAVAŞ SONA ERDİ', ctrl: 'Hakimiyet', pts: 'Kazanılan Puan', lobby: 'Lobiye Dön 🏠' }
+      : lang === 'en'
+      ? { win: 'ROYAL VICTORY!', lose: 'BATTLE ENDED', ctrl: 'Territory', pts: 'Points Earned', lobby: 'Back to Lobby 🏠' }
+      : { win: 'انتصار ملكي عظيم!', lose: 'انتهت المعركة!', ctrl: 'نسبة السيطرة', pts: 'النقاط المكتسبة', lobby: 'العودة للوبي 🏠' };
+
+    if (card) {
+      const heroIcon = isWin ? '👑' : '⚔️';
+      const titleColor = isWin ? '#facc15' : '#f87171';
+      card.style.borderColor = isWin ? '#f1c40f' : '#ef4444';
+
+      card.innerHTML = `
+        <div class="go-crown-hero">${heroIcon}</div>
+        <h1 style="color:${titleColor};font-size:21px;margin:0 0 4px 0;text-shadow:0 2px 10px rgba(0,0,0,0.8);">${isWin ? labels.win : labels.lose}</h1>
+        <div style="color:#cbd5e1;font-size:13px;font-weight:bold;">${playerName}</div>
+        <div class="go-stats-grid">
+          <div class="go-stat-box">
+            <div class="go-stat-lbl">${labels.ctrl}</div>
+            <div class="go-stat-val">${pctStr}</div>
+          </div>
+          <div class="go-stat-box points-box">
+            <div class="go-stat-lbl">${labels.pts}</div>
+            <div class="go-stat-val">+${earned} 🏆</div>
+          </div>
+        </div>
+        <button id="btn-go-lobby-pro" type="button" style="width:100%;padding:11px;background:linear-gradient(135deg,#22c55e,#15803d);color:#fff;border:1px solid #86efac;border-radius:10px;font-weight:900;font-size:15px;box-shadow:0 4px 15px rgba(34,197,94,0.45);cursor:pointer;">${labels.lobby}</button>
+      `;
+
+      document.getElementById('btn-go-lobby-pro')?.addEventListener('click', () => {
+        if (typeof backToLobby === 'function') backToLobby();
+      });
+    }
+
+    if (modal) modal.classList.remove('hidden');
+  };
+})();
+// === الجزء 12: محاذاة شريط الهجوم للأعلى وتصغيره 75% وتحريك زر التكبير للأسفل ===
+(function adjustHudPositions() {
+  const hudPosStyle = document.createElement('style');
+  hudPosStyle.textContent = `
+    /* 1. رفع شريط الهجوم النشط للأعلى بمحاذات أونلاين وتصغير عرضه إلى 75% */
+    #active-attack-hud {
+      top: 10px !important;
+      right: 8px !important;
+      width: 132px !important; /* 75% من العرض السابق 175px */
+      height: 24px !important;
+      z-index: 96 !important;
+    }
+
+    #atk-cancel-btn, #atk-boost-btn {
+      width: 22px !important;
+      font-size: 12px !important;
+    }
+
+    #atk-troops-label {
+      font-size: 11px !important;
+    }
+
+    /* إزاحة شارة البطل للأسفل قليلاً حتى لا تتداخل مع شريط الهجوم العلوي */
+    #hero-badge, .hero-badge, #ai-hero-badge {
+      top: 42px !important;
+    }
+
+    /* 2. تحريك أزرار التكبير (+) والتصغير (-) للأسفل قليلاً */
+    #zoom-controls, .zoom-controls {
+      top: auto !important;
+      bottom: 85px !important;
+      right: 8px !important;
+    }
+    #btn-zoom-in {
+      margin-top: 35px !important;
+    }
+  `;
+  document.head.appendChild(hudPosStyle);
+
+  // ضبط موضع شارة البطل وأزرار الزوم برمجياً في حال كانت محددة بـ style مباشر
+  setInterval(() => {
+    const atkHud = document.getElementById('active-attack-hud');
+    if (atkHud && !atkHud.classList.contains('hidden')) {
+      const fill = document.getElementById('atk-progress-fill');
+      if (fill && fill.style.width) {
+        fill.style.left = '22px';
+        fill.style.maxWidth = 'calc(100% - 44px)';
+      }
+    }
+
+    // تحريك زر + و - للأسفل إذا كانا عنصرين منفصلين
+    const zIn = document.getElementById('btn-zoom-in');
+    const zOut = document.getElementById('btn-zoom-out');
+    if (zIn && zOut) {
+      zIn.style.top = '56%';
+      zOut.style.top = '66%';
+    }
+  }, 300);
+})();
+// === الجزء 13: تحريك زر تكبير الخريطة (+) للأسفل بدقة ===
+(function moveMapZoomInDown() {
+  function applyZoomPosition() {
+    const buttons = document.querySelectorAll('button, div');
+    buttons.forEach(el => {
+      if (el.id === 'atk-boost-btn' || el.children.length > 0) return;
+      const txt = (el.textContent || '').trim();
+      const rect = el.getBoundingClientRect();
+      // استهداف زر (+) الموجود في النصف الأيمن من الشاشة فقط
+      if (txt === '+' && rect.width > 20 && rect.left > window.innerWidth * 0.7) {
+        el.style.setProperty('transform', 'translateY(38px)', 'important');
+      }
+    });
+  }
+
+  applyZoomPosition();
+  setInterval(applyZoomPosition, 500);
+})();
+// === الجزء 14: جعل زري تكبير وتصغير الخريطة (+ و -) شفافين مثل شريط الجنود ===
+(function makeZoomButtonsTransparent() {
+  function styleZoomButtons() {
+    const elements = document.querySelectorAll('button, div');
+    elements.forEach(el => {
+      // استبعاد أزرار شريط الهجوم العلوي وأزرار شريط الجنود الأيسر
+      if (el.id === 'atk-boost-btn' || el.id === 'atk-cancel-btn' || el.closest('#bottom-bar')) return;
+      if (el.children.length > 0) return;
+
+      const txt = (el.textContent || '').trim();
+      const rect = el.getBoundingClientRect();
+
+      // استهداف زري (+) و (-) الموجودين في يمين الشاشة فقط
+      if ((txt === '+' || txt === '-' || txt === '−') && rect.width > 20 && rect.left > window.innerWidth * 0.7) {
+        el.style.setProperty('background', 'rgba(8, 20, 32, 0.35)', 'important');
+        el.style.setProperty('backdrop-filter', 'blur(4px)', 'important');
+        el.style.setProperty('-webkit-backdrop-filter', 'blur(4px)', 'important');
+        el.style.setProperty('border', '1px solid rgba(255, 255, 255, 0.22)', 'important');
+        el.style.setProperty('color', 'rgba(255, 255, 255, 0.85)', 'important');
+        el.style.setProperty('box-shadow', '0 2px 8px rgba(0, 0, 0, 0.25)', 'important');
+      }
+    });
+  }
+
+  styleZoomButtons();
+  setInterval(styleZoomButtons, 500);
+})();
+// === الجزء 15: ربط حفظ نقاط شاشة النهاية بالدالة الأصلية في Firebase ===
+(function fixWeeklyScoreSaving() {
+  window.saveWeeklyPoints = function (pts) {
+    if (typeof saveOnlineScore === 'function') {
+      saveOnlineScore(pts);
+    }
+  };
+})();
+// === الجزء 16: محاذاة شريط الهجوم وزر البوت وإخفاؤه خارج المعركة ===
+(function alignAttackAndBotButtons() {
+  const alignStyle = document.createElement('style');
+  alignStyle.textContent = `
+    /* 1. شريط أمر الهجوم في الزاوية اليمنى العليا */
+    #active-attack-hud {
+      top: 8px !important;
+      right: 8px !important;
+      width: 136px !important;
+      height: 25px !important;
+      border-radius: 6px !important;
+      z-index: 9999 !important;
+    }
+
+    /* 2. زر ذكاء البطل تحته مباشرة (مخفي افتراضياً) */
+    #btn-autopilot {
+      top: 39px !important;
+      right: 8px !important;
+      left: auto !important;
+      width: 136px !important;
+      height: 25px !important;
+      padding: 0 6px !important;
+      border-radius: 6px !important;
+      font-size: 11px !important;
+      align-items: center !important;
+      justify-content: center !important;
+      box-sizing: border-box !important;
+      z-index: 9998 !important;
+      display: none;
+    }
+
+    /* يظهر فقط عندما يمتلك كلاس القتال النشط */
+    #btn-autopilot.in-battle {
+      display: flex !important;
+    }
+  `;
+  document.head.appendChild(alignStyle);
+
+  // إظهار الزر حصراً أثناء حالة PLAYING وإخفاؤه في MENU و SPAWN و GAMEOVER
+  setInterval(() => {
+    const botBtn = document.getElementById('btn-autopilot');
+    if (!botBtn) return;
+    const isPlaying = (typeof gameState !== 'undefined' && gameState === 'PLAYING');
+    botBtn.classList.toggle('in-battle', isPlaying);
+    botBtn.style.setProperty('display', isPlaying ? 'flex' : 'none', 'important');
+  }, 150);
+})();
+// === الجزء 17: تصنيف النقاط حسب معرف الجهاز (Device ID) وإصلاح الحفظ والتحديث ===
+(function setupDeviceBasedLeaderboard() {
+  // 1. إنشاء أو جلب معرف فريد وثابت للجهاز
+  function getOrCreateDeviceId() {
+    let devId = localStorage.getItem('ew_device_id');
+    if (!devId) {
+      const rand = Math.random().toString(36).substring(2, 7).toUpperCase();
+      const timePart = Date.now().toString(36).slice(-4).toUpperCase();
+      devId = `DEV-${timePart}${rand}`;
+      localStorage.setItem('ew_device_id', devId);
+    }
+    return devId;
+  }
+
+  const MY_DEVICE_ID = getOrCreateDeviceId();
+  const SHORT_DEVICE_TAG = MY_DEVICE_ID.replace('DEV-', '#');
+
+  function getWeekIdPro() {
+    const d = new Date(Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()));
+    d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7));
+    const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+    const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+    return `${d.getUTCFullYear()}_W${String(weekNo).padStart(2, '0')}`;
+  }
+
+  function getUiTexts() {
+    const lang = typeof getLangCode === 'function' ? getLangCode() : 'ar';
+    if (lang === 'tr') {
+      return { title: '🏆 En İyi 1000 Sıralaması', empty: 'Henüz puan yok! İlk sen ol!', pts: 'Puan', close: 'Kapat', myRank: 'Sıran', unranked: 'Henüz sıralamada değilsin', top1000: '🔥 İlk 1000 İçindesin!' };
+    }
+    if (lang === 'en') {
+      return { title: '🏆 Top 1000 Leaderboard', empty: 'No scores yet! Be the first!', pts: 'Pts', close: 'Close', myRank: 'Your Rank', unranked: 'Play to get ranked!', top1000: '🔥 You are in Top 1000!' };
+    }
+    return { title: '🏆 قائمة أفضل 1000 لاعب', empty: 'لا توجد نقاط بعد! كن أول الأبطال!', pts: 'نقطة', close: 'إغلاق', myRank: 'مركزك', unranked: 'العب لدخول التصنيف!', top1000: '🔥 أنت ضمن أفضل 1000 لاعب!' };
+  }
+
+  // 2. دالة حفظ النقاط المعتمدة كلياً على معرف الجهاز + تحديث الاسم الحالي
+  async function saveScoreByDevice(points) {
+    if (!ONLINE_CONFIG || !ONLINE_CONFIG.enabled || !ONLINE_CONFIG.databaseURL || points <= 0) return;
+    const dbUrl = ONLINE_CONFIG.databaseURL.replace(/\/$/, '');
+    const weekId = getWeekIdPro();
+    const url = `${dbUrl}/weekly_ranks/${weekId}/${MY_DEVICE_ID}.json`;
+
+    const curName = (document.getElementById('inp-name')?.value.trim()) || localStorage.getItem('tp_player_name') || 'user';
+    const curFlag = localStorage.getItem('tp_player_flag') || '';
+
+    try {
+      const res = await fetch(url);
+      const prev = await res.json();
+      const newPts = Number((prev && prev.score) || 0) + Number(points);
+
+      await fetch(url, {
+        method: 'PUT',
+        body: JSON.stringify({
+          deviceId: MY_DEVICE_ID,
+          shortId: SHORT_DEVICE_TAG,
+          name: curName,
+          flag: curFlag,
+          score: newPts,
+          updatedAt: Date.now()
+        })
+      });
+      await refreshDeviceRankBadge();
+    } catch (e) {}
+  }
+
+  // ربط دالة الحفظ العامة لإصلاح الجزء 15
+  window.saveWeeklyPoints = saveScoreByDevice;
+  window.saveOnlineScore = saveScoreByDevice;
+
+  // 3. تحديث الاسم والعلم في Firebase عند تعديلهما من اللوبي دون المساس بالنقاط
+  async function syncProfileMetadata() {
+    if (!ONLINE_CONFIG || !ONLINE_CONFIG.enabled || !ONLINE_CONFIG.databaseURL) return;
+    const dbUrl = ONLINE_CONFIG.databaseURL.replace(/\/$/, '');
+    const weekId = getWeekIdPro();
+    const url = `${dbUrl}/weekly_ranks/${weekId}/${MY_DEVICE_ID}.json`;
+    const curName = (document.getElementById('inp-name')?.value.trim()) || localStorage.getItem('tp_player_name') || 'user';
+    const curFlag = localStorage.getItem('tp_player_flag') || '';
+
+    try {
+      const res = await fetch(url);
+      const prev = await res.json();
+      if (prev && typeof prev.score === 'number') {
+        await fetch(url, {
+          method: 'PATCH',
+          body: JSON.stringify({ name: curName, flag: curFlag, shortId: SHORT_DEVICE_TAG, updatedAt: Date.now() })
+        });
+      }
+      refreshDeviceRankBadge();
+    } catch (e) {}
+  }
+
+  // 4. تحديث الشارة السفلية في القائمة الرئيسية (الاسم + رقم الجهاز + المركز)
+  async function refreshDeviceRankBadge() {
+    const badge = document.getElementById('my-rank-badge');
+    if (!badge) return;
+    const txt = getUiTexts();
+    const curName = (document.getElementById('inp-name')?.value.trim()) || localStorage.getItem('tp_player_name') || 'user';
+
+    if (!ONLINE_CONFIG || !ONLINE_CONFIG.enabled || !ONLINE_CONFIG.databaseURL) {
+      badge.innerHTML = `📱 <strong>${curName}</strong> <span style="color:#38bdf8;">(${SHORT_DEVICE_TAG})</span> | 🏅 ${txt.myRank}: --`;
+      return;
+    }
+
+    const dbUrl = ONLINE_CONFIG.databaseURL.replace(/\/$/, '');
+    const weekId = getWeekIdPro();
+
+    try {
+      const res = await fetch(`${dbUrl}/weekly_ranks/${weekId}.json`);
+      const data = await res.json();
+      if (!data) {
+        badge.innerHTML = `📱 <strong>${curName}</strong> <span style="color:#38bdf8;">(${SHORT_DEVICE_TAG})</span> | 🏅 ${txt.myRank}: -- | 0 ${txt.pts}`;
+        return;
+      }
+
+      const entries = Object.entries(data).sort((a, b) => (b[1].score || 0) - (a[1].score || 0));
+      const idx = entries.findIndex(([k]) => k === MY_DEVICE_ID);
+
+      if (idx >= 0) {
+        const myPts = entries[idx][1].score || 0;
+        const rankNum = idx + 1;
+        badge.innerHTML = `📱 <strong>${curName}</strong> <span style="color:#38bdf8;">(${SHORT_DEVICE_TAG})</span> | 🏅 <strong>#${rankNum}</strong> | <span style="color:#2ecc71;">${myPts} ${txt.pts}</span>`;
+      } else {
+        badge.innerHTML = `📱 <strong>${curName}</strong> <span style="color:#38bdf8;">(${SHORT_DEVICE_TAG})</span> | 🏅 ${txt.myRank}: -- | 0 ${txt.pts}`;
+      }
+    } catch (e) {}
+  }
+
+  // 5. إعادة ربط زر "بطل الأسبوع" لعرض القائمة المصنفة بمعرف الجهاز
+  const oldChampBtn = document.getElementById('btn-weekly-champ');
+  if (oldChampBtn) {
+    const newChampBtn = oldChampBtn.cloneNode(true);
+    oldChampBtn.parentNode.replaceChild(newChampBtn, oldChampBtn);
+
+    newChampBtn.addEventListener('click', async () => {
+      const modal = document.getElementById('champ-modal');
+      const listEl = document.getElementById('champ-list');
+      const myBox = document.getElementById('champ-my-box');
+      if (!modal || !listEl || !myBox) return;
+
+      const txt = getUiTexts();
+      document.getElementById('champ-title').textContent = txt.title;
+      document.getElementById('champ-close').textContent = txt.close;
+      modal.style.display = 'flex';
+      listEl.innerHTML = '<div style="text-align:center;color:#aaa;padding:15px;">⏳ ...</div>';
+
+      const curName = (document.getElementById('inp-name')?.value.trim()) || localStorage.getItem('tp_player_name') || 'user';
+
+      if (!ONLINE_CONFIG || !ONLINE_CONFIG.enabled || !ONLINE_CONFIG.databaseURL) {
+        listEl.innerHTML = `<div style="text-align:center;color:#aaa;">${txt.empty}</div>`;
+        return;
+      }
+
+      const dbUrl = ONLINE_CONFIG.databaseURL.replace(/\/$/, '');
+      const weekId = getWeekIdPro();
+
+      try {
+        const res = await fetch(`${dbUrl}/weekly_ranks/${weekId}.json`);
+        const data = await res.json();
+        if (!data) {
+          listEl.innerHTML = `<div style="text-align:center;color:#aaa;padding:15px;">${txt.empty}</div>`;
+          myBox.innerHTML = `📱 <strong>${curName}</strong> (${SHORT_DEVICE_TAG}) — ${txt.unranked}`;
+          return;
+        }
+
+        const entries = Object.entries(data).sort((a, b) => (b[1].score || 0) - (a[1].score || 0));
+        const myIdx = entries.findIndex(([k]) => k === MY_DEVICE_ID);
+
+        if (myIdx >= 0) {
+          const myPts = entries[myIdx][1].score || 0;
+          const rNum = myIdx + 1;
+          myBox.innerHTML = `
+            ${rNum <= 1000 ? `<div style="color:#2ecc71;margin-bottom:3px;">${txt.top1000}</div>` : ''}
+            <div>📱 <strong>${curName}</strong> <span style="color:#38bdf8;">(${SHORT_DEVICE_TAG})</span></div>
+            <div>🏅 ${txt.myRank}: <strong>#${rNum}</strong> | <strong>${myPts}</strong> ${txt.pts}</div>
+          `;
+        } else {
+          myBox.innerHTML = `📱 <strong>${curName}</strong> <span style="color:#38bdf8;">(${SHORT_DEVICE_TAG})</span><br>${txt.unranked}`;
+        }
+
+        listEl.innerHTML = '';
+        entries.slice(0, 1000).forEach(([devKey, p], idx) => {
+          const isMe = devKey === MY_DEVICE_ID;
+          const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
+          const flagHtml = (p.flag && typeof getFlagDataUrl === 'function' && getFlagDataUrl(p.flag))
+            ? `<img src="${getFlagDataUrl(p.flag)}" style="width:18px;height:12px;border-radius:2px;vertical-align:middle;margin:0 4px;">` : '';
+          const devTag = p.shortId || devKey.replace('DEV-', '#').slice(0, 8);
+          const displayName = isMe ? curName : (p.name || 'user');
+
+          const row = document.createElement('div');
+          row.style.cssText = `display:flex;justify-content:space-between;align-items:center;padding:7px 10px;margin-bottom:5px;border-radius:8px;background:${isMe ? 'rgba(56,189,248,0.28)' : idx === 0 ? 'rgba(241,196,15,0.18)' : 'rgba(255,255,255,0.05)'};border:1px solid ${isMe ? '#38bdf8' : idx === 0 ? '#f1c40f' : 'transparent'};`;
+          row.innerHTML = `
+            <span style="display:flex;align-items:center;gap:4px;overflow:hidden;">
+              <strong>${medal}</strong> ${flagHtml}
+              <span style="font-weight:bold;">${displayName}</span>
+              <span style="color:#94a3b8;font-size:11px;font-family:monospace;">(${devTag})</span>
+            </span>
+            <span style="color:#2ecc71;font-weight:bold;white-space:nowrap;">${p.score || 0} ${txt.pts}</span>
+          `;
+          listEl.appendChild(row);
+        });
+      } catch (e) {
+        listEl.innerHTML = `<div style="text-align:center;color:#aaa;">${txt.empty}</div>`;
+      }
+    });
+  }
+
+  // مراقبة تغيير الاسم أو اللغة لتحديث الشارة فوراً
+  document.getElementById('inp-name')?.addEventListener('change', syncProfileMetadata);
+  document.querySelectorAll('[data-lang], #sel-lang').forEach(el => {
+    el.addEventListener('click', () => setTimeout(refreshDeviceRankBadge, 80));
+    el.addEventListener('change', () => setTimeout(refreshDeviceRankBadge, 80));
+  });
+
+  // تحديث الشارة عند الفتح وكل 15 ثانية أثناء التواجد في القائمة الرئيسية
+  refreshDeviceRankBadge();
+  setInterval(() => {
+    if (typeof gameState !== 'undefined' && gameState === 'MENU') {
+      refreshDeviceRankBadge();
+    }
+  }, 15000);
+})();
+// === الجزء 18: فرض تحديث لغة زر بطل الأسبوع والشارة السفلية باستمرار ===
+setInterval(() => {
+  const lang = typeof getLangCode === 'function' ? getLangCode() : 'ar';
+
+  // 1. تحديث نص الزر البرتقالي حسب اللغة المختارة
+  const champBtn = document.getElementById('btn-weekly-champ');
+  if (champBtn) {
+    const targetChampTxt = lang === 'tr' ? '🏆 Haftanın Şampiyonu' : lang === 'en' ? '🏆 Weekly Champion' : '🏆 بطل الأسبوع';
+    if (champBtn.textContent !== targetChampTxt) {
+      champBtn.textContent = targetChampTxt;
+    }
+  }
+
+  // 2. تصحيح لغة الشارة السفلية ومنع المؤقت القديم من إعادتها للتركية
+  const badge = document.getElementById('my-rank-badge');
+  if (badge && badge.innerHTML.includes('Sıran:')) {
+    const rankWord = lang === 'tr' ? 'Sıran' : lang === 'en' ? 'Your Rank' : 'مركزك';
+    const ptsWord = lang === 'tr' ? 'Puan' : lang === 'en' ? 'Pts' : 'نقطة';
+    badge.innerHTML = badge.innerHTML
+      .replace('Sıran:', rankWord + ':')
+      .replace('Puan', ptsWord);
+  }
+}, 200);
+
+// === الجزء 18: إيقاف رجفة الشارة ونقل النقاط السابقة لمعرف الجهاز ===
+(function stabilizeBadgeAndMigratePoints() {
+  const devId = localStorage.getItem('ew_device_id');
+  if (!devId) return;
+  const shortTag = devId.replace('DEV-', '#');
+
+  // 1. إنشاء شارة ثابتة جديدة وإخفاء القديمة لمنع التضارب والرجفة نهائياً
+  const oldBadge = document.getElementById('my-rank-badge');
+  let cleanBadge = document.getElementById('clean-device-badge');
+
+  if (oldBadge && !cleanBadge) {
+    oldBadge.style.display = 'none';
+    cleanBadge = document.createElement('div');
+    cleanBadge.id = 'clean-device-badge';
+    cleanBadge.style.cssText = oldBadge.style.cssText + ';display:block !important;';
+    oldBadge.parentNode.insertBefore(cleanBadge, oldBadge.nextSibling);
+  }
+
+  function getWeekIdFix() {
+    const d = new Date(Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()));
+    d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7));
+    const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+    const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+    return `${d.getUTCFullYear()}_W${String(weekNo).padStart(2, '0')}`;
+  }
+
+  let cachedRankHtml = '';
+
+  // 2. جلب النقاط والترتيب مع نقل نقاط الاسم القديم (user_TR) مرة واحدة إن وجدت
+  async function syncAndFetchDeviceStats() {
+    const lang = typeof getLangCode === 'function' ? getLangCode() : 'ar';
+    const rankLbl = lang === 'tr' ? 'Sıran' : lang === 'en' ? 'Rank' : 'مركزك';
+    const ptsLbl = lang === 'tr' ? 'Puan' : lang === 'en' ? 'Pts' : 'نقطة';
+    const curName = (document.getElementById('inp-name')?.value.trim()) || localStorage.getItem('tp_player_name') || 'user';
+    const curFlag = localStorage.getItem('tp_player_flag') || '';
+
+    if (!ONLINE_CONFIG || !ONLINE_CONFIG.enabled || !ONLINE_CONFIG.databaseURL) {
+      cachedRankHtml = `📱 <strong>${curName}</strong> <span style="color:#38bdf8;">(${shortTag})</span> | 🏅 ${rankLbl}: -- | 0 ${ptsLbl}`;
+      return;
+    }
+
+    const dbUrl = ONLINE_CONFIG.databaseURL.replace(/\/$/, '');
+    const weekId = getWeekIdFix();
+
+    try {
+      const res = await fetch(`${dbUrl}/weekly_ranks/${weekId}.json`);
+      let data = (await res.json()) || {};
+
+      // نقل نقاط المفتاح القديم (الاسم_العلم) إلى معرف الجهاز لمرة واحدة فقط
+      const oldKey = `${curName}_${curFlag || 'XX'}`.replace(/[.#$\[\]\/]/g, '_');
+      if (!localStorage.getItem('ew_migrated_' + weekId) && data[oldKey] && !data[devId]) {
+        const oldScore = Number(data[oldKey].score || 0);
+        if (oldScore > 0) {
+          await fetch(`${dbUrl}/weekly_ranks/${weekId}/${devId}.json`, {
+            method: 'PUT',
+            body: JSON.stringify({
+              deviceId: devId,
+              shortId: shortTag,
+              name: curName,
+              flag: curFlag,
+              score: oldScore,
+              updatedAt: Date.now()
+            })
+          });
+          await fetch(`${dbUrl}/weekly_ranks/${weekId}/${oldKey}.json`, { method: 'DELETE' });
+          localStorage.setItem('ew_migrated_' + weekId, '1');
+          const res2 = await fetch(`${dbUrl}/weekly_ranks/${weekId}.json`);
+          data = (await res2.json()) || {};
+        }
+      }
+
+      const entries = Object.entries(data).sort((a, b) => (b[1].score || 0) - (a[1].score || 0));
+      const idx = entries.findIndex(([k]) => k === devId);
+
+      if (idx >= 0) {
+        const myPts = entries[idx][1].score || 0;
+        cachedRankHtml = `📱 <strong>${curName}</strong> <span style="color:#38bdf8;">(${shortTag})</span> | 🏅 <strong>#${idx + 1}</strong> | <span style="color:#2ecc71;">${myPts} ${ptsLbl}</span>`;
+      } else {
+        cachedRankHtml = `📱 <strong>${curName}</strong> <span style="color:#38bdf8;">(${shortTag})</span> | 🏅 ${rankLbl}: -- | 0 ${ptsLbl}`;
+      }
+    } catch (e) {}
+  }
+
+  // 3. تحديث الواجهة بهدوء وبدون أي رجفة
+  setInterval(() => {
+    const lang = typeof getLangCode === 'function' ? getLangCode() : 'ar';
+    const champBtn = document.getElementById('btn-weekly-champ');
+    if (champBtn) {
+      const targetTxt = lang === 'tr' ? '🏆 Haftanın Şampiyonu' : lang === 'en' ? '🏆 Weekly Champion' : '🏆 بطل الأسبوع';
+      if (champBtn.textContent !== targetTxt) champBtn.textContent = targetTxt;
+    }
+
+    if (cleanBadge && cachedRankHtml && cleanBadge.innerHTML !== cachedRankHtml) {
+      cleanBadge.innerHTML = cachedRankHtml;
+    }
+  }, 250);
+
+  // تحديث البيانات من الخادم عند تغيير الاسم أو اللغة أو كل 12 ثانية
+  document.getElementById('inp-name')?.addEventListener('change', syncAndFetchDeviceStats);
+  document.querySelectorAll('[data-lang], #sel-lang').forEach(el => {
+    el.addEventListener('click', () => setTimeout(syncAndFetchDeviceStats, 100));
+    el.addEventListener('change', () => setTimeout(syncAndFetchDeviceStats, 100));
+  });
+
+  syncAndFetchDeviceStats();
+  setInterval(() => {
+    if (typeof gameState !== 'undefined' && gameState === 'MENU') syncAndFetchDeviceStats();
+  }, 12000);
+})();
+
+// === الجزء 19: تفعيل التمرير باللمس داخل قائمة أفضل 1000 لاعب ===
+(function enableLeaderboardTouchScroll() {
+  const champList = document.getElementById('champ-list');
+  if (!champList) return;
+
+  champList.style.touchAction = 'pan-y';
+  champList.style.webkitOverflowScrolling = 'touch';
+
+  let startY = 0;
+  champList.addEventListener('touchstart', (e) => {
+    e.stopPropagation();
+    if (e.touches.length === 1) startY = e.touches[0].clientY;
+  }, { passive: true });
+
+  champList.addEventListener('touchmove', (e) => {
+    e.stopPropagation();
+    if (e.touches.length === 1) {
+      const curY = e.touches[0].clientY;
+      champList.scrollTop += (startY - curY);
+      startY = curY;
+    }
+  }, { passive: true });
+})();
+// === الجزء 21 النهائي: أونلاين موحد (متوسط) + أوفلاين ضد البوتات ===
+(function setupCleanDualMode() {
+  const DB_URL = 'https://firebaseio.com';
+  const MY_ID = localStorage.getItem('ew_device_id') || ('P_' + Date.now());
+  let isOnline = true, matchId = null, syncTmr = null, remoteMap = new Map();
+
+  const playBtn = document.getElementById('btn-play');
+  const diffBox = document.getElementById('lbl-diff')?.parentElement;
+  if (!playBtn || !playBtn.parentElement) return;
+
+  const box = document.createElement('div');
+  box.style.cssText = 'display:flex;gap:6px;margin:8px 0;background:#05101a;padding:4px;border-radius:8px;border:1px solid #1e4d6b;';
+  const bOn = document.createElement('button'), bOff = document.createElement('button');
+  bOn.type = bOff.type = 'button';
+  bOn.style.cssText = bOff.style.cssText = 'flex:1;padding:7px;border-radius:6px;font-weight:bold;font-size:12px;border:none;color:#fff;';
+
+  function updateSwitch() {
+    const l = typeof getLangCode === 'function' ? getLangCode() : 'ar';
+    bOn.textContent = l === 'tr' ? '🌍 Çevrimiçi (Orta)' : l === 'en' ? '🌍 Online (Med)' : '🌍 أونلاين (متوسط)';
+    bOff.textContent = l === 'tr' ? '🤖 Botlar (Zorluk)' : l === 'en' ? '🤖 vs Bots' : '🤖 ضد البوتات';
+    bOn.style.background = isOnline ? '#0284c7' : 'transparent';
+    bOff.style.background = !isOnline ? '#d97706' : 'transparent';
+    if (diffBox) diffBox.style.display = isOnline ? 'none' : 'block';
+  }
+  bOn.onclick = () => { isOnline = true; updateSwitch(); };
+  bOff.onclick = () => { isOnline = false; updateSwitch(); };
+  box.append(bOn, bOff);
+  playBtn.parentElement.insertBefore(box, playBtn);
+  updateSwitch();
+
+  playBtn.addEventListener('click', async (e) => {
+    if (!isOnline) return;
+    e.stopImmediatePropagation();
+    const inp = document.getElementById('inp-name');
+    playerName = (inp && inp.value.trim()) ? inp.value.trim() : 'user';
+    difficulty = 'medium';
+    document.querySelectorAll('.overlay, #lobby-screen, #lobby').forEach(el => el.classList.add('hidden'));
+    showBattleControls(false);
+
+    let room = null;
+    try { room = await (await fetch(`${DB_URL}/global_lobby.json`)).json(); } catch (err) {}
+    const now = Date.now();
+    if (!room || !room.matchId || now >= room.startAt) {
+      room = { matchId: 'M_' + now, mapType: selectedMapType || 'arab', gameMode: gameMode || 'br', startAt: now + 15000 };
+      fetch(`${DB_URL}/global_lobby.json`, { method: 'PUT', body: JSON.stringify(room) }).catch(() => {});
+    }
+
+    matchId = room.matchId; selectedMapType = room.mapType; gameMode = room.gameMode; difficulty = 'medium';
+    generateMap(); centerCamera(); spawnPoint = findRandomLand(20); gameState = 'SPAWN';
+    document.getElementById('zoom-box')?.classList.remove('hidden');
+    document.getElementById('spawn-msg')?.classList.remove('hidden');
+    document.getElementById('btn-start-now')?.classList.add('hidden');
+
+    const me = { id: MY_ID, name: playerName, color: playerColor, flag: playerFlag || '', spawn: spawnPoint, ts: now };
+    fetch(`${DB_URL}/global_lobby/players/${MY_ID}.json`, { method: 'PUT', body: JSON.stringify(me) }).catch(() => {});
+
+    const tmr = setInterval(async () => {
+      if (gameState !== 'SPAWN') { clearInterval(tmr); return; }
+      const left = Math.max(0, Math.ceil((room.startAt - Date.now()) / 1000));
+      if (spawnPoint) fetch(`${DB_URL}/global_lobby/players/${MY_ID}/spawn.json`, { method: 'PUT', body: JSON.stringify(spawnPoint) }).catch(() => {});
+      let others = [];
+      try {
+        const pObj = await (await fetch(`${DB_URL}/global_lobby/players.json`)).json();
+        if (pObj) others = Object.values(pObj).filter(p => p && p.id !== MY_ID && (Date.now() - p.ts) < 30000);
+      } catch (err) {}
+      const txt = document.getElementById('txt-spawn');
+      if (txt) txt.innerHTML = `🌍 تبدأ المعركة الموحدة: <strong style="color:#facc15;">${left}s</strong> | 🟢 ${1 + others.length}`;
+      if (room.startAt - Date.now() <= 0) {
+        clearInterval(tmr);
+        document.getElementById('spawn-msg')?.classList.add('hidden');
+        remoteMap.clear(); initBattle(others);
+        let idx = 2; others.forEach(rp => { if (rp && rp.id) remoteMap.set(rp.id, idx++); });
+        gameState = 'PLAYING'; showBattleControls(true); refreshFlagIcons(); focusCameraOnSpawn(spawnPoint); updateUI();
+        if (syncTmr) clearInterval(syncTmr);
+        syncTmr = setInterval(async () => {
+          if (gameState !== 'PLAYING') { clearInterval(syncTmr); return; }
+          const f1 = factionMap.get(1); if (!f1) return;
+          fetch(`${DB_URL}/active_matches/${matchId}/${MY_ID}.json`, { method: 'PUT', body: JSON.stringify({ id: MY_ID, troops: Math.floor(f1.troops), attackTroops: Math.floor(f1.attackTroops), targetId: f1.targetId }) }).catch(() => {});
+          try {
+            const all = await (await fetch(`${DB_URL}/active_matches/${matchId}.json`)).json();
+            if (all) Object.values(all).forEach(st => {
+              if (!st || st.id === MY_ID) return;
+              const rf = factionMap.get(remoteMap.get(st.id));
+              if (rf && rf.tiles > 0) { rf.troops = st.troops; if (st.attackTroops > 0 && rf.attackTroops === 0) { rf.attackTroops = st.attackTroops; rf.targetId = st.targetId === 1 ? 0 : st.targetId; } }
+            });
+          } catch (err) {}
+        }, 1200);
+      }
+    }, 1000);
+  }, true);
+})();
+// === الجزء 23 النهائي: البحر المتوسط أولاً ومفعل افتراضياً + خلفية اللوبي + شاشة التاج ===
+(function finalizeMedMapAndVictory() {
+  const css = document.createElement('style');
+  css.textContent = `
+    #lobby-screen, .overlay { background: rgba(4, 14, 24, 0.35) !important; }
+    .tactical-panel { background: rgba(6, 20, 35, 0.78) !important; backdrop-filter: blur(4px) !important; }
+    .color-picker { direction: ltr !important; }
+    #hud.hidden { display: none !important; }
+    #hud { position: fixed !important; top: 8px !important; right: 8px !important; left: auto !important; display: flex !important; flex-direction: column !important; gap: 2px !important; width: 162px !important; z-index: 90 !important; pointer-events: none !important; }
+    #hud .hud-box { width: 100% !important; margin: 0 !important; box-sizing: border-box !important; pointer-events: auto !important; }
+    #hud .hud-box:nth-child(1) { order: 1 !important; height: 54px !important; padding: 4px 8px !important; }
+    #hud .hud-box:nth-child(1) * { font-size: 11px !important; line-height: 1.2 !important; }
+    #hud .hud-box:nth-child(2) { order: 2 !important; height: 28px !important; padding: 2px 6px !important; display: flex !important; align-items: center !important; justify-content: center !important; }
+    #btn-autopilot { position: fixed !important; top: 94px !important; right: 8px !important; left: auto !important; width: 162px !important; height: 27px !important; margin: 0 !important; font-size: 11px !important; justify-content: center !important; z-index: 91 !important; }
+    #active-attack-hud { position: fixed !important; top: 123px !important; right: 8px !important; left: auto !important; width: 162px !important; height: 26px !important; margin: 0 !important; z-index: 92 !important; }
+    #zoom-box { position: fixed !important; top: calc(48% + 16px) !important; right: 8px !important; left: auto !important; display: flex !important; flex-direction: column !important; z-index: 95 !important; pointer-events: auto !important; }
+    #zoom-box.hidden { display: none !important; }
+    #zoom-box button { display: flex !important; align-items: center !important; justify-content: center !important; width: 32px !important; height: 32px !important; border-radius: 7px !important; padding: 0 !important; background: rgba(5,16,26,0.58) !important; border: 1px solid rgba(56,189,248,0.45) !important; color: #e0f2fe !important; font-size: 19px !important; font-weight: bold !important; }
+    #zoom-box button:nth-child(2) { margin-top: 18px !important; }
+    #pro-leaderboard { position: fixed !important; top: 8px !important; left: 8px !important; right: auto !important; z-index: 96 !important; }
+  `;
+  document.head.appendChild(css);
+
+  // 1. ترتيب اللوبي + تفعيل خريطة البحر المتوسط افتراضياً + الخلفية الملكية
+  setTimeout(() => {
+    const panel = document.querySelector('.tactical-panel');
+    const title = panel?.querySelector('h1');
+    const nameBox = document.getElementById('inp-name')?.parentElement;
+    const flagBtn = Array.from(panel?.querySelectorAll('button') || []).find(b => b.textContent.match(/العلم|Bayrak|Flag/));
+    const flagBox = flagBtn?.parentElement && flagBtn.parentElement !== panel ? flagBtn.parentElement : flagBtn;
+    const dualBox = Array.from(panel?.querySelectorAll('div') || []).find(d => d.children.length === 2 && d.textContent.match(/أونلاين|Online|Çevrimiçi/));
+    const colorBox = document.querySelector('.color-picker')?.parentElement;
+    if (panel && title && nameBox && colorBox) {
+      let cur = title;
+      if (flagBox) { cur.after(flagBox); cur = flagBox; }
+      cur.after(nameBox); cur = nameBox;
+      if (dualBox) { cur.after(dualBox); cur = dualBox; }
+      cur.after(colorBox);
+    }
+
+    // جعل البحر المتوسط أول خريطة وتحديدها تلقائياً
+    const medBtn = document.getElementById('map-med') || document.querySelector('[data-map="mediterranean"]');
+    if (medBtn && medBtn.parentElement) {
+      medBtn.parentElement.prepend(medBtn);
+      medBtn.click();
+      selectedMapType = 'mediterranean';
+    }
+
+    const lobby = document.getElementById('lobby-screen') || document.querySelector('.overlay');
+    if (lobby) {
+      lobby.style.setProperty('background', 'radial-gradient(circle at 50% 35%, rgba(14, 116, 144, 0.42) 0%, rgba(15, 23, 42, 0.72) 55%, rgba(2, 6, 23, 0.92) 100%), repeating-linear-gradient(0deg, rgba(56,189,248,0.09) 0 1px, transparent 1px 24px), repeating-linear-gradient(90deg, rgba(56,189,248,0.09) 0 1px, transparent 1px 24px)', 'important');
+    }
+  }, 350);
+
+  function showEndModal(isWin, pctStr, rawTroops) {
+    if (document.getElementById('royal-end-modal')) return;
+    const isOnline = window.EW_DUAL ? window.EW_DUAL.isOnline : true;
+    const botPts = { easy: 100, medium: 250, hard: 500, veryhard: 750, impossible: 1000 };
+    const pts = isWin ? (isOnline ? 1000 : (botPts[difficulty] || 1000)) : 20;
+    const troopsTxt = rawTroops >= 1e6 ? (rawTroops / 1e6).toFixed(2) + 'M' : rawTroops >= 1e3 ? (rawTroops / 1e3).toFixed(1) + 'K' : String(rawTroops);
+    if (typeof saveWeeklyPoints === 'function') saveWeeklyPoints(pts);
+    else if (typeof saveOnlineScore === 'function') saveOnlineScore(pts);
+
+    const icon = isWin ? '👑' : '⚔️';
+    const heading = isWin ? 'انتصار ملكي!' : 'لقد هُزمت في المعركة!';
+    const borderCol = isWin ? '#facc15' : '#ef4444';
+    const modal = document.createElement('div');
+    modal.id = 'royal-end-modal';
+    modal.style.cssText = 'position:fixed;inset:0;background:rgba(2,8,18,0.86);display:flex;align-items:center;justify-content:center;z-index:99999;backdrop-filter:blur(4px);';
+    modal.innerHTML = `<div style="background:linear-gradient(180deg,#0f2942,#071524);border:2px solid ${borderCol};border-radius:18px;padding:24px 20px;width:85%;max-width:320px;text-align:center;box-shadow:0 0 35px rgba(0,0,0,0.7);color:#fff;"><div style="font-size:64px;line-height:1;margin-bottom:8px;">${icon}</div><h2 style="margin:0 0 6px;color:${borderCol};font-size:23px;">${heading}</h2><div style="font-size:15px;color:#cbd5e1;margin-bottom:14px;">${playerName || 'user'}</div><div style="background:rgba(5,16,26,0.8);border:1px solid #1e4d6b;border-radius:12px;padding:12px;margin-bottom:16px;"><div style="font-size:13.5px;color:#7dd3fc;">نسبة السيطرة: <strong style="color:#fff;">${pctStr}%</strong> | الجيش: <strong>${troopsTxt}</strong></div><div style="font-size:19px;color:#facc15;font-weight:bold;margin-top:8px;">+${pts} نقطة ⭐</div></div><button id="btn-end-home" style="width:100%;padding:12px;border:none;border-radius:10px;background:linear-gradient(135deg,#0284c7,#0369a1);color:#fff;font-size:16px;font-weight:bold;cursor:pointer;">العودة للقائمة الرئيسية 🏠</button></div>`;
+    document.body.appendChild(modal);
+    document.getElementById('btn-end-home').onclick = () => { modal.remove(); location.reload(); };
+  }
+
+  let ended = false, started = false;
+  setInterval(() => {
+    const l = typeof getLangCode === 'function' ? getLangCode() : 'ar';
+    document.querySelectorAll('.tactical-panel button').forEach(b => {
+      if (b.textContent.match(/Çevrimiçi|Online|أونلاين/)) b.textContent = l === 'tr' ? '🌍 Çevrimiçi' : l === 'en' ? '🌍 Online' : '🌍 أونلاين';
+      if (b.textContent.match(/Botlar|vs Bots|ضد البوتات/)) b.textContent = l === 'tr' ? '🤖 Botlara Karşı' : l === 'en' ? '🤖 vs Bots' : '🤖 ضد البوتات';
+    });
+    if (typeof gameState === 'undefined') return;
+    if (gameState === 'MENU') { ended = false; started = false; document.getElementById('hud')?.classList.add('hidden'); return; }
+    if (gameState === 'PLAYING') started = true;
+    const zb = document.getElementById('zoom-box');
+    if (zb) { zb.classList.remove('hidden'); zb.querySelectorAll('button').forEach(b => b.style.display = 'flex'); }
+    if (started && !ended && typeof factionMap !== 'undefined') {
+      const me = factionMap.get(1);
+      const hudPct = parseFloat((document.getElementById('hud')?.innerText.match(/([\d.]+)%/) || [0, 0])[1]);
+      const land = (typeof totalLandTiles !== 'undefined' && totalLandTiles > 0) ? totalLandTiles : (typeof totalLand !== 'undefined' ? totalLand : 0);
+      const pct = Math.max((me && land > 0) ? (me.tiles / land) * 100 : hudPct, hudPct);
+      if (pct >= 98.0) { ended = true; showEndModal(true, pct.toFixed(1), me ? Math.floor(me.troops) : 0); }
+      else if (!me || me.tiles <= 0) { ended = true; showEndModal(false, '0.0', 0); }
+    }
+  }, 150);
+})();
+
+// === الجزء 24 النهائي: ربط خلفية icon-512.png الأصلية من style.css ===
+(function restoreOriginal512Background() {
+  const s = document.createElement('style');
+  s.textContent = `
+    #lobby-screen, .overlay {
+      background: url('icon-512.png') center center / cover no-repeat fixed !important;
+      z-index: 100 !important;
+    }
+    #lobby-screen .tactical-panel {
+      background: rgba(6, 18, 30, 0.32) !important;
+      backdrop-filter: blur(3px) !important;
+      -webkit-backdrop-filter: blur(3px) !important;
+      border: 1.5px solid rgba(56, 189, 248, 0.45) !important;
+    }
+    #lobby-screen .pct-btn:not(.active), #lobby-screen #inp-name {
+      background: rgba(5, 16, 28, 0.78) !important;
+    }
+  `;
+  document.head.appendChild(s);
+})();
+// === الجزء 24: تثبيت خلفية icon-512.png بعد ترتيب الجزء 23 وإخفاء الشبكة في اللوبي ===
+setTimeout(() => {
+  const s = document.createElement('style');
+  s.textContent = `body.in-lobby::after { display: none !important; }`;
+  document.head.appendChild(s);
+
+  const lobby = document.getElementById('lobby-screen') || document.querySelector('.overlay');
+  if (lobby) {
+    lobby.style.setProperty('background', "url('icon-512.png') center center / cover no-repeat fixed", 'important');
+  }
+}, 450);

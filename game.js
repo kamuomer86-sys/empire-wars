@@ -3854,3 +3854,130 @@ setTimeout(() => {
     }
   });
 })();
+// === الجزء 27 النهائي: توحيد الجولة بالساعة العالمية (20ث) + منع تداخل الأجزاء القديمة ===
+(function masterGlobalArenaSync() {
+  const DB = ONLINE_CONFIG.databaseURL.replace(/\/$/, '');
+  const MY_ID = localStorage.getItem('ew_device_id') || ('P_' + Date.now() + '_' + Math.floor(Math.random() * 9999));
+  let currentSlotId = null, syncLoop = null, remoteMap = new Map();
+
+  // 1. استبدال زر الدخول بنسخة نظيفة تلغي كل المستمعين القدامى (الجزء 21 و 25)
+  setTimeout(() => {
+    const oldBtn = document.getElementById('btn-play');
+    if (!oldBtn || !oldBtn.parentNode) return;
+    const cleanBtn = oldBtn.cloneNode(true);
+    oldBtn.parentNode.replaceChild(cleanBtn, oldBtn);
+
+    cleanBtn.addEventListener('click', async () => {
+      const inp = document.getElementById('inp-name');
+      playerName = (inp && inp.value.trim()) ? inp.value.trim() : 'user';
+      localStorage.setItem('tp_player_name', playerName);
+      document.querySelectorAll('.overlay, #lobby-screen, #lobby').forEach(el => el.classList.add('hidden'));
+      showBattleControls(false);
+
+      const isOnline = window.EW_DUAL ? window.EW_DUAL.isOnline : true;
+      if (!isOnline) {
+        // وضع الأوفلاين ضد البوتات
+        const actDiff = document.querySelector('[data-diff].active');
+        difficulty = actDiff ? actDiff.dataset.diff : 'easy';
+        generateMap(); centerCamera(); spawnPoint = null; gameState = 'SPAWN';
+        document.getElementById('zoom-box')?.classList.remove('hidden');
+        document.getElementById('spawn-msg')?.classList.remove('hidden');
+        const stBtn = document.getElementById('btn-start-now');
+        if (stBtn) {
+          const b = stBtn.cloneNode(true); b.classList.add('hidden');
+          stBtn.parentNode.replaceChild(b, stBtn);
+          b.onclick = () => {
+            if (!spawnPoint) return;
+            document.getElementById('spawn-msg')?.classList.add('hidden');
+            initBattle([]); gameState = 'PLAYING'; showBattleControls(true); refreshFlagIcons(); focusCameraOnSpawn(spawnPoint); updateUI();
+          };
+        }
+        return;
+      }
+
+      // === وضع الأونلاين الموحد بالساعة العالمية (كل 20 ثانية جولة واحدة للجميع) ===
+      const SLOT_MS = 20000;
+      const now = Date.now();
+      const slotIndex = Math.floor(now / SLOT_MS);
+      const matchStartAt = (slotIndex + 1) * SLOT_MS;
+      currentSlotId = 'SLOT_' + slotIndex;
+
+      // توحيد الخريطة والنمط والصعوبة لكل من يدخل هذه الجولة
+      selectedMapType = 'mediterranean';
+      gameMode = 'br';
+      difficulty = 'medium';
+
+      generateMap(); centerCamera();
+      spawnPoint = findRandomLand(20);
+      gameState = 'SPAWN';
+
+      document.getElementById('zoom-box')?.classList.remove('hidden');
+      document.getElementById('spawn-msg')?.classList.remove('hidden');
+      document.getElementById('btn-start-now')?.classList.add('hidden');
+
+      const regPlayer = async () => {
+        const payload = {
+          id: MY_ID, name: playerName,
+          color: localStorage.getItem('tp_player_color') || playerColor,
+          flag: localStorage.getItem('tp_player_flag') || '',
+          spawn: spawnPoint, ts: Date.now()
+        };
+        await fetch(`${DB}/global_slots/${currentSlotId}/${MY_ID}.json`, { method: 'PUT', body: JSON.stringify(payload) }).catch(() => {});
+      };
+      await regPlayer();
+
+      const timer = setInterval(async () => {
+        if (gameState !== 'SPAWN') { clearInterval(timer); return; }
+        document.getElementById('btn-start-now')?.classList.add('hidden');
+        const remMs = matchStartAt - Date.now();
+        const sec = Math.max(0, Math.ceil(remMs / 1000));
+
+        await regPlayer();
+        let players = [];
+        try {
+          const res = await (await fetch(`${DB}/global_slots/${currentSlotId}.json`)).json();
+          if (res) players = Object.values(res).filter(p => p && p.id !== MY_ID);
+        } catch (e) {}
+
+        const txt = document.getElementById('txt-spawn');
+        if (txt) txt.innerHTML = `🌍 تبدأ الجولة الموحدة: <strong style="color:#facc15;">${sec}s</strong> | 🟢 ${1 + players.length}`;
+
+        if (remMs <= 0) {
+          clearInterval(timer);
+          document.getElementById('spawn-msg')?.classList.add('hidden');
+          remoteMap.clear();
+          players.sort((a, b) => a.id.localeCompare(b.id));
+
+          initBattle(players);
+          let idx = 2;
+          players.forEach(rp => {
+            const f = factionMap.get(idx);
+            if (f) { f.isBot = false; f.name = rp.name || 'Player'; if (rp.color) { f.color = rp.color; f.rgb = hexToRgb(rp.color); } }
+            remoteMap.set(rp.id, idx++);
+          });
+          updateMapVisuals();
+          gameState = 'PLAYING'; showBattleControls(true); refreshFlagIcons(); focusCameraOnSpawn(spawnPoint); updateUI();
+          startSlotCombatSync();
+        }
+      }, 800);
+    });
+  }, 700);
+
+  function startSlotCombatSync() {
+    if (syncLoop) clearInterval(syncLoop);
+    const path = `${DB}/slot_combat/${currentSlotId}`;
+    syncLoop = setInterval(async () => {
+      if (gameState !== 'PLAYING') { clearInterval(syncLoop); return; }
+      const me = factionMap.get(1); if (!me) return;
+      fetch(`${path}/${MY_ID}.json`, { method: 'PUT', body: JSON.stringify({ id: MY_ID, troops: Math.floor(me.troops), atk: Math.floor(me.attackTroops), target: me.targetId }) }).catch(() => {});
+      try {
+        const all = await (await fetch(`${path}.json`)).json();
+        if (all) Object.values(all).forEach(st => {
+          if (!st || st.id === MY_ID) return;
+          const rf = factionMap.get(remoteMap.get(st.id));
+          if (rf && rf.tiles > 0) { rf.troops = st.troops; if (st.atk > 0 && rf.attackTroops === 0) { rf.attackTroops = st.atk; rf.targetId = st.target === 1 ? 0 : st.target; } }
+        });
+      } catch (e) {}
+    }, 900);
+  }
+})();

@@ -3981,243 +3981,72 @@ setTimeout(() => {
     }, 900);
   }
 })();
-// === الجزء 28 النهائي: وضع اللاعبين الحقيقيين على نفس الخريطة بدون NaN ===
-(function fixRealPlayersPlacementOnMap() {
+// === الجزء 31 النهائي: إصلاح وضع اللاعبين الحقيقيين على اليابسة ومنع NaN نهائياً ===
+(function fixHumanFactionsOnLand() {
   const DB = ONLINE_CONFIG.databaseURL.replace(/\/$/, '');
   const MY_ID = localStorage.getItem('ew_device_id') || ('P_' + Date.now() + '_' + Math.floor(Math.random() * 9999));
+  let fixedThisMatch = false;
 
-  // إعادة تعريف تهيئة المعركة لتضع اللاعبين الحقيقيين ببيانات كاملة وصحيحة (624 جندي + موقع + اسم + علم)
-  const origInitBattle = window.initBattle;
-  window.initBattle = function (remoteList) {
-    if (typeof origInitBattle === 'function') origInitBattle([]);
-
-    if (!Array.isArray(remoteList) || remoteList.length === 0) return;
-
-    let fId = 2;
-    remoteList.forEach(rp => {
-      if (!rp || !rp.id || rp.id === MY_ID) return;
-      const f = factionMap.get(fId);
-      if (!f) return;
-
-      f.isBot = false;
-      f.name = rp.name || 'Player';
-      f.troops = 624;
-      f.attackTroops = 0;
-      f.flag = rp.flag || '';
-      if (rp.color) {
-        f.color = rp.color;
-        if (typeof hexToRgb === 'function') f.rgb = hexToRgb(rp.color);
-      }
-
-      // وضع اللاعب الحقيقي في موقعه المختار أو في أقرب يابسة صالحة على الخريطة
-      const pt = (rp.spawn && typeof rp.spawn.x === 'number') ? rp.spawn : (typeof findRandomLand === 'function' ? findRandomLand(25) : null);
-      if (pt && typeof claimSpawnArea === 'function') {
-        claimSpawnArea(fId, pt.x, pt.y);
-      }
-      fId++;
-    });
-
-    if (typeof updateMapVisuals === 'function') updateMapVisuals();
-  };
-
-  // تحديث بيانات اللاعبين الحقيقيين داخل المسار المفتوح في Firebase
-  setInterval(async () => {
-    if (typeof gameState === 'undefined' || gameState !== 'SPAWN') return;
-    const isOnline = window.EW_DUAL ? window.EW_DUAL.isOnline : true;
-    if (!isOnline) return;
-
-    const slotIndex = Math.floor(Date.now() / 20000);
-    const slotKey = 'SLOT_' + slotIndex;
-    const me = {
-      id: MY_ID,
-      name: (typeof playerName !== 'undefined' && playerName) ? playerName : 'user',
-      color: localStorage.getItem('tp_player_color') || '#e74c3c',
-      flag: localStorage.getItem('tp_player_flag') || '',
-      spawn: (typeof spawnPoint !== 'undefined' && spawnPoint) ? spawnPoint : { x: 360, y: 480 },
-      ts: Date.now()
-    };
-    fetch(`${DB}/online_players/arena_${slotKey}_${MY_ID}.json`, { method: 'PUT', body: JSON.stringify(me) }).catch(() => {});
-  }, 1000);
-})();
-// === الجزء 29 النهائي: قراءة اللاعبين من online_players ورسمهم فعلياً على الخريطة ===
-(function spawnRealOnlineOpponentsOnGrid() {
-  const DB = ONLINE_CONFIG.databaseURL.replace(/\/$/, '');
-  const MY_ID = localStorage.getItem('ew_device_id') || ('P_' + Date.now());
-  let injectedMatch = false;
-  
-  // 1. تسجيل موقعي واسمي ولوني في مسار online_players المفتوح
+  // بث موقع واسم اللاعب باستمرار ليقرأه الخصم في نفس الجولة
   setInterval(() => {
     if (typeof gameState === 'undefined' || (gameState !== 'SPAWN' && gameState !== 'PLAYING')) return;
     const isOnline = window.EW_DUAL ? window.EW_DUAL.isOnline : true;
     if (!isOnline) return;
-    
-    const slot = Math.floor(Date.now() / 20000);
-    const data = {
-      id: MY_ID,
-      name: (typeof playerName !== 'undefined' && playerName) ? playerName : 'user',
-      color: localStorage.getItem('tp_player_color') || '#e74c3c',
-      flag: localStorage.getItem('tp_player_flag') || '',
-      x: (typeof spawnPoint !== 'undefined' && spawnPoint) ? Math.floor(spawnPoint.x) : 360,
-      y: (typeof spawnPoint !== 'undefined' && spawnPoint) ? Math.floor(spawnPoint.y) : 480,
-      slot: slot,
-      ts: Date.now()
-    };
-    fetch(`${DB}/online_players/${MY_ID}.json`, { method: 'PUT', body: JSON.stringify(data) }).catch(() => {});
-  }, 1000);
-  
-  // 2. بمجرد بدء المعركة، جلب اللاعبين الحقيقيين من online_players ووضعهم على الخريطة فعلياً
-  setInterval(async () => {
-    if (typeof gameState === 'undefined') return;
-    if (gameState !== 'PLAYING') { injectedMatch = false; return; }
-    if (injectedMatch) return;
-    const isOnline = window.EW_DUAL ? window.EW_DUAL.isOnline : true;
-    if (!isOnline) return;
-    
-    injectedMatch = true;
-    try {
-      const all = await (await fetch(`${DB}/online_players.json`)).json();
-      if (!all || typeof factionMap === 'undefined' || typeof ownerGrid === 'undefined') return;
-      
-      const now = Date.now();
-      const realOthers = Object.values(all).filter(p => p && p.id && p.id !== MY_ID && (now - (p.ts || 0)) < 35000);
-      
-      let fId = 2;
-      realOthers.forEach(rp => {
-        while (factionMap.get(fId) && !factionMap.get(fId).isBot && fId < 150) fId++;
-        const f = factionMap.get(fId);
-        if (!f) return;
-        
-        f.isBot = false;
-        f.name = rp.name || 'Player';
-        f.troops = 624;
-        f.attackTroops = 0;
-        f.flag = rp.flag || '';
-        if (rp.color) { f.color = rp.color; if (typeof hexToRgb === 'function') f.rgb = hexToRgb(rp.color); }
-        
-        // مسح أرضه القديمة ورسم مربعه الحقيقي على ownerGrid في موقعه على الخريطة
-        for (let i = 0; i < ownerGrid.length; i++)
-          if (ownerGrid[i] === fId) ownerGrid[i] = 0;
-        const cx = Math.max(20, Math.min(MAP_W - 20, rp.x || 360));
-        const cy = Math.max(20, Math.min(MAP_H - 20, rp.y || 480));
-        let count = 0;
-        for (let dy = -6; dy <= 6; dy++) {
-          for (let dx = -6; dx <= 6; dx++) {
-            if (dx * dx + dy * dy <= 36) {
-              const idx = (cy + dy) * MAP_W + (cx + dx);
-              if (ownerGrid[idx] !== undefined && ownerGrid[idx] !== -1 && ownerGrid[idx] !== 1) {
-                ownerGrid[idx] = fId;
-                count++;
-              }
-            }
-          }
-        }
-        f.tiles = Math.max(count, 80);
-        f.centerX = cx;
-        f.centerY = cy;
-        fId++;
-      });
-      
-      if (realOthers.length > 0 && typeof updateMapVisuals === 'function') updateMapVisuals();
-    } catch (e) {}
-  }, 600);
-})();
-// === الجزء 30 النهائي: رسم الخصم الحقيقي على الخريطة وإصلاح NaN وعداد اللوبي ===
-(function trueMapAndLeaderboardSync() {
-  const DB = ONLINE_CONFIG.databaseURL.replace(/\/$/, '');
-  const MY_ID = localStorage.getItem('ew_device_id') || ('P_' + Date.now() + '_' + Math.floor(Math.random() * 9999));
-  let realEnemies = [];
-  
-  // 1. بث حالة اللاعب باستمرار (في اللوبي، عند اختيار الموقع، وداخل المعركة)
-  setInterval(() => {
-    const isOnline = window.EW_DUAL ? window.EW_DUAL.isOnline : true;
-    if (!isOnline) return;
-    
-    const me = (typeof factionMap !== 'undefined') ? factionMap.get(1) : null;
+    const me = typeof factionMap !== 'undefined' ? factionMap.get(1) : null;
     const payload = {
       id: MY_ID,
       name: (typeof playerName !== 'undefined' && playerName) ? playerName : 'user',
       color: localStorage.getItem('tp_player_color') || '#e74c3c',
       flag: localStorage.getItem('tp_player_flag') || '',
-      state: typeof gameState !== 'undefined' ? gameState : 'MENU',
-      slot: Math.floor(Date.now() / 20000),
       x: me && me.centerX ? Math.floor(me.centerX) : (spawnPoint ? Math.floor(spawnPoint.x) : 360),
       y: me && me.centerY ? Math.floor(me.centerY) : (spawnPoint ? Math.floor(spawnPoint.y) : 480),
-      troops: me ? Math.floor(me.troops) : 624,
       ts: Date.now()
     };
     fetch(`${DB}/live_presence/${MY_ID}.json`, { method: 'PUT', body: JSON.stringify(payload) }).catch(() => {});
   }, 1000);
-  
-  // 2. جلب اللاعبين الحقيقيين وتحديث عداد اللوبي + رسمهم على الخريطة + تصحيح جدول الصدارة
+
+  // مراقبة المعركة فور انطلاقها لوضع كل لاعب حقيقي على يابسة صالحة باسمه وعلمه وجنوده
   setInterval(async () => {
+    if (typeof gameState === 'undefined' || gameState !== 'PLAYING') {
+      fixedThisMatch = false;
+      return;
+    }
+    const isOnline = window.EW_DUAL ? window.EW_DUAL.isOnline : true;
+    if (!isOnline || fixedThisMatch) return;
+
+    fixedThisMatch = true;
     try {
       const res = await (await fetch(`${DB}/live_presence.json`)).json();
       const now = Date.now();
-      const active = res ? Object.values(res).filter(p => p && p.id && (now - (p.ts || 0)) < 25000) : [];
-      realEnemies = active.filter(p => p.id !== MY_ID);
-      
-      // تحديث شارة الأونلاين في الشاشة الرئيسية بالعدد الفعلي
-      const badge = document.querySelector('#online-count-badge, .online-badge, #lobby-online-count');
-      if (badge) {
-        const l = typeof getLangCode === 'function' ? getLangCode() : 'ar';
-        const cnt = Math.max(1, active.length);
-        badge.textContent = l === 'tr' ? `${cnt} Çevrimiçi Oyuncu` : l === 'en' ? `${cnt} Online Players` : `${cnt} لاعب أونلاين`;
-      }
-      
-      if (typeof gameState === 'undefined' || gameState !== 'PLAYING') return;
-      if (typeof factionMap === 'undefined' || typeof ownerGrid === 'undefined') return;
-      
-      // اكتشاف عرض الخريطة الحقيقي من ownerGrid مباشرة
-      const W = (typeof MAP_W !== 'undefined' && MAP_W > 0) ? MAP_W : (typeof mapWidth !== 'undefined' && mapWidth > 0 ? mapWidth : 720);
-      const H = Math.floor(ownerGrid.length / W);
-      
-      realEnemies.forEach((rp, i) => {
-        const fId = 2 + i;
-        const f = factionMap.get(fId);
-        if (!f) return;
-        
-        const firstSpawn = f.isBot !== false;
-        f.isBot = false;
-        f.name = rp.name || 'Player';
-        f.flag = rp.flag || '';
-        f.troops = (typeof rp.troops === 'number' && !isNaN(rp.troops) && rp.troops > 0) ? rp.troops : (f.troops || 624);
-        if (rp.color) { f.color = rp.color; if (typeof hexToRgb === 'function') f.rgb = hexToRgb(rp.color); }
-        
-        // رسم أرض الخصم الحقيقي على الخريطة فور بدء المباراة
-        if (firstSpawn && H > 0) {
-          for (let k = 0; k < ownerGrid.length; k++)
-            if (ownerGrid[k] === fId) ownerGrid[k] = 0;
-          const cx = Math.max(25, Math.min(W - 25, rp.x || Math.floor(W * 0.45)));
-          const cy = Math.max(25, Math.min(H - 25, rp.y || Math.floor(H * 0.45)));
-          let tiles = 0;
-          for (let dy = -7; dy <= 7; dy++) {
-            for (let dx = -7; dx <= 7; dx++) {
-              if (dx * dx + dy * dy <= 49) {
-                const idx = (cy + dy) * W + (cx + dx);
-                if (ownerGrid[idx] !== undefined && ownerGrid[idx] !== -1 && ownerGrid[idx] !== 1) {
-                  ownerGrid[idx] = fId;
-                  tiles++;
-                }
-              }
-            }
+      const humans = res ? Object.values(res).filter(p => p && p.id && p.id !== MY_ID && (now - (p.ts || 0)) < 35000) : [];
+
+      humans.forEach((hp, idx) => {
+        const targetId = 2 + idx;
+        let f = factionMap.get(targetId);
+
+        if (!f || f.tiles <= 0) {
+          const landPt = (hp.x && hp.y && mapGrid[hp.y * MAP_W + hp.x] === LAND && ownerGrid[hp.y * MAP_W + hp.x] === 0)
+            ? { x: hp.x, y: hp.y }
+            : findRandomLand(25);
+          if (landPt && typeof createFaction === 'function') {
+            factions = factions.filter(x => x.id !== targetId);
+            factionMap.delete(targetId);
+            createFaction(targetId, hp.name || 'Player', hp.color || '#e74c3c', targetId, landPt.x, landPt.y, false, false, hp.flag || '');
+            f = factionMap.get(targetId);
           }
-          f.tiles = Math.max(tiles, 100);
-          f.centerX = cx;
-          f.centerY = cy;
-          if (typeof updateMapVisuals === 'function') updateMapVisuals();
+        }
+
+        if (f) {
+          f.isBot = false;
+          f.name = hp.name || 'Player';
+          f.flag = hp.flag || '';
+          if (hp.color) { f.color = hp.color; if (typeof hexToRgb === 'function') f.rgb = hexToRgb(hp.color); }
+          if (!f.troops || isNaN(f.troops)) f.troops = 624;
         }
       });
-      
-      // إصلاح نص Player و NaN في جدول الصدارة فوراً بالاسم والجنود الحقيقيين
-      document.querySelectorAll('#pro-leaderboard div, #lb-list div').forEach(row => {
-        if (row.children.length === 0 && row.textContent.trim() === 'Player' && realEnemies[0]) {
-          row.textContent = realEnemies[0].name;
-        }
-        if (row.children.length === 0 && row.textContent.trim() === 'NaN' && realEnemies[0]) {
-          const tr = realEnemies[0].troops || 624;
-          row.textContent = tr >= 1000 ? (tr / 1000).toFixed(1) + 'K' : String(tr);
-        }
-      });
+
+      if (typeof updateMapVisuals === 'function') updateMapVisuals();
+      if (typeof updateUI === 'function') updateUI();
     } catch (e) {}
-  }, 900);
+  }, 400);
 })();

@@ -4121,3 +4121,103 @@ setTimeout(() => {
     } catch (e) {}
   }, 600);
 })();
+// === الجزء 30 النهائي: رسم الخصم الحقيقي على الخريطة وإصلاح NaN وعداد اللوبي ===
+(function trueMapAndLeaderboardSync() {
+  const DB = ONLINE_CONFIG.databaseURL.replace(/\/$/, '');
+  const MY_ID = localStorage.getItem('ew_device_id') || ('P_' + Date.now() + '_' + Math.floor(Math.random() * 9999));
+  let realEnemies = [];
+  
+  // 1. بث حالة اللاعب باستمرار (في اللوبي، عند اختيار الموقع، وداخل المعركة)
+  setInterval(() => {
+    const isOnline = window.EW_DUAL ? window.EW_DUAL.isOnline : true;
+    if (!isOnline) return;
+    
+    const me = (typeof factionMap !== 'undefined') ? factionMap.get(1) : null;
+    const payload = {
+      id: MY_ID,
+      name: (typeof playerName !== 'undefined' && playerName) ? playerName : 'user',
+      color: localStorage.getItem('tp_player_color') || '#e74c3c',
+      flag: localStorage.getItem('tp_player_flag') || '',
+      state: typeof gameState !== 'undefined' ? gameState : 'MENU',
+      slot: Math.floor(Date.now() / 20000),
+      x: me && me.centerX ? Math.floor(me.centerX) : (spawnPoint ? Math.floor(spawnPoint.x) : 360),
+      y: me && me.centerY ? Math.floor(me.centerY) : (spawnPoint ? Math.floor(spawnPoint.y) : 480),
+      troops: me ? Math.floor(me.troops) : 624,
+      ts: Date.now()
+    };
+    fetch(`${DB}/live_presence/${MY_ID}.json`, { method: 'PUT', body: JSON.stringify(payload) }).catch(() => {});
+  }, 1000);
+  
+  // 2. جلب اللاعبين الحقيقيين وتحديث عداد اللوبي + رسمهم على الخريطة + تصحيح جدول الصدارة
+  setInterval(async () => {
+    try {
+      const res = await (await fetch(`${DB}/live_presence.json`)).json();
+      const now = Date.now();
+      const active = res ? Object.values(res).filter(p => p && p.id && (now - (p.ts || 0)) < 25000) : [];
+      realEnemies = active.filter(p => p.id !== MY_ID);
+      
+      // تحديث شارة الأونلاين في الشاشة الرئيسية بالعدد الفعلي
+      const badge = document.querySelector('#online-count-badge, .online-badge, #lobby-online-count');
+      if (badge) {
+        const l = typeof getLangCode === 'function' ? getLangCode() : 'ar';
+        const cnt = Math.max(1, active.length);
+        badge.textContent = l === 'tr' ? `${cnt} Çevrimiçi Oyuncu` : l === 'en' ? `${cnt} Online Players` : `${cnt} لاعب أونلاين`;
+      }
+      
+      if (typeof gameState === 'undefined' || gameState !== 'PLAYING') return;
+      if (typeof factionMap === 'undefined' || typeof ownerGrid === 'undefined') return;
+      
+      // اكتشاف عرض الخريطة الحقيقي من ownerGrid مباشرة
+      const W = (typeof MAP_W !== 'undefined' && MAP_W > 0) ? MAP_W : (typeof mapWidth !== 'undefined' && mapWidth > 0 ? mapWidth : 720);
+      const H = Math.floor(ownerGrid.length / W);
+      
+      realEnemies.forEach((rp, i) => {
+        const fId = 2 + i;
+        const f = factionMap.get(fId);
+        if (!f) return;
+        
+        const firstSpawn = f.isBot !== false;
+        f.isBot = false;
+        f.name = rp.name || 'Player';
+        f.flag = rp.flag || '';
+        f.troops = (typeof rp.troops === 'number' && !isNaN(rp.troops) && rp.troops > 0) ? rp.troops : (f.troops || 624);
+        if (rp.color) { f.color = rp.color; if (typeof hexToRgb === 'function') f.rgb = hexToRgb(rp.color); }
+        
+        // رسم أرض الخصم الحقيقي على الخريطة فور بدء المباراة
+        if (firstSpawn && H > 0) {
+          for (let k = 0; k < ownerGrid.length; k++)
+            if (ownerGrid[k] === fId) ownerGrid[k] = 0;
+          const cx = Math.max(25, Math.min(W - 25, rp.x || Math.floor(W * 0.45)));
+          const cy = Math.max(25, Math.min(H - 25, rp.y || Math.floor(H * 0.45)));
+          let tiles = 0;
+          for (let dy = -7; dy <= 7; dy++) {
+            for (let dx = -7; dx <= 7; dx++) {
+              if (dx * dx + dy * dy <= 49) {
+                const idx = (cy + dy) * W + (cx + dx);
+                if (ownerGrid[idx] !== undefined && ownerGrid[idx] !== -1 && ownerGrid[idx] !== 1) {
+                  ownerGrid[idx] = fId;
+                  tiles++;
+                }
+              }
+            }
+          }
+          f.tiles = Math.max(tiles, 100);
+          f.centerX = cx;
+          f.centerY = cy;
+          if (typeof updateMapVisuals === 'function') updateMapVisuals();
+        }
+      });
+      
+      // إصلاح نص Player و NaN في جدول الصدارة فوراً بالاسم والجنود الحقيقيين
+      document.querySelectorAll('#pro-leaderboard div, #lb-list div').forEach(row => {
+        if (row.children.length === 0 && row.textContent.trim() === 'Player' && realEnemies[0]) {
+          row.textContent = realEnemies[0].name;
+        }
+        if (row.children.length === 0 && row.textContent.trim() === 'NaN' && realEnemies[0]) {
+          const tr = realEnemies[0].troops || 624;
+          row.textContent = tr >= 1000 ? (tr / 1000).toFixed(1) + 'K' : String(tr);
+        }
+      });
+    } catch (e) {}
+  }, 900);
+})();

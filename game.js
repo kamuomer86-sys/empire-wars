@@ -4039,3 +4039,85 @@ setTimeout(() => {
     fetch(`${DB}/online_players/arena_${slotKey}_${MY_ID}.json`, { method: 'PUT', body: JSON.stringify(me) }).catch(() => {});
   }, 1000);
 })();
+// === الجزء 29 النهائي: قراءة اللاعبين من online_players ورسمهم فعلياً على الخريطة ===
+(function spawnRealOnlineOpponentsOnGrid() {
+  const DB = ONLINE_CONFIG.databaseURL.replace(/\/$/, '');
+  const MY_ID = localStorage.getItem('ew_device_id') || ('P_' + Date.now());
+  let injectedMatch = false;
+  
+  // 1. تسجيل موقعي واسمي ولوني في مسار online_players المفتوح
+  setInterval(() => {
+    if (typeof gameState === 'undefined' || (gameState !== 'SPAWN' && gameState !== 'PLAYING')) return;
+    const isOnline = window.EW_DUAL ? window.EW_DUAL.isOnline : true;
+    if (!isOnline) return;
+    
+    const slot = Math.floor(Date.now() / 20000);
+    const data = {
+      id: MY_ID,
+      name: (typeof playerName !== 'undefined' && playerName) ? playerName : 'user',
+      color: localStorage.getItem('tp_player_color') || '#e74c3c',
+      flag: localStorage.getItem('tp_player_flag') || '',
+      x: (typeof spawnPoint !== 'undefined' && spawnPoint) ? Math.floor(spawnPoint.x) : 360,
+      y: (typeof spawnPoint !== 'undefined' && spawnPoint) ? Math.floor(spawnPoint.y) : 480,
+      slot: slot,
+      ts: Date.now()
+    };
+    fetch(`${DB}/online_players/${MY_ID}.json`, { method: 'PUT', body: JSON.stringify(data) }).catch(() => {});
+  }, 1000);
+  
+  // 2. بمجرد بدء المعركة، جلب اللاعبين الحقيقيين من online_players ووضعهم على الخريطة فعلياً
+  setInterval(async () => {
+    if (typeof gameState === 'undefined') return;
+    if (gameState !== 'PLAYING') { injectedMatch = false; return; }
+    if (injectedMatch) return;
+    const isOnline = window.EW_DUAL ? window.EW_DUAL.isOnline : true;
+    if (!isOnline) return;
+    
+    injectedMatch = true;
+    try {
+      const all = await (await fetch(`${DB}/online_players.json`)).json();
+      if (!all || typeof factionMap === 'undefined' || typeof ownerGrid === 'undefined') return;
+      
+      const now = Date.now();
+      const realOthers = Object.values(all).filter(p => p && p.id && p.id !== MY_ID && (now - (p.ts || 0)) < 35000);
+      
+      let fId = 2;
+      realOthers.forEach(rp => {
+        while (factionMap.get(fId) && !factionMap.get(fId).isBot && fId < 150) fId++;
+        const f = factionMap.get(fId);
+        if (!f) return;
+        
+        f.isBot = false;
+        f.name = rp.name || 'Player';
+        f.troops = 624;
+        f.attackTroops = 0;
+        f.flag = rp.flag || '';
+        if (rp.color) { f.color = rp.color; if (typeof hexToRgb === 'function') f.rgb = hexToRgb(rp.color); }
+        
+        // مسح أرضه القديمة ورسم مربعه الحقيقي على ownerGrid في موقعه على الخريطة
+        for (let i = 0; i < ownerGrid.length; i++)
+          if (ownerGrid[i] === fId) ownerGrid[i] = 0;
+        const cx = Math.max(20, Math.min(MAP_W - 20, rp.x || 360));
+        const cy = Math.max(20, Math.min(MAP_H - 20, rp.y || 480));
+        let count = 0;
+        for (let dy = -6; dy <= 6; dy++) {
+          for (let dx = -6; dx <= 6; dx++) {
+            if (dx * dx + dy * dy <= 36) {
+              const idx = (cy + dy) * MAP_W + (cx + dx);
+              if (ownerGrid[idx] !== undefined && ownerGrid[idx] !== -1 && ownerGrid[idx] !== 1) {
+                ownerGrid[idx] = fId;
+                count++;
+              }
+            }
+          }
+        }
+        f.tiles = Math.max(count, 80);
+        f.centerX = cx;
+        f.centerY = cy;
+        fId++;
+      });
+      
+      if (realOthers.length > 0 && typeof updateMapVisuals === 'function') updateMapVisuals();
+    } catch (e) {}
+  }, 600);
+})();

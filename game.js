@@ -3831,3 +3831,26 @@ setTimeout(() => {
     }, 1000);
   }
 })();
+// === الجزء 26: حماية المباراة من الخروج عند تبديل التطبيق أو فتح الكاميرا ===
+(function preventAppSwitchReset() {
+  // منع إعادة تحميل الصفحة أو الخروج التلقائي عند فقدان التركيز (تبديل التطبيق/الكاميرا)
+  window.addEventListener('beforeunload', (e) => {
+    if (typeof gameState !== 'undefined' && (gameState === 'PLAYING' || gameState === 'SPAWN')) {
+      e.preventDefault();
+      e.returnValue = '';
+    }
+  });
+
+  // حفظ حالة المعركة لحظياً واستئنافها بسلاسة عند العودة من الكاميرا
+  document.addEventListener('visibilitychange', () => {
+    if (typeof gameState !== 'undefined' && gameState === 'PLAYING') {
+      if (document.hidden) {
+        window._ewPausedAt = Date.now();
+      } else {
+        if (typeof lastFrameTime !== 'undefined') lastFrameTime = performance.now();
+        if (typeof updateMapVisuals === 'function') updateMapVisuals();
+        if (typeof updateUI === 'function') updateUI();
+      }
+    }
+  });
+})();

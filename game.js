@@ -3981,3 +3981,61 @@ setTimeout(() => {
     }, 900);
   }
 })();
+// === الجزء 28 النهائي: وضع اللاعبين الحقيقيين على نفس الخريطة بدون NaN ===
+(function fixRealPlayersPlacementOnMap() {
+  const DB = ONLINE_CONFIG.databaseURL.replace(/\/$/, '');
+  const MY_ID = localStorage.getItem('ew_device_id') || ('P_' + Date.now() + '_' + Math.floor(Math.random() * 9999));
+
+  // إعادة تعريف تهيئة المعركة لتضع اللاعبين الحقيقيين ببيانات كاملة وصحيحة (624 جندي + موقع + اسم + علم)
+  const origInitBattle = window.initBattle;
+  window.initBattle = function (remoteList) {
+    if (typeof origInitBattle === 'function') origInitBattle([]);
+
+    if (!Array.isArray(remoteList) || remoteList.length === 0) return;
+
+    let fId = 2;
+    remoteList.forEach(rp => {
+      if (!rp || !rp.id || rp.id === MY_ID) return;
+      const f = factionMap.get(fId);
+      if (!f) return;
+
+      f.isBot = false;
+      f.name = rp.name || 'Player';
+      f.troops = 624;
+      f.attackTroops = 0;
+      f.flag = rp.flag || '';
+      if (rp.color) {
+        f.color = rp.color;
+        if (typeof hexToRgb === 'function') f.rgb = hexToRgb(rp.color);
+      }
+
+      // وضع اللاعب الحقيقي في موقعه المختار أو في أقرب يابسة صالحة على الخريطة
+      const pt = (rp.spawn && typeof rp.spawn.x === 'number') ? rp.spawn : (typeof findRandomLand === 'function' ? findRandomLand(25) : null);
+      if (pt && typeof claimSpawnArea === 'function') {
+        claimSpawnArea(fId, pt.x, pt.y);
+      }
+      fId++;
+    });
+
+    if (typeof updateMapVisuals === 'function') updateMapVisuals();
+  };
+
+  // تحديث بيانات اللاعبين الحقيقيين داخل المسار المفتوح في Firebase
+  setInterval(async () => {
+    if (typeof gameState === 'undefined' || gameState !== 'SPAWN') return;
+    const isOnline = window.EW_DUAL ? window.EW_DUAL.isOnline : true;
+    if (!isOnline) return;
+
+    const slotIndex = Math.floor(Date.now() / 20000);
+    const slotKey = 'SLOT_' + slotIndex;
+    const me = {
+      id: MY_ID,
+      name: (typeof playerName !== 'undefined' && playerName) ? playerName : 'user',
+      color: localStorage.getItem('tp_player_color') || '#e74c3c',
+      flag: localStorage.getItem('tp_player_flag') || '',
+      spawn: (typeof spawnPoint !== 'undefined' && spawnPoint) ? spawnPoint : { x: 360, y: 480 },
+      ts: Date.now()
+    };
+    fetch(`${DB}/online_players/arena_${slotKey}_${MY_ID}.json`, { method: 'PUT', body: JSON.stringify(me) }).catch(() => {});
+  }, 1000);
+})();

@@ -703,3 +703,20 @@ body::after {
   display: block !important;
   pointer-events: none !important;
 }
+@media (max-width: 450px) {
+  /* إخفاء العناصر غير الضرورية أثناء اللعب لتوسيع الخريطة */
+  .leaderboard, .map-dimensions { 
+    display: none !important; 
+  }
+
+  /* تقريب الأزرار نحو منتصف الشاشة الدائرية */
+  .top-controls {
+    padding: 25px 35px 0 35px;
+  }
+
+  /* تكبير أزرار التفاعل لتناسب الإصبع */
+  button {
+    min-height: 42px;
+    font-size: 14px;
+  }
+}

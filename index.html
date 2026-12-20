@@ -21,12 +21,12 @@
 
       <!-- قسم تسجيل الدخول والحفظ -->
       <div id="auth-box" class="input-group" style="background:rgba(0,0,0,0.45); padding:8px; border-radius:8px; margin-bottom:10px; border:1px solid rgba(255,255,255,0.1);">
-        <div id="user-status" style="font-size:12px; color:#f1c40f; margin-bottom:6px; font-weight:bold;">جاري التحقق من الحساب...</div>
+        <div id="user-status" style="font-size:12px; color:#f1c40f; margin-bottom:6px; font-weight:bold;">...</div>
         <div id="auth-buttons" style="display:flex; gap:5px;">
-          <button type="button" id="btn-google" class="pct-btn" style="flex:1; background:#db4437; color:#fff; border:none;">دخول Google</button>
-          <button type="button" id="btn-guest" class="pct-btn" style="flex:1;">لعب كزائر 👤</button>
+          <button type="button" id="btn-google" class="pct-btn" style="flex:1; background:#db4437; color:#fff; border:none;">Google</button>
+          <button type="button" id="btn-guest" class="pct-btn" style="flex:1;">👤 Guest</button>
         </div>
-        <button type="button" id="btn-logout" class="pct-btn hidden" style="width:100%; margin-top:5px; font-size:11px; padding:4px;">تسجيل الخروج</button>
+        <button type="button" id="btn-logout" class="pct-btn hidden" style="width:100%; margin-top:5px; font-size:11px; padding:4px;">Logout</button>
       </div>
 
       <div class="input-group">
@@ -83,7 +83,7 @@
   </div>
   <div id="leaderboard" class="leaderboard hidden"><div id="lb-head" class="lb-title">جدول الصدارة</div><div id="lb-list"></div></div>
 
-  <!-- مكتبات Firebase -->
+  <!-- مكتبات Firebase الكاملة والصحيحة -->
   <script src="https://gstatic.com"></script>
   <script src="https://gstatic.com"></script>
   <script src="https://gstatic.com"></script>
@@ -92,7 +92,7 @@
     const firebaseConfig = {
       apiKey: "AIzaSyC8LPVALvrp8066bXgdVkZPZmcGLQD5hvE",
       authDomain: "empire-wars-dbcf4.firebaseapp.com",
-      databaseURL: "https://empire-wars-dbcf4-default-rtdb.firebaseio.com",
+      databaseURL: "https://firebaseio.com",
       projectId: "empire-wars-dbcf4",
       storageBucket: "empire-wars-dbcf4.firebasestorage.app",
       messagingSenderId: "157731491385",
@@ -106,48 +106,110 @@
     const auth = firebase.auth();
     const rtdb = firebase.database();
 
-    // مراقبة حالة تسجيل الدخول
-    auth.onAuthStateChanged((user) => {
+    // قاموس ترجمة قسم تسجيل الدخول
+    const authTexts = {
+      ar: {
+        google: "دخول Google",
+        guest: "لعب كزائر 👤",
+        logout: "تسجيل الخروج",
+        prompt: "سجّل الدخول لحفظ تقدمك والألماس مستقبلاً",
+        guestStatus: "👤 متصل كزائر (ID: ",
+        savedStatus: "✅ محفوظ: "
+      },
+      tr: {
+        google: "Google ile Giriş",
+        guest: "Misafir Girişi 👤",
+        logout: "Hesaptan Çık",
+        prompt: "İlerlemeni ve elmaslarını kaydetmek için giriş yap",
+        guestStatus: "👤 Misafir Bağlandı (ID: ",
+        savedStatus: "✅ Kayıtlı: "
+      },
+      en: {
+        google: "Sign in with Google",
+        guest: "Play as Guest 👤",
+        logout: "Sign Out",
+        prompt: "Sign in to save your progress & diamonds",
+        guestStatus: "👤 Connected as Guest (ID: ",
+        savedStatus: "✅ Saved: "
+      }
+    };
+
+    let currentUser = null;
+
+    function getActiveLang() {
+      const activeBtn = document.querySelector('[data-lang].active');
+      let lang = activeBtn ? activeBtn.getAttribute('data-lang') : 'auto';
+      if (lang === 'auto') {
+        const nav = (navigator.language || 'en').slice(0, 2);
+        lang = authTexts[nav] ? nav : 'en';
+      }
+      return authTexts[lang] ? lang : 'en';
+    }
+
+    function updateAuthUI() {
+      const t = authTexts[getActiveLang()];
       const statusEl = document.getElementById('user-status');
       const btnsEl = document.getElementById('auth-buttons');
       const logoutBtn = document.getElementById('btn-logout');
+
+      document.getElementById('btn-google').textContent = t.google;
+      document.getElementById('btn-guest').textContent = t.guest;
+      logoutBtn.textContent = t.logout;
+
+      if (currentUser) {
+        btnsEl.classList.add('hidden');
+        logoutBtn.classList.remove('hidden');
+        if (currentUser.isAnonymous) {
+          statusEl.textContent = t.guestStatus + currentUser.uid.slice(0, 6) + ")";
+        } else {
+          statusEl.textContent = t.savedStatus + (currentUser.displayName || currentUser.email);
+        }
+      } else {
+        btnsEl.classList.remove('hidden');
+        logoutBtn.classList.add('hidden');
+        statusEl.textContent = t.prompt;
+      }
+    }
+
+    // تحديث الترجمة عند الضغط على أزرار اللغة
+    document.querySelectorAll('[data-lang]').forEach(btn => {
+      btn.addEventListener('click', () => setTimeout(updateAuthUI, 50));
+    });
+
+    // مراقبة حالة تسجيل الدخول
+    auth.onAuthStateChanged((user) => {
+      currentUser = user;
       const nameInput = document.getElementById('inp-name');
 
       if (user) {
-        btnsEl.classList.add('hidden');
-        logoutBtn.classList.remove('hidden');
-        if (user.isAnonymous) {
-          statusEl.textContent = "👤 متصل كزائر (ID: " + user.uid.slice(0, 6) + ")";
-        } else {
-          statusEl.textContent = "✅ محفوظ: " + (user.displayName || user.email);
-          if (user.displayName && nameInput.value === "user") {
-            nameInput.value = user.displayName.slice(0, 16);
-          }
+        if (!user.isAnonymous && user.displayName && (nameInput.value === "user" || nameInput.value === "Kavkaz")) {
+          nameInput.value = user.displayName.slice(0, 16);
         }
-        // حفظ/تحديث بيانات اللاعب في قاعدة البيانات للمستقبل (الألماس)
         rtdb.ref('users/' + user.uid).update({
           lastSeen: firebase.database.ServerValue.TIMESTAMP,
           isGuest: user.isAnonymous
         });
-      } else {
-        btnsEl.classList.remove('hidden');
-        logoutBtn.classList.add('hidden');
-        statusEl.textContent = "سجّل الدخول لحفظ تقدمك والألماس مستقبلاً";
       }
+      updateAuthUI();
     });
 
-    // الدخول بحساب Google
+    // الدخول بحساب Google (مع دعم الهاتف وتطبيقات WebView/TWA)
     document.getElementById('btn-google').onclick = () => {
       const provider = new firebase.auth.GoogleAuthProvider();
       auth.signInWithPopup(provider).catch((err) => {
-        alert("تعذر الدخول: " + err.message);
+        // إذا حظر المتصفح أو التطبيق النافذة المنبثقة، نستخدم إعادة التوجيه تلقائياً
+        if (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment') {
+          auth.signInWithRedirect(provider);
+        } else {
+          alert("Error: " + err.message);
+        }
       });
     };
 
     // الدخول كزائر
     document.getElementById('btn-guest').onclick = () => {
       auth.signInAnonymously().catch((err) => {
-        alert("تعذر الدخول كزائر: " + err.message);
+        alert("Error: " + err.message);
       });
     };
 
@@ -155,6 +217,8 @@
     document.getElementById('btn-logout').onclick = () => {
       auth.signOut();
     };
+
+    updateAuthUI();
   </script>
 
   <script src="game.js"></script>

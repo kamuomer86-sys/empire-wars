@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <title>EMPİRE WARS</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -20,8 +21,8 @@
       <h1>👑 EMPİRE WARS</h1>
 
       <!-- قسم تسجيل الدخول والحفظ -->
-      <div id="auth-box" class="input-group" style="background:rgba(0,0,0,0.45); padding:8px; border-radius:8px; margin-bottom:10px; border:1px solid rgba(255,255,255,0.1);">
-        <div id="user-status" style="font-size:12px; color:#f1c40f; margin-bottom:6px; font-weight:bold;">...</div>
+      <div id="auth-box" class="input-group" style="background:rgba(0,0,0,0.5); padding:8px; border-radius:8px; margin-bottom:10px; border:1px solid rgba(255,255,255,0.15);">
+        <div id="user-status" style="font-size:12px; color:#f1c40f; margin-bottom:6px; font-weight:bold;">جاري التجهيز...</div>
         <div id="auth-buttons" style="display:flex; gap:5px;">
           <button type="button" id="btn-google" class="pct-btn" style="flex:1; background:#db4437; color:#fff; border:none;">Google</button>
           <button type="button" id="btn-guest" class="pct-btn" style="flex:1;">👤 Guest</button>
@@ -83,142 +84,132 @@
   </div>
   <div id="leaderboard" class="leaderboard hidden"><div id="lb-head" class="lb-title">جدول الصدارة</div><div id="lb-list"></div></div>
 
-  <!-- مكتبات Firebase الكاملة والصحيحة -->
+  <!-- مكتبات Firebase -->
   <script src="https://gstatic.com"></script>
   <script src="https://gstatic.com"></script>
   <script src="https://gstatic.com"></script>
+
+  <script src="game.js?v=3"></script>
 
   <script>
-    const authTexts = {
-      ar: {
-        google: "دخول Google",
-        guest: "لعب كزائر 👤",
-        logout: "تسجيل الخروج",
-        prompt: "سجّل الدخول لحفظ تقدمك والألماس مستقبلاً",
-        guestStatus: "👤 متصل كزائر (ID: ",
-        savedStatus: "✅ محفوظ: "
-      },
-      tr: {
-        google: "Google ile Giriş",
-        guest: "Misafir Girişi 👤",
-        logout: "Hesaptan Çık",
-        prompt: "İlerlemeni ve elmaslarını kaydetmek için giriş yap",
-        guestStatus: "👤 Misafir Bağlandı (ID: ",
-        savedStatus: "✅ Kayıtlı: "
-      },
-      en: {
-        google: "Sign in with Google",
-        guest: "Play as Guest 👤",
-        logout: "Sign Out",
-        prompt: "Sign in to save your progress & diamonds",
-        guestStatus: "👤 Connected as Guest (ID: ",
-        savedStatus: "✅ Saved: "
-      }
-    };
-
-    let currentUser = null;
-
-    function detectGameLang() {
-      const playText = (document.getElementById('btn-play')?.textContent || '').trim();
-      if (playText.includes('Savaşa')) return 'tr';
-      if (playText.includes('دخول')) return 'ar';
-      if (playText.includes('Play') || playText.includes('Battle') || playText.includes('Enter')) return 'en';
-      if (document.documentElement.dir === 'rtl') return 'ar';
-      return 'en';
-    }
-
-    function updateAuthUI() {
-      const lang = detectGameLang();
-      const t = authTexts[lang] || authTexts.en;
-      const statusEl = document.getElementById('user-status');
-      const btnsEl = document.getElementById('auth-buttons');
-      const logoutBtn = document.getElementById('btn-logout');
-
-      if (!statusEl || !btnsEl || !logoutBtn) return;
-
-      document.getElementById('btn-google').textContent = t.google;
-      document.getElementById('btn-guest').textContent = t.guest;
-      logoutBtn.textContent = t.logout;
-
-      if (currentUser) {
-        btnsEl.classList.add('hidden');
-        logoutBtn.classList.remove('hidden');
-        if (currentUser.isAnonymous) {
-          statusEl.textContent = t.guestStatus + currentUser.uid.slice(0, 6) + ")";
-        } else {
-          statusEl.textContent = t.savedStatus + (currentUser.displayName || currentUser.email);
+    (function() {
+      const authTexts = {
+        ar: {
+          google: "دخول Google",
+          guest: "لعب كزائر 👤",
+          logout: "تسجيل الخروج",
+          prompt: "سجّل الدخول لحفظ تقدمك والألماس مستقبلاً",
+          guestStatus: "👤 متصل كزائر (ID: ",
+          savedStatus: "✅ محفوظ: ",
+          loading: "جاري التحقق..."
+        },
+        tr: {
+          google: "Google ile Giriş",
+          guest: "Misafir Girişi 👤",
+          logout: "Hesaptan Çık",
+          prompt: "İlerlemeni ve elmaslarını kaydetmek için giriş yap",
+          guestStatus: "👤 Misafir Bağlandı (ID: ",
+          savedStatus: "✅ Kayıtlı: ",
+          loading: "Kontrol ediliyor..."
+        },
+        en: {
+          google: "Sign in with Google",
+          guest: "Play as Guest 👤",
+          logout: "Sign Out",
+          prompt: "Sign in to save your progress & diamonds",
+          guestStatus: "👤 Connected as Guest (ID: ",
+          savedStatus: "✅ Saved: ",
+          loading: "Checking..."
         }
-      } else {
-        btnsEl.classList.remove('hidden');
-        logoutBtn.classList.add('hidden');
-        statusEl.textContent = t.prompt;
-      }
-    }
-
-    // تحديث فوري للغة الآن وكل نصف ثانية لمواكبة أي تغيير يقوم به game.js
-    updateAuthUI();
-    setInterval(updateAuthUI, 400);
-
-    // تهيئة Firebase
-    if (typeof firebase !== 'undefined') {
-      const firebaseConfig = {
-        apiKey: "AIzaSyC8LPVALvrp8066bXgdVkZPZmcGLQD5hvE",
-        authDomain: "empire-wars-dbcf4.firebaseapp.com",
-        databaseURL: "https://firebaseio.com",
-        projectId: "empire-wars-dbcf4",
-        storageBucket: "empire-wars-dbcf4.firebasestorage.app",
-        messagingSenderId: "157731491385",
-        appId: "1:157731491385:web:67432685b66a6b83b287e8",
-        measurementId: "G-9Q4WDQLCP9"
       };
 
-      if (!firebase.apps.length) {
-        firebase.initializeApp(firebaseConfig);
+      let currentUser = null;
+      let authReady = false;
+
+      function detectLang() {
+        const playBtn = document.getElementById('btn-play');
+        const txt = playBtn ? playBtn.innerText : '';
+        if (txt.indexOf('Savaşa') !== -1) return 'tr';
+        if (txt.indexOf('دخول') !== -1) return 'ar';
+        if (txt.indexOf('Play') !== -1 || txt.indexOf('Battle') !== -1 || txt.indexOf('Enter') !== -1) return 'en';
+        const active = document.querySelector('[data-lang].active');
+        const l = active ? active.getAttribute('data-lang') : 'auto';
+        if (l === 'tr' || l === 'ar' || l === 'en') return l;
+        return document.documentElement.dir === 'rtl' ? 'ar' : 'en';
       }
-      const auth = firebase.auth();
-      const rtdb = firebase.database();
 
-      auth.onAuthStateChanged((user) => {
-        currentUser = user;
-        const nameInput = document.getElementById('inp-name');
+      function refreshAuthBox() {
+        const lang = detectLang();
+        const t = authTexts[lang] || authTexts.en;
+        const statusEl = document.getElementById('user-status');
+        const btnsEl = document.getElementById('auth-buttons');
+        const logoutBtn = document.getElementById('btn-logout');
+        const gBtn = document.getElementById('btn-google');
+        const guestBtn = document.getElementById('btn-guest');
 
-        if (user) {
-          if (!user.isAnonymous && user.displayName && (nameInput.value === "user" || nameInput.value === "Kavkaz")) {
-            nameInput.value = user.displayName.slice(0, 16);
-          }
-          rtdb.ref('users/' + user.uid).update({
-            lastSeen: firebase.database.ServerValue.TIMESTAMP,
-            isGuest: user.isAnonymous
-          });
+        if (!statusEl) return;
+        if (gBtn) gBtn.innerText = t.google;
+        if (guestBtn) guestBtn.innerText = t.guest;
+        if (logoutBtn) logoutBtn.innerText = t.logout;
+
+        if (!authReady) {
+          statusEl.innerText = t.loading;
+          return;
         }
-        updateAuthUI();
-      });
 
-      document.getElementById('btn-google').onclick = () => {
-        const provider = new firebase.auth.GoogleAuthProvider();
-        auth.signInWithPopup(provider).catch((err) => {
-          if (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment') {
-            auth.signInWithRedirect(provider);
+        if (currentUser) {
+          if (btnsEl) btnsEl.style.display = 'none';
+          if (logoutBtn) {
+            logoutBtn.classList.remove('hidden');
+            logoutBtn.style.display = 'block';
+          }
+          if (currentUser.isAnonymous) {
+            statusEl.innerText = t.guestStatus + currentUser.uid.slice(0, 6) + ")";
           } else {
-            alert("Error: " + err.message);
+            statusEl.innerText = t.savedStatus + (currentUser.displayName || currentUser.email);
           }
-        });
-      };
+        } else {
+          if (btnsEl) btnsEl.style.display = 'flex';
+          if (logoutBtn) logoutBtn.style.display = 'none';
+          statusEl.innerText = t.prompt;
+        }
+      }
 
-      document.getElementById('btn-guest').onclick = () => {
-        auth.signInAnonymously().catch((err) => {
-          alert("Error: " + err.message);
-        });
-      };
+      // تحديث اللغة باستمرار
+      refreshAuthBox();
+      setInterval(refreshAuthBox, 300);
 
-      document.getElementById('btn-logout').onclick = () => {
-        auth.signOut();
-      };
-    } else {
-      document.getElementById('user-status').textContent = "تعذر تحميل مكتبة Firebase - تأكد من الإنترنت";
-    }
-  </script>
+      // التحقق من تحميل Firebase
+      if (typeof firebase === 'undefined') {
+        document.getElementById('user-status').innerText = "⚠️ Firebase SDK لم يُحمّل";
+        return;
+      }
 
-  <script src="game.js"></script>
-</body>
-</html>
+      try {
+        const firebaseConfig = {
+          apiKey: "AIzaSyC8LPVALvrp8066bXgdVkZPZmcGLQD5hvE",
+          authDomain: "https://firebaseapp.com",
+          databaseURL: "https://firebaseio.com",
+          projectId: "empire-wars-dbcf4",
+          storageBucket: "empire-wars-dbcf4.firebasestorage.app",
+          messagingSenderId: "157731491385",
+          appId: "1:157731491385:web:67432685b66a6b83b287e8",
+          measurementId: "G-9Q4WDQLCP9"
+        };
+
+        if (!firebase.apps.length) {
+          firebase.initializeApp(firebaseConfig);
+        }
+
+        const auth = firebase.auth();
+        const rtdb = firebase.database();
+
+        auth.onAuthStateChanged(function(user) {
+          authReady = true;
+          currentUser = user;
+          const nameInput = document.getElementById('inp-name');
+          if (user) {
+            if (!user.isAnonymous && user.displayName && (nameInput.value === "user" || nameInput.value === "Kavkaz")) {
+              nameInput.value = user.displayName.slice(0, 16);
+            }
+            rtdb.ref('users/' + user.uid).update({

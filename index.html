@@ -83,110 +83,19 @@
   </div>
   <div id="leaderboard" class="leaderboard hidden"><div id="lb-head" class="lb-title">جدول الصدارة</div><div id="lb-list"></div></div>
 
-  <script src="game.js?v=8"></script>
+  <script src="game.js?v=10"></script>
   <script>
-    (function() {
-      var dict = {
-        ar: { g: "دخول Google", u: "لعب كزائر 👤", o: "تسجيل الخروج", p: "سجّل الدخول لحفظ تقدمك", gs: "👤 متصل كزائر (ID: ", ss: "✅ محفوظ: ", ld: "جاري الاتصال..." },
-        tr: { g: "Google ile Giriş", u: "Misafir Girişi 👤", o: "Hesaptan Çık", p: "İlerlemeni kaydetmek için giriş yap", gs: "👤 Misafir Bağlandı (ID: ", ss: "✅ Kayıtlı: ", ld: "Bağlanıyor..." },
-        en: { g: "Sign in with Google", u: "Play as Guest 👤", o: "Sign Out", p: "Sign in to save your progress", gs: "👤 Connected as Guest (ID: ", ss: "✅ Saved: ", ld: "Connecting..." }
-      };
-      window._fbUser = null;
-      window._fbReady = false;
-
-      function detectLang() {
-        var b = document.getElementById('btn-play');
-        var s = b ? b.innerText : '';
-        if (s.indexOf('Savaşa') !== -1) return 'tr';
-        if (s.indexOf('دخول') !== -1) return 'ar';
-        if (s.indexOf('Play') !== -1 || s.indexOf('Battle') !== -1 || s.indexOf('Enter') !== -1) return 'en';
-        return document.documentElement.dir === 'rtl' ? 'ar' : 'en';
-      }
-
-      window.updateAuthBox = function() {
-        var t = dict[detectLang()] || dict.en;
-        var st = document.getElementById('user-status');
-        var box = document.getElementById('auth-buttons');
-        var out = document.getElementById('btn-logout');
-        if (!st) return;
-        document.getElementById('btn-google').innerText = t.g;
-        document.getElementById('btn-guest').innerText = t.u;
-        out.innerText = t.o;
-        if (!window._fbReady) { st.innerText = t.ld; return; }
-        if (window._fbUser) {
-          box.style.display = 'none';
-          out.classList.remove('hidden');
-          out.style.display = 'block';
-          st.innerText = window._fbUser.isAnonymous ? (t.gs + window._fbUser.uid.slice(0, 6) + ")") : (t.ss + (window._fbUser.displayName || window._fbUser.email));
-        } else {
-          box.style.display = 'flex';
-          out.style.display = 'none';
-          st.innerText = t.p;
-        }
-      };
-
-      window.updateAuthBox();
-      setInterval(window.updateAuthBox, 300);
-
-      var base = "https://www.gstatic" + ".com/firebasejs/10.7.1/";
-      var libs = ["firebase-app-compat.js", "firebase-auth-compat.js", "firebase-database-compat.js"];
-
-      function loadLib(i) {
-        if (i >= libs.length) { startFirebase(); return; }
-        var sc = document.createElement('script');
-        sc.src = base + libs[i];
-        sc.onload = function() { loadLib(i + 1); };
-        sc.onerror = function() { document.getElementById('user-status').innerText = "Error: " + libs[i]; };
-        document.body.appendChild(sc);
-      }
-
-      function startFirebase() {
-        var pid = "empire-wars-dbcf4";
-        var cfg = {
-          apiKey: "AIzaSyC8LPVALvrp8066bXgdVkZPZmcGLQD5hvE",
-          authDomain: pid + ".firebaseapp" + ".com",
-          databaseURL: "https://" + pid + "-default-rtdb.firebaseio" + ".com",
-          projectId: pid,
-          storageBucket: pid + ".firebasestorage.app",
-          messagingSenderId: "157731491385",
-          appId: "1:157731491385:web:67432685b66a6b83b287e8",
-          measurementId: "G-9Q4WDQLCP9"
-        };
-        if (!firebase.apps.length) firebase.initializeApp(cfg);
-        var auth = firebase.auth();
-        var rtdb = firebase.database();
-
-        auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
-        auth.getRedirectResult().catch(function(e) { if (e && e.message) alert(e.message); });
-
-        auth.onAuthStateChanged(function(u) {
-          window._fbReady = true;
-          window._fbUser = u;
-          var inp = document.getElementById('inp-name');
-          if (u) {
-            if (!u.isAnonymous && u.displayName && (inp.value === "user" || inp.value === "Kavkaz")) inp.value = u.displayName.slice(0, 16);
-            rtdb.ref('users/' + u.uid).update({ lastSeen: firebase.database.ServerValue.TIMESTAMP, isGuest: u.isAnonymous });
-          }
-          window.updateAuthBox();
-        });
-
-        document.getElementById('btn-google').onclick = function() {
-          var p = new firebase.auth.GoogleAuthProvider();
-          p.setCustomParameters({ prompt: 'select_account' });
-          auth.signInWithPopup(p).catch(function(e) {
-            if (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment' || e.code === 'auth/cancelled-popup-request') auth.signInWithRedirect(p);
-            else alert(e.message);
-          });
-        };
-        document.getElementById('btn-guest').onclick = function() {
-          auth.signInAnonymously().catch(function(e) { alert(e.message); });
-        };
-        document.getElementById('btn-logout').onclick = function() {
-          auth.signOut();
-        };
-      }
-      loadLib(0);
-    })();
+  (function(){
+    var d={ar:{g:"دخول Google",u:"لعب كزائر 👤",o:"تسجيل الخروج",p:"سجّل الدخول لحفظ تقدمك",gs:"👤 متصل كزائر: ",ss:"✅ محفوظ: ",ld:"جاري الاتصال..."},tr:{g:"Google ile Giriş",u:"Misafir Girişi 👤",o:"Hesaptan Çık",p:"İlerlemeni kaydetmek için giriş yap",gs:"👤 Misafir: ",ss:"✅ Kayıtlı: ",ld:"Bağlanıyor..."},en:{g:"Sign in with Google",u:"Play as Guest 👤",o:"Sign Out",p:"Sign in to save your progress",gs:"👤 Guest: ",ss:"✅ Saved: ",ld:"Connecting..."}};
+    var u=null,r=false;
+    function gl(){var s=(document.getElementById('btn-play')||{}).innerText||'';if(s.indexOf('Savaşa')>-1)return'tr';if(s.indexOf('دخول')>-1)return'ar';if(s.indexOf('Play')>-1||s.indexOf('Battle')>-1||s.indexOf('Enter')>-1)return'en';return document.documentElement.dir=='rtl'?'ar':'en';}
+    function ui(){var t=d[gl()]||d.en,st=document.getElementById('user-status'),bx=document.getElementById('auth-buttons'),ot=document.getElementById('btn-logout')||document.getElementById('b-out'),gb=document.getElementById('btn-google')||document.getElementById('b-goog'),ub=document.getElementById('btn-guest')||document.getElementById('b-gues');if(!st)return;if(gb)gb.innerText=t.g;if(ub)ub.innerText=t.u;if(ot)ot.innerText=t.o;if(!r){st.innerText=t.ld;return;}if(u){if(bx)bx.style.display='none';if(ot){ot.classList.remove('hidden');ot.style.display='block';}st.innerText=u.isAnonymous?(t.gs+u.uid.slice(0,6)):(t.ss+(u.displayName||u.email));}else{if(bx)bx.style.display='flex';if(ot)ot.style.display='none';st.innerText=t.p;}}
+    ui();setInterval(ui,300);
+    var h="https://www.gstatic"+".com/firebasejs/10.7.1/",ls=["firebase-app-compat.js","firebase-auth-compat.js","firebase-database-compat.js"];
+    function ld(i){if(i>=ls.length)return go();var s=document.createElement('script');s.src=h+ls[i];s.onload=function(){ld(i+1);};document.body.appendChild(s);}
+    function go(){var p="empire-wars-dbcf4";if(!firebase.apps.length)firebase.initializeApp({apiKey:"AIzaSyC8LPVALvrp8066bXgdVkZPZmcGLQD5hvE",authDomain:p+".firebaseapp"+".com",databaseURL:"https://"+p+"-default-rtdb.firebaseio"+".com",projectId:p,appId:"1:157731491385:web:67432685b66a6b83b287e8"});var a=firebase.auth(),db=firebase.database();a.setPersistence(firebase.auth.Auth.Persistence.LOCAL);a.getRedirectResult().catch(function(){});a.onAuthStateChanged(function(x){r=true;u=x;if(x)db.ref('users/'+x.uid).update({lastSeen:firebase.database.ServerValue.TIMESTAMP,isGuest:x.isAnonymous});ui();});var gb=document.getElementById('btn-google')||document.getElementById('b-goog'),ub=document.getElementById('btn-guest')||document.getElementById('b-gues'),ot=document.getElementById('btn-logout')||document.getElementById('b-out');if(gb)gb.onclick=function(){var pr=new firebase.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});a.signInWithPopup(pr).catch(function(e){if(e.code=='auth/popup-blocked'||e.code=='auth/operation-not-supported-in-this-environment')a.signInWithRedirect(pr);else alert(e.message);});};if(ub)ub.onclick=function(){a.signInAnonymously().catch(function(e){alert(e.message);});};if(ot)ot.onclick=function(){a.signOut();};}
+    ld(0);
+  })();
   </script>
 </body>
 </html>

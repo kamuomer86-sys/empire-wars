@@ -89,24 +89,6 @@
   <script src="https://gstatic.com"></script>
 
   <script>
-    const firebaseConfig = {
-      apiKey: "AIzaSyC8LPVALvrp8066bXgdVkZPZmcGLQD5hvE",
-      authDomain: "empire-wars-dbcf4.firebaseapp.com",
-      databaseURL: "https://firebaseio.com",
-      projectId: "empire-wars-dbcf4",
-      storageBucket: "empire-wars-dbcf4.firebasestorage.app",
-      messagingSenderId: "157731491385",
-      appId: "1:157731491385:web:67432685b66a6b83b287e8",
-      measurementId: "G-9Q4WDQLCP9"
-    };
-
-    if (!firebase.apps.length) {
-      firebase.initializeApp(firebaseConfig);
-    }
-    const auth = firebase.auth();
-    const rtdb = firebase.database();
-
-    // قاموس ترجمة قسم تسجيل الدخول
     const authTexts = {
       ar: {
         google: "دخول Google",
@@ -136,21 +118,23 @@
 
     let currentUser = null;
 
-    function getActiveLang() {
-      const activeBtn = document.querySelector('[data-lang].active');
-      let lang = activeBtn ? activeBtn.getAttribute('data-lang') : 'auto';
-      if (lang === 'auto') {
-        const nav = (navigator.language || 'en').slice(0, 2);
-        lang = authTexts[nav] ? nav : 'en';
-      }
-      return authTexts[lang] ? lang : 'en';
+    function detectGameLang() {
+      const playText = (document.getElementById('btn-play')?.textContent || '').trim();
+      if (playText.includes('Savaşa')) return 'tr';
+      if (playText.includes('دخول')) return 'ar';
+      if (playText.includes('Play') || playText.includes('Battle') || playText.includes('Enter')) return 'en';
+      if (document.documentElement.dir === 'rtl') return 'ar';
+      return 'en';
     }
 
     function updateAuthUI() {
-      const t = authTexts[getActiveLang()];
+      const lang = detectGameLang();
+      const t = authTexts[lang] || authTexts.en;
       const statusEl = document.getElementById('user-status');
       const btnsEl = document.getElementById('auth-buttons');
       const logoutBtn = document.getElementById('btn-logout');
+
+      if (!statusEl || !btnsEl || !logoutBtn) return;
 
       document.getElementById('btn-google').textContent = t.google;
       document.getElementById('btn-guest').textContent = t.guest;
@@ -171,54 +155,68 @@
       }
     }
 
-    // تحديث الترجمة عند الضغط على أزرار اللغة
-    document.querySelectorAll('[data-lang]').forEach(btn => {
-      btn.addEventListener('click', () => setTimeout(updateAuthUI, 50));
-    });
-
-    // مراقبة حالة تسجيل الدخول
-    auth.onAuthStateChanged((user) => {
-      currentUser = user;
-      const nameInput = document.getElementById('inp-name');
-
-      if (user) {
-        if (!user.isAnonymous && user.displayName && (nameInput.value === "user" || nameInput.value === "Kavkaz")) {
-          nameInput.value = user.displayName.slice(0, 16);
-        }
-        rtdb.ref('users/' + user.uid).update({
-          lastSeen: firebase.database.ServerValue.TIMESTAMP,
-          isGuest: user.isAnonymous
-        });
-      }
-      updateAuthUI();
-    });
-
-    // الدخول بحساب Google (مع دعم الهاتف وتطبيقات WebView/TWA)
-    document.getElementById('btn-google').onclick = () => {
-      const provider = new firebase.auth.GoogleAuthProvider();
-      auth.signInWithPopup(provider).catch((err) => {
-        // إذا حظر المتصفح أو التطبيق النافذة المنبثقة، نستخدم إعادة التوجيه تلقائياً
-        if (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment') {
-          auth.signInWithRedirect(provider);
-        } else {
-          alert("Error: " + err.message);
-        }
-      });
-    };
-
-    // الدخول كزائر
-    document.getElementById('btn-guest').onclick = () => {
-      auth.signInAnonymously().catch((err) => {
-        alert("Error: " + err.message);
-      });
-    };
-
-    // تسجيل الخروج
-    document.getElementById('btn-logout').onclick = () => {
-      auth.signOut();
-    };
-
+    // تحديث فوري للغة الآن وكل نصف ثانية لمواكبة أي تغيير يقوم به game.js
     updateAuthUI();
+    setInterval(updateAuthUI, 400);
+
+    // تهيئة Firebase
+    if (typeof firebase !== 'undefined') {
+      const firebaseConfig = {
+        apiKey: "AIzaSyC8LPVALvrp8066bXgdVkZPZmcGLQD5hvE",
+        authDomain: "empire-wars-dbcf4.firebaseapp.com",
+        databaseURL: "https://firebaseio.com",
+        projectId: "empire-wars-dbcf4",
+        storageBucket: "empire-wars-dbcf4.firebasestorage.app",
+        messagingSenderId: "157731491385",
+        appId: "1:157731491385:web:67432685b66a6b83b287e8",
+        measurementId: "G-9Q4WDQLCP9"
+      };
+
+      if (!firebase.apps.length) {
+        firebase.initializeApp(firebaseConfig);
+      }
+      const auth = firebase.auth();
+      const rtdb = firebase.database();
+
+      auth.onAuthStateChanged((user) => {
+        currentUser = user;
+        const nameInput = document.getElementById('inp-name');
+
+        if (user) {
+          if (!user.isAnonymous && user.displayName && (nameInput.value === "user" || nameInput.value === "Kavkaz")) {
+            nameInput.value = user.displayName.slice(0, 16);
+          }
+          rtdb.ref('users/' + user.uid).update({
+            lastSeen: firebase.database.ServerValue.TIMESTAMP,
+            isGuest: user.isAnonymous
+          });
+        }
+        updateAuthUI();
+      });
+
+      document.getElementById('btn-google').onclick = () => {
+        const provider = new firebase.auth.GoogleAuthProvider();
+        auth.signInWithPopup(provider).catch((err) => {
+          if (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment') {
+            auth.signInWithRedirect(provider);
+          } else {
+            alert("Error: " + err.message);
+          }
+        });
+      };
+
+      document.getElementById('btn-guest').onclick = () => {
+        auth.signInAnonymously().catch((err) => {
+          alert("Error: " + err.message);
+        });
+      };
+
+      document.getElementById('btn-logout').onclick = () => {
+        auth.signOut();
+      };
+    } else {
+      document.getElementById('user-status').textContent = "تعذر تحميل مكتبة Firebase - تأكد من الإنترنت";
+    }
   </script>
 
   <script src="game.js"></script>

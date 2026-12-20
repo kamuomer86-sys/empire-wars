@@ -18,6 +18,17 @@
         <button type="button" class="pct-btn" data-lang="en">EN</button>
       </div>
       <h1>👑 EMPİRE WARS</h1>
+
+      <!-- قسم تسجيل الدخول والحفظ -->
+      <div id="auth-box" class="input-group" style="background:rgba(0,0,0,0.45); padding:8px; border-radius:8px; margin-bottom:10px; border:1px solid rgba(255,255,255,0.1);">
+        <div id="user-status" style="font-size:12px; color:#f1c40f; margin-bottom:6px; font-weight:bold;">جاري التحقق من الحساب...</div>
+        <div id="auth-buttons" style="display:flex; gap:5px;">
+          <button type="button" id="btn-google" class="pct-btn" style="flex:1; background:#db4437; color:#fff; border:none;">دخول Google</button>
+          <button type="button" id="btn-guest" class="pct-btn" style="flex:1;">لعب كزائر 👤</button>
+        </div>
+        <button type="button" id="btn-logout" class="pct-btn hidden" style="width:100%; margin-top:5px; font-size:11px; padding:4px;">تسجيل الخروج</button>
+      </div>
+
       <div class="input-group">
         <input type="text" id="inp-name" value="user" maxlength="16">
       </div>
@@ -71,6 +82,81 @@
     <div class="hud-box"><span id="hud-troops" class="value">624</span></div>
   </div>
   <div id="leaderboard" class="leaderboard hidden"><div id="lb-head" class="lb-title">جدول الصدارة</div><div id="lb-list"></div></div>
+
+  <!-- مكتبات Firebase -->
+  <script src="https://gstatic.com"></script>
+  <script src="https://gstatic.com"></script>
+  <script src="https://gstatic.com"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyC8LPVALvrp8066bXgdVkZPZmcGLQD5hvE",
+      authDomain: "empire-wars-dbcf4.firebaseapp.com",
+      databaseURL: "https://empire-wars-dbcf4-default-rtdb.firebaseio.com",
+      projectId: "empire-wars-dbcf4",
+      storageBucket: "empire-wars-dbcf4.firebasestorage.app",
+      messagingSenderId: "157731491385",
+      appId: "1:157731491385:web:67432685b66a6b83b287e8",
+      measurementId: "G-9Q4WDQLCP9"
+    };
+
+    if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
+    const auth = firebase.auth();
+    const rtdb = firebase.database();
+
+    // مراقبة حالة تسجيل الدخول
+    auth.onAuthStateChanged((user) => {
+      const statusEl = document.getElementById('user-status');
+      const btnsEl = document.getElementById('auth-buttons');
+      const logoutBtn = document.getElementById('btn-logout');
+      const nameInput = document.getElementById('inp-name');
+
+      if (user) {
+        btnsEl.classList.add('hidden');
+        logoutBtn.classList.remove('hidden');
+        if (user.isAnonymous) {
+          statusEl.textContent = "👤 متصل كزائر (ID: " + user.uid.slice(0, 6) + ")";
+        } else {
+          statusEl.textContent = "✅ محفوظ: " + (user.displayName || user.email);
+          if (user.displayName && nameInput.value === "user") {
+            nameInput.value = user.displayName.slice(0, 16);
+          }
+        }
+        // حفظ/تحديث بيانات اللاعب في قاعدة البيانات للمستقبل (الألماس)
+        rtdb.ref('users/' + user.uid).update({
+          lastSeen: firebase.database.ServerValue.TIMESTAMP,
+          isGuest: user.isAnonymous
+        });
+      } else {
+        btnsEl.classList.remove('hidden');
+        logoutBtn.classList.add('hidden');
+        statusEl.textContent = "سجّل الدخول لحفظ تقدمك والألماس مستقبلاً";
+      }
+    });
+
+    // الدخول بحساب Google
+    document.getElementById('btn-google').onclick = () => {
+      const provider = new firebase.auth.GoogleAuthProvider();
+      auth.signInWithPopup(provider).catch((err) => {
+        alert("تعذر الدخول: " + err.message);
+      });
+    };
+
+    // الدخول كزائر
+    document.getElementById('btn-guest').onclick = () => {
+      auth.signInAnonymously().catch((err) => {
+        alert("تعذر الدخول كزائر: " + err.message);
+      });
+    };
+
+    // تسجيل الخروج
+    document.getElementById('btn-logout').onclick = () => {
+      auth.signOut();
+    };
+  </script>
+
   <script src="game.js"></script>
 </body>
 </html>

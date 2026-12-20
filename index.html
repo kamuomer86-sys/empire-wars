@@ -20,11 +20,15 @@
       </div>
       <h1>👑 EMPİRE WARS</h1>
 
-      <div id="auth-box" class="input-group" style="background:rgba(0,0,0,0.5);padding:8px;border-radius:8px;margin-bottom:10px;border:1px solid rgba(255,255,255,0.15);">
+      <div id="auth-box" class="input-group" style="background:rgba(0,0,0,0.55);padding:8px;border-radius:8px;margin-bottom:10px;border:1px solid rgba(255,255,255,0.15);">
         <div id="user-status" style="font-size:12px;color:#f1c40f;margin-bottom:6px;font-weight:bold;">...</div>
-        <div id="auth-buttons" style="display:flex;gap:5px;">
-          <button type="button" id="btn-google" class="pct-btn" style="flex:1;background:#db4437;color:#fff;border:none;">Google</button>
-          <button type="button" id="btn-guest" class="pct-btn" style="flex:1;">👤 Guest</button>
+        <div id="auth-form" style="display:flex;flex-direction:column;gap:5px;">
+          <input type="email" id="inp-email" placeholder="Email" style="padding:7px;border-radius:5px;border:1px solid #444;background:#111;color:#fff;font-size:13px;">
+          <input type="password" id="inp-pass" placeholder="Password (6+)" style="padding:7px;border-radius:5px;border:1px solid #444;background:#111;color:#fff;font-size:13px;">
+          <div style="display:flex;gap:5px;">
+            <button type="button" id="btn-email" class="pct-btn" style="flex:1;background:#27ae60;color:#fff;border:none;font-weight:bold;">Login / Register</button>
+            <button type="button" id="btn-guest" class="pct-btn" style="flex:1;">👤 Guest</button>
+          </div>
         </div>
         <button type="button" id="btn-logout" class="pct-btn hidden" style="width:100%;margin-top:5px;font-size:11px;padding:4px;">Logout</button>
       </div>
@@ -83,59 +87,23 @@
   </div>
   <div id="leaderboard" class="leaderboard hidden"><div id="lb-head" class="lb-title">جدول الصدارة</div><div id="lb-list"></div></div>
 
-  <script src="game.js?v=11"></script>
+  <script src="game.js?v=13"></script>
   <script>
   (function(){
-    // 1. حفظ واسترجاع جميع اختيارات اللاعب تلقائياً (اللغة، الخريطة، النمط، الصعوبة، اللون)
     var attrs=['data-lang','data-mode','data-map','data-diff','data-color'];
-    document.addEventListener('click',function(e){
-      var b=e.target.closest('button');if(!b)return;
-      attrs.forEach(function(a){var v=b.getAttribute(a);if(v)localStorage.setItem('ew_pref_'+a,v);});
-    });
-    setTimeout(function(){
-      attrs.forEach(function(a){
-        var saved=localStorage.getItem('ew_pref_'+a);
-        if(saved){var btn=document.querySelector('button['+a+'="'+saved+'"]');if(btn)btn.click();}
-      });
-    },250);
+    document.addEventListener('click',function(e){if(!e.isTrusted)return;var b=e.target.closest('button');if(!b)return;attrs.forEach(function(a){var v=b.getAttribute(a);if(v)localStorage.setItem('ew_pref_'+a,v);});},true);
+    function applySaved(){attrs.forEach(function(a){var s=localStorage.getItem('ew_pref_'+a);if(s){var b=document.querySelector('button['+a+'="'+s+'"]');if(b&&!b.classList.contains('active'))b.click();}});}
+    setTimeout(applySaved,600);setTimeout(applySaved,1400);
 
-    // 2. إدارة تسجيل الدخول والترجمة
-    var d={ar:{g:"دخول Google",u:"لعب كزائر 👤",o:"تسجيل الخروج",p:"سجّل الدخول لحفظ تقدمك",gs:"👤 متصل كزائر: ",ss:"✅ محفوظ: ",ld:"جاري الاتصال..."},tr:{g:"Google ile Giriş",u:"Misafir Girişi 👤",o:"Hesaptan Çık",p:"İlerlemeni kaydetmek için giriş yap",gs:"👤 Misafir: ",ss:"✅ Kayıtlı: ",ld:"Bağlanıyor..."},en:{g:"Sign in with Google",u:"Play as Guest 👤",o:"Sign Out",p:"Sign in to save your progress",gs:"👤 Guest: ",ss:"✅ Saved: ",ld:"Connecting..."}};
+    var d={ar:{em:"البريد الإلكتروني",pw:"كلمة المرور (6 أحرف+)",b:"دخول / إنشاء حساب",u:"زائر 👤",o:"تسجيل الخروج",p:"سجّل الدخول لحفظ تقدمك",gs:"👤 متصل كزائر: ",ss:"✅ محفوظ: ",ld:"جاري الاتصال...",err:"أدخل الإيميل وكلمة المرور (6 أحرف+)"},tr:{em:"E-posta adresi",pw:"Şifre (en az 6 karakter)",b:"Giriş / Kayıt Ol",u:"Misafir 👤",o:"Hesaptan Çık",p:"İlerlemeni kaydetmek için giriş yap",gs:"👤 Misafir: ",ss:"✅ Kayıtlı: ",ld:"Bağlanıyor...",err:"E-posta ve en az 6 haneli şifre girin"},en:{em:"Email address",pw:"Password (6+ chars)",b:"Login / Register",u:"Guest 👤",o:"Sign Out",p:"Sign in to save your progress",gs:"👤 Guest: ",ss:"✅ Saved: ",ld:"Connecting...",err:"Enter email and password (6+ chars)"}};
     var u=JSON.parse(localStorage.getItem('ew_user_cache')||'null'),r=!!u;
     function gl(){var s=(document.getElementById('btn-play')||{}).innerText||'';if(s.indexOf('Savaşa')>-1)return'tr';if(s.indexOf('دخول')>-1)return'ar';if(s.indexOf('Play')>-1||s.indexOf('Battle')>-1||s.indexOf('Enter')>-1)return'en';return document.documentElement.dir=='rtl'?'ar':'en';}
-    function ui(){var t=d[gl()]||d.en,st=document.getElementById('user-status'),bx=document.getElementById('auth-buttons'),ot=document.getElementById('btn-logout'),gb=document.getElementById('btn-google'),ub=document.getElementById('btn-guest');if(!st)return;gb.innerText=t.g;ub.innerText=t.u;ot.innerText=t.o;if(!r){st.innerText=t.ld;return;}if(u){bx.style.display='none';ot.classList.remove('hidden');ot.style.display='block';st.innerText=u.isAnonymous?(t.gs+u.uid.slice(0,6)):(t.ss+(u.displayName||u.email));}else{bx.style.display='flex';ot.style.display='none';st.innerText=t.p;}}
+    function ui(){var t=d[gl()]||d.en,st=document.getElementById('user-status'),fm=document.getElementById('auth-form'),ot=document.getElementById('btn-logout');if(!st)return;document.getElementById('inp-email').placeholder=t.em;document.getElementById('inp-pass').placeholder=t.pw;document.getElementById('btn-email').innerText=t.b;document.getElementById('btn-guest').innerText=t.u;ot.innerText=t.o;if(!r){st.innerText=t.ld;return;}if(u){fm.style.display='none';ot.classList.remove('hidden');ot.style.display='block';st.innerText=u.isAnonymous?(t.gs+u.uid.slice(0,6)):(t.ss+(u.email||u.uid.slice(0,6)));}else{fm.style.display='flex';ot.style.display='none';st.innerText=t.p;}}
     ui();setInterval(ui,300);
 
     var h="https://www.gstatic"+".com/firebasejs/10.7.1/",ls=["firebase-app-compat.js","firebase-auth-compat.js","firebase-database-compat.js"];
     function ld(i){if(i>=ls.length)return go();var s=document.createElement('script');s.src=h+ls[i];s.onload=function(){ld(i+1);};document.body.appendChild(s);}
-    function go(){
-      var p="empire-wars-dbcf4";
-      if(!firebase.apps.length)firebase.initializeApp({apiKey:"AIzaSyC8LPVALvrp8066bXgdVkZPZmcGLQD5hvE",authDomain:p+".firebaseapp"+".com",databaseURL:"https://"+p+"-default-rtdb.firebaseio"+".com",projectId:p,appId:"1:157731491385:web:67432685b66a6b83b287e8"});
-      var a=firebase.auth(),db=firebase.database();
-      a.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
-      a.onAuthStateChanged(function(x){
-        r=true;u=x;
-        if(x){
-          localStorage.setItem('ew_user_cache',JSON.stringify({uid:x.uid,displayName:x.displayName,email:x.email,isAnonymous:x.isAnonymous}));
-          db.ref('users/'+x.uid).update({lastSeen:firebase.database.ServerValue.TIMESTAMP,isGuest:x.isAnonymous,name:x.displayName||''});
-        }else{
-          localStorage.removeItem('ew_user_cache');
-        }
-        ui();
-      });
-      document.getElementById('btn-google').onclick=function(){
-        var pr=new firebase.auth.GoogleAuthProvider();
-        pr.setCustomParameters({prompt:'select_account'});
-        a.signInWithPopup(pr).catch(function(e){alert(e.message);});
-      };
-      document.getElementById('btn-guest').onclick=function(){
-        a.signInAnonymously().catch(function(e){alert(e.message);});
-      };
-      document.getElementById('btn-logout').onclick=function(){
-        localStorage.removeItem('ew_user_cache');
-        a.signOut();
-      };
-    }
+    function go(){var p="empire-wars-dbcf4";if(!firebase.apps.length)firebase.initializeApp({apiKey:"AIzaSyC8LPVALvrp8066bXgdVkZPZmcGLQD5hvE",authDomain:p+".firebaseapp"+".com",databaseURL:"https://"+p+"-default-rtdb.firebaseio"+".com",projectId:p,appId:"1:157731491385:web:67432685b66a6b83b287e8"});var a=firebase.auth(),db=firebase.database();a.setPersistence(firebase.auth.Auth.Persistence.LOCAL);a.onAuthStateChanged(function(x){r=true;u=x;if(x){localStorage.setItem('ew_user_cache',JSON.stringify({uid:x.uid,email:x.email,isAnonymous:x.isAnonymous}));db.ref('users/'+x.uid).update({lastSeen:firebase.database.ServerValue.TIMESTAMP,isGuest:x.isAnonymous,email:x.email||''});}else{localStorage.removeItem('ew_user_cache');}ui();});document.getElementById('btn-email').onclick=function(){var em=document.getElementById('inp-email').value.trim(),pw=document.getElementById('inp-pass').value,t=d[gl()]||d.en;if(!em||pw.length<6)return alert(t.err);a.signInWithEmailAndPassword(em,pw).catch(function(e){if(e.code==='auth/user-not-found'||e.code==='auth/invalid-credential')a.createUserWithEmailAndPassword(em,pw).catch(function(err){alert(err.message);});else alert(e.message);});};document.getElementById('btn-guest').onclick=function(){a.signInAnonymously().catch(function(e){alert(e.message);});};document.getElementById('btn-logout').onclick=function(){localStorage.removeItem('ew_user_cache');a.signOut();};}
     ld(0);
   })();
   </script>

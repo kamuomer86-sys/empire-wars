@@ -84,14 +84,14 @@
   </div>
   <div id="leaderboard" class="leaderboard hidden"><div id="lb-head" class="lb-title">جدول الصدارة</div><div id="lb-list"></div></div>
 
-  <script src="game.js?v=6"></script>
+  <script src="game.js?v=7"></script>
 
   <script>
     (function() {
       var dict = {
-        ar: { g: "دخول Google", u: "لعب كزائر 👤", o: "تسجيل الخروج", p: "سجّل الدخول لحفظ تقدمك والألماس مستقبلاً", gs: "👤 متصل كزائر (ID: ", ss: "✅ محفوظ: ", ld: "جاري الاتصال..." },
-        tr: { g: "Google ile Giriş", u: "Misafir Girişi 👤", o: "Hesaptan Çık", p: "İlerlemeni ve elmaslarını kaydetmek için giriş yap", gs: "👤 Misafir Bağlandı (ID: ", ss: "✅ Kayıtlı: ", ld: "Bağlanıyor..." },
-        en: { g: "Sign in with Google", u: "Play as Guest 👤", o: "Sign Out", p: "Sign in to save your progress & diamonds", gs: "👤 Connected as Guest (ID: ", ss: "✅ Saved: ", ld: "Connecting..." }
+        ar: { g: "دخول Google", u: "لعب كزائر 👤", o: "تسجيل الخروج", p: "سجّل الدخول لحفظ تقدمك", gs: "👤 متصل كزائر (ID: ", ss: "✅ محفوظ: ", ld: "جاري الاتصال..." },
+        tr: { g: "Google ile Giriş", u: "Misafir Girişi 👤", o: "Hesaptan Çık", p: "İlerlemeni kaydetmek için giriş yap", gs: "👤 Misafir Bağlandı (ID: ", ss: "✅ Kayıtlı: ", ld: "Bağlanıyor..." },
+        en: { g: "Sign in with Google", u: "Play as Guest 👤", o: "Sign Out", p: "Sign in to save your progress", gs: "👤 Connected as Guest (ID: ", ss: "✅ Saved: ", ld: "Connecting..." }
       };
 
       window._fbUser = null;
@@ -173,6 +173,14 @@
         var auth = firebase.auth();
         var rtdb = firebase.database();
 
+        // تثبيت الجلسة محلياً لكي لا يُطلب تسجيل الدخول في كل مرة
+        auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+
+        // التقاط نتيجة العودة من صفحة تسجيل دخول Google
+        auth.getRedirectResult().catch(function(e) {
+          if (e && e.message) alert(e.message);
+        });
+
         auth.onAuthStateChanged(function(u) {
           window._fbReady = true;
           window._fbUser = u;
@@ -191,26 +199,10 @@
 
         document.getElementById('btn-google').onclick = function() {
           var p = new firebase.auth.GoogleAuthProvider();
+          p.setCustomParameters({ prompt: 'select_account' });
           auth.signInWithPopup(p).catch(function(e) {
-            if (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment') {
+            if (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment' || e.code === 'auth/cancelled-popup-request') {
               auth.signInWithRedirect(p);
             } else {
               alert(e.message);
             }
-          });
-        };
-
-        document.getElementById('btn-guest').onclick = function() {
-          auth.signInAnonymously().catch(function(e) { alert(e.message); });
-        };
-
-        document.getElementById('btn-logout').onclick = function() {
-          auth.signOut();
-        };
-      }
-
-      loadLib(0);
-    })();
-  </script>
-</body>
-</html>

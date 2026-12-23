@@ -11,7 +11,6 @@ const LOCKSTEP_TICK_MS = 50;
 let cmdQueue = new Map();
 let processedCmdKeys = new Set();
 let lobbyTickInterval = null;
-let netPingTimer = null;
 let matchStartedFlag = false;
 let activeLobbyPlayers = [];
 let globalPresenceInterval = null;
@@ -44,15 +43,11 @@ function startGlobalOnlineCounter() {
   pingPresence();
   presenceRef.onDisconnect().remove().catch(() => {});
   clearInterval(globalPresenceInterval);
-  globalPresenceInterval = setInterval(pingPresence, 15000);
+  globalPresenceInterval = setInterval(pingPresence, 10000);
   
   allRef.on('value', (snap) => {
     const val = snap.val() || {};
-    const now = Date.now();
-    let count = 0;
-    Object.values(val).forEach(v => {
-      if (v && v.ts && (now - v.ts) < 45000) count++;
-    });
+    let count = Object.keys(val).length;
     count = Math.max(1, count);
     const txtEl = document.getElementById('lobby-online-text');
     if (txtEl) txtEl.textContent = `${count} ${t('onlineCount')}`;
@@ -82,7 +77,6 @@ function updateMapIntelCard() {
 
 function cleanupNetworkSession() {
   clearInterval(lobbyTickInterval);
-  clearInterval(netPingTimer);
   if (roomRef) {
     roomRef.off();
     roomRef.child(`players/${MY_DEVICE_ID}`).remove().catch(() => {});
@@ -121,21 +115,24 @@ async function startMatchFlow() {
   if (waitWrap) waitWrap.style.display = 'block';
   
   const bucketKey = `${gameMode}_${selectedMapType}`;
-  const roomsQuery = netDb.ref(`rooms/${bucketKey}`).orderByChild('status').equalTo('waiting').limitToFirst(5);
+  const bucketRef = netDb.ref(`rooms/${bucketKey}`);
   
   let chosenRoomId = null;
   let roomData = null;
   
   try {
-    const snap = await roomsQuery.once('value');
+    const snap = await bucketRef.once('value');
     const rooms = snap.val() || {};
     const now = Date.now();
     for (const [rid, rVal] of Object.entries(rooms)) {
+      if (!rVal) continue;
       const pCount = rVal.players ? Object.keys(rVal.players).length : 0;
-      if (rVal && rVal.status === 'waiting' && pCount < 15 && rVal.startAt && rVal.startAt > now + 2000) {
+      if (rVal.status === 'waiting' && pCount < 15 && rVal.startAt && rVal.startAt > now + 2000) {
         chosenRoomId = rid;
         roomData = rVal;
         break;
+      } else if (rVal.startAt && (now - rVal.startAt) > 120000) {
+        bucketRef.child(rid).remove().catch(() => {});
       }
     }
   } catch (e) {}
@@ -151,11 +148,11 @@ async function startMatchFlow() {
       mode: gameMode,
       map: selectedMapType
     };
-    await netDb.ref(`rooms/${bucketKey}/${chosenRoomId}`).set(roomData);
+    await bucketRef.child(chosenRoomId).set(roomData);
   }
   
   currentRoomId = chosenRoomId;
-  roomRef = netDb.ref(`rooms/${bucketKey}/${chosenRoomId}`);
+  roomRef = bucketRef.child(chosenRoomId);
   
   const myPlayerRef = roomRef.child(`players/${MY_DEVICE_ID}`);
   await myPlayerRef.set({
@@ -180,10 +177,12 @@ async function startMatchFlow() {
   
   roomRef.on('value', (snap) => {
     const val = snap.val();
-    if (!val || !val.players) return;
+    if (!val) return;
+    roomData = val;
     
-    const sortedUids = Object.keys(val.players).sort();
-    activeLobbyPlayers = sortedUids.map(u => val.players[u]).filter(Boolean);
+    const playersObj = val.players || {};
+    const sortedUids = Object.keys(playersObj).sort();
+    activeLobbyPlayers = sortedUids.map(u => playersObj[u]).filter(Boolean);
     
     if (pillsEl) {
       pillsEl.innerHTML = activeLobbyPlayers.map(p => {
@@ -198,7 +197,7 @@ async function startMatchFlow() {
     }
     
     const remMs = (val.startAt || Date.now()) - Date.now();
-    if (!matchStartedFlag && remMs <= 0) {
+    if (!matchStartedFlag && (val.status === 'playing' || remMs <= 0)) {
       launchDeterministicOnlineMatch(val);
     }
   });
@@ -245,7 +244,6 @@ function launchDeterministicOnlineMatch(roomVal) {
   const meObj = playersObj[MY_DEVICE_ID];
   if (meObj && meObj.spawn) spawnPoint = meObj.spawn;
   
-  const remotes = orderedPlayers.filter(p => p && p.uid !== MY_DEVICE_ID);
   const firstPlayer = orderedPlayers[0];
   if (firstPlayer) {
     const savedName = playerName;

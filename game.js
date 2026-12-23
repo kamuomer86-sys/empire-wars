@@ -181,7 +181,9 @@ function beginActualMatch(remotePlayers = []) {
   if (!netActive) initBattle(remotePlayers);
   gameState = 'PLAYING'; autoActive = false;
   showBattleControls(true); focusCameraOnSpawn(spawnPoint); updateUI();
+  if (typeof TutorialSystem !== 'undefined') TutorialSystem.start();
 }
+
 
 function isBorderingTarget(f, targetId) {
   const dxL = [1, -1, 0, 0], dyL = [0, 0, 1, -1];

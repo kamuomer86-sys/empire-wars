@@ -94,7 +94,7 @@ const TutorialSystem = {
       style.id = 'ew-tutorial-style';
       style.innerHTML = `
             #ew-tut-fab {
-        position: absolute; top: 14px; left: 14px; width: 26px; height: 26px;
+        position: absolute; top: 14px; left: 14px; width: 22px; height: 22px;
         border-radius: 50%; background: rgba(15, 41, 64, 0.9);
         border: 1.5px solid #38bdf8; color: #38bdf8; font-size: 16px; font-weight: bold;
         display: flex; align-items: center; justify-content: center;

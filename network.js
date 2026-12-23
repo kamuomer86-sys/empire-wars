@@ -98,7 +98,7 @@ async function startMatchFlow() {
     for (const [rid, rVal] of Object.entries(rooms)) {
       if (!rVal) continue;
       const pCount = rVal.players ? Object.keys(rVal.players).length : 0;
-      if (rVal.status === 'waiting' && pCount < 15 && rVal.startAt && rVal.startAt > now + 3500) {
+      if (rVal.status === 'waiting' && pCount < 15 && rVal.startAt && rVal.startAt > now + 4500) {
         chosenRoomId = rid; roomData = rVal; break;
       } else if (rVal.startAt && (now - rVal.startAt) > 120000) {
         bucketRef.child(rid).remove().catch(() => {});
@@ -143,26 +143,36 @@ async function startMatchFlow() {
         return `<span class="wait-pill" style="border-color:${p.color || '#22c55e'}">${fImg} ${p.name || 'Player'}</span>`;
       }).join('');
     }
-    if (!matchStartedFlag && sortedUids.length >= 15) {
-      roomRef.update({ status: 'playing', startAt: Date.now() + 800 }).catch(() => {});
+    if (!matchStartedFlag && sortedUids.length >= 15 && val.status === 'waiting') {
+      roomRef.update({ status: 'locking', startAt: Date.now() + 2000 }).catch(() => {});
     }
-    const remMs = (val.startAt || Date.now()) - Date.now();
-    if (!matchStartedFlag && (val.status === 'playing' || remMs <= 0)) launchDeterministicOnlineMatch(val);
   });
 
+  let launchTriggered = false;
   lobbyTickInterval = setInterval(() => {
     if (!roomData || matchStartedFlag) return;
     const remMs = Math.max(0, roomData.startAt - Date.now());
     const remSec = Math.ceil(remMs / 1000);
     if (txtSpawn) txtSpawn.textContent = `${t('waitTitle')}: ${remSec}s (${activeLobbyPlayers.length}/15)`;
     if (waitBar) waitBar.style.width = Math.max(0, Math.min(100, (remMs / (ONLINE_CONFIG.waitSeconds * 1000)) * 100)) + '%';
-    if (remMs <= 0) {
-      roomRef.once('value').then(s => {
-        const latest = s.val();
-        if (latest && latest.players && latest.players[MY_DEVICE_ID] && !matchStartedFlag) launchDeterministicOnlineMatch(latest);
-      }).catch(() => {});
+
+    if (remMs <= 1500 && roomData.status === 'waiting') {
+      roomRef.update({ status: 'locking' }).catch(() => {});
     }
-  }, 250);
+
+    if (remMs <= 0 && !launchTriggered) {
+      launchTriggered = true;
+      setTimeout(() => {
+        if (!roomRef || matchStartedFlag) return;
+        roomRef.once('value').then(s => {
+          const latest = s.val();
+          if (latest && latest.players && latest.players[MY_DEVICE_ID] && !matchStartedFlag) {
+            launchDeterministicOnlineMatch(latest);
+          }
+        }).catch(() => {});
+      }, 650);
+    }
+  }, 200);
 }
 
 function launchDeterministicOnlineMatch(roomVal) {
@@ -178,7 +188,7 @@ function launchDeterministicOnlineMatch(roomVal) {
   const orderedPlayers = sortedUids.map((uid, idx) => { uidToFactionId.set(uid, idx + 1); return playersObj[uid]; });
 
   myFactionId = uidToFactionId.get(MY_DEVICE_ID) || 1;
-  matchStartAt = roomVal.startAt || Date.now();
+  matchStartAt = (roomVal.startAt || Date.now()) + 650;
   currentTick = 0;
   if (playersObj[MY_DEVICE_ID]?.spawn) spawnPoint = playersObj[MY_DEVICE_ID].spawn;
 

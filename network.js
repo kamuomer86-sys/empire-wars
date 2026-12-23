@@ -50,7 +50,7 @@ function startGlobalOnlineCounter() {
 
 function sendNetCmd(type, payload = {}) {
   if (!netActive || !roomRef) return;
-  roomRef.child('cmds').push({ uid: MY_DEVICE_ID, tick: currentTick + 3, type, ...payload }).catch(() => {});
+  roomRef.child('cmds').push({ uid: MY_DEVICE_ID, tick: currentTick + 8, type, ...payload }).catch(() => {});
 }
 
 function updateMapIntelCard() {
@@ -72,6 +72,9 @@ function cleanupNetworkSession() {
   activeLobbyPlayers = []; cmdQueue.clear(); processedCmdKeys.clear(); uidToFactionId.clear(); currentTick = 0;
 }
 
+let serverTimeOffset = 0;
+function getServerNow() { return Date.now() + serverTimeOffset; }
+
 async function startMatchFlow() {
   if (!isOnlineMode) {
     if (!spawnPoint) spawnPoint = findRandomLand(20);
@@ -83,41 +86,70 @@ async function startMatchFlow() {
 
   cleanupNetworkSession();
   netActive = true;
+
+  // مزامنة وقت الهاتف مع سيرفر Firebase لتجنب اختلاف الساعات بين اللاعبين
+  try {
+    const offSnap = await netDb.ref('.info/serverTimeOffset').once('value');
+    serverTimeOffset = offSnap.val() || 0;
+  } catch (e) {}
+
   const waitWrap = document.getElementById('wait-progress-wrap');
   const waitBar = document.getElementById('wait-progress-bar');
   const pillsEl = document.getElementById('wait-players-pills');
   const txtSpawn = document.getElementById('txt-spawn');
   if (waitWrap) waitWrap.style.display = 'block';
 
-  const bucketRef = netDb.ref(`rooms/${gameMode}_${selectedMapType}`);
+  // استخدام مسار موحد حسب النمط فقط (أو عام) لتجميع اللاعبين معاً بسرعة
+  const bucketKey = `${gameMode}_lobby`;
+  const bucketRef = netDb.ref(`rooms/${bucketKey}`);
   let chosenRoomId = null, roomData = null;
 
   try {
     const snap = await bucketRef.once('value');
-    const rooms = snap.val() || {}, now = Date.now();
+    const rooms = snap.val() || {}, now = getServerNow();
     for (const [rid, rVal] of Object.entries(rooms)) {
       if (!rVal) continue;
       const pCount = rVal.players ? Object.keys(rVal.players).length : 0;
-      if (rVal.status === 'waiting' && pCount < 15 && rVal.startAt && rVal.startAt > now + 4500) {
-        chosenRoomId = rid; roomData = rVal; break;
-      } else if (rVal.startAt && (now - rVal.startAt) > 120000) {
+      if (rVal.status === 'waiting' && pCount > 0 && pCount < 15 && rVal.startAt && rVal.startAt > now + 2500) {
+        chosenRoomId = rid;
+        roomData = rVal;
+        // توحيد الخريطة مع خريطة منشئ الغرفة حتى لا يحدث تعارض
+        if (rVal.map && rVal.map !== selectedMapType) {
+          selectedMapType = rVal.map;
+          if (typeof generateMap === 'function') { generateMap(); generatePreviewDots(); centerCamera(); }
+        }
+        break;
+      } else if (rVal.startAt && (now - rVal.startAt) > 90000) {
         bucketRef.child(rid).remove().catch(() => {});
       }
     }
   } catch (e) {}
 
   if (!chosenRoomId) {
-    chosenRoomId = `R_${Date.now()}_${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+    chosenRoomId = `R_${getServerNow()}_${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
     const seed = Math.floor(Math.random() * 999999) + 1;
-    roomData = { status: 'waiting', seed, startAt: Date.now() + (ONLINE_CONFIG.waitSeconds * 1000), mode: gameMode, map: selectedMapType };
+    roomData = {
+      status: 'waiting',
+      seed,
+      startAt: getServerNow() + (ONLINE_CONFIG.waitSeconds * 1000),
+      mode: gameMode,
+      map: selectedMapType
+    };
     await bucketRef.child(chosenRoomId).set(roomData);
   }
 
   currentRoomId = chosenRoomId;
   roomRef = bucketRef.child(chosenRoomId);
   const myPlayerRef = roomRef.child(`players/${MY_DEVICE_ID}`);
-  spawnPoint = spawnPoint || findRandomLand(20);
-  await myPlayerRef.set({ uid: MY_DEVICE_ID, name: playerName, color: playerColor, flag: playerFlag, spawn: spawnPoint, joinedAt: Date.now() });
+  spawnPoint = findRandomLand(20);
+  await myPlayerRef.set({
+    uid: MY_DEVICE_ID,
+    name: playerName,
+    color: playerColor,
+    flag: playerFlag,
+    spawn: spawnPoint,
+    joinedAt: getServerNow()
+  });
   myPlayerRef.onDisconnect().remove().catch(() => {});
 
   roomRef.child('cmds').on('child_added', (cSnap) => {
@@ -143,37 +175,28 @@ async function startMatchFlow() {
         return `<span class="wait-pill" style="border-color:${p.color || '#22c55e'}">${fImg} ${p.name || 'Player'}</span>`;
       }).join('');
     }
-    if (!matchStartedFlag && sortedUids.length >= 15 && val.status === 'waiting') {
-      roomRef.update({ status: 'locking', startAt: Date.now() + 2000 }).catch(() => {});
+    if (!matchStartedFlag && sortedUids.length >= 15) {
+      roomRef.update({ status: 'playing', startAt: getServerNow() + 800 }).catch(() => {});
     }
+    const remMs = (val.startAt || getServerNow()) - getServerNow();
+    if (!matchStartedFlag && (val.status === 'playing' || remMs <= 0)) launchDeterministicOnlineMatch(val);
   });
 
-  let launchTriggered = false;
   lobbyTickInterval = setInterval(() => {
     if (!roomData || matchStartedFlag) return;
-    const remMs = Math.max(0, roomData.startAt - Date.now());
+    const remMs = Math.max(0, roomData.startAt - getServerNow());
     const remSec = Math.ceil(remMs / 1000);
     if (txtSpawn) txtSpawn.textContent = `${t('waitTitle')}: ${remSec}s (${activeLobbyPlayers.length}/15)`;
     if (waitBar) waitBar.style.width = Math.max(0, Math.min(100, (remMs / (ONLINE_CONFIG.waitSeconds * 1000)) * 100)) + '%';
-
-    if (remMs <= 1500 && roomData.status === 'waiting') {
-      roomRef.update({ status: 'locking' }).catch(() => {});
+    if (remMs <= 0) {
+      roomRef.once('value').then(s => {
+        const latest = s.val();
+        if (latest && latest.players && latest.players[MY_DEVICE_ID] && !matchStartedFlag) launchDeterministicOnlineMatch(latest);
+      }).catch(() => {});
     }
-
-    if (remMs <= 0 && !launchTriggered) {
-      launchTriggered = true;
-      setTimeout(() => {
-        if (!roomRef || matchStartedFlag) return;
-        roomRef.once('value').then(s => {
-          const latest = s.val();
-          if (latest && latest.players && latest.players[MY_DEVICE_ID] && !matchStartedFlag) {
-            launchDeterministicOnlineMatch(latest);
-          }
-        }).catch(() => {});
-      }, 650);
-    }
-  }, 200);
+  }, 250);
 }
+
 
 function launchDeterministicOnlineMatch(roomVal) {
   if (matchStartedFlag) return;
@@ -188,7 +211,7 @@ function launchDeterministicOnlineMatch(roomVal) {
   const orderedPlayers = sortedUids.map((uid, idx) => { uidToFactionId.set(uid, idx + 1); return playersObj[uid]; });
 
   myFactionId = uidToFactionId.get(MY_DEVICE_ID) || 1;
-  matchStartAt = (roomVal.startAt || Date.now()) + 650;
+  matchStartAt = (roomVal.startAt || getServerNow()) + 650;
   currentTick = 0;
   if (playersObj[MY_DEVICE_ID]?.spawn) spawnPoint = playersObj[MY_DEVICE_ID].spawn;
 

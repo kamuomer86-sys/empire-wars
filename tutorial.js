@@ -88,53 +88,75 @@ const TutorialSystem = {
       ]
     }
   },
-  injectStyles() {
+    injectStyles() {
       if (document.getElementById('ew-tutorial-style')) return;
       const style = document.createElement('style');
       style.id = 'ew-tutorial-style';
       style.innerHTML = `
+      #ew-tut-fab {
+        position: fixed; bottom: 18px; left: 18px; width: 42px; height: 42px;
+        border-radius: 50%; background: linear-gradient(145deg, #00a8ff, #0077b6);
+        border: 2px solid #fff; color: #fff; font-size: 20px; font-weight: bold;
+        display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 4px 15px rgba(0, 168, 255, 0.45); cursor: pointer; z-index: 9000;
+      }
       #ew-tut-overlay {
         position: fixed; inset: 0; background: rgba(6, 12, 20, 0.85);
         display: flex; align-items: center; justify-content: center;
         z-index: 99999; backdrop-filter: blur(4px); font-family: sans-serif;
       }
       #ew-tut-box {
-        background: linear-gradient(145deg, #0f1c2e, #162942);
+        position: relative; background: linear-gradient(145deg, #0f1c2e, #162942);
         border: 2px solid #00a8ff; border-radius: 16px; width: 88%; max-width: 360px;
-        padding: 20px; color: #fff; text-align: center;
+        padding: 22px 20px 20px; color: #fff; text-align: center;
         box-shadow: 0 10px 30px rgba(0, 168, 255, 0.25);
       }
-      .ew-tut-header {
-        font-size: 13px; color: #00a8ff; text-transform: uppercase;
-        letter-spacing: 1px; margin-bottom: 12px; font-weight: bold;
+      #ew-tut-x {
+        position: absolute; top: 10px; right: 12px; width: 30px; height: 30px;
+        border-radius: 50%; border: 1px solid #3c4d63; background: #1e2f47;
+        color: #ff6b6b; font-size: 16px; font-weight: bold; cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
       }
-      .ew-tut-icon { font-size: 46px; margin: 8px 0; }
-      .ew-tut-title { font-size: 19px; font-weight: bold; margin-bottom: 10px; color: #ffd32a; }
-      .ew-tut-desc { font-size: 14px; line-height: 1.5; color: #d2dae2; margin-bottom: 18px; min-height: 60px; }
-      .ew-tut-dots { display: flex; justify-content: center; gap: 6px; margin-bottom: 18px; }
+      .ew-tut-header { font-size: 13px; color: #00a8ff; letter-spacing: 1px; margin-bottom: 10px; font-weight: bold; }
+      .ew-tut-icon { font-size: 44px; margin: 6px 0; }
+      .ew-tut-title { font-size: 18px; font-weight: bold; margin-bottom: 8px; color: #ffd32a; }
+      .ew-tut-desc { font-size: 14px; line-height: 1.5; color: #d2dae2; margin-bottom: 16px; min-height: 58px; }
+      .ew-tut-dots { display: flex; justify-content: center; gap: 6px; margin-bottom: 16px; }
       .ew-tut-dot { width: 8px; height: 8px; border-radius: 50%; background: #3c4d63; transition: 0.3s; }
       .ew-tut-dot.active { background: #00a8ff; width: 20px; border-radius: 4px; }
       .ew-tut-btns { display: flex; gap: 10px; }
-      .ew-tut-btn {
-        flex: 1; padding: 11px; border: none; border-radius: 10px;
-        font-size: 15px; font-weight: bold; cursor: pointer;
-      }
+      .ew-tut-btn { flex: 1; padding: 11px; border: none; border-radius: 10px; font-size: 15px; font-weight: bold; cursor: pointer; }
       #ew-tut-skip { background: #24364d; color: #a4b0be; flex: 0.5; }
       #ew-tut-next { background: #0097e6; color: #fff; }
     `;
       document.head.appendChild(style);
     },
     
-      detectLang() {
-    const code = (typeof getLangCode === 'function') ? getLangCode() : (localStorage.getItem('ew_pref_lang') || 'en');
-    return this.translations[code] ? code : 'en';
-  },
+    detectLang() {
+      const code = (typeof getLangCode === 'function') ? getLangCode() : (localStorage.getItem('ew_pref_lang') || 'en');
+      return this.translations[code] ? code : 'en';
+    },
     
-    start(force = false) {
-      if (!force && localStorage.getItem('ew_tutorial_done') === 'true') return;
+    initButton() {
+      this.injectStyles();
+      if (!document.getElementById('ew-tut-fab')) {
+        const btn = document.createElement('button');
+        btn.id = 'ew-tut-fab';
+        btn.type = 'button';
+        btn.textContent = '?';
+        btn.onclick = () => this.open();
+        document.body.appendChild(btn);
+      }
+      setInterval(() => {
+        const lobby = document.getElementById('lobby-screen');
+        const fab = document.getElementById('ew-tut-fab');
+        if (fab && lobby) fab.style.display = lobby.classList.contains('hidden') ? 'none' : 'flex';
+      }, 300);
+    },
+    
+    open() {
       this.lang = this.detectLang();
       this.currentStep = 0;
-      this.injectStyles();
       this.render();
     },
     
@@ -157,6 +179,7 @@ const TutorialSystem = {
       
       overlay.innerHTML = `
       <div id="ew-tut-box">
+        <button id="ew-tut-x" type="button">✕</button>
         <div class="ew-tut-header">${t.title}</div>
         <div class="ew-tut-icon">${step.icon}</div>
         <div class="ew-tut-title">${step.head}</div>
@@ -169,6 +192,7 @@ const TutorialSystem = {
       </div>
     `;
       
+      document.getElementById('ew-tut-x').onclick = () => this.close();
       document.getElementById('ew-tut-skip').onclick = () => this.close();
       document.getElementById('ew-tut-next').onclick = () => {
         if (isLast) this.close();
@@ -178,8 +202,9 @@ const TutorialSystem = {
     },
     
     close() {
-      localStorage.setItem('ew_tutorial_done', 'true');
       const overlay = document.getElementById('ew-tut-overlay');
       if (overlay) overlay.remove();
     }
   };
+  
+  TutorialSystem.initButton();

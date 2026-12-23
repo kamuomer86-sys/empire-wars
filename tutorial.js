@@ -93,13 +93,14 @@ const TutorialSystem = {
       const style = document.createElement('style');
       style.id = 'ew-tutorial-style';
       style.innerHTML = `
-      #ew-tut-fab {
-        position: fixed; bottom: 18px; left: 18px; width: 42px; height: 42px;
-        border-radius: 50%; background: linear-gradient(145deg, #00a8ff, #0077b6);
-        border: 2px solid #fff; color: #fff; font-size: 20px; font-weight: bold;
+            #ew-tut-fab {
+        position: absolute; top: 14px; left: 14px; width: 30px; height: 30px;
+        border-radius: 50%; background: rgba(15, 41, 64, 0.9);
+        border: 1.5px solid #38bdf8; color: #38bdf8; font-size: 16px; font-weight: bold;
         display: flex; align-items: center; justify-content: center;
-        box-shadow: 0 4px 15px rgba(0, 168, 255, 0.45); cursor: pointer; z-index: 9000;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); cursor: pointer; z-index: 20;
       }
+
       #ew-tut-overlay {
         position: fixed; inset: 0; background: rgba(6, 12, 20, 0.85);
         display: flex; align-items: center; justify-content: center;
@@ -137,23 +138,21 @@ const TutorialSystem = {
       return this.translations[code] ? code : 'en';
     },
     
-    initButton() {
-      this.injectStyles();
-      if (!document.getElementById('ew-tut-fab')) {
-        const btn = document.createElement('button');
-        btn.id = 'ew-tut-fab';
-        btn.type = 'button';
-        btn.textContent = '?';
-        btn.onclick = () => this.open();
-        document.body.appendChild(btn);
-      }
-      setInterval(() => {
-        const lobby = document.getElementById('lobby-screen');
-        const fab = document.getElementById('ew-tut-fab');
-        if (fab && lobby) fab.style.display = lobby.classList.contains('hidden') ? 'none' : 'flex';
-      }, 300);
-    },
-    
+      initButton() {
+    this.injectStyles();
+    const card = document.querySelector('#lobby-screen .lobby-card');
+    if (card && !document.getElementById('ew-tut-fab')) {
+      if (getComputedStyle(card).position === 'static') card.style.position = 'relative';
+      const btn = document.createElement('button');
+      btn.id = 'ew-tut-fab';
+      btn.type = 'button';
+      btn.textContent = '?';
+      btn.onclick = () => this.open();
+      card.appendChild(btn);
+    }
+  },
+
+
     open() {
       this.lang = this.detectLang();
       this.currentStep = 0;

@@ -1122,3 +1122,234 @@ generateMap();
 generatePreviewDots();
 centerCamera();
 requestAnimationFrame(mainLoop);
+
+// === الجزء 37: نظام طلبات التحالف اليدوية الشفافة (محاذية لزر الخروج فوق البانر) ===
+(function setupManualAllianceFeed() {
+  const s = document.createElement('style');
+  s.textContent = `
+    #ew-diplo-feed {
+      position: fixed;
+      right: 8px;
+      bottom: 72px; /* محاذٍ تماماً لأسفل زر الخروج وفوق بانر الإعلان */
+      z-index: 98;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      pointer-events: none;
+      max-width: 78vw;
+    }
+    .ew-feed-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      pointer-events: auto;
+      animation: ewFeedIn 0.18s ease-out;
+    }
+    .ew-feed-text {
+      background: rgba(8, 18, 28, 0.72);
+      color: #f8fafc;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 4px;
+      text-shadow: 0 1px 2px #000;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 54vw;
+    }
+    .ew-feed-text.accepted-msg {
+      background: rgba(22, 163, 74, 0.85);
+      color: #ffffff;
+    }
+    .ew-accept-pill {
+      background: #16a34a;
+      hover: #15803d;
+      color: #ffffff;
+      border: 1px solid #4ade80;
+      border-radius: 4px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+      white-space: nowrap;
+    }
+    @keyframes ewFeedIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  `;
+  document.head.appendChild(s);
+  
+  const feedBox = document.createElement('div');
+  feedBox.id = 'ew-diplo-feed';
+  document.body.appendChild(feedBox);
+  
+  const pendingRequests = new Map(); // senderId -> { el, timer }
+  
+  function getTexts() {
+    const l = typeof getLangCode === 'function' ? getLangCode() : 'ar';
+    if (l === 'tr') return { req: 'saldırmazlık paktı talep ediyor.', btn: 'Kabul et', ok: 'saldırmazlık paktını kabul etti.', sent: 'ittifak teklifi gönderildi.' };
+    if (l === 'en') return { req: 'requests a non-aggression pact.', btn: 'Accept', ok: 'accepted the pact.', sent: 'alliance request sent.' };
+    return { req: 'يطلب معاهدة عدم اعتداء.', btn: 'قبول', ok: 'تم قبول معاهدة التحالف.', sent: 'تم إرسال طلب التحالف.' };
+  }
+  
+  function showStatusNotice(text) {
+    const row = document.createElement('div');
+    row.className = 'ew-feed-row';
+    row.innerHTML = `<span class="ew-feed-text accepted-msg">${text}</span>`;
+    feedBox.appendChild(row);
+    setTimeout(() => row.remove(), 4500);
+  }
+  
+  window.pushIncomingAllianceRequest = function(senderId, onAcceptCallback) {
+    const me = factionMap.get(1);
+    const sender = factionMap.get(senderId);
+    if (!me || !sender || sender.tiles === 0 || me.allies.has(senderId) || sender.teamId === me.teamId) return;
+    if (pendingRequests.has(senderId)) return;
+    
+    const txt = getTexts();
+    const row = document.createElement('div');
+    row.className = 'ew-feed-row';
+    
+    const lbl = document.createElement('span');
+    lbl.className = 'ew-feed-text';
+    lbl.textContent = `${sender.name} ${txt.req}`;
+    
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ew-accept-pill';
+    btn.textContent = txt.btn;
+    
+    const removeReq = () => {
+      const item = pendingRequests.get(senderId);
+      if (item) { clearTimeout(item.timer);
+        pendingRequests.delete(senderId); }
+      row.remove();
+    };
+    
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      removeReq();
+      me.allies.add(senderId);
+      sender.allies.add(me.id);
+      spawnEmote(sender.centerX, sender.centerY, '🤝', sender.id);
+      showStatusNotice(`${sender.name}: ${txt.ok}`);
+      if (typeof onAcceptCallback === 'function') onAcceptCallback();
+    };
+    
+    row.append(lbl, btn);
+    feedBox.appendChild(row);
+    
+    const timer = setTimeout(removeReq, 15000);
+    pendingRequests.set(senderId, { el: row, timer });
+  };
+  
+  // 1. اعتراض القبول التلقائي في ذكاء البطل (الجزء 8 و) وتحويله لطلب يدوي
+  const origAdd = Set.prototype.add;
+  Set.prototype.add = function(val) {
+    const me = typeof factionMap !== 'undefined' ? factionMap.get(1) : null;
+    if (me && this === me.allies && typeof val === 'number' && val !== me.id) {
+      const callerStack = (new Error().stack || '');
+      if (callerStack.includes('setupChampionAI')) {
+        window.pushIncomingAllianceRequest(val);
+        return this; // منع الإضافة التلقائية بدون موافقة اللاعب
+      }
+    }
+    return origAdd.call(this, val);
+  };
+  
+  // 2. استقبال وإرسال طلبات التحالف في وضع الأونلاين عبر Firebase
+  const dbUrl = ONLINE_CONFIG.databaseURL.replace(/\/$/, '');
+  const myUid = localStorage.getItem('ew_device_id') || '';
+  
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.circle-main-btn');
+    if (!btn || btn.textContent !== '🤝') return;
+    
+    // إذا كان الخصم لاعباً حقيقياً في الأونلاين، نرسل له طلباً بدلاً من القبول الفوري
+    const targetId = lastTapInfo && lastTapInfo.ownerId;
+    const target = targetId ? factionMap.get(targetId) : null;
+    if (target && !target.isBot) {
+      const me = factionMap.get(1);
+      if (me) me.allies.delete(target.id);
+      target.allies.delete(1);
+      showStatusNotice(`${target.name}: ${getTexts().sent}`);
+      
+      // بث طلب التحالف للغرفة النشطة
+      if (typeof firebase !== 'undefined' && firebase.database) {
+        firebase.database().ref('alliance_reqs').push({
+          fromName: playerName,
+          fromFlag: playerFlag || '',
+          toName: target.name,
+          ts: Date.now()
+        });
+      }
+    }
+  }, true);
+  
+  // الاستماع لطلبات التحالف الواردة من اللاعبين الحقيقيين في الأونلاين
+  setTimeout(() => {
+    if (typeof firebase !== 'undefined' && firebase.database) {
+      if (!firebase.apps.length) firebase.initializeApp({ databaseURL: ONLINE_CONFIG.databaseURL });
+      const reqRef = firebase.database().ref('alliance_reqs');
+      const startListenTime = Date.now();
+      reqRef.on('child_added', (snap) => {
+        const d = snap.val();
+        if (!d || d.ts < startListenTime || d.toName !== playerName) return;
+        const sender = factions.find(f => !f.isBot && f.tiles > 0 && f.name === d.fromName);
+        if (sender) {
+          window.pushIncomingAllianceRequest(sender.id, () => {
+            firebase.database().ref('alliance_acks').push({
+              accepterName: playerName,
+              requesterName: sender.name,
+              ts: Date.now()
+            });
+          });
+        }
+      });
+      
+      firebase.database().ref('alliance_acks').on('child_added', (snap) => {
+        const d = snap.val();
+        if (!d || d.ts < startListenTime || d.requesterName !== playerName) return;
+        const accepter = factions.find(f => !f.isBot && f.tiles > 0 && f.name === d.accepterName);
+        const me = factionMap.get(1);
+        if (accepter && me) {
+          me.allies.add(accepter.id);
+          accepter.allies.add(me.id);
+          spawnEmote(accepter.centerX, accepter.centerY, '🤝', accepter.id);
+          showStatusNotice(`${accepter.name} ${getTexts().ok}`);
+        }
+      });
+    }
+  }, 1500);
+  
+  // 3. في وضع البوتات: السماح للبوتات المجاورة بإرسال طلبات تحالف يدوية لك أحياناً
+  setInterval(() => {
+    if (typeof gameState === 'undefined' || gameState !== 'PLAYING') return;
+    if (gameMode !== 'br' || pendingRequests.size >= 2) return;
+    const me = factionMap.get(1);
+    if (!me || me.tiles === 0) return;
+    
+    const candidates = factions.filter(f =>
+      f.isBot && !f.isMinor && f.tiles > 0 &&
+      !me.allies.has(f.id) && f.teamId !== me.teamId &&
+      typeof isBorderingTarget === 'function' && isBorderingTarget(me, f.id)
+    );
+    if (candidates.length > 0 && Math.random() < 0.25) {
+      const pick = candidates[Math.floor(Math.random() * candidates.length)];
+      window.pushIncomingAllianceRequest(pick.id);
+    }
+  }, 9000);
+  
+  // تنظيف الإشعارات عند الخروج من الجولة
+  setInterval(() => {
+    if (typeof gameState !== 'undefined' && gameState !== 'PLAYING') {
+      feedBox.innerHTML = '';
+      pendingRequests.clear();
+    }
+  }, 500);
+})();

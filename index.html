@@ -1,76 +1,207 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>EMPİRE WARS</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
 </head>
 <body>
   <canvas id="gameCanvas"></canvas>
 
+  <div id="lobby-top-bar">
+    <div id="lang-dropdown-wrap">
+      <button id="lang-dropdown-btn" type="button">🌐 Auto ▾</button>
+      <div id="lang-dropdown-menu" class="hidden">
+        <button type="button" data-lang="auto" class="active">🌐 Auto</button>
+        <button type="button" data-lang="ar">🇸🇦 العربية</button>
+        <button type="button" data-lang="tr">🇹🇷 Türkçe</button>
+        <button type="button" data-lang="en">🇬🇧 English</button>
+        <button type="button" data-lang="fr">🇫🇷 Français</button>
+        <button type="button" data-lang="es">🇪🇸 Español</button>
+        <button type="button" data-lang="ru">🇷🇺 Русский</button>
+        <button type="button" data-lang="de">🇩🇪 Deutsch</button>
+      </div>
+    </div>
+
+    <div id="lobby-global-online">
+      <span class="online-pulse-dot"></span>
+      <span id="lobby-online-text">1 لاعب أونلاين</span>
+    </div>
+
+    <button id="btn-app-quit" type="button">🚪 خروج</button>
+  </div>
+
   <div id="lobby-screen" class="overlay">
-    <div class="tactical-panel">
-      <div style="display:flex;justify-content:center;gap:6px;margin-bottom:10px;">
-        <button type="button" class="pct-btn active" data-lang="auto">🌐 Auto</button>
-        <button type="button" class="pct-btn" data-lang="ar">عربي</button>
-        <button type="button" class="pct-btn" data-lang="tr">TR</button>
-        <button type="button" class="pct-btn" data-lang="en">EN</button>
-      </div>
+    <div class="tactical-panel lobby-card">
       <h1>👑 EMPİRE WARS</h1>
+
       <div class="input-group">
-        <input type="text" id="inp-name" value="user" maxlength="16">
+        <input type="text" id="inp-name" maxlength="16" placeholder="user" value="user" />
+        <div id="lobby-flag-wrap">
+          <button id="lobby-flag-btn" type="button">🏳️ <span>اختر علم الدولة</span></button>
+        </div>
+        <div id="lobby-flag-grid" class="hidden"></div>
       </div>
-      <div class="input-group">
+
+      <div id="dual-mode-box">
+        <button type="button" id="btn-mode-online" class="active">🌍 أونلاين</button>
+        <button type="button" id="btn-mode-bots">🤖 ضد البوتات</button>
+      </div>
+
+      <div class="input-group" id="color-group">
         <div class="color-picker">
-          <button type="button" class="color-btn active" data-color="#2ecc71" style="background:#2ecc71;"></button>
-          <button type="button" class="color-btn" data-color="#e74c3c" style="background:#e74c3c;"></button>
-          <button type="button" class="color-btn" data-color="#3498db" style="background:#3498db;"></button>
-          <button type="button" class="color-btn" data-color="#f1c40f" style="background:#f1c40f;"></button>
-          <button type="button" class="color-btn" data-color="#9b59b6" style="background:#9b59b6;"></button>
+          <button type="button" class="color-btn active" data-color="#2ecc71" style="background:#2ecc71"></button>
+          <button type="button" class="color-btn" data-color="#e74c3c" style="background:#e74c3c"></button>
+          <button type="button" class="color-btn" data-color="#3498db" style="background:#3498db"></button>
+          <button type="button" class="color-btn" data-color="#f1c40f" style="background:#f1c40f"></button>
+          <button type="button" class="color-btn" data-color="#9b59b6" style="background:#9b59b6"></button>
+          <button type="button" class="color-btn" data-color="#e67e22" style="background:#e67e22"></button>
+          <button type="button" class="color-btn" data-color="#1abc9c" style="background:#1abc9c"></button>
+          <button type="button" class="color-btn" data-color="#e84393" style="background:#e84393"></button>
         </div>
       </div>
+
       <div class="input-group">
         <label id="lbl-mode">نمط المباراة:</label>
-        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:5px;">
-          <button type="button" id="m-br" class="pct-btn active" data-mode="br">⚔️ 10 ألوان (BR)</button>
-          <button type="button" id="m-teams2" class="pct-btn" data-mode="teams2">👥 فريقين (2)</button>
-          <button type="button" id="m-teams3" class="pct-btn" data-mode="teams3">🔱 3 فرق</button>
-          <button type="button" id="m-teams4" class="pct-btn" data-mode="teams4">🛡️ 4 فرق</button>
-          <button type="button" id="m-zombie" class="pct-btn" data-mode="zombie">🧟 أبيض ضد أسود</button>
-          <button type="button" id="m-1v1" class="pct-btn" data-mode="1v1">🥊 1 ضد 1</button>
+        <div class="grid-btns">
+          <button type="button" id="m-br" data-mode="br" class="active">⚔️ 10 ألوان (BR)</button>
+          <button type="button" id="m-teams2" data-mode="teams2">👥 فريقين (2)</button>
+          <button type="button" id="m-teams3" data-mode="teams3">🔱 3 فرق</button>
+          <button type="button" id="m-teams4" data-mode="teams4">🛡️ 4 فرق</button>
+          <button type="button" id="m-zombie" data-mode="zombie">🧟 أبيض ضد أسود</button>
+          <button type="button" id="m-1v1" data-mode="1v1">🥊 1 ضد 1</button>
         </div>
       </div>
+
       <div class="input-group">
         <label id="lbl-map">الخريطة الجغرافية:</label>
-        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:5px;">
-          <button type="button" id="map-med" class="pct-btn" data-map="mediterranean">🌊 البحر المتوسط</button>
-          <button type="button" id="map-cau" class="pct-btn" data-map="caucasia">⛰️ القوقاز</button>
-          <button type="button" id="map-wor" class="pct-btn" data-map="world">🌍 العالم</button>
-          <button type="button" id="map-eur" class="pct-btn" data-map="europe">🌲 أوروبا</button>
-          <button type="button" id="map-ara" class="pct-btn active" data-map="arab" style="grid-column:span 2;">🏜️ الوطن العربي</button>
+        <div class="grid-btns map-grid">
+          <button type="button" id="map-med" data-map="mediterranean" class="active">🌊 البحر المتوسط</button>
+          <button type="button" id="map-cau" data-map="caucasia">⛰️ القوقاز</button>
+          <button type="button" id="map-wor" data-map="world">🌍 العالم</button>
+          <button type="button" id="map-eur" data-map="europe">🌲 أوروبا</button>
+          <button type="button" id="map-ara" data-map="arab">🏜️ الوطن العربي</button>
+          <button type="button" id="map-na" data-map="na">🌎 أمريكا الشمالية</button>
+          <button type="button" id="map-sa" data-map="sa">🌎 أمريكا الجنوبية</button>
+          <button type="button" id="map-af" data-map="af">🦁 أفريقيا</button>
+          <button type="button" id="map-ant" data-map="ant">🧊 أنتارتيكا</button>
         </div>
       </div>
-      <div class="input-group">
+
+      <div class="input-group" id="diff-group">
         <label id="lbl-diff">مستوى الذكاء:</label>
-        <div style="display:flex;flex-wrap:wrap;gap:5px;">
-          <button type="button" id="d-easy" class="pct-btn active" data-diff="easy" style="flex:1;">سهل</button>
-          <button type="button" id="d-medium" class="pct-btn" data-diff="medium" style="flex:1;">متوسط</button>
-          <button type="button" id="d-hard" class="pct-btn" data-diff="hard" style="flex:1;">صعب 🔥</button>
+        <div class="grid-btns">
+          <button type="button" id="d-easy" data-diff="easy" class="active">سهل</button>
+          <button type="button" id="d-medium" data-diff="medium">متوسط</button>
+          <button type="button" id="d-hard" data-diff="hard">صعب 🔥</button>
+          <button type="button" id="d-vhard" data-diff="vhard">صعب جداً 🔥🔥</button>
+          <button type="button" id="d-extreme" data-diff="extreme">مستحيل 💀</button>
         </div>
       </div>
+
       <button type="button" id="btn-play" class="btn-primary">دخول المعركة ⚔️</button>
+
+      <div id="weekly-bottom-wrap">
+        <button type="button" id="btn-weekly-champ">🏆 بطل الأسبوع</button>
+        <div id="my-rank-badge">🏅 مركزك: -- | 0 نقطة</div>
+      </div>
     </div>
   </div>
 
-  <div id="hud" class="hud hidden">
-    <div class="hud-box" style="display:flex;align-items:center;gap:8px;">
-      <canvas id="pieCanvas" width="44" height="44"></canvas>
-      <div class="mini-stats"></div>
+  <div id="pro-leaderboard" class="hidden">
+    <div id="pro-lb-header">
+      <span id="pro-lb-title">جدول الصدارة</span>
+      <span id="pro-lb-arrow">▲</span>
     </div>
-    <div class="hud-box"><span id="hud-troops" class="value">624</span></div>
+    <div id="pro-lb-body"></div>
   </div>
-  <div id="leaderboard" class="leaderboard hidden"><div id="lb-head" class="lb-title">جدول الصدارة</div><div id="lb-list"></div></div>
+
+  <div id="hud" class="hud hidden">
+    <div class="hud-box">
+      <div class="mini-stats">
+        <div><span id="lbl-ctrl">السيطرة:</span> <strong id="hud-pct">0.0%</strong></div>
+        <div><span id="lbl-enem">الأعداء:</span> <strong id="hud-bots">0</strong></div>
+      </div>
+      <canvas id="pieCanvas" width="44" height="44"></canvas>
+    </div>
+    <div class="hud-box">
+      <span id="hud-troops">624 (+0)</span>
+    </div>
+  </div>
+
+  <button id="btn-autopilot" type="button">👑 ذكاء البطل (60ث)</button>
+
+  <div id="active-attack-hud" class="hidden">
+    <button id="atk-cancel-btn" type="button">✕</button>
+    <div id="atk-progress-fill"></div>
+    <span id="atk-troops-label">0</span>
+    <button id="atk-boost-btn" type="button">+</button>
+  </div>
+
+  <div id="zoom-box" class="hidden">
+    <button type="button" class="z-btn" id="z-in">+</button>
+    <button type="button" class="z-btn" id="z-out">−</button>
+  </div>
+
+  <div id="spawn-msg" class="hidden">
+    <div id="txt-spawn">اختر موقع البداية على الخريطة!</div>
+    <button type="button" id="btn-start-now" class="hidden">بدء اللعب الآن ▶</button>
+    <div id="wait-progress-wrap"><div id="wait-progress-bar"></div></div>
+    <div id="wait-players-pills"></div>
+  </div>
+
+  <div id="map-intel-card" class="hidden"></div>
+
+  <div id="diplo-bar" class="hidden">
+    <div id="diplo-dynamic-body"></div>
+  </div>
+
+  <div id="bottom-bar" class="hidden">
+    <button type="button" class="bar-side-btn" id="btn-pct-plus">+</button>
+    <div id="slider-track">
+      <div id="slider-fill"></div>
+      <span id="slider-text">68 (11%)</span>
+    </div>
+    <button type="button" class="bar-side-btn" id="btn-pct-minus">−</button>
+  </div>
+
+  <button id="btn-match-back" type="button">🚪 خروج</button>
+
+  <div id="gameover-modal" class="hidden">
+    <div class="lobby-card">
+      <h1 id="go-title"></h1>
+      <p id="go-desc"></p>
+      <button type="button" id="btn-go-lobby">العودة للوبي</button>
+    </div>
+  </div>
+
+  <div id="champ-modal">
+    <div class="champ-card">
+      <h2 id="champ-title">🏆 قائمة أفضل 1000 لاعب</h2>
+      <div id="champ-list"></div>
+      <div id="champ-my-box"></div>
+      <button type="button" id="champ-close">إغلاق</button>
+    </div>
+  </div>
+
+  <div id="ew-confirm-overlay">
+    <div id="ew-confirm-box">
+      <div class="confirm-icon">⚠️</div>
+      <div id="ew-confirm-msg"></div>
+      <div class="confirm-actions">
+        <button id="ew-confirm-yes" type="button"></button>
+        <button id="ew-confirm-no" type="button"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="lang.js"></script>
+  <script src="maps.js"></script>
+  <script src="ui.js"></script>
+  <script src="network.js"></script>
   <script src="game.js"></script>
 </body>
 </html>

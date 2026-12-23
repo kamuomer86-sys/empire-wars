@@ -1302,7 +1302,11 @@ canvas.addEventListener('touchend', (e) => {
       if (pos.x >= 0 && pos.x < MAP_W && pos.y >= 0 && pos.y < MAP_H) {
         if (gameState === 'SPAWN' && mapGrid[pos.y * MAP_W + pos.x] === LAND) {
           spawnPoint = pos;
-          if (!isOnlineMode) document.getElementById('btn-start-now')?.classList.remove('hidden');
+          if (!isOnlineMode) {
+            document.getElementById('btn-start-now')?.classList.remove('hidden');
+          } else if (typeof roomRef !== 'undefined' && roomRef) {
+            roomRef.child(`players/${MY_DEVICE_ID}/spawn`).set(pos).catch(() => {});
+          }
         } else if (gameState === 'PLAYING') {
           handleMapTap(pos.x, pos.y);
         }

@@ -14,6 +14,7 @@ let lobbyTickInterval = null;
 let matchStartedFlag = false;
 let activeLobbyPlayers = [];
 let globalPresenceInterval = null;
+let lastPresenceCount = 1;
 
 function initFirebaseCore() {
   if (!ONLINE_CONFIG.enabled || typeof firebase === 'undefined') return false;
@@ -28,29 +29,51 @@ function initFirebaseCore() {
   }
 }
 
+function renderGlobalOnlineCount(count) {
+  lastPresenceCount = Math.max(1, count || 1);
+  const txtEl = document.getElementById('lobby-online-text');
+  if (txtEl) {
+    const label = (typeof t === 'function' && t('onlineCount') !== 'onlineCount') ? t('onlineCount') : 'لاعب أونلاين';
+    txtEl.textContent = `${lastPresenceCount} ${label}`;
+  }
+}
+
 function startGlobalOnlineCounter() {
   if (!initFirebaseCore()) return;
   const presenceRef = netDb.ref(`global_presence/${MY_DEVICE_ID}`);
   const allRef = netDb.ref('global_presence');
+  const dbUrl = ONLINE_CONFIG.databaseURL.replace(/\/$/, '');
   
   const pingPresence = () => {
-    presenceRef.set({
-      name: playerName,
-      ts: firebase.database.ServerValue.TIMESTAMP
-    }).catch(() => {});
+    const payload = {
+      uid: MY_DEVICE_ID,
+      name: playerName || 'user',
+      ts: Date.now()
+    };
+    presenceRef.set(payload).catch(() => {
+      fetch(`${dbUrl}/global_presence/${MY_DEVICE_ID}.json`, {
+        method: 'PUT',
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+    });
   };
   
   pingPresence();
   presenceRef.onDisconnect().remove().catch(() => {});
   clearInterval(globalPresenceInterval);
-  globalPresenceInterval = setInterval(pingPresence, 10000);
+  globalPresenceInterval = setInterval(pingPresence, 8000);
   
   allRef.on('value', (snap) => {
     const val = snap.val() || {};
-    let count = Object.keys(val).length;
-    count = Math.max(1, count);
-    const txtEl = document.getElementById('lobby-online-text');
-    if (txtEl) txtEl.textContent = `${count} ${t('onlineCount')}`;
+    renderGlobalOnlineCount(Object.keys(val).length);
+  }, () => {
+    setInterval(async () => {
+      try {
+        const res = await fetch(`${dbUrl}/global_presence.json`);
+        const data = await res.json();
+        renderGlobalOnlineCount(data ? Object.keys(data).length : 1);
+      } catch (e) {}
+    }, 6000);
   });
 }
 
@@ -69,8 +92,9 @@ function updateMapIntelCard() {
   const card = document.getElementById('map-intel-card');
   if (!card) return;
   card.classList.remove('hidden');
+  const mapKey = selectedMapType === 'mediterranean' ? 'med' : selectedMapType === 'caucasia' ? 'cau' : selectedMapType === 'world' ? 'wor' : selectedMapType === 'europe' ? 'eur' : selectedMapType === 'arab' ? 'ara' : selectedMapType === 'na' ? 'na' : selectedMapType === 'sa' ? 'sa' : selectedMapType === 'af' ? 'af' : 'ant';
   card.innerHTML = `
-    <div style="color:#38bdf8;font-weight:bold;margin-bottom:3px;">🗺️ ${t(selectedMapType === 'mediterranean' ? 'med' : selectedMapType === 'caucasia' ? 'cau' : selectedMapType === 'world' ? 'wor' : selectedMapType === 'europe' ? 'eur' : selectedMapType === 'arab' ? 'ara' : selectedMapType === 'na' ? 'na' : selectedMapType === 'sa' ? 'sa' : selectedMapType === 'af' ? 'af' : 'ant')}</div>
+    <div style="color:#38bdf8;font-weight:bold;margin-bottom:3px;">🗺️ ${t(mapKey)}</div>
     <div style="color:#cbd5e1;">👥 ${isOnlineMode ? t('onlineMode') : t('botsMode')}</div>
   `;
 }
@@ -161,7 +185,7 @@ async function startMatchFlow() {
     color: playerColor,
     flag: playerFlag,
     spawn: spawnPoint || findRandomLand(20),
-    joinedAt: firebase.database.ServerValue.TIMESTAMP
+    joinedAt: Date.now()
   });
   myPlayerRef.onDisconnect().remove().catch(() => {});
   
@@ -206,7 +230,8 @@ async function startMatchFlow() {
     if (!roomData || matchStartedFlag) return;
     const remMs = Math.max(0, roomData.startAt - Date.now());
     const remSec = Math.ceil(remMs / 1000);
-    if (txtSpawn) txtSpawn.textContent = `${t('waitMsg')} (${remSec}s) — ${activeLobbyPlayers.length}/15`;
+    const waitLabel = (typeof t === 'function' && t('waitMsg') !== 'waitMsg') ? t('waitMsg') : 'بانتظار اللاعبين';
+    if (txtSpawn) txtSpawn.textContent = `${waitLabel} (${remSec}s) — ${activeLobbyPlayers.length}/15`;
     if (waitBar) {
       const pct = Math.max(0, Math.min(100, (remMs / (ONLINE_CONFIG.waitSeconds * 1000)) * 100));
       waitBar.style.width = pct + '%';

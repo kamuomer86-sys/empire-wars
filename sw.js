@@ -1,4 +1,4 @@
-const CACHE_NAME = 'empire-wars-v237';
+const CACHE_NAME = 'empire-wars-v238';
 const ASSETS = [
   './',
   './index.html',

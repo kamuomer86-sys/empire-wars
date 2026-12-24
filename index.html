@@ -204,15 +204,18 @@
   <script src="network.js"></script>
   <script src="game.js"></script>
   <script>if (typeof applyLanguage === 'function') applyLanguage();</script
-  <script>
-  if ('serviceWorker' in navigator) {
-    let refreshing = false;
-    navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (!refreshing) { refreshing = true;
-        window.location.reload(); }
-    });
-  }
-</script>
-</body>
-
-</html>
+  
+    <script>
+    if ('serviceWorker' in navigator) {
+      let refreshing = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!refreshing) {
+          refreshing = true;
+          window.location.reload();
+        }
+      });
+    }
+  </script>
+  </body>
+  
+  </html>

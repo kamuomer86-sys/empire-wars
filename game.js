@@ -1049,7 +1049,7 @@ document.getElementById('btn-autopilot')?.addEventListener('click', () => {
 });
 
 document.getElementById('z-in')?.addEventListener('click', () => {
-  const newZoom = Math.min(cam.maxZoom, cam.zoom * 1.35);
+  const newZoom = Math.min(cam.maxZoom, cam.zoom * 1.05);
   cam.x = (canvas.width / 2) - ((canvas.width / 2) - cam.x) * (newZoom / cam.zoom);
   cam.y = (canvas.height / 2) - ((canvas.height / 2) - cam.y) * (newZoom / cam.zoom);
   cam.zoom = newZoom;

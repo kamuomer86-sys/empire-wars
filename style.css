@@ -1031,3 +1031,27 @@ canvas {
 .confirm-actions { display: flex; gap: 10px; }
 #ew-confirm-yes { flex: 1; padding: 10px; border: none; border-radius: 10px; background: #dc2626; color: #fff; font-weight: bold; cursor: pointer; }
 #ew-confirm-no { flex: 1; padding: 10px; border: 1px solid #475569; border-radius: 10px; background: #1e293b; color: #fff; font-weight: bold; cursor: pointer; }
+/* تثبيت هندسة شريط المعركة العلوي لجميع اللغات */
+#hud, #pro-leaderboard {
+  direction: ltr;
+}
+
+#hud .hud-box:nth-child(1) {
+  gap: 6px;
+  overflow: hidden;
+}
+
+#hud .mini-stats {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+
+#hud .hud-box:nth-child(1) canvas {
+  width: 36px !important;
+  height: 36px !important;
+  flex-shrink: 0;
+}

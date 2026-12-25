@@ -1295,3 +1295,43 @@ requestAnimationFrame(mainLoop);
     }
   }, 500);
 })();
+/* === تفعيل زر قبول/إلغاء التحالف بدون خلفية === */
+(function fixBottomAllianceBar() {
+  document.addEventListener('click', function (e) {
+    const btn = e.target.closest('#diplo-bar button');
+    if (btn && btn.textContent.trim() === '🤝') {
+      const me = typeof getLocalFaction === 'function' ? getLocalFaction() : null;
+      if (!me) return;
+      const bar = document.getElementById('diplo-bar');
+      if (!bar) return;
+      const rect = bar.getBoundingClientRect();
+      const mapPt = typeof screenToMap === 'function'
+        ? screenToMap(rect.left + rect.width / 2, rect.top + rect.height / 2)
+        : null;
+      if (mapPt && typeof ownerGrid !== 'undefined') {
+        const targetId = ownerGrid[mapPt.y * MAP_W + mapPt.x];
+        const targetFac = targetId ? factionMap.get(targetId) : null;
+        if (targetFac && targetFac.id !== me.id && !me.allies.has(targetFac.id)) {
+          if (typeof window.notifyOutgoingAlliance === 'function') {
+            window.notifyOutgoingAlliance(targetFac.name);
+          }
+          if (!netActive) {
+            setTimeout(() => {
+              const accepted = me.troops / (targetFac.troops + 1) >= 0.65;
+              if (accepted) {
+                me.allies.add(targetFac.id);
+                targetFac.allies.add(me.id);
+                if (typeof spawnEmote === 'function') spawnEmote(targetFac.centerX, targetFac.centerY, '🤝', targetFac.id);
+              } else {
+                if (typeof spawnEmote === 'function') spawnEmote(targetFac.centerX, targetFac.centerY, '❌', targetFac.id);
+              }
+              if (typeof window.resolveOutgoingAlliance === 'function') {
+                window.resolveOutgoingAlliance(targetFac.name, accepted);
+              }
+            }, 900);
+          }
+        }
+      }
+    }
+  }, true);
+})();

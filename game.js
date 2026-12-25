@@ -579,9 +579,10 @@ function updateGame(dt) {
 
   const nowServer = (typeof getServerNow === 'function') ? getServerNow() : Date.now();
   const targetTick = Math.max(0, Math.floor((nowServer - matchStartAt) / LOCKSTEP_TICK_MS));
+    const lagTicks = targetTick - currentTick;
+  const maxCatchUp = lagTicks > 80 ? 50 : lagTicks > 25 ? 25 : 8;
   let catchUp = 0;
-  // تحديد الحد الأقصى بـ 12 دورة في الإطار لمنع بطء اللابتوب نهائياً
-  while (currentTick < targetTick && catchUp < 12) {
+  while (currentTick < targetTick && catchUp < maxCatchUp) {
     catchUp++;
     for (const [tKey, cmds] of cmdQueue.entries()) {
       if (tKey <= currentTick) {
@@ -1104,7 +1105,7 @@ function mainLoop(now) {
   if (gameState === 'PLAYING') {
     updateGame(dt);
     mapVisualTimer += dt;
-    if (mapVisualTimer >= 85) {
+    if (mapVisualTimer >= 130) {
       mapVisualTimer = 0;
       updateMapVisuals();
     }

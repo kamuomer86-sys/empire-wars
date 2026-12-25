@@ -1,1 +1,636 @@
-const a0_0x248663=a0_0x428f;function a0_0x4d3d(){const _0x4e2a41=['</span>\x0a\x20\x20\x20\x20\x20\x20','</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22go-stat-box\x20points-box\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22go-stat-lbl\x22>','ew_pref_map','getFullYear','<span\x20class=\x22pro-real-dot\x22></span>','width','mediterranean','findIndex','onclick',':\x20--\x20|\x200\x20','</span>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<span\x20style=\x22color:#94a3b8;font-size:11px;font-family:monospace;\x22>(','myRank','[data-mode]','</span></div><span\x20class=\x22pro-lb-score\x22>','max','<div\x20style=\x22text-align:center;color:#aaa;\x22>','.json','btn-autopilot','pro-leaderboard','tp_player_color','flex',':\x20<strong>#','3559500AtdJKm','inp-name','fill','[data-lang]','active-attack-hud','sort','map-intel-card','none','atk-troops-label','getUTCDate','#f87171','get','3847263xSXqMa','ew-confirm-msg','display','hud-troops','[data-map]','<div\x20style=\x22text-align:center;color:#aaa;padding:15px;\x22>⏳\x20...</div>',';\x22>','lobby-screen','confirmLeave','function','cookie','\x0a\x20\x20\x20\x20\x20\x20\x20\x20<span\x20style=\x22display:flex;align-items:center;gap:4px;overflow:hidden;\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<strong>','startsWith','filter','🌐\x20Auto','ew_pref_online','getUTCFullYear','🇬🇧\x20English','📱\x20<strong>','</div>','push','click','</strong>\x20','undefined','.lobby-card','toUpperCase','troops','appendChild','</div>\x0a\x20\x20\x20\x20\x20\x20<div\x20class=\x22go-main-title\x22\x20style=\x22color:','mode','querySelectorAll','auto','%\x20-\x2048px)','substring','stringify','round','\x22\x20style=\x22width:22px;height:15px;border-radius:2px;\x22>\x20<span>','style','https://empire-wars-dbcf4-default-rtdb.firebaseio.com/','arc',')</span>\x20|\x20🏅\x20<strong>#','toLowerCase','onlineOnly','UTC','addEventListener',')</span></div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20<div>🏅\x20','value','setItem','pts','2872560PNqHiK','ew_pref_mode','getElementById','#34495e','display:flex;justify-content:space-between;align-items:center;padding:7px\x2010px;margin-bottom:5px;border-radius:8px;background:','padStart','exitApp','backgroundColor','.color-btn',')</span>\x0a\x20\x20\x20\x20\x20\x20\x20\x20</span>\x0a\x20\x20\x20\x20\x20\x20\x20\x20<span\x20style=\x22color:#2ecc71;font-weight:bold;white-space:nowrap;\x22>','enabled','remove','unranked','block','diplo-bar','btn-match-back','#2ecc71',';\x20max-age=315360000;\x20path=/','hidden','length','floor','origBg','div','getItem','#f1c40f','pro-lb-arrow','5229800hDHTfh','🇷🇺\x20Русский','pro-lb-header','match','301SRJddg',':\x20--','change','concat','</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22go-stat-val\x22>+','height','btn-mode-bots','name','is-me','ew_pref_diff','createElement','rgba(56,189,248,0.28)','champ-title','easy','random','clearRect','medium','vhard','allies','chooseFlag','tiles','flag','8pqRVGC','zoom-box','lastGain','9OySSke','textContent','21075043NYJcXC','#3498db','getMonth','keys','0.0','stopPropagation','champ-my-box','4BAAlXJ','slider-fill','toFixed','now','closePath','5509030AYKPkz','cancel','toString','</strong>\x20<span\x20style=\x22color:#38bdf8;\x22>(','\x22\x20style=\x22width:18px;height:12px;border-radius:2px;vertical-align:middle;margin:0\x204px;\x22>','lobby-flag-grid','user','dataset','score','add','#facc15','<div\x20style=\x22text-align:center;color:#aaa;padding:15px;\x22>','weeklyTitle','<div\x20style=\x22color:#2ecc71;margin-bottom:3px;\x22>','toggle','innerHTML','hud-bots','slice','forEach','classList','confirmQuit','winTitle','/weekly_ranks/','lang-dropdown-btn','calc(','</span></div>','👑\x20','active','ew-confirm-yes','button','attackTroops','tp_player_flag','</strong>\x20|\x20<strong>','btn-weekly-champ','6244NlvHoe',')</span>\x20|\x20🏅\x20','#e74c3c','databaseURL','ew_device_id','color','🇫🇷\x20Français','#ffffff','</button>\x0a\x20\x20\x20\x20','map','DEV-','ew-confirm-overlay','replace','lang','\x0a\x20\x20\x20\x20\x20\x20\x20\x20'];a0_0x4d3d=function(){return _0x4e2a41;};return a0_0x4d3d();}(function(_0x2ba6f6,_0x52999e){const _0x384cbd=a0_0x428f,_0x5a3cf5=_0x2ba6f6();while(!![]){try{const _0x167148=parseInt(_0x384cbd(0x14e))/0x1*(-parseInt(_0x384cbd(0x197))/0x2)+-parseInt(_0x384cbd(0x130))/0x3+parseInt(_0x384cbd(0x170))/0x4*(parseInt(_0x384cbd(0x175))/0x5)+parseInt(_0x384cbd(0xf3))/0x6+parseInt(_0x384cbd(0xff))/0x7*(-parseInt(_0x384cbd(0x164))/0x8)+parseInt(_0x384cbd(0x167))/0x9*(-parseInt(_0x384cbd(0x14a))/0xa)+parseInt(_0x384cbd(0x169))/0xb;if(_0x167148===_0x52999e)break;else _0x5a3cf5['push'](_0x5a3cf5['shift']());}catch(_0x1b5159){_0x5a3cf5['push'](_0x5a3cf5['shift']());}}}(a0_0x4d3d,0x9c872));const ONLINE_CONFIG={'enabled':!![],'databaseURL':a0_0x248663(0x125),'waitSeconds':0x19};let playerName=localStorage['getItem']('tp_player_name')||'user',playerFlag=localStorage[a0_0x248663(0x147)](a0_0x248663(0x194))||'',playerColor=localStorage[a0_0x248663(0x147)]('tp_player_color')||'#2ecc71',gameMode=localStorage[a0_0x248663(0x147)]('ew_pref_mode')||'br',selectedMapType=localStorage[a0_0x248663(0x147)](a0_0x248663(0xdf))||a0_0x248663(0xe3),difficulty=localStorage[a0_0x248663(0x147)](a0_0x248663(0x157))||a0_0x248663(0x15b),isOnlineMode=localStorage['getItem']('ew_pref_online')!=='0',attackPercent=0xb,isMatchPanelOpen=!![],initialAttackBatch=0x1;function a0_0x428f(_0x5c92a1,_0x2cb202){_0x5c92a1=_0x5c92a1-0xd8;const _0x4d3d79=a0_0x4d3d();let _0x428fb2=_0x4d3d79[_0x5c92a1];return _0x428fb2;}const LANG_LABELS={'auto':a0_0x248663(0x10d),'ar':'🇸🇦\x20العربية','tr':'🇹🇷\x20Türkçe','en':a0_0x248663(0x110),'fr':a0_0x248663(0x19d),'es':'🇪🇸\x20Español','ru':a0_0x248663(0x14b),'de':'🇩🇪\x20Deutsch'},MODE_COLORS={'teams2':['#2ecc71',a0_0x248663(0x199)],'teams3':['#2ecc71',a0_0x248663(0x199),a0_0x248663(0x16a)],'teams4':[a0_0x248663(0x140),'#e74c3c','#3498db',a0_0x248663(0x148)],'zombie':[a0_0x248663(0x19e)]};function getOrCreateDeviceId(){const _0x5a83f9=a0_0x248663;let _0x4218ad=localStorage[_0x5a83f9(0x147)](_0x5a83f9(0x19b));if(!_0x4218ad){const _0x337a3c=document[_0x5a83f9(0x109)][_0x5a83f9(0x14d)](/ew_dev_id=(DEV-[A-Z0-9]+)/);if(_0x337a3c)_0x4218ad=_0x337a3c[0x1];}if(!_0x4218ad){const _0x1c9214=Math[_0x5a83f9(0x15c)]()['toString'](0x24)[_0x5a83f9(0x120)](0x2,0x7)[_0x5a83f9(0x118)](),_0x590348=Date[_0x5a83f9(0x173)]()[_0x5a83f9(0x177)](0x24)[_0x5a83f9(0x186)](-0x4)['toUpperCase']();_0x4218ad='DEV-'['concat'](_0x590348)['concat'](_0x1c9214);}return localStorage[_0x5a83f9(0x12e)]('ew_device_id',_0x4218ad),document[_0x5a83f9(0x109)]='ew_dev_id='[_0x5a83f9(0x151)](_0x4218ad,_0x5a83f9(0x141)),_0x4218ad;}const MY_DEVICE_ID=getOrCreateDeviceId(),SHORT_DEVICE_TAG=MY_DEVICE_ID[a0_0x248663(0xda)](a0_0x248663(0xd8),'#');function getWeekId(){const _0xe8d8a2=a0_0x248663,_0x246344=new Date(Date['UTC'](new Date()[_0xe8d8a2(0xe0)](),new Date()[_0xe8d8a2(0x16b)](),new Date()['getDate']()));_0x246344['setUTCDate'](_0x246344[_0xe8d8a2(0xfc)]()+0x4-(_0x246344['getUTCDay']()||0x7));const _0x45baac=new Date(Date[_0xe8d8a2(0x12a)](_0x246344[_0xe8d8a2(0x10f)](),0x0,0x1)),_0x26c95=Math['ceil'](((_0x246344-_0x45baac)/0x5265c00+0x1)/0x7);return''['concat'](_0x246344[_0xe8d8a2(0x10f)](),'_W')['concat'](String(_0x26c95)[_0xe8d8a2(0x135)](0x2,'0'));}function formatTroops(_0x4591ba){const _0x590ee1=a0_0x248663;if(_0x4591ba>=0xf4240)return(_0x4591ba/0xf4240)['toFixed'](0x2)+'M';if(_0x4591ba>=0x3e8)return(_0x4591ba/0x3e8)[_0x590ee1(0x172)](0x1)+'K';return Math[_0x590ee1(0x144)](_0x4591ba)['toString']();}function updateLangDropdownLabel(){const _0xe9eff2=a0_0x248663,_0x5ad37c=document[_0xe9eff2(0x132)](_0xe9eff2(0x18c));if(!_0x5ad37c)return;const _0x59a426=typeof getLangCode==='function'?getLangCode():'ar',_0x13c555=currentLang===_0xe9eff2(0x11e)?LANG_LABELS[_0x59a426]||_0xe9eff2(0x10d):LANG_LABELS[currentLang]||_0xe9eff2(0x10d);_0x5ad37c['textContent']=''['concat'](_0x13c555,'\x20▾');}function refreshFlagIcons(){const _0x3fcc0c=a0_0x248663,_0x1cdb11=localStorage[_0x3fcc0c(0x147)]('tp_player_flag')||'';playerFlag=_0x1cdb11;const _0x24c140=typeof getFlagDataUrl===_0x3fcc0c(0x108)?getFlagDataUrl(_0x1cdb11):'',_0x341838=_0x24c140?t('changeFlag'):t(_0x3fcc0c(0x161)),_0x461a37=document['getElementById']('lobby-flag-btn');_0x461a37&&(_0x461a37['innerHTML']=_0x24c140?'<img\x20src=\x22'[_0x3fcc0c(0x151)](_0x24c140,_0x3fcc0c(0x123))[_0x3fcc0c(0x151)](_0x341838,'</span>'):'🏳️\x20<span>'['concat'](_0x341838,'</span>'));}function buildLobbyFlagGrid(){const _0x35a237=a0_0x248663,_0x230c64=document['getElementById'](_0x35a237(0x17a)),_0x1cbcf0=document['getElementById']('lobby-flag-btn');if(!_0x230c64||!_0x1cbcf0||typeof FLAGS_DATA===_0x35a237(0x116))return;_0x230c64['innerHTML']='';const _0x2eb76e=document['createElement'](_0x35a237(0x192));_0x2eb76e['type']=_0x35a237(0x192),_0x2eb76e['textContent']='🧹',_0x2eb76e[_0x35a237(0x12b)](_0x35a237(0x114),()=>{const _0x4640e3=_0x35a237;playerFlag='',localStorage['removeItem']('tp_player_flag'),refreshFlagIcons(),syncProfileMetadata(),_0x230c64[_0x4640e3(0x188)][_0x4640e3(0x17e)](_0x4640e3(0x142));}),_0x230c64['appendChild'](_0x2eb76e),Object[_0x35a237(0x16c)](FLAGS_DATA)[_0x35a237(0x187)](_0x519f93=>{const _0x42f5e7=_0x35a237,_0x4a6ebb=document[_0x42f5e7(0x158)]('button');_0x4a6ebb['type']=_0x42f5e7(0x192),_0x4a6ebb['innerHTML']='<img\x20src=\x22'[_0x42f5e7(0x151)](getFlagDataUrl(_0x519f93),'\x22\x20style=\x22width:24px;height:16px;\x22>'),_0x4a6ebb['addEventListener'](_0x42f5e7(0x114),()=>{const _0x5b4309=_0x42f5e7;playerFlag=_0x519f93,localStorage['setItem']('tp_player_flag',_0x519f93),refreshFlagIcons(),syncProfileMetadata(),_0x230c64[_0x5b4309(0x188)][_0x5b4309(0x17e)]('hidden');}),_0x230c64[_0x42f5e7(0x11a)](_0x4a6ebb);}),_0x1cbcf0['addEventListener']('click',()=>_0x230c64['classList']['toggle']('hidden'));}function syncColorButtonsForMode(){const _0x1bc854=a0_0x248663,_0x36fc2a=MODE_COLORS[gameMode]||null,_0x462f1a=Array['from'](document[_0x1bc854(0x11d)](_0x1bc854(0x138)));if(!_0x462f1a[_0x1bc854(0x143)])return;if(!_0x36fc2a){_0x462f1a['forEach'](_0x5ec480=>{const _0x1800d1=_0x1bc854;_0x5ec480['style']['display']='',_0x5ec480[_0x1800d1(0x17c)][_0x1800d1(0x145)]&&(_0x5ec480['style'][_0x1800d1(0x137)]=_0x5ec480[_0x1800d1(0x17c)][_0x1800d1(0x145)],_0x5ec480[_0x1800d1(0x17c)]['color']=_0x5ec480['dataset']['origBg']);});return;}let _0x23e5fa=null,_0x5bc8e9=![];_0x462f1a['forEach']((_0x54b07d,_0x197dcf)=>{const _0xf2348=_0x1bc854;if(!_0x54b07d[_0xf2348(0x17c)][_0xf2348(0x145)])_0x54b07d['dataset'][_0xf2348(0x145)]=_0x54b07d[_0xf2348(0x17c)]['color'];if(_0x197dcf<_0x36fc2a[_0xf2348(0x143)]){const _0x41ea12=_0x36fc2a[_0x197dcf];_0x54b07d['style'][_0xf2348(0x101)]='',_0x54b07d['dataset'][_0xf2348(0x19c)]=_0x41ea12,_0x54b07d[_0xf2348(0x124)][_0xf2348(0x137)]=_0x41ea12;if(!_0x23e5fa)_0x23e5fa=_0x54b07d;if(_0x54b07d['classList']['contains'](_0xf2348(0x190))&&playerColor[_0xf2348(0x128)]()===_0x41ea12[_0xf2348(0x128)]())_0x5bc8e9=!![];}else _0x54b07d[_0xf2348(0x124)]['display']=_0xf2348(0xfa),_0x54b07d['classList']['remove'](_0xf2348(0x190));}),!_0x5bc8e9&&_0x23e5fa&&(_0x462f1a[_0x1bc854(0x187)](_0x3a37e9=>_0x3a37e9[_0x1bc854(0x188)][_0x1bc854(0x13b)](_0x1bc854(0x190))),_0x23e5fa[_0x1bc854(0x188)][_0x1bc854(0x17e)]('active'),playerColor=_0x23e5fa['dataset']['color'],localStorage['setItem'](_0x1bc854(0xf0),playerColor));}function syncDualModeUI(){const _0xfea583=a0_0x248663,_0x5f1ac2=document[_0xfea583(0x132)]('btn-mode-online'),_0x367689=document['getElementById']('btn-mode-bots'),_0x4935fd=document[_0xfea583(0x132)]('diff-group');if(_0x5f1ac2)_0x5f1ac2[_0xfea583(0x188)][_0xfea583(0x183)]('active',isOnlineMode);if(_0x367689)_0x367689[_0xfea583(0x188)][_0xfea583(0x183)](_0xfea583(0x190),!isOnlineMode);if(_0x4935fd)_0x4935fd[_0xfea583(0x124)][_0xfea583(0x101)]=isOnlineMode?_0xfea583(0xfa):_0xfea583(0x13d);}async function saveWeeklyPoints(_0x59c386){const _0x2bbe93=a0_0x248663;if(!ONLINE_CONFIG['enabled']||!ONLINE_CONFIG['databaseURL']||_0x59c386<=0x0)return;const _0x2a06e0=ONLINE_CONFIG['databaseURL']['replace'](/\/$/,''),_0x42b9fe=getWeekId(),_0x44839a=''[_0x2bbe93(0x151)](_0x2a06e0,_0x2bbe93(0x18b))[_0x2bbe93(0x151)](_0x42b9fe,'/')['concat'](MY_DEVICE_ID,'.json'),_0x1403d1=document['getElementById'](_0x2bbe93(0xf4))?.[_0x2bbe93(0x12d)]['trim']()||playerName||_0x2bbe93(0x17b),_0x3b1d70=localStorage[_0x2bbe93(0x147)]('tp_player_flag')||'';try{const _0x3ff0c8=await fetch(_0x44839a),_0xc88672=await _0x3ff0c8['json'](),_0x398280=Number(_0xc88672&&_0xc88672['score']||0x0)+Number(_0x59c386);await fetch(_0x44839a,{'method':'PUT','body':JSON[_0x2bbe93(0x121)]({'deviceId':MY_DEVICE_ID,'shortId':SHORT_DEVICE_TAG,'name':_0x1403d1,'flag':_0x3b1d70,'score':_0x398280,'updatedAt':Date[_0x2bbe93(0x173)]()})}),await refreshDeviceRankBadge();}catch(_0x3c14cd){}}async function syncProfileMetadata(){const _0x4082a5=a0_0x248663;if(!ONLINE_CONFIG[_0x4082a5(0x13a)]||!ONLINE_CONFIG['databaseURL'])return;const _0x12f146=ONLINE_CONFIG[_0x4082a5(0x19a)]['replace'](/\/$/,''),_0x593a28=getWeekId(),_0x20c254=''['concat'](_0x12f146,'/weekly_ranks/')[_0x4082a5(0x151)](_0x593a28,'/')[_0x4082a5(0x151)](MY_DEVICE_ID,'.json'),_0x32efb3=document['getElementById']('inp-name')?.['value']['trim']()||playerName||_0x4082a5(0x17b),_0x18e94b=localStorage[_0x4082a5(0x147)]('tp_player_flag')||'';try{const _0x5522ea=await fetch(_0x20c254),_0x3159fe=await _0x5522ea['json']();_0x3159fe&&typeof _0x3159fe[_0x4082a5(0x17d)]==='number'&&await fetch(_0x20c254,{'method':'PATCH','body':JSON['stringify']({'name':_0x32efb3,'flag':_0x18e94b,'shortId':SHORT_DEVICE_TAG,'updatedAt':Date[_0x4082a5(0x173)]()})}),await refreshDeviceRankBadge();}catch(_0x1efc02){}}async function refreshDeviceRankBadge(){const _0x4740a7=a0_0x248663,_0x36de59=document[_0x4740a7(0x132)]('my-rank-badge');if(!_0x36de59)return;const _0x3c0eae=document['getElementById']('inp-name')?.[_0x4740a7(0x12d)]['trim']()||playerName||_0x4740a7(0x17b);if(!ONLINE_CONFIG['enabled']||!ONLINE_CONFIG['databaseURL']){_0x36de59[_0x4740a7(0x184)]=_0x4740a7(0x111)['concat'](_0x3c0eae,'</strong>\x20<span\x20style=\x22color:#38bdf8;\x22>(')['concat'](SHORT_DEVICE_TAG,')</span>\x20|\x20🏅\x20')['concat'](t('myRank'),_0x4740a7(0x14f));return;}const _0x5b2a68=ONLINE_CONFIG[_0x4740a7(0x19a)]['replace'](/\/$/,''),_0x5e5565=getWeekId();try{const _0x24e631=await fetch(''['concat'](_0x5b2a68,_0x4740a7(0x18b))[_0x4740a7(0x151)](_0x5e5565,_0x4740a7(0xed))),_0x3be795=await _0x24e631['json']();if(!_0x3be795){_0x36de59[_0x4740a7(0x184)]=_0x4740a7(0x111)['concat'](_0x3c0eae,_0x4740a7(0x178))[_0x4740a7(0x151)](SHORT_DEVICE_TAG,_0x4740a7(0x198))['concat'](t('myRank'),':\x20--\x20|\x200\x20')['concat'](t('pts'));return;}const _0xfbf140=Object['entries'](_0x3be795)['filter'](([_0xeff731,_0x2ba227])=>_0xeff731[_0x4740a7(0x10b)](_0x4740a7(0xd8))&&_0x2ba227&&_0x2ba227['score']>0x0)['sort']((_0x422486,_0x1e21e0)=>(_0x1e21e0[0x1]['score']||0x0)-(_0x422486[0x1]['score']||0x0)),_0x32c2d9=_0xfbf140['findIndex'](([_0x935025])=>_0x935025===MY_DEVICE_ID);if(_0x32c2d9>=0x0){const _0x2d2aa1=_0xfbf140[_0x32c2d9][0x1][_0x4740a7(0x17d)]||0x0;_0x36de59[_0x4740a7(0x184)]='📱\x20<strong>'['concat'](_0x3c0eae,_0x4740a7(0x178))['concat'](SHORT_DEVICE_TAG,_0x4740a7(0x127))[_0x4740a7(0x151)](_0x32c2d9+0x1,'</strong>\x20|\x20<span\x20style=\x22color:#2ecc71;\x22>')['concat'](_0x2d2aa1,'\x20')[_0x4740a7(0x151)](t(_0x4740a7(0x12f)),'</span>');}else _0x36de59['innerHTML']=_0x4740a7(0x111)[_0x4740a7(0x151)](_0x3c0eae,'</strong>\x20<span\x20style=\x22color:#38bdf8;\x22>(')['concat'](SHORT_DEVICE_TAG,_0x4740a7(0x198))['concat'](t(_0x4740a7(0xe8)),_0x4740a7(0xe6))[_0x4740a7(0x151)](t('pts'));}catch(_0x27e9a8){}}async function openWeeklyModal(){const _0x2f3c02=a0_0x248663,_0x156ef7=document[_0x2f3c02(0x132)]('champ-modal'),_0x413a91=document[_0x2f3c02(0x132)]('champ-list'),_0x400c89=document['getElementById'](_0x2f3c02(0x16f));if(!_0x156ef7||!_0x413a91||!_0x400c89)return;document['getElementById'](_0x2f3c02(0x15a))[_0x2f3c02(0x168)]=t(_0x2f3c02(0x181)),document['getElementById']('champ-close')['textContent']=t('close'),_0x156ef7[_0x2f3c02(0x124)][_0x2f3c02(0x101)]='flex',_0x413a91['innerHTML']=_0x2f3c02(0x104);const _0x338ab9=document[_0x2f3c02(0x132)]('inp-name')?.['value']['trim']()||playerName||'user',_0x1146f3=ONLINE_CONFIG['databaseURL']['replace'](/\/$/,''),_0x2d11a8=getWeekId();try{const _0x5be7a4=await fetch(''[_0x2f3c02(0x151)](_0x1146f3,'/weekly_ranks/')['concat'](_0x2d11a8,'.json')),_0xec95f9=await _0x5be7a4['json']();if(!_0xec95f9){_0x413a91['innerHTML']=_0x2f3c02(0x180)[_0x2f3c02(0x151)](t('weeklyEmpty'),'</div>'),_0x400c89['innerHTML']='📱\x20<strong>'['concat'](_0x338ab9,'</strong>\x20(')['concat'](SHORT_DEVICE_TAG,')\x20—\x20')['concat'](t(_0x2f3c02(0x13c)));return;}const _0x5581e7=Object['entries'](_0xec95f9)[_0x2f3c02(0x10c)](([_0x572f28,_0x36784b])=>_0x572f28[_0x2f3c02(0x10b)](_0x2f3c02(0xd8))&&_0x36784b&&_0x36784b['score']>0x0)[_0x2f3c02(0xf8)]((_0x592444,_0x255711)=>(_0x255711[0x1][_0x2f3c02(0x17d)]||0x0)-(_0x592444[0x1]['score']||0x0)),_0x1c83bb=_0x5581e7['findIndex'](([_0x4c7b2a])=>_0x4c7b2a===MY_DEVICE_ID);if(_0x1c83bb>=0x0){const _0x406c22=_0x5581e7[_0x1c83bb][0x1][_0x2f3c02(0x17d)]||0x0,_0x5ecb78=_0x1c83bb+0x1;_0x400c89['innerHTML']=_0x2f3c02(0xdc)[_0x2f3c02(0x151)](_0x5ecb78<=0x3e8?_0x2f3c02(0x182)['concat'](t('top1000'),'</div>'):'','\x0a\x20\x20\x20\x20\x20\x20\x20\x20<div>📱\x20<strong>')['concat'](_0x338ab9,_0x2f3c02(0x178))['concat'](SHORT_DEVICE_TAG,_0x2f3c02(0x12c))['concat'](t('myRank'),_0x2f3c02(0xf2))['concat'](_0x5ecb78,_0x2f3c02(0x195))['concat'](_0x406c22,'</strong>\x20')['concat'](t('pts'),'</div>\x0a\x20\x20\x20\x20\x20\x20');}else _0x400c89['innerHTML']='📱\x20<strong>'['concat'](_0x338ab9,'</strong>\x20<span\x20style=\x22color:#38bdf8;\x22>(')[_0x2f3c02(0x151)](SHORT_DEVICE_TAG,')</span><br>')[_0x2f3c02(0x151)](t('unranked'));_0x413a91['innerHTML']='',_0x5581e7[_0x2f3c02(0x186)](0x0,0x3e8)[_0x2f3c02(0x187)](([_0x2b78b4,_0x52fe49],_0x12a5d6)=>{const _0x38cd1f=_0x2f3c02,_0x5ebec1=_0x2b78b4===MY_DEVICE_ID,_0x2385dd=_0x12a5d6===0x0?'🥇':_0x12a5d6===0x1?'🥈':_0x12a5d6===0x2?'🥉':'#'[_0x38cd1f(0x151)](_0x12a5d6+0x1),_0x588b91=_0x52fe49['flag']&&getFlagDataUrl(_0x52fe49['flag'])?'<img\x20src=\x22'['concat'](getFlagDataUrl(_0x52fe49[_0x38cd1f(0x163)]),_0x38cd1f(0x179)):'',_0x41193c=_0x52fe49['shortId']||_0x2b78b4[_0x38cd1f(0xda)]('DEV-','#')[_0x38cd1f(0x186)](0x0,0x8),_0x3fda13=_0x5ebec1?_0x338ab9:_0x52fe49['name']||_0x38cd1f(0x17b),_0x44d561=document['createElement'](_0x38cd1f(0x146));_0x44d561['style']['cssText']=_0x38cd1f(0x134)['concat'](_0x5ebec1?_0x38cd1f(0x159):_0x12a5d6===0x0?'rgba(241,196,15,0.18)':'rgba(255,255,255,0.05)',';border:1px\x20solid\x20')[_0x38cd1f(0x151)](_0x5ebec1?'#38bdf8':_0x12a5d6===0x0?_0x38cd1f(0x148):'transparent',';'),_0x44d561[_0x38cd1f(0x184)]=_0x38cd1f(0x10a)[_0x38cd1f(0x151)](_0x2385dd,_0x38cd1f(0x115))[_0x38cd1f(0x151)](_0x588b91,'\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<span\x20style=\x22font-weight:bold;\x22>')[_0x38cd1f(0x151)](_0x3fda13,_0x38cd1f(0xe7))[_0x38cd1f(0x151)](_0x41193c,_0x38cd1f(0x139))[_0x38cd1f(0x151)](_0x52fe49['score']||0x0,'\x20')['concat'](t(_0x38cd1f(0x12f)),_0x38cd1f(0xdd)),_0x413a91['appendChild'](_0x44d561);});}catch(_0x3cc115){_0x413a91[_0x2f3c02(0x184)]=_0x2f3c02(0xec)[_0x2f3c02(0x151)](t('weeklyEmpty'),_0x2f3c02(0x112));}}function showBattleControls(_0x20abe5){const _0x41abf3=a0_0x248663;['hud',_0x41abf3(0x165),'bottom-bar',_0x41abf3(0xef)]['forEach'](_0x30c038=>{const _0x32405a=_0x41abf3;document[_0x32405a(0x132)](_0x30c038)?.['classList']['toggle']('hidden',!_0x20abe5);});const _0x49fc25=document['getElementById'](_0x41abf3(0xee));if(_0x49fc25)_0x49fc25[_0x41abf3(0x188)][_0x41abf3(0x183)]('in-battle',_0x20abe5);!_0x20abe5&&(document['getElementById'](_0x41abf3(0x13e))?.[_0x41abf3(0x188)]['add'](_0x41abf3(0x142)),document['getElementById']('active-attack-hud')?.['classList']['add'](_0x41abf3(0x142)));}function updateUI(){const _0x294147=a0_0x248663;if(typeof factionMap==='undefined'||typeof factions===_0x294147(0x116))return;const _0x5c176d=typeof netActive!==_0x294147(0x116)&&netActive?myFactionId:0x1,_0x208146=factionMap[_0x294147(0xfe)](_0x5c176d);if(!_0x208146)return;const _0x27f4c1=totalLandTiles>0x0?(_0x208146['tiles']/totalLandTiles*0x64)[_0x294147(0x172)](0x1):_0x294147(0x16d),_0x380d15=document[_0x294147(0x132)]('hud-pct');if(_0x380d15)_0x380d15[_0x294147(0x168)]=_0x27f4c1+'%';const _0x58e44e=Math[_0x294147(0x144)](_0x208146['troops']*(attackPercent/0x64)),_0x28413c=document['getElementById']('slider-text');if(_0x28413c)_0x28413c['textContent']=''['concat'](formatTroops(_0x58e44e),'\x20(')[_0x294147(0x151)](attackPercent,'%)');const _0x49022e=document[_0x294147(0x132)](_0x294147(0x171));if(_0x49022e)_0x49022e['style'][_0x294147(0x153)]=attackPercent+'%';const _0x4690cb=document[_0x294147(0x132)](_0x294147(0x102));if(_0x4690cb)_0x4690cb[_0x294147(0x168)]=''[_0x294147(0x151)](formatTroops(_0x208146[_0x294147(0x119)]),'\x20(+')['concat'](formatTroops(_0x208146[_0x294147(0x166)]),')');const _0x396510=factions['filter'](_0x54ab18=>_0x54ab18['tiles']>0x0)['sort']((_0xa0ff81,_0x10244c)=>_0x10244c['tiles']*0xa+_0x10244c[_0x294147(0x119)]-(_0xa0ff81[_0x294147(0x162)]*0xa+_0xa0ff81[_0x294147(0x119)])),_0x2f13a9=_0x396510['filter'](_0xed8560=>_0xed8560['id']!==_0x5c176d&&_0xed8560['teamId']!==_0x208146['teamId']&&!_0x208146[_0x294147(0x160)]['has'](_0xed8560['id']))[_0x294147(0x143)],_0x1aca1a=document['getElementById'](_0x294147(0x185));if(_0x1aca1a)_0x1aca1a['textContent']=_0x2f13a9;const _0x427f36=_0x396510['filter'](_0x35140a=>!_0x35140a['isBot'])['length'],_0x801c6d=document['getElementById']('pro-lb-title');_0x801c6d&&(_0x801c6d['textContent']=isMatchPanelOpen?''['concat'](t('lb'),'\x20(')[_0x294147(0x151)](_0x427f36,')'):'🟢\x20'['concat'](_0x427f36,'\x20')[_0x294147(0x151)](t(_0x294147(0x129))));if(isMatchPanelOpen){const _0x51b051=document[_0x294147(0x132)]('pro-lb-body');if(_0x51b051){const _0x9ea476=_0x396510[_0x294147(0x186)](0x0,0x5),_0x170d99=_0x396510['findIndex'](_0x1a3ac2=>_0x1a3ac2['id']===_0x5c176d),_0x128fbf=[..._0x9ea476];if(_0x170d99>=0x5)_0x128fbf[_0x294147(0x113)](_0x396510[_0x170d99]);_0x51b051['innerHTML']=_0x128fbf['map'](_0x3f725d=>{const _0x3bfc16=_0x294147,_0x50bf94=_0x396510[_0x3bfc16(0xe4)](_0x31b3fc=>_0x31b3fc['id']===_0x3f725d['id'])+0x1,_0x3e783d=_0x3f725d['id']===_0x5c176d,_0x5e2825=_0x50bf94===0x1?_0x3bfc16(0x18f):'',_0x531d60=!_0x3f725d['isBot']?_0x3bfc16(0xe1):'',_0xda809=_0x3f725d['flag']&&getFlagDataUrl(_0x3f725d['flag'])?'<img\x20src=\x22'['concat'](getFlagDataUrl(_0x3f725d['flag']),'\x22\x20style=\x22width:15px;height:10px;border-radius:1px;\x22>'):'';return'<div\x20class=\x22pro-lb-row\x20'[_0x3bfc16(0x151)](_0x3e783d?_0x3bfc16(0x156):'','\x22><div\x20class=\x22pro-lb-left\x22><span>')[_0x3bfc16(0x151)](_0x50bf94,'.</span>\x20')[_0x3bfc16(0x151)](_0x5e2825)[_0x3bfc16(0x151)](_0x531d60)[_0x3bfc16(0x151)](_0xda809,'\x20<span>')['concat'](_0x3f725d[_0x3bfc16(0x155)],_0x3bfc16(0xea))[_0x3bfc16(0x151)](formatTroops(_0x3f725d['troops']),_0x3bfc16(0x18e));})['join']('');}}const _0x3bb510=document[_0x294147(0x132)](_0x294147(0xf7));if(_0x3bb510){if(_0x208146[_0x294147(0x193)]>0x0){if(_0x208146['attackTroops']>initialAttackBatch)initialAttackBatch=_0x208146[_0x294147(0x193)];_0x3bb510['classList'][_0x294147(0x13b)]('hidden');const _0x23e9ab=document['getElementById']('atk-progress-fill'),_0x419868=document['getElementById'](_0x294147(0xfb)),_0x5c2058=Math[_0x294147(0xeb)](0x4,Math['min'](0x64,_0x208146['attackTroops']/Math['max'](0x1,initialAttackBatch)*0x64));_0x23e9ab&&(_0x23e9ab['style'][_0x294147(0xe2)]=_0x294147(0x18d)[_0x294147(0x151)](_0x5c2058,_0x294147(0x11f)),_0x23e9ab['style']['background']=_0x208146[_0x294147(0x19c)]||_0x294147(0x140));if(_0x419868)_0x419868['textContent']=formatTroops(_0x208146[_0x294147(0x193)]);}else initialAttackBatch=0x1,_0x3bb510[_0x294147(0x188)][_0x294147(0x17e)](_0x294147(0x142));}const _0x282368=document[_0x294147(0x132)]('pieCanvas');if(_0x282368){const _0x57e699=_0x282368['getContext']('2d');_0x57e699[_0x294147(0x15d)](0x0,0x0,0x2c,0x2c);let _0x15b2e7=-Math['PI']/0x2,_0x2bf6e4=0x0;_0x396510[_0x294147(0x186)](0x0,0xa)[_0x294147(0x187)](_0x9ded00=>{const _0x5df384=_0x294147,_0x3049da=_0x9ded00['tiles']/Math[_0x5df384(0xeb)](totalLandTiles,0x1)*Math['PI']*0x2;_0x57e699['beginPath'](),_0x57e699['moveTo'](0x16,0x16),_0x57e699['arc'](0x16,0x16,0x14,_0x15b2e7,_0x15b2e7+_0x3049da),_0x57e699['closePath'](),_0x57e699['fillStyle']=_0x9ded00[_0x5df384(0x19c)],_0x57e699[_0x5df384(0xf5)](),_0x15b2e7+=_0x3049da,_0x2bf6e4+=_0x9ded00[_0x5df384(0x162)];});const _0x16cccc=Math[_0x294147(0xeb)](0x0,totalLandTiles-_0x2bf6e4);if(_0x16cccc>0x0){const _0x9a7233=_0x16cccc/Math['max'](totalLandTiles,0x1)*Math['PI']*0x2;_0x57e699['beginPath'](),_0x57e699['moveTo'](0x16,0x16),_0x57e699[_0x294147(0x126)](0x16,0x16,0x14,_0x15b2e7,_0x15b2e7+_0x9a7233),_0x57e699[_0x294147(0x174)](),_0x57e699['fillStyle']=_0x294147(0x133),_0x57e699[_0x294147(0xf5)]();}}}function endGame(_0x1c7a3b){const _0x370138=a0_0x248663;if(gameState==='GAMEOVER')return;gameState='GAMEOVER',showBattleControls(![]),document[_0x370138(0x132)](_0x370138(0x13f))['style'][_0x370138(0x101)]='none';const _0x1e1161=document['getElementById']('gameover-modal'),_0x17acaf=_0x1e1161?_0x1e1161['querySelector'](_0x370138(0x117)):null,_0x502583=typeof netActive!==_0x370138(0x116)&&netActive?myFactionId:0x1,_0x41efe=factionMap[_0x370138(0xfe)](_0x502583),_0x4f20ca=_0x41efe&&totalLandTiles>0x0?_0x41efe['tiles']/totalLandTiles*0x64:0x0,_0x2a8c88=_0x4f20ca['toFixed'](0x1)+'%',_0x3aac20=difficulty==='extreme'?0x3:difficulty===_0x370138(0x15f)?2.2:difficulty==='hard'?1.5:difficulty===_0x370138(0x15e)?1.2:0x1,_0x109b09=Math[_0x370138(0x122)]((_0x4f20ca*0xa+(_0x1c7a3b||_0x4f20ca>=0x62?0x1f4:0x0))*_0x3aac20);if(_0x109b09>0xf)saveWeeklyPoints(_0x109b09);if(_0x17acaf){const _0x4e7488=_0x1c7a3b?'👑':'⚔️',_0x345527=_0x1c7a3b?_0x370138(0x17f):_0x370138(0xfd);_0x17acaf['style']['borderColor']=_0x1c7a3b?'#f1c40f':'#ef4444',_0x17acaf[_0x370138(0x184)]='\x0a\x20\x20\x20\x20\x20\x20<div\x20class=\x22go-crown-hero\x22>'['concat'](_0x4e7488,_0x370138(0x11b))[_0x370138(0x151)](_0x345527,_0x370138(0x105))[_0x370138(0x151)](_0x1c7a3b?t(_0x370138(0x18a)):t('loseTitle'),'</div>\x0a\x20\x20\x20\x20\x20\x20<div\x20class=\x22go-player-name\x22>')['concat'](playerName,'</div>\x0a\x20\x20\x20\x20\x20\x20<div\x20class=\x22go-stats-grid\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22go-stat-box\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22go-stat-lbl\x22>')[_0x370138(0x151)](t('ctrl'),'</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22go-stat-val\x22>')['concat'](_0x2a8c88,_0x370138(0xde))[_0x370138(0x151)](t('earnedPts'),_0x370138(0x152))[_0x370138(0x151)](_0x109b09,'\x20🏆</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20\x20\x20<button\x20id=\x22btn-go-lobby-pro\x22\x20type=\x22button\x22\x20class=\x22btn-primary\x22>')[_0x370138(0x151)](t('backLobby'),_0x370138(0x19f)),document['getElementById']('btn-go-lobby-pro')?.[_0x370138(0x12b)]('click',returnToMenuCleanly);}if(_0x1e1161)_0x1e1161['classList'][_0x370138(0x13b)](_0x370138(0x142));}function askConfirm(_0x4f33f7,_0x189998){const _0x48b7d5=a0_0x248663,_0x8164f4=document['getElementById'](_0x48b7d5(0xd9)),_0xbf0b47=document[_0x48b7d5(0x132)](_0x48b7d5(0x100)),_0x56f567=document[_0x48b7d5(0x132)](_0x48b7d5(0x191)),_0x717a2d=document['getElementById']('ew-confirm-no');if(!_0x8164f4||!_0xbf0b47||!_0x56f567||!_0x717a2d)return _0x189998();_0xbf0b47[_0x48b7d5(0x168)]=_0x4f33f7,_0x56f567[_0x48b7d5(0x168)]=t('yesLeave'),_0x717a2d[_0x48b7d5(0x168)]=t(_0x48b7d5(0x176)),_0x8164f4['style']['display']=_0x48b7d5(0xf1),_0x56f567[_0x48b7d5(0xe5)]=()=>{const _0x4d4d03=_0x48b7d5;_0x8164f4[_0x4d4d03(0x124)][_0x4d4d03(0x101)]=_0x4d4d03(0xfa),_0x189998();},_0x717a2d['onclick']=()=>{const _0x1ac39c=_0x48b7d5;_0x8164f4[_0x1ac39c(0x124)]['display']=_0x1ac39c(0xfa);};}function returnToMenuCleanly(){const _0x3f9628=a0_0x248663;if(typeof cleanupNetworkSession===_0x3f9628(0x108))cleanupNetworkSession();gameState='MENU',factions=[],factionMap['clear'](),ships=[],emotes=[],spawnPoint=null,showBattleControls(![]),document[_0x3f9628(0x132)]('spawn-msg')?.[_0x3f9628(0x188)]['add']('hidden'),document['getElementById']('gameover-modal')?.['classList'][_0x3f9628(0x17e)](_0x3f9628(0x142)),document[_0x3f9628(0x132)](_0x3f9628(0xf9))?.['classList']['add'](_0x3f9628(0x142)),document['getElementById'](_0x3f9628(0x13f))['style']['display']='none',document['getElementById']('lobby-top-bar')['style']['display']='flex',document[_0x3f9628(0x132)](_0x3f9628(0x106))?.[_0x3f9628(0x188)]['remove'](_0x3f9628(0x142)),refreshDeviceRankBadge();}function initUIEvents(){const _0x1ae791=a0_0x248663,_0x25eeb0=document['getElementById'](_0x1ae791(0xf4));_0x25eeb0&&(_0x25eeb0['value']=playerName,_0x25eeb0['addEventListener']('input',()=>{const _0x2a0a3b=_0x1ae791;playerName=_0x25eeb0[_0x2a0a3b(0x12d)]['trim']()||'user',localStorage[_0x2a0a3b(0x12e)]('tp_player_name',playerName);}),_0x25eeb0[_0x1ae791(0x12b)](_0x1ae791(0x150),syncProfileMetadata));buildLobbyFlagGrid(),refreshFlagIcons();const _0x29e4e0=document['getElementById'](_0x1ae791(0x18c)),_0x288f79=document[_0x1ae791(0x132)]('lang-dropdown-menu');_0x29e4e0&&_0x288f79&&(_0x29e4e0['addEventListener']('click',_0x5686e3=>{const _0x884806=_0x1ae791;_0x5686e3['stopPropagation'](),_0x288f79[_0x884806(0x188)]['toggle']('hidden');}),document['addEventListener'](_0x1ae791(0x114),()=>_0x288f79[_0x1ae791(0x188)][_0x1ae791(0x17e)]('hidden')));document[_0x1ae791(0x11d)]('[data-lang]')['forEach'](_0x109777=>{const _0x4af021=_0x1ae791;_0x109777['classList']['toggle'](_0x4af021(0x190),_0x109777['dataset']['lang']===currentLang),_0x109777['addEventListener'](_0x4af021(0x114),()=>{const _0x2f81b=_0x4af021;document[_0x2f81b(0x11d)](_0x2f81b(0xf6))['forEach'](_0xff788b=>_0xff788b[_0x2f81b(0x188)]['remove'](_0x2f81b(0x190))),_0x109777[_0x2f81b(0x188)]['add']('active'),currentLang=_0x109777['dataset'][_0x2f81b(0xdb)]||_0x2f81b(0x11e),localStorage[_0x2f81b(0x12e)]('ew_pref_lang',currentLang);if(_0x288f79)_0x288f79['classList']['add']('hidden');updateLangDropdownLabel(),applyLanguage();});}),document['querySelectorAll'](_0x1ae791(0xe9))['forEach'](_0x2ce79d=>{const _0x107b90=_0x1ae791;_0x2ce79d['classList'][_0x107b90(0x183)](_0x107b90(0x190),_0x2ce79d['dataset'][_0x107b90(0x11c)]===gameMode),_0x2ce79d[_0x107b90(0x12b)](_0x107b90(0x114),()=>{const _0x420d3e=_0x107b90;document['querySelectorAll']('[data-mode]')['forEach'](_0x32b5da=>_0x32b5da[_0x420d3e(0x188)][_0x420d3e(0x13b)](_0x420d3e(0x190))),_0x2ce79d[_0x420d3e(0x188)][_0x420d3e(0x17e)](_0x420d3e(0x190)),gameMode=_0x2ce79d[_0x420d3e(0x17c)][_0x420d3e(0x11c)]||'br',localStorage[_0x420d3e(0x12e)](_0x420d3e(0x131),gameMode),syncColorButtonsForMode();});}),document[_0x1ae791(0x11d)](_0x1ae791(0x103))[_0x1ae791(0x187)](_0x47c1c1=>{const _0x1bc28a=_0x1ae791;_0x47c1c1[_0x1bc28a(0x188)]['toggle'](_0x1bc28a(0x190),_0x47c1c1['dataset']['map']===selectedMapType),_0x47c1c1['addEventListener'](_0x1bc28a(0x114),()=>{const _0x3daef4=_0x1bc28a;document[_0x3daef4(0x11d)](_0x3daef4(0x103))[_0x3daef4(0x187)](_0x594973=>_0x594973[_0x3daef4(0x188)]['remove']('active')),_0x47c1c1['classList']['add']('active'),selectedMapType=_0x47c1c1[_0x3daef4(0x17c)][_0x3daef4(0x1a0)]||'mediterranean',localStorage['setItem'](_0x3daef4(0xdf),selectedMapType);});}),document['querySelectorAll']('[data-diff]')['forEach'](_0x5a2933=>{const _0x2f9279=_0x1ae791;_0x5a2933['classList'][_0x2f9279(0x183)](_0x2f9279(0x190),_0x5a2933[_0x2f9279(0x17c)]['diff']===difficulty),_0x5a2933['addEventListener'](_0x2f9279(0x114),()=>{const _0x718fab=_0x2f9279;document['querySelectorAll']('[data-diff]')[_0x718fab(0x187)](_0x5eb426=>_0x5eb426['classList']['remove']('active')),_0x5a2933['classList']['add'](_0x718fab(0x190)),difficulty=_0x5a2933['dataset']['diff']||'easy',localStorage['setItem'](_0x718fab(0x157),difficulty);});}),document['querySelectorAll'](_0x1ae791(0x138))[_0x1ae791(0x187)](_0x1612cc=>{const _0x1151cc=_0x1ae791;_0x1612cc[_0x1151cc(0x188)]['toggle'](_0x1151cc(0x190),_0x1612cc[_0x1151cc(0x17c)][_0x1151cc(0x19c)]===playerColor),_0x1612cc['addEventListener'](_0x1151cc(0x114),()=>{const _0x42172b=_0x1151cc;document['querySelectorAll'](_0x42172b(0x138))[_0x42172b(0x187)](_0x3454e3=>_0x3454e3[_0x42172b(0x188)][_0x42172b(0x13b)]('active')),_0x1612cc['classList']['add'](_0x42172b(0x190)),playerColor=_0x1612cc['dataset']['color']||'#2ecc71',localStorage[_0x42172b(0x12e)](_0x42172b(0xf0),playerColor);});}),document[_0x1ae791(0x132)]('btn-mode-online')?.[_0x1ae791(0x12b)](_0x1ae791(0x114),()=>{const _0x3cbf48=_0x1ae791;isOnlineMode=!![],localStorage['setItem'](_0x3cbf48(0x10e),'1'),syncDualModeUI();}),document['getElementById'](_0x1ae791(0x154))?.[_0x1ae791(0x12b)](_0x1ae791(0x114),()=>{const _0x4d8983=_0x1ae791;isOnlineMode=![],localStorage['setItem'](_0x4d8983(0x10e),'0'),syncDualModeUI();}),document[_0x1ae791(0x132)](_0x1ae791(0x196))?.['addEventListener'](_0x1ae791(0x114),openWeeklyModal),document['getElementById']('champ-close')?.['addEventListener'](_0x1ae791(0x114),()=>{const _0x4f199b=_0x1ae791;document[_0x4f199b(0x132)]('champ-modal')['style'][_0x4f199b(0x101)]=_0x4f199b(0xfa);}),document[_0x1ae791(0x132)](_0x1ae791(0x14c))?.['addEventListener'](_0x1ae791(0x114),_0x1f6033=>{const _0x232043=_0x1ae791;_0x1f6033[_0x232043(0x16e)](),isMatchPanelOpen=!isMatchPanelOpen,document['getElementById'](_0x232043(0xef))?.[_0x232043(0x188)][_0x232043(0x183)]('collapsed',!isMatchPanelOpen),document[_0x232043(0x132)](_0x232043(0x149))[_0x232043(0x168)]=isMatchPanelOpen?'▲':'▼',updateUI();}),document[_0x1ae791(0x132)]('btn-match-back')?.[_0x1ae791(0x12b)]('click',()=>{const _0x2fb6dd=_0x1ae791;askConfirm(t(_0x2fb6dd(0x107)),returnToMenuCleanly);}),document['getElementById']('btn-app-quit')?.['addEventListener'](_0x1ae791(0x114),()=>{const _0x235d28=_0x1ae791;askConfirm(t(_0x235d28(0x189)),()=>{const _0xc7cee4=_0x235d28;try{window['close']();}catch(_0x437218){}if(navigator['app']&&navigator['app'][_0xc7cee4(0x136)])navigator['app'][_0xc7cee4(0x136)]();else window['location']['href']='about:blank';});}),updateLangDropdownLabel();if(typeof applyLanguage===_0x1ae791(0x108))applyLanguage();syncColorButtonsForMode(),syncDualModeUI(),refreshDeviceRankBadge();}
+// === ui.js: واجهة المستخدم، القائمة المنسدلة للغات، وبطل الأسبوع (DEV-) ===
+const ONLINE_CONFIG = {
+  enabled: true,
+  databaseURL: 'https://empire-wars-dbcf4-default-rtdb.firebaseio.com/',
+  waitSeconds: 25
+};
+
+let playerName = localStorage.getItem('tp_player_name') || 'user';
+let playerFlag = localStorage.getItem('tp_player_flag') || '';
+let playerColor = localStorage.getItem('tp_player_color') || '#2ecc71';
+let gameMode = localStorage.getItem('ew_pref_mode') || 'br';
+let selectedMapType = localStorage.getItem('ew_pref_map') || 'mediterranean';
+let difficulty = localStorage.getItem('ew_pref_diff') || 'easy';
+let isOnlineMode = localStorage.getItem('ew_pref_online') !== '0';
+let attackPercent = 11;
+let isMatchPanelOpen = true;
+let initialAttackBatch = 1;
+
+const LANG_LABELS = {
+  auto: '🌐 Auto',
+  ar: '🇸🇦 العربية',
+  tr: '🇹🇷 Türkçe',
+  en: '🇬🇧 English',
+  fr: '🇫🇷 Français',
+  es: '🇪🇸 Español',
+  ru: '🇷🇺 Русский',
+  de: '🇩🇪 Deutsch'
+};
+
+const MODE_COLORS = {
+  teams2: ['#2ecc71', '#e74c3c'],
+  teams3: ['#2ecc71', '#e74c3c', '#3498db'],
+  teams4: ['#2ecc71', '#e74c3c', '#3498db', '#f1c40f'],
+  zombie: ['#ffffff']
+};
+
+function getOrCreateDeviceId() {
+  let devId = localStorage.getItem('ew_device_id');
+  if (!devId) {
+    const match = document.cookie.match(/ew_dev_id=(DEV-[A-Z0-9]+)/);
+    if (match) devId = match[1];
+  }
+  if (!devId) {
+    const rand = Math.random().toString(36).substring(2, 7).toUpperCase();
+    const timePart = Date.now().toString(36).slice(-4).toUpperCase();
+    devId = `DEV-${timePart}${rand}`;
+  }
+  localStorage.setItem('ew_device_id', devId);
+  document.cookie = `ew_dev_id=${devId}; max-age=315360000; path=/`;
+  return devId;
+}
+
+const MY_DEVICE_ID = getOrCreateDeviceId();
+const SHORT_DEVICE_TAG = MY_DEVICE_ID.replace('DEV-', '#');
+
+function getWeekId() {
+  const d = new Date(Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()));
+  d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7));
+  const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+  const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+  return `${d.getUTCFullYear()}_W${String(weekNo).padStart(2, '0')}`;
+}
+
+function formatTroops(n) {
+  if (n >= 1000000) return (n / 1000000).toFixed(2) + 'M';
+  if (n >= 1000) return (n / 1000).toFixed(1) + 'K';
+  return Math.floor(n).toString();
+}
+
+function updateLangDropdownLabel() {
+  const btn = document.getElementById('lang-dropdown-btn');
+  if (!btn) return;
+  const effectiveCode = typeof getLangCode === 'function' ? getLangCode() : 'ar';
+  const label = currentLang === 'auto'
+    ? (LANG_LABELS[effectiveCode] || '🌐 Auto')
+    : (LANG_LABELS[currentLang] || '🌐 Auto');
+  btn.textContent = `${label} ▾`;
+}
+
+function refreshFlagIcons() {
+  const code = localStorage.getItem('tp_player_flag') || '';
+  playerFlag = code;
+  const url = typeof getFlagDataUrl === 'function' ? getFlagDataUrl(code) : '';
+  const lbl = url ? t('changeFlag') : t('chooseFlag');
+  const lobbyBtn = document.getElementById('lobby-flag-btn');
+  if (lobbyBtn) {
+    lobbyBtn.innerHTML = url
+      ? `<img src="${url}" style="width:22px;height:15px;border-radius:2px;"> <span>${lbl}</span>`
+      : `🏳️ <span>${lbl}</span>`;
+  }
+}
+
+function buildLobbyFlagGrid() {
+  const fGrid = document.getElementById('lobby-flag-grid');
+  const fBtn = document.getElementById('lobby-flag-btn');
+  if (!fGrid || !fBtn || typeof FLAGS_DATA === 'undefined') return;
+
+  fGrid.innerHTML = '';
+  const clrItem = document.createElement('button');
+  clrItem.type = 'button';
+  clrItem.textContent = '🧹';
+  clrItem.addEventListener('click', () => {
+    playerFlag = '';
+    localStorage.removeItem('tp_player_flag');
+    refreshFlagIcons();
+    syncProfileMetadata();
+    fGrid.classList.add('hidden');
+  });
+  fGrid.appendChild(clrItem);
+
+  Object.keys(FLAGS_DATA).forEach(code => {
+    const item = document.createElement('button');
+    item.type = 'button';
+    item.innerHTML = `<img src="${getFlagDataUrl(code)}" style="width:24px;height:16px;">`;
+    item.addEventListener('click', () => {
+      playerFlag = code;
+      localStorage.setItem('tp_player_flag', code);
+      refreshFlagIcons();
+      syncProfileMetadata();
+      fGrid.classList.add('hidden');
+    });
+    fGrid.appendChild(item);
+  });
+
+  fBtn.addEventListener('click', () => fGrid.classList.toggle('hidden'));
+}
+
+function syncColorButtonsForMode() {
+  const allowed = MODE_COLORS[gameMode] || null;
+  const btns = Array.from(document.querySelectorAll('.color-btn'));
+  if (!btns.length) return;
+
+  if (!allowed) {
+    btns.forEach(b => {
+      b.style.display = '';
+      if (b.dataset.origBg) {
+        b.style.backgroundColor = b.dataset.origBg;
+        b.dataset.color = b.dataset.origBg;
+      }
+    });
+    return;
+  }
+
+  let firstVis = null, valid = false;
+  btns.forEach((b, idx) => {
+    if (!b.dataset.origBg) b.dataset.origBg = b.dataset.color;
+    if (idx < allowed.length) {
+      const col = allowed[idx];
+      b.style.display = '';
+      b.dataset.color = col;
+      b.style.backgroundColor = col;
+      if (!firstVis) firstVis = b;
+      if (b.classList.contains('active') && playerColor.toLowerCase() === col.toLowerCase()) valid = true;
+    } else {
+      b.style.display = 'none';
+      b.classList.remove('active');
+    }
+  });
+
+  if (!valid && firstVis) {
+    btns.forEach(x => x.classList.remove('active'));
+    firstVis.classList.add('active');
+    playerColor = firstVis.dataset.color;
+    localStorage.setItem('tp_player_color', playerColor);
+  }
+}
+
+function syncDualModeUI() {
+  const bOn = document.getElementById('btn-mode-online');
+  const bOff = document.getElementById('btn-mode-bots');
+  const diffGroup = document.getElementById('diff-group');
+  if (bOn) bOn.classList.toggle('active', isOnlineMode);
+  if (bOff) bOff.classList.toggle('active', !isOnlineMode);
+  if (diffGroup) diffGroup.style.display = isOnlineMode ? 'none' : 'block';
+}
+
+async function saveWeeklyPoints(points) {
+  if (!ONLINE_CONFIG.enabled || !ONLINE_CONFIG.databaseURL || points <= 0) return;
+  const dbUrl = ONLINE_CONFIG.databaseURL.replace(/\/$/, '');
+  const weekId = getWeekId();
+  const url = `${dbUrl}/weekly_ranks/${weekId}/${MY_DEVICE_ID}.json`;
+  const curName = (document.getElementById('inp-name')?.value.trim()) || playerName || 'user';
+  const curFlag = localStorage.getItem('tp_player_flag') || '';
+
+  try {
+    const res = await fetch(url);
+    const prev = await res.json();
+    const newPts = Number((prev && prev.score) || 0) + Number(points);
+    await fetch(url, {
+      method: 'PUT',
+      body: JSON.stringify({
+        deviceId: MY_DEVICE_ID,
+        shortId: SHORT_DEVICE_TAG,
+        name: curName,
+        flag: curFlag,
+        score: newPts,
+        updatedAt: Date.now()
+      })
+    });
+    await refreshDeviceRankBadge();
+  } catch (e) {}
+}
+
+async function syncProfileMetadata() {
+  if (!ONLINE_CONFIG.enabled || !ONLINE_CONFIG.databaseURL) return;
+  const dbUrl = ONLINE_CONFIG.databaseURL.replace(/\/$/, '');
+  const weekId = getWeekId();
+  const url = `${dbUrl}/weekly_ranks/${weekId}/${MY_DEVICE_ID}.json`;
+  const curName = (document.getElementById('inp-name')?.value.trim()) || playerName || 'user';
+  const curFlag = localStorage.getItem('tp_player_flag') || '';
+
+  try {
+    const res = await fetch(url);
+    const prev = await res.json();
+    if (prev && typeof prev.score === 'number') {
+      await fetch(url, {
+        method: 'PATCH',
+        body: JSON.stringify({ name: curName, flag: curFlag, shortId: SHORT_DEVICE_TAG, updatedAt: Date.now() })
+      });
+    }
+    await refreshDeviceRankBadge();
+  } catch (e) {}
+}
+
+async function refreshDeviceRankBadge() {
+  const badge = document.getElementById('my-rank-badge');
+  if (!badge) return;
+  const curName = (document.getElementById('inp-name')?.value.trim()) || playerName || 'user';
+
+  if (!ONLINE_CONFIG.enabled || !ONLINE_CONFIG.databaseURL) {
+    badge.innerHTML = `📱 <strong>${curName}</strong> <span style="color:#38bdf8;">(${SHORT_DEVICE_TAG})</span> | 🏅 ${t('myRank')}: --`;
+    return;
+  }
+
+  const dbUrl = ONLINE_CONFIG.databaseURL.replace(/\/$/, '');
+  const weekId = getWeekId();
+  try {
+    const res = await fetch(`${dbUrl}/weekly_ranks/${weekId}.json`);
+    const data = await res.json();
+    if (!data) {
+      badge.innerHTML = `📱 <strong>${curName}</strong> <span style="color:#38bdf8;">(${SHORT_DEVICE_TAG})</span> | 🏅 ${t('myRank')}: -- | 0 ${t('pts')}`;
+      return;
+    }
+    const entries = Object.entries(data)
+      .filter(([k, v]) => k.startsWith('DEV-') && v && v.score > 0)
+      .sort((a, b) => (b[1].score || 0) - (a[1].score || 0));
+    const idx = entries.findIndex(([k]) => k === MY_DEVICE_ID);
+
+    if (idx >= 0) {
+      const myPts = entries[idx][1].score || 0;
+      badge.innerHTML = `📱 <strong>${curName}</strong> <span style="color:#38bdf8;">(${SHORT_DEVICE_TAG})</span> | 🏅 <strong>#${idx + 1}</strong> | <span style="color:#2ecc71;">${myPts} ${t('pts')}</span>`;
+    } else {
+      badge.innerHTML = `📱 <strong>${curName}</strong> <span style="color:#38bdf8;">(${SHORT_DEVICE_TAG})</span> | 🏅 ${t('myRank')}: -- | 0 ${t('pts')}`;
+    }
+  } catch (e) {}
+}
+
+async function openWeeklyModal() {
+  const modal = document.getElementById('champ-modal');
+  const listEl = document.getElementById('champ-list');
+  const myBox = document.getElementById('champ-my-box');
+  if (!modal || !listEl || !myBox) return;
+
+  document.getElementById('champ-title').textContent = t('weeklyTitle');
+  document.getElementById('champ-close').textContent = t('close');
+  modal.style.display = 'flex';
+  listEl.innerHTML = '<div style="text-align:center;color:#aaa;padding:15px;">⏳ ...</div>';
+
+  const curName = (document.getElementById('inp-name')?.value.trim()) || playerName || 'user';
+  const dbUrl = ONLINE_CONFIG.databaseURL.replace(/\/$/, '');
+  const weekId = getWeekId();
+
+  try {
+    const res = await fetch(`${dbUrl}/weekly_ranks/${weekId}.json`);
+    const data = await res.json();
+    if (!data) {
+      listEl.innerHTML = `<div style="text-align:center;color:#aaa;padding:15px;">${t('weeklyEmpty')}</div>`;
+      myBox.innerHTML = `📱 <strong>${curName}</strong> (${SHORT_DEVICE_TAG}) — ${t('unranked')}`;
+      return;
+    }
+
+    const entries = Object.entries(data)
+      .filter(([k, v]) => k.startsWith('DEV-') && v && v.score > 0)
+      .sort((a, b) => (b[1].score || 0) - (a[1].score || 0));
+    const myIdx = entries.findIndex(([k]) => k === MY_DEVICE_ID);
+
+    if (myIdx >= 0) {
+      const myPts = entries[myIdx][1].score || 0;
+      const rNum = myIdx + 1;
+      myBox.innerHTML = `
+        ${rNum <= 1000 ? `<div style="color:#2ecc71;margin-bottom:3px;">${t('top1000')}</div>` : ''}
+        <div>📱 <strong>${curName}</strong> <span style="color:#38bdf8;">(${SHORT_DEVICE_TAG})</span></div>
+        <div>🏅 ${t('myRank')}: <strong>#${rNum}</strong> | <strong>${myPts}</strong> ${t('pts')}</div>
+      `;
+    } else {
+      myBox.innerHTML = `📱 <strong>${curName}</strong> <span style="color:#38bdf8;">(${SHORT_DEVICE_TAG})</span><br>${t('unranked')}`;
+    }
+
+    listEl.innerHTML = '';
+    entries.slice(0, 1000).forEach(([devKey, p], idx) => {
+      const isMe = devKey === MY_DEVICE_ID;
+      const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
+      const flagHtml = (p.flag && getFlagDataUrl(p.flag))
+        ? `<img src="${getFlagDataUrl(p.flag)}" style="width:18px;height:12px;border-radius:2px;vertical-align:middle;margin:0 4px;">` : '';
+      const devTag = p.shortId || devKey.replace('DEV-', '#').slice(0, 8);
+      const displayName = isMe ? curName : (p.name || 'user');
+
+      const row = document.createElement('div');
+      row.style.cssText = `display:flex;justify-content:space-between;align-items:center;padding:7px 10px;margin-bottom:5px;border-radius:8px;background:${isMe ? 'rgba(56,189,248,0.28)' : idx === 0 ? 'rgba(241,196,15,0.18)' : 'rgba(255,255,255,0.05)'};border:1px solid ${isMe ? '#38bdf8' : idx === 0 ? '#f1c40f' : 'transparent'};`;
+      row.innerHTML = `
+        <span style="display:flex;align-items:center;gap:4px;overflow:hidden;">
+          <strong>${medal}</strong> ${flagHtml}
+          <span style="font-weight:bold;">${displayName}</span>
+          <span style="color:#94a3b8;font-size:11px;font-family:monospace;">(${devTag})</span>
+        </span>
+        <span style="color:#2ecc71;font-weight:bold;white-space:nowrap;">${p.score || 0} ${t('pts')}</span>
+      `;
+      listEl.appendChild(row);
+    });
+  } catch (e) {
+    listEl.innerHTML = `<div style="text-align:center;color:#aaa;">${t('weeklyEmpty')}</div>`;
+  }
+}
+
+function showBattleControls(show) {
+  ['hud', 'zoom-box', 'bottom-bar', 'pro-leaderboard'].forEach(id => {
+    document.getElementById(id)?.classList.toggle('hidden', !show);
+  });
+  const botBtn = document.getElementById('btn-autopilot');
+  if (botBtn) botBtn.classList.toggle('in-battle', show);
+  if (!show) {
+    document.getElementById('diplo-bar')?.classList.add('hidden');
+    document.getElementById('active-attack-hud')?.classList.add('hidden');
+  }
+}
+
+function updateUI() {
+  if (typeof factionMap === 'undefined' || typeof factions === 'undefined') return;
+  const meId = (typeof netActive !== 'undefined' && netActive) ? myFactionId : 1;
+  const player = factionMap.get(meId);
+  if (!player) return;
+
+  const pct = totalLandTiles > 0 ? ((player.tiles / totalLandTiles) * 100).toFixed(1) : '0.0';
+  const elPct = document.getElementById('hud-pct');
+  if (elPct) elPct.textContent = pct + '%';
+
+  const sendCount = Math.floor(player.troops * (attackPercent / 100));
+  const elSlTxt = document.getElementById('slider-text');
+  if (elSlTxt) elSlTxt.textContent = `${formatTroops(sendCount)} (${attackPercent}%)`;
+
+  const elSlFill = document.getElementById('slider-fill');
+  if (elSlFill) elSlFill.style.height = attackPercent + '%';
+
+  const elTrk = document.getElementById('hud-troops');
+  if (elTrk) elTrk.textContent = `${formatTroops(player.troops)} (+${formatTroops(player.lastGain)})`;
+
+  const active = factions.filter(f => f.tiles > 0).sort((a, b) => (b.tiles * 10 + b.troops) - (a.tiles * 10 + a.troops));
+  const enemiesCount = active.filter(f => f.id !== meId && f.teamId !== player.teamId && !player.allies.has(f.id)).length;
+  const elBots = document.getElementById('hud-bots');
+  if (elBots) elBots.textContent = enemiesCount;
+
+  const realPlayersCount = active.filter(f => !f.isBot).length;
+  const headerTitle = document.getElementById('pro-lb-title');
+  if (headerTitle) {
+    headerTitle.textContent = isMatchPanelOpen
+      ? `${t('lb')} (${realPlayersCount})`
+      : `🟢 ${realPlayersCount} ${t('onlineOnly')}`;
+  }
+
+  if (isMatchPanelOpen) {
+    const bodyEl = document.getElementById('pro-lb-body');
+    if (bodyEl) {
+      const top5 = active.slice(0, 5);
+      const myRankIdx = active.findIndex(f => f.id === meId);
+      const listToShow = [...top5];
+      if (myRankIdx >= 5) listToShow.push(active[myRankIdx]);
+
+      bodyEl.innerHTML = listToShow.map(f => {
+        const rank = active.findIndex(x => x.id === f.id) + 1;
+        const isMe = f.id === meId;
+        const crown = rank === 1 ? '👑 ' : '';
+        const dot = !f.isBot ? `<span class="pro-real-dot"></span>` : '';
+        const flagHtml = (f.flag && getFlagDataUrl(f.flag))
+          ? `<img src="${getFlagDataUrl(f.flag)}" style="width:15px;height:10px;border-radius:1px;">` : '';
+        return `<div class="pro-lb-row ${isMe ? 'is-me' : ''}"><div class="pro-lb-left"><span>${rank}.</span> ${crown}${dot}${flagHtml} <span>${f.name}</span></div><span class="pro-lb-score">${formatTroops(f.troops)}</span></div>`;
+      }).join('');
+    }
+  }
+
+  const atkHud = document.getElementById('active-attack-hud');
+  if (atkHud) {
+    if (player.attackTroops > 0) {
+      if (player.attackTroops > initialAttackBatch) initialAttackBatch = player.attackTroops;
+      atkHud.classList.remove('hidden');
+      const fillEl = document.getElementById('atk-progress-fill');
+      const lblEl = document.getElementById('atk-troops-label');
+      const barPct = Math.max(4, Math.min(100, (player.attackTroops / Math.max(1, initialAttackBatch)) * 100));
+      if (fillEl) {
+        fillEl.style.width = `calc(${barPct}% - 48px)`;
+        fillEl.style.background = player.color || '#2ecc71';
+      }
+      if (lblEl) lblEl.textContent = formatTroops(player.attackTroops);
+    } else {
+      initialAttackBatch = 1;
+      atkHud.classList.add('hidden');
+    }
+  }
+
+  const pieCanvas = document.getElementById('pieCanvas');
+  if (pieCanvas) {
+    const pieCtx = pieCanvas.getContext('2d');
+    pieCtx.clearRect(0, 0, 44, 44);
+    let startAngle = -Math.PI / 2, usedTiles = 0;
+    active.slice(0, 10).forEach(f => {
+      const sliceAngle = (f.tiles / Math.max(totalLandTiles, 1)) * Math.PI * 2;
+      pieCtx.beginPath();
+      pieCtx.moveTo(22, 22);
+      pieCtx.arc(22, 22, 20, startAngle, startAngle + sliceAngle);
+      pieCtx.closePath();
+      pieCtx.fillStyle = f.color;
+      pieCtx.fill();
+      startAngle += sliceAngle;
+      usedTiles += f.tiles;
+    });
+    const remTiles = Math.max(0, totalLandTiles - usedTiles);
+    if (remTiles > 0) {
+      const remAngle = (remTiles / Math.max(totalLandTiles, 1)) * Math.PI * 2;
+      pieCtx.beginPath();
+      pieCtx.moveTo(22, 22);
+      pieCtx.arc(22, 22, 20, startAngle, startAngle + remAngle);
+      pieCtx.closePath();
+      pieCtx.fillStyle = '#34495e';
+      pieCtx.fill();
+    }
+  }
+}
+
+function endGame(isWin) {
+  if (gameState === 'GAMEOVER') return;
+  gameState = 'GAMEOVER';
+  showBattleControls(false);
+  document.getElementById('btn-match-back').style.display = 'none';
+
+  const modal = document.getElementById('gameover-modal');
+  const card = modal ? modal.querySelector('.lobby-card') : null;
+  const meId = (typeof netActive !== 'undefined' && netActive) ? myFactionId : 1;
+  const player = factionMap.get(meId);
+
+  const rawPct = (player && totalLandTiles > 0) ? (player.tiles / totalLandTiles) * 100 : 0;
+  const pctStr = rawPct.toFixed(1) + '%';
+  const mult = difficulty === 'extreme' ? 3.0 : difficulty === 'vhard' ? 2.2 : difficulty === 'hard' ? 1.5 : difficulty === 'medium' ? 1.2 : 1.0;
+  const earned = Math.round((rawPct * 10 + (isWin || rawPct >= 98 ? 500 : 0)) * mult);
+
+  if (earned > 15) saveWeeklyPoints(earned);
+
+  if (card) {
+    const heroIcon = isWin ? '👑' : '⚔️';
+    const titleColor = isWin ? '#facc15' : '#f87171';
+    card.style.borderColor = isWin ? '#f1c40f' : '#ef4444';
+    card.innerHTML = `
+      <div class="go-crown-hero">${heroIcon}</div>
+      <div class="go-main-title" style="color:${titleColor};">${isWin ? t('winTitle') : t('loseTitle')}</div>
+      <div class="go-player-name">${playerName}</div>
+      <div class="go-stats-grid">
+        <div class="go-stat-box">
+          <div class="go-stat-lbl">${t('ctrl')}</div>
+          <div class="go-stat-val">${pctStr}</div>
+        </div>
+        <div class="go-stat-box points-box">
+          <div class="go-stat-lbl">${t('earnedPts')}</div>
+          <div class="go-stat-val">+${earned} 🏆</div>
+        </div>
+      </div>
+      <button id="btn-go-lobby-pro" type="button" class="btn-primary">${t('backLobby')}</button>
+    `;
+    document.getElementById('btn-go-lobby-pro')?.addEventListener('click', returnToMenuCleanly);
+  }
+  if (modal) modal.classList.remove('hidden');
+}
+
+function askConfirm(msg, onConfirm) {
+  const overlay = document.getElementById('ew-confirm-overlay');
+  const msgEl = document.getElementById('ew-confirm-msg');
+  const yesBtn = document.getElementById('ew-confirm-yes');
+  const noBtn = document.getElementById('ew-confirm-no');
+  if (!overlay || !msgEl || !yesBtn || !noBtn) return onConfirm();
+
+  msgEl.textContent = msg;
+  yesBtn.textContent = t('yesLeave');
+  noBtn.textContent = t('cancel');
+  overlay.style.display = 'flex';
+
+  yesBtn.onclick = () => { overlay.style.display = 'none'; onConfirm(); };
+  noBtn.onclick = () => { overlay.style.display = 'none'; };
+}
+
+function returnToMenuCleanly() {
+  if (typeof cleanupNetworkSession === 'function') cleanupNetworkSession();
+  gameState = 'MENU';
+  factions = [];
+  factionMap.clear();
+  ships = [];
+  emotes = [];
+  spawnPoint = null;
+
+  showBattleControls(false);
+  document.getElementById('spawn-msg')?.classList.add('hidden');
+  document.getElementById('gameover-modal')?.classList.add('hidden');
+  document.getElementById('map-intel-card')?.classList.add('hidden');
+  document.getElementById('btn-match-back').style.display = 'none';
+  document.getElementById('lobby-top-bar').style.display = 'flex';
+  document.getElementById('lobby-screen')?.classList.remove('hidden');
+  refreshDeviceRankBadge();
+}
+
+function initUIEvents() {
+  const nameInput = document.getElementById('inp-name');
+  if (nameInput) {
+    nameInput.value = playerName;
+    nameInput.addEventListener('input', () => {
+      playerName = nameInput.value.trim() || 'user';
+      localStorage.setItem('tp_player_name', playerName);
+    });
+    nameInput.addEventListener('change', syncProfileMetadata);
+  }
+
+  buildLobbyFlagGrid();
+  refreshFlagIcons();
+
+  const langBtn = document.getElementById('lang-dropdown-btn');
+  const langMenu = document.getElementById('lang-dropdown-menu');
+  if (langBtn && langMenu) {
+    langBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      langMenu.classList.toggle('hidden');
+    });
+    document.addEventListener('click', () => langMenu.classList.add('hidden'));
+  }
+
+  document.querySelectorAll('[data-lang]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.lang === currentLang);
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-lang]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentLang = btn.dataset.lang || 'auto';
+      localStorage.setItem('ew_pref_lang', currentLang);
+      if (langMenu) langMenu.classList.add('hidden');
+      updateLangDropdownLabel();
+      applyLanguage();
+    });
+  });
+
+  document.querySelectorAll('[data-mode]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === gameMode);
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-mode]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      gameMode = btn.dataset.mode || 'br';
+      localStorage.setItem('ew_pref_mode', gameMode);
+      syncColorButtonsForMode();
+    });
+  });
+
+  document.querySelectorAll('[data-map]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.map === selectedMapType);
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-map]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedMapType = btn.dataset.map || 'mediterranean';
+      localStorage.setItem('ew_pref_map', selectedMapType);
+    });
+  });
+
+  document.querySelectorAll('[data-diff]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.diff === difficulty);
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-diff]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      difficulty = btn.dataset.diff || 'easy';
+      localStorage.setItem('ew_pref_diff', difficulty);
+    });
+  });
+
+  document.querySelectorAll('.color-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.color === playerColor);
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      playerColor = btn.dataset.color || '#2ecc71';
+      localStorage.setItem('tp_player_color', playerColor);
+    });
+  });
+
+  document.getElementById('btn-mode-online')?.addEventListener('click', () => {
+    isOnlineMode = true;
+    localStorage.setItem('ew_pref_online', '1');
+    syncDualModeUI();
+  });
+
+  document.getElementById('btn-mode-bots')?.addEventListener('click', () => {
+    isOnlineMode = false;
+    localStorage.setItem('ew_pref_online', '0');
+    syncDualModeUI();
+  });
+
+  document.getElementById('btn-weekly-champ')?.addEventListener('click', openWeeklyModal);
+  document.getElementById('champ-close')?.addEventListener('click', () => {
+    document.getElementById('champ-modal').style.display = 'none';
+  });
+
+  document.getElementById('pro-lb-header')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    isMatchPanelOpen = !isMatchPanelOpen;
+    document.getElementById('pro-leaderboard')?.classList.toggle('collapsed', !isMatchPanelOpen);
+    document.getElementById('pro-lb-arrow').textContent = isMatchPanelOpen ? '▲' : '▼';
+    updateUI();
+  });
+
+  document.getElementById('btn-match-back')?.addEventListener('click', () => {
+    askConfirm(t('confirmLeave'), returnToMenuCleanly);
+  });
+
+  document.getElementById('btn-app-quit')?.addEventListener('click', () => {
+    askConfirm(t('confirmQuit'), () => {
+      try { window.close(); } catch (e) {}
+      if (navigator.app && navigator.app.exitApp) navigator.app.exitApp();
+      else window.location.href = 'about:blank';
+    });
+  });
+
+  updateLangDropdownLabel();
+  if (typeof applyLanguage === 'function') applyLanguage();
+  syncColorButtonsForMode();
+  syncDualModeUI();
+  refreshDeviceRankBadge();
+}

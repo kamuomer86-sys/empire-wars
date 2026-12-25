@@ -59,16 +59,18 @@ function renderGlobalOnlineCount(count) {
 function startGlobalOnlineCounter() {
   if (!initFirebaseCore()) return;
   const myPresRef = netDb.ref(`global_presence/${MY_DEVICE_ID}`);
-  const dbUrl = ONLINE_CONFIG.databaseURL.replace(/\/$/, '');
+
+  netDb.ref('.info/serverTimeOffset').on('value', snap => {
+    serverTimeOffset = snap.val() || 0;
+  });
 
   const heartbeat = () => {
-    const payload = { uid: MY_DEVICE_ID, name: playerName || 'user', ts: Date.now() };
-    myPresRef.set(payload).catch(() => {
-      fetch(`${dbUrl}/global_presence/${MY_DEVICE_ID}.json`, {
-        method: 'PUT',
-        body: JSON.stringify(payload)
-      }).catch(() => {});
-    });
+    const payload = {
+      uid: MY_DEVICE_ID,
+      name: playerName || 'user',
+      ts: getServerNow()
+    };
+    myPresRef.set(payload).catch(() => {});
   };
 
   heartbeat();
@@ -78,17 +80,19 @@ function startGlobalOnlineCounter() {
 
   netDb.ref('global_presence').on('value', snap => {
     const val = snap.val() || {};
-    const now = Date.now();
+    const now = getServerNow();
     let activeCount = 0;
     Object.entries(val).forEach(([k, v]) => {
-      if (v && typeof v.ts === 'number' && (now - v.ts) < 25000) activeCount++;
-      else if (v && typeof v.ts === 'number' && (now - v.ts) >= 45000) {
+      if (v && typeof v.ts === 'number' && Math.abs(now - v.ts) < 35000) {
+        activeCount++;
+      } else if (v && typeof v.ts === 'number' && (now - v.ts) >= 60000) {
         netDb.ref(`global_presence/${k}`).remove().catch(() => {});
       }
     });
     renderGlobalOnlineCount(Math.max(1, activeCount));
   });
 }
+
 
 function sendNetCmd(type, data = {}) {
   if (!netActive || !roomRef) return;

@@ -1031,27 +1031,66 @@ canvas {
 .confirm-actions { display: flex; gap: 10px; }
 #ew-confirm-yes { flex: 1; padding: 10px; border: none; border-radius: 10px; background: #dc2626; color: #fff; font-weight: bold; cursor: pointer; }
 #ew-confirm-no { flex: 1; padding: 10px; border: 1px solid #475569; border-radius: 10px; background: #1e293b; color: #fff; font-weight: bold; cursor: pointer; }
-/* تثبيت هندسة شريط المعركة العلوي لجميع اللغات */
+/* تثبيت الدائرة البيانية وإزالة خلفية إشعارات التحالف */
 #hud, #pro-leaderboard {
-  direction: ltr;
+  direction: ltr !important;
 }
 
 #hud .hud-box:nth-child(1) {
-  gap: 6px;
-  overflow: hidden;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 4px 6px !important;
+  gap: 4px !important;
+  overflow: hidden !important;
 }
 
 #hud .mini-stats {
-  flex: 1;
-  min-width: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  text-align: left;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  text-align: left !important;
+  font-size: 10.5px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
 }
 
-#hud .hud-box:nth-child(1) canvas {
+#pieCanvas {
+  position: static !important;
   width: 36px !important;
   height: 36px !important;
-  flex-shrink: 0;
+  min-width: 36px !important;
+  flex: 0 0 36px !important;
+  display: block !important;
+}
+
+#ew-diplo-feed {
+  left: auto !important;
+  right: 8px !important;
+  transform: none !important;
+  bottom: 72px !important;
+  align-items: flex-end !important;
+  width: auto !important;
+  max-width: 85vw !important;
+  background: transparent !important;
+}
+
+.ew-feed-row {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 2px 0 !important;
+  width: auto !important;
+  justify-content: flex-end !important;
+}
+
+.ew-feed-text {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #ffffff !important;
+  text-shadow: 0 1px 3px #000, 0 0 5px #000 !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
 }

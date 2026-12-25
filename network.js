@@ -58,7 +58,9 @@ function renderGlobalOnlineCount(count) {
 
 function startGlobalOnlineCounter() {
   if (!initFirebaseCore()) return;
-  const myPresRef = netDb.ref(`global_presence/${MY_DEVICE_ID}`);
+  const sessionKey = sessionStorage.getItem('ew_sess') || Math.random().toString(36).slice(2, 7);
+sessionStorage.setItem('ew_sess', sessionKey);
+const myPresRef = netDb.ref(`global_presence/${MY_DEVICE_ID}_${sessionKey}`);
 
   netDb.ref('.info/serverTimeOffset').on('value', snap => {
     serverTimeOffset = snap.val() || 0;
@@ -98,7 +100,7 @@ function sendNetCmd(type, data = {}) {
   if (!netActive || !roomRef) return;
   roomRef.child('cmds').push({
     uid: MY_DEVICE_ID,
-    tick: currentTick + 8,
+  tick: Math.max(currentTick + 12, Math.floor((getServerNow() - matchStartAt) / LOCKSTEP_TICK_MS) + 10),
     type,
     ...data
   }).catch(() => {});

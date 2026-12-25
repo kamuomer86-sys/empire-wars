@@ -59,20 +59,17 @@ function renderGlobalOnlineCount(count) {
 function startGlobalOnlineCounter() {
   if (!initFirebaseCore()) return;
   const sessionKey = sessionStorage.getItem('ew_sess') || Math.random().toString(36).slice(2, 7);
-sessionStorage.setItem('ew_sess', sessionKey);
-const myPresRef = netDb.ref(`global_presence/${MY_DEVICE_ID}_${sessionKey}`);
-
-  netDb.ref('.info/serverTimeOffset').on('value', snap => {
-    serverTimeOffset = snap.val() || 0;
-  });
+  sessionStorage.setItem('ew_sess', sessionKey);
+  const presId = `${MY_DEVICE_ID}_${sessionKey}`;
+  const presRoot = netDb.ref('rooms/presence');
+  const myPresRef = presRoot.child(presId);
 
   const heartbeat = () => {
-    const payload = {
-      uid: MY_DEVICE_ID,
+    myPresRef.set({
+      uid: presId,
       name: playerName || 'user',
-      ts: getServerNow()
-    };
-    myPresRef.set(payload).catch(() => {});
+      ts: firebase.database.ServerValue.TIMESTAMP
+    }).catch(() => {});
   };
 
   heartbeat();
@@ -80,18 +77,10 @@ const myPresRef = netDb.ref(`global_presence/${MY_DEVICE_ID}_${sessionKey}`);
   clearInterval(globalPresenceInterval);
   globalPresenceInterval = setInterval(heartbeat, 7000);
 
-  netDb.ref('global_presence').on('value', snap => {
+  presRoot.on('value', snap => {
     const val = snap.val() || {};
-    const now = getServerNow();
-    let activeCount = 0;
-    Object.entries(val).forEach(([k, v]) => {
-      if (v && typeof v.ts === 'number' && Math.abs(now - v.ts) < 35000) {
-        activeCount++;
-      } else if (v && typeof v.ts === 'number' && (now - v.ts) >= 60000) {
-        netDb.ref(`global_presence/${k}`).remove().catch(() => {});
-      }
-    });
-    renderGlobalOnlineCount(Math.max(1, activeCount));
+    const keys = Object.keys(val);
+    renderGlobalOnlineCount(Math.max(1, keys.length));
   });
 }
 

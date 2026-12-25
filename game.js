@@ -1,4 +1,4 @@
-// === game.js (1/2): محرك القتال الموحّد، تهيئة الأنماط، والتوسع والإنزال البحري ===
+// === game.js: محرك القتال الموحد، التسريع، ونظام التحالف اليدوي ===
 const canvas = document.getElementById('gameCanvas'), ctx = canvas.getContext('2d');
 let cam = { x: 0, y: 0, zoom: 1, minZoom: 0.25, maxZoom: 12 }, gameState = 'MENU', spawnPoint = null;
 let factions = [], factionMap = new Map(), ships = [], emotes = [], previewBotDots = [], growthTickTimer = 0;
@@ -100,6 +100,7 @@ function generatePreviewDots() {
     if (mapGrid[ry * MAP_W + rx] === LAND) previewBotDots.push({ x: rx, y: ry });
   }
 }
+
 function initBattle(remotePlayers = []) {
   factions = []; factionMap.clear(); ships = []; emotes = []; ownerGrid.fill(0);
   if (baseBuf32 && liveBuf32) liveBuf32.set(baseBuf32);
@@ -196,10 +197,11 @@ function isBorderingTarget(f, targetId) {
   }
   return false;
 }
+
 function getExactCoastalPixel(targetOwnerId, refX, refY) {
   let bestPt = null, bestDist = Infinity;
-  for (let y = 1; y < MAP_H - 1; y++) {
-    for (let x = 1; x < MAP_W - 1; x++) {
+  for (let y = 1; y < MAP_H - 1; y += 2) {
+    for (let x = 1; x < MAP_W - 1; x += 2) {
       const idx = y * MAP_W + x;
       if (mapGrid[idx] !== LAND || ownerGrid[idx] !== targetOwnerId) continue;
       if (mapGrid[idx - 1] === SEA || mapGrid[idx + 1] === SEA || mapGrid[idx - MAP_W] === SEA || mapGrid[idx + MAP_W] === SEA) {
@@ -304,7 +306,6 @@ function triggerAttackHaptic(troopCount = 0) {
   } catch (e) {}
 }
 
-
 function executeAttackAt(tx, ty) {
   const me = getLocalFaction();
   if (me && me.tiles > 0) {
@@ -314,8 +315,6 @@ function executeAttackAt(tx, ty) {
   if (netActive) { sendNetCmd('ATK', { tx, ty, pct: attackPercent }); return; }
   if (me) applyFactionAttack(me, tx, ty, attackPercent);
 }
-
-
 function expandBorders(f) {
   if (f.attackTroops < 1 || f.tiles === 0) { f.attackTroops = 0; return; }
   if (f.targetId > 0) {
@@ -372,7 +371,7 @@ function expandBorders(f) {
 function runChampionAIForFaction(f) {
   if (!f || f.tiles === 0 || f.attackTroops > f.troops * 0.18) return;
   let hasEmpty = false, minorTarget = null, weakestMajor = null;
-  const neighbors = new Set(), dxL = [1, -1, 0, 0], dyL = [0, 0, 1, -1];
+  const dxL = [1, -1, 0, 0], dyL = [0, 0, 1, -1];
 
   for (let i = 0; i < f.frontier.length; i++) {
     const idx = f.frontier[i];
@@ -384,7 +383,6 @@ function runChampionAIForFaction(f) {
         const own = ownerGrid[ny * MAP_W + nx];
         if (own === 0) hasEmpty = true;
         else if (own !== f.id) {
-          neighbors.add(own);
           const enemy = factionMap.get(own);
           if (enemy && enemy.tiles > 0 && !f.allies.has(own) && enemy.teamId !== f.teamId) {
             if (enemy.isMinor) { if (!minorTarget || enemy.troops < minorTarget.troops) minorTarget = enemy; }
@@ -399,14 +397,7 @@ function runChampionAIForFaction(f) {
   if (minorTarget && f.troops > minorTarget.troops * 1.8 && f.troops > f.tiles * 7) { const send = Math.floor(f.troops * 0.18); f.troops -= send; f.attackTroops += send; f.targetId = minorTarget.id; return; }
 
   const activeEnemiesCount = factions.filter(x => x.tiles > 0 && !x.isMinor && x.teamId !== f.teamId).length;
-  if (gameMode === 'br' && activeEnemiesCount > 2 && f.allies.size < 2) {
-    for (let nid of neighbors) {
-      const nb = factionMap.get(nid);
-      if (nb && !nb.isMinor && !f.allies.has(nid) && nb.troops >= f.troops * 0.9) {
-        f.allies.add(nid); nb.allies.add(f.id); spawnEmote(nb.centerX, nb.centerY, '🤝', nb.id); break;
-      }
-    }
-  } else if (activeEnemiesCount <= 1 && f.allies.size > 0) f.allies.clear();
+  if (activeEnemiesCount <= 1 && f.allies.size > 0) f.allies.clear();
 
   if (weakestMajor) {
     const maxCap = Math.max(2500, f.tiles * 120);
@@ -434,7 +425,6 @@ function runChampionAIForFaction(f) {
     }
   }
 }
-
 function updateBotAI(f, dt) {
   if (!f.isBot || f.tiles === 0) return;
   f.aiTimer -= dt;
@@ -555,25 +545,16 @@ function stepSimulation(dt) {
     updateBotAI(f, dt);
     if (f.attackTroops > 0) expandBorders(f);
   }
-    const me = getLocalFaction();
+
+  const me = getLocalFaction();
   if (me && gameState === 'PLAYING' && typeof endGame === 'function') {
-    if (me.tiles === 0) {
-      endGame(false);
-      return;
-    }
-        const enemiesLeft = factions.filter(x => x.tiles > 0 && x.id !== me.id && x.teamId !== me.teamId && !me.allies.has(x.id)).length;
+    if (me.tiles === 0) { endGame(false); return; }
+    const enemiesLeft = factions.filter(x => x.tiles > 0 && x.id !== me.id && x.teamId !== me.teamId && !me.allies.has(x.id)).length;
     const myPct = totalLandTiles > 0 ? (me.tiles / totalLandTiles) * 100 : 0;
-    if (enemiesLeft === 0 || myPct >= 99.5) {
-      endGame(true);
-      return;
-    }
+    if (enemiesLeft === 0 || myPct >= 99.5) { endGame(true); return; }
     const maxEnemyPct = totalLandTiles > 0 ? Math.max(0, ...factions.filter(x => x.id !== me.id && x.teamId !== me.teamId && !me.allies.has(x.id)).map(x => (x.tiles / totalLandTiles) * 100)) : 0;
-    if (maxEnemyPct >= 99.5) {
-      endGame(false);
-    }
-
+    if (maxEnemyPct >= 99.5) endGame(false);
   }
-
 }
 
 function updateGame(dt) {
@@ -588,10 +569,11 @@ function updateGame(dt) {
     stepSimulation(dt); return;
   }
 
-    const nowServer = (typeof getServerNow === 'function') ? getServerNow() : Date.now();
+  const nowServer = (typeof getServerNow === 'function') ? getServerNow() : Date.now();
   const targetTick = Math.max(0, Math.floor((nowServer - matchStartAt) / LOCKSTEP_TICK_MS));
   let catchUp = 0;
-  while (currentTick < targetTick && catchUp < 120) {
+  // تحديد الحد الأقصى بـ 12 دورة في الإطار لمنع بطء اللابتوب نهائياً
+  while (currentTick < targetTick && catchUp < 12) {
     catchUp++;
     for (const [tKey, cmds] of cmdQueue.entries()) {
       if (tKey <= currentTick) {
@@ -603,9 +585,28 @@ function updateGame(dt) {
           else if (c.type === 'GIFT') {
             const toF = factionMap.get(c.toId);
             if (toF && f.troops > c.amt) { f.troops -= c.amt; toF.troops += c.amt; spawnEmote(toF.centerX, toF.centerY, `💰+${c.amt}`, toF.id); }
-          } else if (c.type === 'ALLY') {
+          } else if (c.type === 'ALLY_REQ') {
+            const me = getLocalFaction();
+            if (me && c.toId === me.id && typeof window.pushIncomingAllianceRequest === 'function') {
+              window.pushIncomingAllianceRequest(f.id);
+            }
+          } else if (c.type === 'ALLY_ACC') {
             const toF = factionMap.get(c.toId);
-            if (toF) { f.allies.add(toF.id); toF.allies.add(f.id); spawnEmote(toF.centerX, toF.centerY, '🤝', toF.id); }
+            if (toF) {
+              f.allies.add(toF.id); toF.allies.add(f.id);
+              spawnEmote(toF.centerX, toF.centerY, '🤝', toF.id);
+              const me = getLocalFaction();
+              if (me && toF.id === me.id && typeof window.resolveOutgoingAlliance === 'function') {
+                window.resolveOutgoingAlliance(f.name, true);
+              }
+            }
+          } else if (c.type === 'ALLY_REJ') {
+            const toF = factionMap.get(c.toId);
+            const me = getLocalFaction();
+            if (toF && me && toF.id === me.id) {
+              spawnEmote(f.centerX, f.centerY, '❌', f.id);
+              if (typeof window.resolveOutgoingAlliance === 'function') window.resolveOutgoingAlliance(f.name, false);
+            }
           } else if (c.type === 'EMOTE') spawnEmote(c.x, c.y, c.txt, c.ownerId || f.id);
         }
         cmdQueue.delete(tKey);
@@ -625,6 +626,7 @@ function updateGame(dt) {
     stepSimulation(LOCKSTEP_TICK_MS); currentTick++;
   }
 }
+
 function render() {
   ctx.fillStyle = '#072540'; ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.save(); ctx.translate(cam.x, cam.y); ctx.scale(cam.zoom, cam.zoom);
@@ -712,6 +714,7 @@ function render() {
   }
   ctx.restore();
 }
+
 /* === الدوائر العائمة === */
 function buildSignalsGrid(targetX, targetY, targetOwnerId) {
   const grid = document.createElement('div');
@@ -800,10 +803,25 @@ function openContextMenu(mode, tx, ty, targetId) {
     const bAlly = document.createElement('button'); bAlly.type = 'button'; bAlly.textContent = '🤝'; bAlly.style.cssText = mainBtnStyle + 'background:#16a34a;';
     bAlly.addEventListener('click', (e) => {
       e.stopPropagation();
-      if ((me.troops / (target.troops + 1)) >= 0.65 && Math.random() < 0.75) {
-        if (netActive) sendNetCmd('ALLY', { toId: target.id });
-        else { me.allies.add(target.id); target.allies.add(me.id); spawnEmote(target.centerX, target.centerY, '🤝', target.id); }
-      } else spawnEmote(target.centerX, target.centerY, '❌', target.id);
+      if (typeof window.pushOutgoingAllianceRequest === 'function') {
+        window.pushOutgoingAllianceRequest(target.name);
+      }
+      if (netActive && !target.isBot) {
+        sendNetCmd('ALLY_REQ', { toId: target.id });
+      } else {
+        setTimeout(() => {
+          const accepted = (me.troops / (target.troops + 1)) >= 0.65 && Math.random() < 0.75;
+          if (accepted) {
+            if (netActive) sendNetCmd('ALLY_ACC', { toId: target.id });
+            else { me.allies.add(target.id); target.allies.add(me.id); spawnEmote(target.centerX, target.centerY, '🤝', target.id); }
+          } else {
+            spawnEmote(target.centerX, target.centerY, '❌', target.id);
+          }
+          if (typeof window.resolveOutgoingAlliance === 'function') {
+            window.resolveOutgoingAlliance(target.name, accepted);
+          }
+        }, 700);
+      }
       dBar.classList.add('hidden');
     });
     const bSig = document.createElement('button'); bSig.type = 'button'; bSig.textContent = '😊'; bSig.style.cssText = mainBtnStyle + 'background:#f59e0b;';
@@ -844,31 +862,31 @@ let lastTapInfo = { x: -1, y: -1, owner: -1, time: 0 };
 function handleMapTap(tx, ty) {
   const me = getLocalFaction();
   if (!me || me.tiles === 0) return;
-  
+
   const clickedType = mapGrid[ty * MAP_W + tx];
   const dBar = document.getElementById('diplo-bar');
   const isMenuOpen = dBar && !dBar.classList.contains('hidden');
-  
+
   if (clickedType === SEA) {
     clearTimeout(singleTapTimer);
     if (isMenuOpen) dBar.classList.add('hidden');
     lastTapInfo = { x: -1, y: -1, owner: -1, time: 0 };
     return;
   }
-  
+
   const clickedOwner = ownerGrid[ty * MAP_W + tx];
   const now = performance.now();
   const isDoubleTap = (now - lastTapInfo.time < 320) &&
     (lastTapInfo.owner === clickedOwner) &&
     (Math.hypot(tx - lastTapInfo.x, ty - lastTapInfo.y) < 42);
-  
+
   if (isDoubleTap) {
     clearTimeout(singleTapTimer);
     lastTapInfo = { x: -1, y: -1, owner: -1, time: 0 };
     if (isMenuOpen) dBar.classList.add('hidden');
-    
+
     if (clickedOwner === me.id) { openContextMenu('SELF', tx, ty, me.id); return; }
-    
+
     if (clickedOwner > 0) {
       const target = factionMap.get(clickedOwner);
       if (target && (me.allies.has(clickedOwner) || target.teamId === me.teamId)) {
@@ -888,17 +906,17 @@ function handleMapTap(tx, ty) {
     executeAttackAt(tx, ty);
     return;
   }
-  
+
   if (isMenuOpen) {
     clearTimeout(singleTapTimer);
     dBar.classList.add('hidden');
     lastTapInfo = { x: tx, y: ty, owner: clickedOwner, time: now };
     return;
   }
-  
+
   lastTapInfo = { x: tx, y: ty, owner: clickedOwner, time: now };
   clearTimeout(singleTapTimer);
-  
+
   singleTapTimer = setTimeout(() => {
     lastTapInfo.time = 0;
     if (clickedOwner === me.id) openContextMenu('SELF', tx, ty, me.id);
@@ -962,7 +980,6 @@ canvas.addEventListener('touchend', (e) => {
         if (gameState === 'SPAWN' && mapGrid[pos.y * MAP_W + pos.x] === LAND) {
           spawnPoint = pos;
           if (!isOnlineMode) document.getElementById('btn-start-now')?.classList.remove('hidden');
-          else if (typeof roomRef !== 'undefined' && roomRef) roomRef.child(`players/${MY_DEVICE_ID}/spawn`).set(pos).catch(() => {});
         } else if (gameState === 'PLAYING') {
           handleMapTap(pos.x, pos.y);
         }
@@ -977,9 +994,6 @@ document.getElementById('btn-play')?.addEventListener('click', () => {
   playerName = (inp && inp.value.trim()) ? inp.value.trim() : 'user';
   localStorage.setItem('tp_player_name', playerName);
 
-  generateMap();
-  generatePreviewDots();
-  centerCamera();
   spawnPoint = null;
   gameState = 'SPAWN';
 
@@ -991,11 +1005,14 @@ document.getElementById('btn-play')?.addEventListener('click', () => {
   document.getElementById('zoom-box')?.classList.remove('hidden');
   document.getElementById('spawn-msg')?.classList.remove('hidden');
   document.getElementById('btn-start-now')?.classList.add('hidden');
-  updateMapIntelCard();
 
   if (isOnlineMode) {
-    spawnPoint = findRandomLand(20);
     startMatchFlow();
+  } else {
+    generateMap();
+    generatePreviewDots();
+    centerCamera();
+    updateMapIntelCard();
   }
 });
 
@@ -1035,23 +1052,8 @@ document.getElementById('z-out')?.addEventListener('click', () => {
   cam.zoom = newZoom;
 });
 
-document.getElementById('btn-pct-plus')?.addEventListener('click', () => {
-  attackPercent = Math.min(100, attackPercent + 5);
-  updateUI();
-});
-
-document.getElementById('btn-pct-minus')?.addEventListener('click', () => {
-  attackPercent = Math.max(5, attackPercent - 5);
-  updateUI();
-});
-
-/* === تفعيل تمرير الإصبع على الشريط الطولي للجنود + دعم الاهتزاز === */
-function triggerGameVibrate(ms = 22) {
-  try {
-    if (window.Android && typeof window.Android.vibrate === 'function') window.Android.vibrate(ms);
-    else if (navigator && typeof navigator.vibrate === 'function') navigator.vibrate(ms);
-  } catch (e) {}
-}
+document.getElementById('btn-pct-plus')?.addEventListener('click', () => { attackPercent = Math.min(100, attackPercent + 5); updateUI(); });
+document.getElementById('btn-pct-minus')?.addEventListener('click', () => { attackPercent = Math.max(5, attackPercent - 5); updateUI(); });
 
 const sTrack = document.getElementById('slider-track');
 if (sTrack) {
@@ -1059,36 +1061,18 @@ if (sTrack) {
     const r = sTrack.getBoundingClientRect();
     const rawPct = Math.round((1 - (clientY - r.top) / r.height) * 100);
     const clamped = Math.max(1, Math.min(100, rawPct));
-    if (clamped !== attackPercent) {
-      attackPercent = clamped;
-      updateUI();
-    }
+    if (clamped !== attackPercent) { attackPercent = clamped; updateUI(); }
   };
-  sTrack.addEventListener('touchstart', (e) => {
-    e.stopPropagation();
-    if (e.touches && e.touches[0]) updateSliderFromTouch(e.touches[0].clientY);
-  }, { passive: true });
-  sTrack.addEventListener('touchmove', (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    if (e.touches && e.touches[0]) updateSliderFromTouch(e.touches[0].clientY);
-  }, { passive: false });
-  sTrack.addEventListener('click', (e) => {
-    e.stopPropagation();
-    updateSliderFromTouch(e.clientY);
-  });
+  sTrack.addEventListener('touchstart', (e) => { e.stopPropagation(); if (e.touches && e.touches[0]) updateSliderFromTouch(e.touches[0].clientY); }, { passive: true });
+  sTrack.addEventListener('touchmove', (e) => { e.preventDefault(); e.stopPropagation(); if (e.touches && e.touches[0]) updateSliderFromTouch(e.touches[0].clientY); }, { passive: false });
+  sTrack.addEventListener('click', (e) => { e.stopPropagation(); updateSliderFromTouch(e.clientY); });
 }
-
 
 document.getElementById('atk-cancel-btn')?.addEventListener('click', () => {
   const me = getLocalFaction();
-  if (me && me.attackTroops > 0) {
-    me.troops += Math.floor(me.attackTroops * 0.85);
-    me.attackTroops = 0;
-    me.targetId = 0;
-    updateUI();
-  }
+  if (me && me.attackTroops > 0) { me.troops += Math.floor(me.attackTroops * 0.85); me.attackTroops = 0; me.targetId = 0; updateUI(); }
 });
+
 document.getElementById('atk-boost-btn')?.addEventListener('click', () => {
   const me = getLocalFaction();
   if (!me || me.tiles === 0 || me.attackTroops <= 0) return;
@@ -1098,14 +1082,11 @@ document.getElementById('atk-boost-btn')?.addEventListener('click', () => {
   if (netActive) {
     sendNetCmd('ATK', { tx: Math.floor(me.centerX), ty: Math.floor(me.centerY), pct: attackPercent, boost: true });
   } else {
-    me.troops -= boostAmt;
-    me.attackTroops += boostAmt;
-    updateUI();
+    me.troops -= boostAmt; me.attackTroops += boostAmt; updateUI();
   }
 });
 
-let lastFrameTime = performance.now();
-let uiSyncTimer = 0;
+let lastFrameTime = performance.now(), uiSyncTimer = 0, mapVisualTimer = 0;
 
 function mainLoop(now) {
   const dt = Math.min(100, now - lastFrameTime);
@@ -1113,7 +1094,11 @@ function mainLoop(now) {
 
   if (gameState === 'PLAYING') {
     updateGame(dt);
-    updateMapVisuals();
+    mapVisualTimer += dt;
+    if (mapVisualTimer >= 85) {
+      mapVisualTimer = 0;
+      updateMapVisuals();
+    }
     uiSyncTimer += dt;
     if (uiSyncTimer >= 220) {
       uiSyncTimer = 0;
@@ -1132,13 +1117,13 @@ generatePreviewDots();
 centerCamera();
 requestAnimationFrame(mainLoop);
 
-// === الجزء 37: نظام طلبات التحالف اليدوية المحدّث للأونلاين والبطل ===
+// === نظام إشعارات وطلبات التحالف اليدوية (للأونلاين وضد البوتات) ===
 (function setupManualAllianceFeed() {
   const s = document.createElement('style');
   s.textContent = `
     #ew-diplo-feed { position: fixed; right: 8px; bottom: 72px; z-index: 98; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; pointer-events: none; max-width: 82vw; }
     .ew-feed-row { display: inline-flex; align-items: center; gap: 4px; background: transparent; pointer-events: auto; animation: ewFeedIn 0.18s ease-out; }
-    .ew-feed-text { background: rgba(8, 18, 28, 0.75); color: #f8fafc; font-size: 11px; font-weight: 700; padding: 3px 7px; border-radius: 4px; text-shadow: 0 1px 2px #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 56vw; }
+    .ew-feed-text { background: transparent; color: #f8fafc; font-size: 11.5px; font-weight: 800; padding: 2px 4px; text-shadow: 0 1px 3px #000, 0 0 5px #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 56vw; }
     .ew-accept-pill { background: #16a34a; color: #fff; border: 1px solid #4ade80; border-radius: 4px; padding: 3px 8px; font-size: 11px; font-weight: 800; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.65); white-space: nowrap; }
     .ew-reject-pill { background: #dc2626; color: #fff; border: 1px solid #f87171; border-radius: 4px; padding: 3px 6px; font-size: 11px; font-weight: 900; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.65); line-height: 1; }
     @keyframes ewFeedIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
@@ -1177,7 +1162,6 @@ requestAnimationFrame(mainLoop);
     lbl.textContent = `${targetName}: ${txt.sent}`;
     row.appendChild(lbl);
     feedBox.appendChild(row);
-
     const timer = setTimeout(() => { pendingOutgoing.delete(targetName); row.remove(); }, 15000);
     pendingOutgoing.set(targetName, { row, lbl, timer });
   };
@@ -1195,7 +1179,7 @@ requestAnimationFrame(mainLoop);
     }
   };
 
-  window.pushIncomingAllianceRequest = function (senderId, onAcceptCallback) {
+  window.pushIncomingAllianceRequest = function (senderId) {
     const me = typeof getLocalFaction === 'function' ? getLocalFaction() : factionMap.get(1);
     const sender = factionMap.get(senderId);
     if (!me || !sender || sender.tiles === 0 || me.allies.has(senderId) || sender.teamId === me.teamId) return;
@@ -1230,14 +1214,13 @@ requestAnimationFrame(mainLoop);
       btnAccept.remove();
       btnReject.remove();
       lbl.textContent = `${sender.name}: ${txt.ok}`;
-      if (netActive) {
-        sendNetCmd('ALLY', { toId: senderId });
+      if (netActive && !sender.isBot) {
+        sendNetCmd('ALLY_ACC', { toId: senderId });
       } else {
         me.allies.add(senderId);
         sender.allies.add(me.id);
         spawnEmote(sender.centerX, sender.centerY, '🤝', sender.id);
       }
-      if (typeof onAcceptCallback === 'function') onAcceptCallback();
       setTimeout(() => row.remove(), 4500);
     };
 
@@ -1245,33 +1228,18 @@ requestAnimationFrame(mainLoop);
       e.stopPropagation();
       cleanup();
       row.remove();
+      if (netActive && !sender.isBot) sendNetCmd('ALLY_REJ', { toId: senderId });
       spawnEmote(sender.centerX, sender.centerY, '❌', sender.id);
     };
 
     row.append(lbl, btnAccept, btnReject);
     feedBox.appendChild(row);
-
     const timer = setTimeout(() => { cleanup(); row.remove(); }, 15000);
     pendingIncoming.set(senderId, { row, timer });
   };
 
-  // 1. منع التحالف التلقائي في ذكاء البطل (runChampionAIForFaction) وتحويله لطلب يدوي
-  const origAdd = Set.prototype.add;
-  Set.prototype.add = function (val) {
-    const me = typeof getLocalFaction === 'function' ? getLocalFaction() : factionMap.get(1);
-    if (me && this === me.allies && typeof val === 'number' && val !== me.id) {
-      const callerStack = (new Error().stack || '');
-      if (callerStack.includes('runChampionAIForFaction') || callerStack.includes('setupChampionAI')) {
-        window.pushIncomingAllianceRequest(val);
-        return this;
-      }
-    }
-    return origAdd.call(this, val);
-  };
-
-  // 2. طلبات تحالف يدوية من البوتات المجاورة في وضع البوتات فقط
   setInterval(() => {
-    if (typeof gameState === 'undefined' || gameState !== 'PLAYING' || netActive) return;
+    if (typeof gameState === 'undefined' || gameState !== 'PLAYING') return;
     if (gameMode !== 'br' || pendingIncoming.size >= 2) return;
     const me = typeof getLocalFaction === 'function' ? getLocalFaction() : factionMap.get(1);
     if (!me || me.tiles === 0) return;
@@ -1281,11 +1249,11 @@ requestAnimationFrame(mainLoop);
       !me.allies.has(f.id) && f.teamId !== me.teamId &&
       typeof isBorderingTarget === 'function' && isBorderingTarget(me, f.id)
     );
-    if (candidates.length > 0 && Math.random() < 0.25) {
+    if (candidates.length > 0 && Math.random() < 0.28) {
       const pick = candidates[Math.floor(Math.random() * candidates.length)];
       window.pushIncomingAllianceRequest(pick.id);
     }
-  }, 9000);
+  }, 8500);
 
   setInterval(() => {
     if (typeof gameState !== 'undefined' && gameState !== 'PLAYING') {
@@ -1295,43 +1263,41 @@ requestAnimationFrame(mainLoop);
     }
   }, 500);
 })();
-/* === تفعيل زر قبول/إلغاء التحالف بدون خلفية === */
-(function fixBottomAllianceBar() {
-  document.addEventListener('click', function (e) {
-    const btn = e.target.closest('#diplo-bar button');
-    if (btn && btn.textContent.trim() === '🤝') {
-      const me = typeof getLocalFaction === 'function' ? getLocalFaction() : null;
-      if (!me) return;
-      const bar = document.getElementById('diplo-bar');
-      if (!bar) return;
-      const rect = bar.getBoundingClientRect();
-      const mapPt = typeof screenToMap === 'function'
-        ? screenToMap(rect.left + rect.width / 2, rect.top + rect.height / 2)
-        : null;
-      if (mapPt && typeof ownerGrid !== 'undefined') {
-        const targetId = ownerGrid[mapPt.y * MAP_W + mapPt.x];
-        const targetFac = targetId ? factionMap.get(targetId) : null;
-        if (targetFac && targetFac.id !== me.id && !me.allies.has(targetFac.id)) {
-          if (typeof window.notifyOutgoingAlliance === 'function') {
-            window.notifyOutgoingAlliance(targetFac.name);
-          }
-          if (!netActive) {
-            setTimeout(() => {
-              const accepted = me.troops / (targetFac.troops + 1) >= 0.65;
-              if (accepted) {
-                me.allies.add(targetFac.id);
-                targetFac.allies.add(me.id);
-                if (typeof spawnEmote === 'function') spawnEmote(targetFac.centerX, targetFac.centerY, '🤝', targetFac.id);
-              } else {
-                if (typeof spawnEmote === 'function') spawnEmote(targetFac.centerX, targetFac.centerY, '❌', targetFac.id);
-              }
-              if (typeof window.resolveOutgoingAlliance === 'function') {
-                window.resolveOutgoingAlliance(targetFac.name, accepted);
-              }
-            }, 900);
-          }
-        }
+
+// === دعم الماوس وعجلة التقريب للابتوب ===
+let mouseDown = false, mouseMoved = false, lastMouse = { x: 0, y: 0 };
+canvas.addEventListener('mousedown', (e) => {
+  if (e.button !== 0) return;
+  mouseDown = true; mouseMoved = false;
+  lastMouse = { x: e.clientX, y: e.clientY };
+});
+window.addEventListener('mousemove', (e) => {
+  if (!mouseDown) return;
+  const dx = e.clientX - lastMouse.x, dy = e.clientY - lastMouse.y;
+  if (Math.hypot(dx, dy) > 4) mouseMoved = true;
+  cam.x += dx; cam.y += dy;
+  lastMouse = { x: e.clientX, y: e.clientY };
+});
+window.addEventListener('mouseup', (e) => {
+  if (!mouseDown) return;
+  mouseDown = false;
+  if (!mouseMoved && e.target === canvas) {
+    const pos = screenToMap(e.clientX, e.clientY);
+    if (pos.x >= 0 && pos.x < MAP_W && pos.y >= 0 && pos.y < MAP_H) {
+      if (gameState === 'SPAWN' && mapGrid[pos.y * MAP_W + pos.x] === LAND) {
+        spawnPoint = pos;
+        if (!isOnlineMode) document.getElementById('btn-start-now')?.classList.remove('hidden');
+      } else if (gameState === 'PLAYING') {
+        handleMapTap(pos.x, pos.y);
       }
     }
-  }, true);
-})();
+  }
+});
+canvas.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  const factor = e.deltaY < 0 ? 1.18 : 0.85;
+  const newZoom = Math.min(cam.maxZoom, Math.max(cam.minZoom, cam.zoom * factor));
+  cam.x = e.clientX - (e.clientX - cam.x) * (newZoom / cam.zoom);
+  cam.y = e.clientY - (e.clientY - cam.y) * (newZoom / cam.zoom);
+  cam.zoom = newZoom;
+}, { passive: false });

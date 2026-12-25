@@ -1,71 +1,1297 @@
-const a0_0x178aad=a0_0x1b5b;(function(_0x4663e0,_0x27302f){const _0x608cd6=a0_0x1b5b,_0x51418d=_0x4663e0();while(!![]){try{const _0x2fad18=-parseInt(_0x608cd6(0x2ed,'Qra#'))/0x1*(-parseInt(_0x608cd6(0x211,'!F]z'))/0x2)+-parseInt(_0x608cd6(0x19a,'!nzW'))/0x3+parseInt(_0x608cd6(0x110,'oMk3'))/0x4*(parseInt(_0x608cd6(0x364,'X9SZ'))/0x5)+-parseInt(_0x608cd6(0x45b,'Dp77'))/0x6*(parseInt(_0x608cd6(0x33b,'i]Dy'))/0x7)+-parseInt(_0x608cd6(0x437,'sglm'))/0x8*(-parseInt(_0x608cd6(0x203,'73&e'))/0x9)+parseInt(_0x608cd6(0x1a3,'Qra#'))/0xa+-parseInt(_0x608cd6(0x326,'OjtR'))/0xb;if(_0x2fad18===_0x27302f)break;else _0x51418d['push'](_0x51418d['shift']());}catch(_0x4fff9f){_0x51418d['push'](_0x51418d['shift']());}}}(a0_0x23eb,0xf38cd));const canvas=document['getElementById']('gameCanvas'),ctx=canvas[a0_0x178aad(0x173,'73&e')]('2d');let cam={'x':0x0,'y':0x0,'zoom':0x1,'minZoom':0.25,'maxZoom':0xc},gameState='MENU',spawnPoint=null,factions=[],factionMap=new Map(),ships=[],emotes=[],previewBotDots=[],growthTickTimer=0x0,autoActive=![],autoEndTime=0x0,shipCooldown=0x0;const DIFFICULTY_CFG={'easy':{'botGrowthMult':0.55,'aiIntervalMin':0x898,'aiIntervalRand':0x5dc,'sendPctMin':0xa,'sendPctMax':0xe,'shipChance':0.25,'aggression':0.35,'defendChance':0.4,'targetPlayerBonus':0x0},'medium':{'botGrowthMult':0.8,'aiIntervalMin':0x640,'aiIntervalRand':0x4b0,'sendPctMin':0xc,'sendPctMax':0x10,'shipChance':0.45,'aggression':0.55,'defendChance':0.6,'targetPlayerBonus':0x64},'hard':{'botGrowthMult':0x1,'aiIntervalMin':0x44c,'aiIntervalRand':0x384,'sendPctMin':0xe,'sendPctMax':0x12,'shipChance':0.65,'aggression':0.72,'defendChance':0.78,'targetPlayerBonus':0x12c},'vhard':{'botGrowthMult':1.18,'aiIntervalMin':0x352,'aiIntervalRand':0x2bc,'sendPctMin':0x10,'sendPctMax':0x15,'shipChance':0.8,'aggression':0.85,'defendChance':0.88,'targetPlayerBonus':0x226},'extreme':{'botGrowthMult':1.35,'aiIntervalMin':0x28a,'aiIntervalRand':0x1f4,'sendPctMin':0x12,'sendPctMax':0x18,'shipChance':0.92,'aggression':0.95,'defendChance':0.96,'targetPlayerBonus':0x352}},TEAM_PALETTES={'br10':[a0_0x178aad(0x9f,'Dp77'),'#27ae60',a0_0x178aad(0x456,'OjtR'),a0_0x178aad(0x2da,'k[Ca'),'#3498db',a0_0x178aad(0x210,'k[Ca'),a0_0x178aad(0xb8,']pTY'),'#f39c12',a0_0x178aad(0x316,'ifpn'),'#8e44ad',a0_0x178aad(0x2c4,'hfa*'),'#16a085','#e67e22',a0_0x178aad(0x289,'Qra#'),a0_0x178aad(0x28b,'ifpn'),a0_0x178aad(0xb2,'DPi1'),a0_0x178aad(0x2d0,'hfa*'),a0_0x178aad(0x2f2,'tLeG'),a0_0x178aad(0xe3,'%MQW'),'#fdcb6e'],'teams2':[a0_0x178aad(0x33c,'mBe$'),a0_0x178aad(0x2ad,'Dp77')],'teams3':[a0_0x178aad(0x389,'MX%u'),a0_0x178aad(0x322,'jXIL'),'#3498db'],'teams4':[a0_0x178aad(0x33c,'mBe$'),a0_0x178aad(0x185,'jrXo'),a0_0x178aad(0x36b,'GeNd'),'#f1c40f'],'whiteShades':[a0_0x178aad(0x4a3,'x*8t'),a0_0x178aad(0xf9,'mBe$'),a0_0x178aad(0x341,']pTY'),a0_0x178aad(0x3ed,'[ArM'),a0_0x178aad(0x352,'jrXo')],'blackShades':[a0_0x178aad(0x3e7,'x*8t'),a0_0x178aad(0xa4,'kHe8'),a0_0x178aad(0x473,'#*VC'),a0_0x178aad(0x35b,'oMk3'),'#111111']},BOT_NAMES=[a0_0x178aad(0x3a2,'(*$4'),a0_0x178aad(0x2f4,'Yzko'),'Burak','Kerem','Deniz','Mert',a0_0x178aad(0x475,'CwrM'),'Tariq',a0_0x178aad(0x1c3,'Yzko'),a0_0x178aad(0x48b,'kHe8'),a0_0x178aad(0x39b,'sglm'),a0_0x178aad(0x453,'ifpn'),'Liam',a0_0x178aad(0x149,'hfa*'),a0_0x178aad(0x228,'Q*kT'),'Logan',a0_0x178aad(0x423,'!nzW'),a0_0x178aad(0x82,'Q*kT'),'Lukas',a0_0x178aad(0x3c3,']pTY'),a0_0x178aad(0x1d5,'ifpn'),a0_0x178aad(0x346,'hGV8'),a0_0x178aad(0xb7,'(*$4'),a0_0x178aad(0x402,'CkVj')];function hexToRgb(_0x262e23){const _0x584cb7=a0_0x178aad,_0x51e287=parseInt((_0x262e23||_0x584cb7(0x340,'i]Dy'))[_0x584cb7(0x16f,'u8xK')]('#',''),0x10);return{'r':_0x51e287>>0x10&0xff,'g':_0x51e287>>0x8&0xff,'b':_0x51e287&0xff};}function resizeCanvas(){const _0x2e2ef4=a0_0x178aad;canvas['width']=window['innerWidth'],canvas[_0x2e2ef4(0x480,'Dp77')]=window[_0x2e2ef4(0x24e,'i]Dy')],centerCamera();}window[a0_0x178aad(0x226,'0I3S')]('resize',resizeCanvas);function centerCamera(){const _0x308bf5=a0_0x178aad,_0x4728c2=Math[_0x308bf5(0x260,'!WE2')](canvas[_0x308bf5(0x233,'GeNd')]/MAP_W,canvas[_0x308bf5(0xd3,'#*VC')]/MAP_H);cam[_0x308bf5(0x160,'PSeI')]=_0x4728c2*0.65,cam[_0x308bf5(0x42a,'bAY*')]=_0x4728c2*1.85,cam['x']=(canvas[_0x308bf5(0x176,'73&e')]-MAP_W*cam['zoom'])/0x2,cam['y']=(canvas[_0x308bf5(0x344,'OjtR')]-MAP_H*cam[_0x308bf5(0x296,'!WE2')])/0x2;}function focusCameraOnSpawn(_0x3de96c){const _0x263353=a0_0x178aad;if(!_0x3de96c)return;cam['zoom']=Math['min'](cam[_0x263353(0x2e2,'!WE2')],Math[_0x263353(0x481,'!WE2')](cam[_0x263353(0xd9,'(*$4')],3.2)),cam['x']=canvas[_0x263353(0x356,'u8xK')]/0x2-_0x3de96c['x']*cam[_0x263353(0x1b2,'mBe$')],cam['y']=canvas['height']/0x2-_0x3de96c['y']*cam[_0x263353(0x3ee,'CwrM')];}function a0_0x1b5b(_0x1f760b,_0x3fb6b9){_0x1f760b=_0x1f760b-0x7c;const _0x23eb27=a0_0x23eb();let _0x1b5b91=_0x23eb27[_0x1f760b];if(a0_0x1b5b['dHIiQy']===undefined){var _0x6dea1=function(_0xd1d1d3){const _0x149742='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';let _0x262e23='',_0x51e287='';for(let _0x4728c2=0x0,_0x3de96c,_0x1c471e,_0x4f9bc6=0x0;_0x1c471e=_0xd1d1d3['charAt'](_0x4f9bc6++);~_0x1c471e&&(_0x3de96c=_0x4728c2%0x4?_0x3de96c*0x40+_0x1c471e:_0x1c471e,_0x4728c2++%0x4)?_0x262e23+=String['fromCharCode'](0xff&_0x3de96c>>(-0x2*_0x4728c2&0x6)):0x0){_0x1c471e=_0x149742['indexOf'](_0x1c471e);}for(let _0x169374=0x0,_0x58e7f4=_0x262e23['length'];_0x169374<_0x58e7f4;_0x169374++){_0x51e287+='%'+('00'+_0x262e23['charCodeAt'](_0x169374)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0x51e287);};const _0x5b9f93=function(_0x1d8932,_0x5cd80d){let _0x46b5d6={'__proto__':null},_0xaf24ce=0x0,_0x219d08,_0x8ce47a='';_0x1d8932=_0x6dea1(_0x1d8932);let _0x3dce11;for(_0x3dce11=0x0;_0x3dce11<0x100;_0x3dce11++){_0x46b5d6[_0x3dce11]=_0x3dce11;}for(_0x3dce11=0x0;_0x3dce11<0x100;_0x3dce11++){_0xaf24ce=(_0xaf24ce+_0x46b5d6[_0x3dce11]+_0x5cd80d['charCodeAt'](_0x3dce11%_0x5cd80d['length']))%0x100,_0x219d08=_0x46b5d6[_0x3dce11],_0x46b5d6[_0x3dce11]=_0x46b5d6[_0xaf24ce],_0x46b5d6[_0xaf24ce]=_0x219d08;}_0x3dce11=0x0,_0xaf24ce=0x0;for(let _0x154a4c=0x0;_0x154a4c<_0x1d8932['length'];_0x154a4c++){_0x3dce11=(_0x3dce11+0x1)%0x100,_0xaf24ce=(_0xaf24ce+_0x46b5d6[_0x3dce11])%0x100,_0x219d08=_0x46b5d6[_0x3dce11],_0x46b5d6[_0x3dce11]=_0x46b5d6[_0xaf24ce],_0x46b5d6[_0xaf24ce]=_0x219d08,_0x8ce47a+=String['fromCharCode'](_0x1d8932['charCodeAt'](_0x154a4c)^_0x46b5d6[(_0x46b5d6[_0x3dce11]+_0x46b5d6[_0xaf24ce])%0x100]);}return _0x8ce47a;};a0_0x1b5b['EHKxNe']=_0x5b9f93,a0_0x1b5b['qmGGGs']={},a0_0x1b5b['dHIiQy']=!![];}const _0x256e24=_0x23eb27[0x0];a0_0x1b5b['uTOiXJ']!==_0x256e24&&(a0_0x1b5b['qmGGGs']={},a0_0x1b5b['uTOiXJ']=_0x256e24);const _0x810bf4=a0_0x1b5b['qmGGGs'][_0x1f760b];return _0x810bf4===undefined?(a0_0x1b5b['sYPagw']===undefined&&(a0_0x1b5b['sYPagw']=!![]),_0x1b5b91=a0_0x1b5b['EHKxNe'](_0x1b5b91,_0x3fb6b9),a0_0x1b5b['qmGGGs'][_0x1f760b]=_0x1b5b91):_0x1b5b91=_0x810bf4,_0x1b5b91;}function getLocalFaction(){const _0x2984d4=a0_0x178aad;return factionMap[_0x2984d4(0xcd,'DPi1')](typeof netActive!==_0x2984d4(0x366,'k[Ca')&&netActive?myFactionId:0x1);}function addToFrontier(_0x1c471e,_0x4f9bc6){const _0x4e0c9d=a0_0x178aad;_0x1c471e[_0x4e0c9d(0x10c,'mBe$')][_0x4f9bc6]===0x0&&(_0x1c471e[_0x4e0c9d(0x1fe,'PSeI')][_0x4f9bc6]=0x1,_0x1c471e['frontier'][_0x4e0c9d(0xf1,'PSeI')](_0x4f9bc6));}function assignTile(_0x169374,_0x58e7f4,_0x1d8932){const _0x4418c5=a0_0x178aad,_0x5cd80d=_0x1d8932*MAP_W+_0x58e7f4,_0x46b5d6=ownerGrid[_0x5cd80d];if(_0x46b5d6===_0x169374['id'])return;if(_0x46b5d6>0x0){const _0xaf24ce=factionMap[_0x4418c5(0x3c6,'x*8t')](_0x46b5d6);if(_0xaf24ce&&_0xaf24ce[_0x4418c5(0x153,'PSeI')]>0x0){_0xaf24ce[_0x4418c5(0x25b,'0I3S')]--,_0xaf24ce[_0x4418c5(0x121,'mBe$')]-=_0x58e7f4,_0xaf24ce[_0x4418c5(0xbf,'CwrM')]-=_0x1d8932,_0xaf24ce[_0x4418c5(0x42c,'%MQW')][_0x5cd80d]=0x0,_0xaf24ce[_0x4418c5(0x1d9,'!nzW')]=_0x169374['id'],_0xaf24ce[_0x4418c5(0x28d,'0I3S')]=netActive?currentTick*LOCKSTEP_TICK_MS:performance[_0x4418c5(0x41b,'ifpn')]();_0xaf24ce[_0x4418c5(0xe6,'k[Ca')]>0x0&&(_0xaf24ce[_0x4418c5(0x42d,'b4)S')]=_0xaf24ce[_0x4418c5(0x2fe,'!WE2')]/_0xaf24ce[_0x4418c5(0x273,'DPi1')],_0xaf24ce[_0x4418c5(0x3c4,'1BgO')]=_0xaf24ce[_0x4418c5(0x342,'u8xK')]/_0xaf24ce[_0x4418c5(0xe2,'#*VC')]);const _0x219d08=[0x1,-0x1,0x0,0x0],_0x8ce47a=[0x0,0x0,0x1,-0x1];for(let _0x3dce11=0x0;_0x3dce11<0x4;_0x3dce11++){const _0x154a4c=_0x58e7f4+_0x219d08[_0x3dce11],_0x5efd60=_0x1d8932+_0x8ce47a[_0x3dce11];if(_0x154a4c>=0x0&&_0x154a4c<MAP_W&&_0x5efd60>=0x0&&_0x5efd60<MAP_H&&ownerGrid[_0x5efd60*MAP_W+_0x154a4c]===_0xaf24ce['id'])addToFrontier(_0xaf24ce,_0x5efd60*MAP_W+_0x154a4c);}}}ownerGrid[_0x5cd80d]=_0x169374['id'],_0x169374['tiles']++,_0x169374[_0x4418c5(0x1bd,'ifpn')]+=_0x58e7f4,_0x169374[_0x4418c5(0x20a,'sglm')]+=_0x1d8932,_0x169374['centerX']=_0x169374[_0x4418c5(0x470,'g#&T')]/_0x169374[_0x4418c5(0x333,'u8xK')],_0x169374['centerY']=_0x169374[_0x4418c5(0x360,'b4)S')]/_0x169374[_0x4418c5(0x246,'CkVj')],addToFrontier(_0x169374,_0x5cd80d),markTileDirty(_0x58e7f4,_0x1d8932);}function createFaction(_0x2646d1,_0x6b033,_0x22d177,_0x347894,_0x1ccf42,_0x4d8fef,_0x16dc66,_0x9b6851,_0x440f8d=''){const _0x520b21=a0_0x178aad,_0x36c0dd={'id':_0x2646d1,'name':_0x6b033,'color':_0x22d177,'teamId':_0x347894,'rgb':hexToRgb(_0x22d177),'flag':_0x2646d1===0x1&&!netActive?playerFlag:_0x440f8d,'troops':_0x9b6851?0x78+Math[_0x520b21(0x193,'PSeI')](matchRandom()*0x64):0x270,'lastGain':0x0,'tiles':0x0,'frontier':[],'inFrontier':new Uint8Array(MAP_W*MAP_H),'attackTroops':0x0,'targetId':0x0,'lastAttackerId':0x0,'attackedAt':0x0,'allies':new Set(),'centerX':_0x1ccf42,'centerY':_0x4d8fef,'sumX':0x0,'sumY':0x0,'isBot':_0x16dc66,'isMinor':_0x9b6851,'aiActive':![],'aiEndTime':0x0,'aiTimer':_0x9b6851?0x898+matchRandom()*0x9c4:0x258+matchRandom()*0x3e8};factions['push'](_0x36c0dd),factionMap[_0x520b21(0xd5,'bAY*')](_0x2646d1,_0x36c0dd);const _0x1d82a6=_0x9b6851?0x6:0x9;for(let _0x5af4ee=-_0x1d82a6;_0x5af4ee<=_0x1d82a6;_0x5af4ee++){for(let _0x2e9eca=-_0x1d82a6;_0x2e9eca<=_0x1d82a6;_0x2e9eca++){if(_0x2e9eca*_0x2e9eca+_0x5af4ee*_0x5af4ee<=_0x1d82a6*_0x1d82a6){const _0x4e291e=_0x1ccf42+_0x2e9eca,_0x1577a7=_0x4d8fef+_0x5af4ee;if(_0x4e291e>=0x0&&_0x4e291e<MAP_W&&_0x1577a7>=0x0&&_0x1577a7<MAP_H&&mapGrid[_0x1577a7*MAP_W+_0x4e291e]===LAND&&ownerGrid[_0x1577a7*MAP_W+_0x4e291e]===0x0)assignTile(_0x36c0dd,_0x4e291e,_0x1577a7);}}}return _0x36c0dd;}function findRandomLand(_0x11ffcf){const _0x164fc2=a0_0x178aad;for(let _0x4b8f4e=0x0;_0x4b8f4e<0x190;_0x4b8f4e++){const _0x24f9cb=0x28+Math[_0x164fc2(0x2c3,'oMk3')](matchRandom()*(MAP_W-0x50)),_0xd4b4bc=0x28+Math[_0x164fc2(0xf2,'ZMf2')](matchRandom()*(MAP_H-0x50));if(mapGrid[_0xd4b4bc*MAP_W+_0x24f9cb]===LAND&&ownerGrid[_0xd4b4bc*MAP_W+_0x24f9cb]===0x0){if(!spawnPoint||Math[_0x164fc2(0x237,'!nzW')](_0x24f9cb-spawnPoint['x'],_0xd4b4bc-spawnPoint['y'])>_0x11ffcf)return{'x':_0x24f9cb,'y':_0xd4b4bc};}}return null;}function generatePreviewDots(){const _0x2c8a0d=a0_0x178aad;previewBotDots=[];for(let _0x139f74=0x0;_0x139f74<0x8c;_0x139f74++){const _0x3fa1d0=0x19+Math['floor'](Math['random']()*(MAP_W-0x32)),_0x3c248c=0x19+Math[_0x2c8a0d(0x214,'M&4u')](Math[_0x2c8a0d(0x3b2,'kHe8')]()*(MAP_H-0x32));if(mapGrid[_0x3c248c*MAP_W+_0x3fa1d0]===LAND)previewBotDots['push']({'x':_0x3fa1d0,'y':_0x3c248c});}}function initBattle(_0x50d84d=[]){const _0xf866d=a0_0x178aad;factions=[],factionMap[_0xf866d(0x1c2,'PSeI')](),ships=[],emotes=[],ownerGrid[_0xf866d(0x1cd,']pTY')](0x0);if(baseBuf32&&liveBuf32)liveBuf32['set'](baseBuf32);dirtyMinX=0x0,dirtyMinY=0x0,dirtyMaxX=MAP_W-0x1,dirtyMaxY=MAP_H-0x1,hasDirtyTiles=!![];const _0xea35e3=TEAM_PALETTES[gameMode]||null,_0x2828bd=netActive?playerColor:localStorage[_0xf866d(0x12b,'u0iz')](_0xf866d(0x353,'MX%u'))||playerColor;let _0xcc4535=gameMode==='zombie'?'#ffffff':_0x2828bd,_0x1b57b2=0x1;if(gameMode[_0xf866d(0x88,'ifpn')]('teams')&&_0xea35e3){const _0x493971=_0xea35e3[_0xf866d(0x2f5,'ZMf2')](_0xcc4535);_0x1b57b2=_0x493971>=0x0?_0x493971+0x1:0x1;}createFaction(0x1,playerName,_0xcc4535,_0x1b57b2,spawnPoint['x'],spawnPoint['y'],![],![],playerFlag);let _0x48daed=0x2;_0x50d84d[_0xf866d(0x287,'k[Ca')]((_0x4aefcb,_0x439893)=>{const _0x57ede3=_0xf866d;let _0x31a58f=_0x4aefcb[_0x57ede3(0x3db,'h)8z')]||_0x57ede3(0x3ff,'Q*kT'),_0x1a6c8e=0x2+_0x439893;if(gameMode===_0x57ede3(0x3b6,'GeNd'))_0x1a6c8e=0x1,_0x31a58f=TEAM_PALETTES['whiteShades'][(_0x439893+0x1)%0x5];else{if(gameMode[_0x57ede3(0x201,'%MQW')](_0x57ede3(0x28a,'hGV8'))&&_0xea35e3){const _0x588200=_0xea35e3[_0x57ede3(0xa9,'0I3S')](_0x31a58f);_0x1a6c8e=_0x588200>=0x0?_0x588200+0x1:(_0x439893+0x1)%_0xea35e3[_0x57ede3(0x1ab,'%MQW')]+0x1,_0x31a58f=_0xea35e3[_0x1a6c8e-0x1];}}const _0x488054=_0x4aefcb[_0x57ede3(0x141,'jrXo')]||findRandomLand(0x32);if(_0x488054)createFaction(_0x48daed++,_0x4aefcb[_0x57ede3(0x2a4,'Yzko')]||_0x57ede3(0x1ee,'Yzko'),_0x31a58f,_0x1a6c8e,_0x488054['x'],_0x488054['y'],![],![],_0x4aefcb[_0x57ede3(0x44f,'b4)S')]||'');});const _0x120f26=0x1+_0x50d84d[_0xf866d(0x1fb,'I2VG')];if(gameMode===_0xf866d(0x19d,'X9SZ')){if(_0x120f26<0x2){const _0x309f62=findRandomLand(0xc8);if(_0x309f62){const _0x4b8cfd=createFaction(_0x48daed++,BOT_NAMES[0x0],_0xf866d(0x1e2,'oMk3'),0x2,_0x309f62['x'],_0x309f62['y'],!![],![]),_0x318de6={'easy':1.25,'medium':1.6,'hard':0x2,'vhard':2.5,'extreme':0x3};_0x4b8cfd['troops']=Math[_0xf866d(0x1f1,'4GaI')](0x270*(_0x318de6[difficulty]||1.6)),_0x4b8cfd[_0xf866d(0xd8,'sglm')]=0x12c;}}}else{if(gameMode==='zombie'){for(let _0x588ae0=0x0;_0x588ae0<Math[_0xf866d(0x227,'PSeI')](0x0,0x8-_0x120f26);_0x588ae0++){const _0x409df3=findRandomLand(0x23);if(_0x409df3)createFaction(_0x48daed++,'Guard\x20'+(_0x588ae0+0x1),TEAM_PALETTES[_0xf866d(0x14e,'OjtR')][_0x588ae0%0x5],0x1,_0x409df3['x'],_0x409df3['y'],!![],![]);}for(let _0x238762=0x0;_0x238762<0xe;_0x238762++){const _0x2c8620=findRandomLand(0x4b);if(_0x2c8620)createFaction(_0x48daed++,'Shadow\x20'+(_0x238762+0x1),TEAM_PALETTES['blackShades'][_0x238762%0x5],0x2,_0x2c8620['x'],_0x2c8620['y'],!![],![]);}}else{if(gameMode[_0xf866d(0x202,'bAY*')](_0xf866d(0x11c,'hfa*'))&&_0xea35e3)for(let _0x2713d4=0x0;_0x2713d4<Math[_0xf866d(0x3dd,'mBe$')](0x0,0x18-_0x120f26);_0x2713d4++){const _0x200acb=(_0x2713d4+0x1)%_0xea35e3[_0xf866d(0x195,'DPi1')],_0x5d82f1=findRandomLand(0x32);if(_0x5d82f1)createFaction(_0x48daed++,BOT_NAMES[_0x2713d4%BOT_NAMES[_0xf866d(0x462,'E8eY')]],_0xea35e3[_0x200acb],_0x200acb+0x1,_0x5d82f1['x'],_0x5d82f1['y'],!![],![]);}else for(let _0x5afd5a=0x0;_0x5afd5a<Math['max'](0x0,0x19-_0x120f26);_0x5afd5a++){const _0x5ce995=findRandomLand(0x37);if(_0x5ce995)createFaction(_0x48daed++,BOT_NAMES[_0x5afd5a%BOT_NAMES[_0xf866d(0x243,'GeNd')]],TEAM_PALETTES[_0xf866d(0x1dc,'PSeI')][_0x5afd5a%0x14],_0x48daed,_0x5ce995['x'],_0x5ce995['y'],!![],![]);}}}if(gameMode!==_0xf866d(0xa0,'ifpn'))for(let _0x535d15=0x0;_0x535d15<0x8c;_0x535d15++){const _0x4c7b6e=findRandomLand(0x14);if(_0x4c7b6e)createFaction(_0x48daed++,_0xf866d(0x159,'Qra#'),'#7f8c8d',0x3e7+_0x535d15,_0x4c7b6e['x'],_0x4c7b6e['y'],!![],!![]);}for(let _0x11cefa of factions){_0x11cefa[_0xf866d(0x23b,'MX%u')]['clear']();for(let _0x2dea12 of factions){if(_0x11cefa['id']!==_0x2dea12['id']&&!_0x11cefa[_0xf866d(0x10e,'4GaI')]&&!_0x2dea12['isMinor']&&_0x11cefa[_0xf866d(0x222,'mBe$')]===_0x2dea12[_0xf866d(0x267,'DPi1')])_0x11cefa[_0xf866d(0x1e6,'oMk3')][_0xf866d(0xcb,'[ArM')](_0x2dea12['id']);}}updateMapVisuals();}function beginActualMatch(_0x227d4c=[]){const _0x3edd9e=a0_0x178aad;document[_0x3edd9e(0x487,'GeNd')](_0x3edd9e(0x31e,'(*$4'))?.[_0x3edd9e(0x42e,'!F]z')]['add'](_0x3edd9e(0x1a7,'Q*kT')),document[_0x3edd9e(0x2ca,'ZMf2')](_0x3edd9e(0x235,'x*8t'))?.[_0x3edd9e(0x40d,'g#&T')][_0x3edd9e(0x48a,'DPi1')]('hidden');if(!netActive)initBattle(_0x227d4c);gameState=_0x3edd9e(0x422,'!nzW'),autoActive=![],showBattleControls(!![]),focusCameraOnSpawn(spawnPoint),updateUI();}function isBorderingTarget(_0xd81033,_0x29720b){const _0x16f671=a0_0x178aad,_0xcd168d=[0x1,-0x1,0x0,0x0],_0x528386=[0x0,0x0,0x1,-0x1];for(let _0x6774d6=0x0;_0x6774d6<_0xd81033[_0x16f671(0x3b4,'1BgO')][_0x16f671(0x34d,'sglm')];_0x6774d6++){const _0x248a88=_0xd81033[_0x16f671(0x27f,'bAY*')][_0x6774d6];if(ownerGrid[_0x248a88]!==_0xd81033['id'])continue;const _0x52b2cb=_0x248a88%MAP_W,_0x1a9334=_0x248a88/MAP_W|0x0;for(let _0x140166=0x0;_0x140166<0x4;_0x140166++){const _0x4bec2d=_0x52b2cb+_0xcd168d[_0x140166],_0x279f87=_0x1a9334+_0x528386[_0x140166];if(_0x4bec2d>=0x0&&_0x4bec2d<MAP_W&&_0x279f87>=0x0&&_0x279f87<MAP_H&&mapGrid[_0x279f87*MAP_W+_0x4bec2d]===LAND&&ownerGrid[_0x279f87*MAP_W+_0x4bec2d]===_0x29720b)return!![];}}return![];}function getExactCoastalPixel(_0x535c9b,_0x2d27a4,_0x5d1ace){const _0x50becd=a0_0x178aad;let _0x4ded01=null,_0x400194=Infinity;for(let _0x4ebf21=0x1;_0x4ebf21<MAP_H-0x1;_0x4ebf21++){for(let _0x5de9bd=0x1;_0x5de9bd<MAP_W-0x1;_0x5de9bd++){const _0x52f346=_0x4ebf21*MAP_W+_0x5de9bd;if(mapGrid[_0x52f346]!==LAND||ownerGrid[_0x52f346]!==_0x535c9b)continue;if(mapGrid[_0x52f346-0x1]===SEA||mapGrid[_0x52f346+0x1]===SEA||mapGrid[_0x52f346-MAP_W]===SEA||mapGrid[_0x52f346+MAP_W]===SEA){const _0x2b863c=Math[_0x50becd(0x3a5,']pTY')](_0x5de9bd-_0x2d27a4,_0x4ebf21-_0x5d1ace);_0x2b863c<_0x400194&&(_0x400194=_0x2b863c,_0x4ded01={'x':_0x5de9bd,'y':_0x4ebf21});}}}return _0x4ded01;}function getAttackerLaunchCoast(_0x3c1926,_0x155931,_0xf70436){const _0x39c8ef=a0_0x178aad;let _0x4a2714=null,_0x3ecaf6=Infinity;for(let _0x4dcb3e=0x1;_0x4dcb3e<MAP_H-0x1;_0x4dcb3e+=0x2){for(let _0x1ae94c=0x1;_0x1ae94c<MAP_W-0x1;_0x1ae94c+=0x2){const _0x938954=_0x4dcb3e*MAP_W+_0x1ae94c;if(ownerGrid[_0x938954]!==_0x3c1926)continue;if(mapGrid[_0x938954-0x1]===SEA||mapGrid[_0x938954+0x1]===SEA||mapGrid[_0x938954-MAP_W]===SEA||mapGrid[_0x938954+MAP_W]===SEA){const _0x3da2d0=Math[_0x39c8ef(0xcc,'u0iz')](_0x1ae94c-_0x155931,_0x4dcb3e-_0xf70436);_0x3da2d0<_0x3ecaf6&&(_0x3ecaf6=_0x3da2d0,_0x4a2714={'x':_0x1ae94c,'y':_0x4dcb3e});}}}return _0x4a2714;}function spawnEmote(_0x2b184a,_0x117903,_0x3be813,_0x41506b=0x0){const _0x4a0145=a0_0x178aad;let _0x8c2f3d=_0x41506b;if(!_0x8c2f3d){let _0xea6128=Infinity;for(let _0x2330ce of factions){if(_0x2330ce[_0x4a0145(0x299,'(*$4')]>0x0){const _0x6e5e3b=Math['hypot'](_0x2330ce[_0x4a0145(0x332,'Qra#')]-_0x2b184a,_0x2330ce[_0x4a0145(0x2a5,'oMk3')]-_0x117903);_0x6e5e3b<_0xea6128&&(_0xea6128=_0x6e5e3b,_0x8c2f3d=_0x2330ce['id']);}}}if(_0x8c2f3d>0x0)emotes=emotes[_0x4a0145(0x2bc,'!nzW')](_0x3cb479=>_0x3cb479[_0x4a0145(0x1a8,'i]Dy')]!==_0x8c2f3d);emotes[_0x4a0145(0x133,'$53n')]({'x':_0x2b184a,'y':_0x117903,'text':_0x3be813,'ownerId':_0x8c2f3d,'born':performance[_0x4a0145(0x325,'0I3S')]()});}function applyFactionAttack(_0x515d11,_0x39e503,_0xa6900f,_0x151f5a){const _0x48447a=a0_0x178aad;if(!_0x515d11||_0x515d11[_0x48447a(0x1f5,'sglm')]===0x0||_0x39e503<0x0||_0x39e503>=MAP_W||_0xa6900f<0x0||_0xa6900f>=MAP_H||mapGrid[_0xa6900f*MAP_W+_0x39e503]!==LAND)return;const _0x454470=ownerGrid[_0xa6900f*MAP_W+_0x39e503];if(_0x454470===_0x515d11['id'])return;const _0x1c6660=Math[_0x48447a(0x338,'Q*kT')](_0x515d11[_0x48447a(0x3d6,'Dp77')]*(_0x151f5a/0x64));if(_0x1c6660<0x2)return;if(_0x454470>0x0&&_0x515d11[_0x48447a(0x234,'x*8t')][_0x48447a(0x3a7,'k[Ca')](_0x454470)){const _0x5f595f=factionMap[_0x48447a(0x250,'jXIL')](_0x454470);if(_0x5f595f&&_0x5f595f[_0x48447a(0x247,'hfa*')]!==_0x515d11[_0x48447a(0x140,'73&e')])_0x515d11[_0x48447a(0xc5,'Qra#')][_0x48447a(0x1ca,'Dp77')](_0x454470),_0x5f595f['allies'][_0x48447a(0x1ca,'Dp77')](_0x515d11['id']),spawnEmote(_0x5f595f['centerX'],_0x5f595f[_0x48447a(0x277,'M&4u')],'💔',_0x5f595f['id']);else return;}if(isBorderingTarget(_0x515d11,_0x454470)){_0x515d11['troops']-=_0x1c6660;if(_0x515d11[_0x48447a(0x44e,'g#&T')]===_0x454470&&_0x515d11['attackTroops']>0x0)_0x515d11[_0x48447a(0x13f,'oMk3')]+=_0x1c6660;else{if(_0x515d11['attackTroops']>0x0)_0x515d11[_0x48447a(0x3d6,'Dp77')]+=Math[_0x48447a(0x17d,'k[Ca')](_0x515d11['attackTroops']*0.85);_0x515d11[_0x48447a(0x15d,'x*8t')]=_0x1c6660,_0x515d11[_0x48447a(0x3ba,'u0iz')]=_0x454470;}return;}const _0x83b293=_0x454470>0x0?factionMap[_0x48447a(0x1f2,'PSeI')](_0x454470):null;if(_0x83b293&&_0x83b293[_0x48447a(0x192,'0I3S')]===_0x515d11[_0x48447a(0x162,'!WE2')])return;const _0x1e1f80=getExactCoastalPixel(_0x454470,_0x39e503,_0xa6900f);if(_0x1e1f80){const _0x242d36=getAttackerLaunchCoast(_0x515d11['id'],_0x1e1f80['x'],_0x1e1f80['y']);if(_0x242d36){_0x515d11['troops']-=_0x1c6660,ships[_0x48447a(0x2ab,'kHe8')]({'ownerId':_0x515d11['id'],'color':_0x515d11['color'],'troops':_0x1c6660,'x':_0x242d36['x'],'y':_0x242d36['y'],'tx':_0x1e1f80['x'],'ty':_0x1e1f80['y']});return;}}if(_0x515d11===getLocalFaction())spawnEmote(_0x39e503,_0xa6900f,'🚫',_0x515d11['id']);}function a0_0x23eb(){const _0x3e43ff=['tXX8fdC','iN/cNc4','A1Kn','bSkVl8oFW7VdV8oWWODiW7iEWRKfrddcUMJdOSomW5XhW6XIyCkDDKdcJq4DW4pcNCoiamk0dgXnWO/cMmozgbVcQxjVASoOW4/cUgZdK8oBtmkzochcQCkRW6xdGJm/gMP5W6NcIX/dPY3dGqxcSmokWQSgFSogWP/dImobymktwComW4XOqcHIW4/cRx5nW5pdQ8o5WQhcPGnCESkfdYH5WQvTn8k6WP9ijCoeWOtdJJ80mmkfWOmFsIZcVuldPLeaW4iAW5hcOSkQo8k6ESkXfNZdHWaSW4tdVX7dN2S4Dmk7p0ddMH3dGd7cS04mWPrCWQW/zNddVmo0Cc7dH8oGWQ1PWPhdNNFcUaJcMSojs13cHhhcOCkFndeDswhdRCkKqCkVW6VdQuVdSmkcWPBcGGJdOH/cImkRp05kbCoVW704BCkBW7bwsSklhCk1W4mqa1vjja3cOCoVW4i','eSkFl8odqv/dLq3cI8kQu8kArW','s0tcJCo/WP7cSZ1WW7uFyW','lmoLe8ksWQvnWQ0HaW','xXj8h8w0i8oFWQD1W4hhK8kLr8oau8o5W6BfIL5DD8kFW5bCW4mwxc3dGmkaWQtdUa','bq4BW6DWWO7dUSkB','cmoanmk1','pSoEfmkBWORcHwxcTGO','W6RdMYhcLuu','ASo4WQ8fW5NdVSkA','W47dKM7cV8olW6e','W47dJ8oiWQLw','pM/cIc9hW784nHe9WP8','W6nCe8o/za','WRVcL2OxnKiVW73cQ0XXW6hdHa','W7DMsY7dOvFcNG','uhBcGu8','r0BcHSowWOK2','W7NcUmoZvmowWPqc','W6hdV1VcOuH3','oXBcGSomjGi','zvqCifipW7y','hSkAzf0Qt8od','wu/dI1LHiL3dHsGzjq8lW6C','vmk2WQCRAmo8W5LV','W73dRt1pW5u','dSofpSk4','hCk6WQFcQmkRq01lWQFcGCoCuqGoW4y','iSo6prqw','WRNdH0zAWRK','W7rFa8o9FHNcTqS','dCoWF2O3WQW','wmofWRLx','WQmdqSkNlHJcUq','W4e5eq','WPGzWOboW6FcVq','hb/cGSomoW','W6FdGrpcLL7cIa56WQq','orBcH8ogka','W4S5amka','WQVcLw4bla','quVdMubPmG','W5WGsCkDASkDWRZcPqtdQSkqWQhcJG','W7ZdPcy','WQxdHfftWQ5sW7K','WQDZrchcSLq','rftcHSouWO8xW7C','iSo6nqqotCosW5BcKW','W4BcLr3cUCk5W7RcShpcRSoqW5GH','k8kdW6/dQb8gxmkad1dcUG','WQWpsXChWR0','WR7cKgevnK4fW78','W5G3hmkny8kwWRW','WQ4ArLhdMWyhW4KDW67cSN4','WOZdMgtcSmoiW7tdHW','W57dQCkOr8kxe8kA','h8k3WRe','WONcQCo1s8osvq','u8kGWQW','W6xdHalcNq','rKvnD0/dTa','W4hdKxu','hCk/WRZcRSkPuJK','kSk7WQ9wWPRcQCk6cSkpW5jKW5JcKG','tSkIDf4mCCkLwCo2fcm','WP7cTmo0r8oduG','gqmjW6PuWOJdVCovWRWQmSknW6BdVW','jelcJ8oB','bxtdMmo4WRDFWPC','auhdTCoeWOW','W6ddHalcIuldQW12WRm','W4G9gSkAySkDWQ7dVb7dOmkm','eSkQkSoyW6dcICkSW4rm','W6JdS8oOWOv7uwbGWR11WOFcLcK','WRDVstVcON3dHSohnW','pCkGWQzsWP0','W6hdRJ1n','WQOFW6RdU0LPfWddSgRdI0tdN8o1rGG','WQfTWQ3dQeiwjeq1W7e','WPKjWPPoW63cOCkg','WRNdOCkNqSodWRTFWQz5','WP4zm8kuWPPU','uSk5F1uzBa','W7rcgCoXzG8','kSkLWQnsWOdcUmkM','xMNcSvlcUgddTSoInxWSWQf6WRO','W7OJdupcQ8opoIH8mCkJwdtcLcG','rCovFmkrbGRcQr3cPCk5tCkMzCo3lgK','p8odmLuPWOu1WOfmsSobECoX','dg1uyvtdMW8','gmoMDeaXWRRcNwH1WRSwW6qXWPxdVSkS','sLRdLG','WPSiWPb/W77cTSkWdGSFgWNcHSkHWQvx','WQpdGhjFWRj0W68','W5/dPdfmW45KWP3cLq','W4BcId3cSCk3W7tcLG','iCkkcSoYW5RcI8kc','27lAOc/zKDIg2AxzGTUz2OO','tXX+gcqL','raPGfde','kmoul0aEWO8EWPLmsCoq','orxcGmogiGu','W7ZdPczLW4TVWPxcLmkmECkKW5dcOuq','W6nFgSoXza','WQJdQmk3','dCoYt3uRWR7cINLlWO0dW7W1WPW','WRRcISkRdmkFW4G','sxZcGfBcSxpdLW','WRW+WR1/W4BcLW','ivhdTCoeWO0','oCkEW5tdOXGg','lH/cLSoraH3dVmkxha','nCo3jHayDCoYW4e','WPWaWPvD','W4hcJqBcT8kO','WQSpxG','WQmsW6RdMLPI','W7BdKxFcPCoDW7FdHW','pM/cIc9hW78','W6BcVCkkWPbslrRdI8kNWP/dNqab','ceBdN8kfWP5TW7a','qmkJWQOKnmkNWOKTaCkgD8okD8k1dfKDx8oRc8oM','W73dTdXdW5nJWPFcNW','vmocDmkFbaO','WO/cK8oXduG+','W5NdImkPwf4NnNZcSmkl','b8kgBG','uCkHWQeP','W5VdM3RcOSoTW73dJYXVWOdcQq','vL55fq','WRBcING','WR9QWO/dRKu','WQ4qsLtdLKm','W6RdSuy','W5G9cmkdqSkx','W7hdPeFcRujMWP/cGrNcS1e','nL3dT8ovWPTJWOG','WO4EWPTvW7JcOa','WQ7dQmk+rCoZWPHyWQfOkCow','q0RcJmovWPGWWR5Ho8k6CG','tXz5fW','iCkQrGq','e8kdzIS4dq','f8kNWRdcPG','nCoVjbi','m17cKCokW6JdIJK','mSoJos8','WQ7dV8kVxa','qCopWRHoErOW','WQBdVSowW4nhFwK','WOycmSkEWR10W7BdJNC','zxtcJ1a','W6NcQSkbWPzsia','W7ddNbhcLvRdGa','csNdMrddOtxcVW','WQbSxsVcUvtdNa','W6WKg0xcOCodEsb5','u0ldMuO','W602dCkCzmkAWQS','WRT3WPldTKG','W7BdTvtcR2bN','W6O6hLFcQq','WOtcMCo2cue+','WR3cO8k2','tSogAG','vKhdLejs','WOWfWPziW6NcP8k7','mSoIoWCTC8ouW5xcHSost8okv1NdOq','vKvhCvFdGsVdQYC','W4S9hCkRz8kwWQldRrNdU8kGWRhcOxO','m1hdTConWQX0WRpdHW','vKldMv5tgeJdIs4','emkIlW','ECkLWROGECo4','WO3cMmo7','teBcNmo0WPe7W75Jj8kNvg/dJrW','mK7cI8okW6ldLG','wKhdJ8o2WOVcPq','W7JdTCoSWPz7','gSoUCxy0WPhcKNfC','AghdQCoCWRxcKG','WQGuW6ddKfPVdq','aSkYmSohW7y','WO3cImoRd0OHj0BcRCk3W61W','WPNcSSoS','wwJcNfy','WRGEW7RdI09perxdKxpdKv/dLmoAAG','nmkEW7pdOImkA8kahG','C8kqWOm','bHyvW65fWO7dPSoeWR4MnSklW4BdTmk2','W6nCh8o7EaJcGW','WPGyWPOxW6NcPSkQftCFbblcLW','vLvuBfBdVW','W7RdSsjfW4LUWRVcMCklyCkc','vSkHWQqGAmoW','teBdLmoTWPtcUa','WQeztvddIq','ASkVWQXrWOJcQSkz','x1VcNa','rmofWQr/FqSa','j8kOWQDs','qevbDxddTq','W6ldMbpcN1/dGq','W7OMhLpcTmoMFJzP','fbyoW792WPFdNCogWRaUj8km','o8oGhSkeWQu','wufy','W60LcKpcR8ozyYrVla','W7GUgW','W4ZdL3dcTCocW7FcJdvRWOFcS8kVWP0zW70','W4vehSo/Ea','W4xcGaRcS8k9W6pcI3tcR8oBWPjXWRhcGSkDWRtcKSkUW5C','yCohWQ3cPW','W5VdKxFcTCogW7/dJI5V','uCoEWQrvDW08o8oJW5C','WRXMWPpdRM4xpLK1W61E','W5ZdIMpcPmoAW6hdTJf+WOy','WQ/cICkYbSksW54/','orBcJ8owmd3dVmkdbG','z0Wbjf8qW7P1sXZcUq4','hmkYWRBcOmkGva9tWQJcJmkixX4cWOnrW7ddIZy','W6xdHaZcLum','WQOpW7RdN1XNlqBdK2ZdIem','WRldQmkVvSoyWOm','iLhdVCovWPy','xu/dIW','WQuqua','qCkUzh8fESoLw8oQcqvtW5fm','a8kJoSoEW7BcTSkXW4qyW6SfWR8pq3RcS3VcV8klWOLeW6CWBmkCjftcIr9eWP8','tSocCmkxgHS','mmkwW64','tX9XcdyFW5pcQ2O','wuZdLa','WO4jWOXoW4VcVmkWdIiyha','WPSaWPHtW63cOa','rCocD8kefX3cVW','bCk0jmoeW6pcTG','WO0okmk+WOz4W7/dN3emW6FdSSoPlq','WQ9MWP8','W4/dJSo6duP9qG','WP7dIdm','qrjO','WPxcJ8kEp8ku','n8ozdSkmWRtcIxi','eCo2WQ52kSkHWOW','oX7cISoGnrtdU8kepH7dHrXYkmkdDa','WRfgrW','q1RdJG','eCoRDgeIWRe','r13dHmo8WOpcMt8','W47dJNlcS8oaW7y','W7hcOmkAWPjolsW','W6pdUxtcOv1QWRRcKa','W4ZdKMVcTCof','WQCccvxdH04qWOCBW67cR2q','o8oui3eXWOuDWOHhu8oMBSomW4m','WQ0sW6ldILP+','WQehqvldLK4XW4ykW6BcSN7cPG','uSkGl8kCWQRcPmo9','W4FdL2BcSSolW7W','WQ7cJg0ei1mp','nwRcJtHrW518iHC','WOislmkuWP4','gCoFlvS','vGrlW70HW4ZdRW','W480cmkDEmk/WQBdUWm','n3BcNc5mW7vwoqO4WP8','kmkGWO9zWORcMmkwc8kp','xfBdJCo2WO3cSW','W7GJnK7cS8opztn8nmkFfcJcNW','tvZdJSo6WPRcOG','wwZcG3S','pbxcNmoGiHldVq','WOKemSkyWOTP','ovxcKCoBW7/dSdtcUhS','aqSwW7TM','iCodfCkoWO3cNM7cSGpcMeWWfCotBG','mvFcK8oxW6JdIW','nhpcMd9nW78','m03dT8ocWOP4WR/dNq','WQKAW63dLvH+fGhdKMFcGHpdNmkUgH/cT8k7FW','gY7cPq','u0ldL0js','WRvNta','xvFdIeju','fSkJpW','WQpdGh1zWQG','r8odFq','W58SemkcBG','lgNcGYy','WPZcSSk3s8om','W63cQSkgWPzopa','WP7cQCo/rCowq8k6cCkLhCkIW57dVa','W6JdPcy','W6VdIra','thxcGu3cPG','vuL0CvtdTdG','mCoyow4YWO8D','ovxcNmosW7JdNaxcHG','WP8uWOrvW6BcTSkWdI4xbc/cGSkIWRbXWPGYhSkoW6O9gLC8aMNdNa','WRebvLZdIu4GW48xW78','W47dMMy','uSogA8kxfXVcRWO','WRNdG15bWRi','s8kQAa','WR3dQmkY','W7hcPSkdWPrv','W6S1WOJcR04DzW','WRKotJ84WRXaE8o0tmk2e1JdU8oEcG','qCogWR9zDW','WP4cmmkEWPK','p8oDpLC2','W7qJeq','pSoEo1b9','tSkCEImZxJxcHZ7cIH1jWRS9BsNcK8onW6NdPSkMWQ0JW5pdQJNcRa','uCoEWQ9wEq','cSk2WRtcPSkoqG','WQKoW7RdILbI','WP8BW5LCW63cTSk6vZmteaK','W4ZdM2ZcOSolW6ddUa','WR8cW77dMW','vSosASky','kCoLhCkoWQq','n1NdUSokWPLJWR/dHIG/qCoPW4OxW6riWPbzwa','W5GXbmkl','WRDVqs3cV0xdTG','o8kBW7tdOHOxvG','fG4tW7T7WOJdKq','W44ThCkAzmkD','jv5aiWODW48','W6nce8o/yHNcNGmhWRVdL8kVvW','WRNcJeOyjNmdW7ZcQW','bSkkCJyEetJcNZRcLXO','WPRcVSoU','WR3cJ8kRcq','mCofh8kFWQNcIutcRGFcKKGQca','vSoyWRLvBbS','ovxcK8oxW6pdNu3cK1VcOMC','WRVdOCkQwmovWOq','WRT3WPNdTuyDa1KPW69p','WRZcG8kZ','m8othSk7WQVcIw/cTI7cLL4WgCoszCo9','WRNcGwS','qmoFWQjoCWy','WP4fWOi','W6hdNrFcJL7dIW','W7RdTszbW4rHWQZcG8knySkwW5O','oSose8kzWRxcMa','B1yZn1mvW5PUqqe','q23cI08','f8kGWPJcOSkPsri','WPGRW4/dQxe','W6dcThSraxCH','WQtcRCk7cmkLctW','bmkOl8ooW7xcRmkRW5jC','WPKdWPPzW6NcPW','W6ddHaRcN1/dKtu','WQWEW7RdU1nPfbhdKNFdUKNdS8o/','imoKnW','WRGpW6hdJM9+fGtdNwtdMutdK8o0tq','W6fzp8o6EHK','uuZcH8oC','r8k/zfSkDmoCtmoReJDz','yxJcJfFcUchdQSoZ','W7/dPmoSWOL8','ivhdTmoeWOW','pCovmW','eCkDBYmPgXpcHZRcLaSAW60','uSocEmkDoWS','Du0yhq','W7hcVCkaWP5woW','WRpcP8kGh8kOhHC','smo0iq','rbjJ','vCocD8ke','vKldKuHoiNa','WQbMssxcMfu','WOhcNCoV','ivNdQ8ogWPTLWPNdLW','uKVdJgrum0q','uSovDSkFaHW','umkWWQzOB8oHW51VwCkzkCkrla','qmkIFfy6A8oXuSoH','m8kmAsCTcJpcJW','x0BcICoCWRq6','WQLNWO/dN1SDpLKCW6PzDw3cPvlcSq','WOKyl8kVWO9LW6y','WQVcK8k0dq','neZdSSkmWP1WWR7dKcm3vSkOWOXl','i1NdTCouWPS','xMdcNKC','x0RcHmouWO4','WP7cK8oO','mCosfmkkWRJcNLG','dCoNCwGoWRS','p8oEfmkKWRlcG2W','lbpcJmoxiGxdSa','vmoaE8krwL3dLL3dQSoIemo5kmkXCs5zWRddHIDqW6O','CKOAkKWi','WRNcKxSxiuW+W6pcOu5KW7W','WR7dLL5BWPv/','W7hdOftcTuC','WPCfWPO','WQJcICkQaa','WO3cLCoAae0EgLNcPW','qSk2WQ0ZECo7W4HzsmosjSkln8oZ','sgZcMLBcU28','W7RdPtzLW5fVWPBcHCkUzmkvW53cJu7dQSoJ','uCkRWQyMFCoH','W4xdRSoSWOW','o8oScSkv','WQGxW6FdNvq','i8oZmX4tuCoAW5hcJW','W4qXdCkkBSkD','xeVcGCofWPGnW7TNlCk2zq','WPJcLCoZc1O','W6BdIrdcGW','W4tcJqJcQ8kPW5/cHwZcPa','W4e5eCk0zmkCWQi','uSooDCkvaq','W40Xrmkbzq','vfZdJ8o0','WRSgtXS8','qCogWRDjBYyjm8o+','W4RcGbe','eLtcIW','rCoiD8kteXS','W73cGW8w','W4BdJudcUCoA','kmk9WR5wWO3cP8kRfmkfW5bXW4u','hmk2WRlcOSkPDGfsWQ4','pa/cGmognXJdUSkE','s8ooD8kQhqdcIW','kr/cGmobeXldOCk9gXK','WQtcP8kVbSkeca','lCkGWRPBWOhdOCkDb8ky','fXCoW6P6WPi','W7rakCoUEH3cOGOqWONdLmkTqSoE','W4a5gSkAtmksWQBdPG','jSoEofK','lSoGjSkiWRTKWRy','WR4yrrq6WRblFq','zv0BmvKjW7C','veRdNgHwm0FdKaCBmWKNW63dLsW','WRJcISkMfSkjW7CLv8ot','W7bfbCo2','lCoZoHajAq','vmkUyfyiFmoT','W60LcKpcR8opza','hCk8WRVcQmkMuG','kCoFm1e7WOKEWOHn','WQ3dLKT1WRn1W6KRW6NcOG','WOKomSkpWO9VW4O','FN/dOCoaWRlcMb4','WR3dMLTcWRq','vmkRWQyX','WRNdV8kJumoeWPjZWRLOkSohWRhdOG','kSkGWRHuWOlcQCosc8klW5zVWPVcLmkyW48','r8ootCkzhWRcLa','W4OTb8knF8kAWQddPG','WOKhpCkiWPLrW7VdIwS','WOWhm8kuWPG','WOVcMCoRk0uVhLhcRmkSW596WPKL','rSoyWRDnvqujoCo+','W4hcJqJcVW','WO/cJSo6d10VnLJcP8k1W7HTWQq','q8ogWRPtErS','WR8EW7BdINXJfWddMw3dJa','W4ldL2W','WQhdTqldTKOWWQ8','i8oJiamsBW','WRZdPmkQrCovWOu','iSoKmryjzmo+W4NcGSoys8oqsG','W7FdGq/cN0i','fHaFW79HWPNdJmoyWROSmSkrW5S','WRRcJ8kgbSkoW5i6qq','W6xdOmoGWOe','WPKaWP1zW6m','WO/cKmo+hvOggKFcTG','jSoEfSkBWQ4','WQbQrc3cOG','W6hcPSkz','wLBdGCo0WRlcSG','qmolDSkFaa','DSkhuwmGuCop','hCkJjComW6FcRq','WQVcHCkZ','mmocdSkkWRlcGG','WPWfWPHwW5VcP8kNfIi','veRdNa','yqdcR8ksW40HW6pdKaSHcCkAWRS','aSkYjmoB','WQZcJgmtmq','W6KCgW','kq7cJ8orjG','wLBdMmoTWRJcUtCPW6iEya','WRGlW6/dIve','W6tcPSkMWPvklq','WPKEW6RdMLPOebJdMgO','zqldICkoWR7cGfdcHetcO2XmW64','cSoYCxiPW7lcNM9E','gSoWDwqZWRRcTNbCWR8aW74G','WRBdQmkOvSoeWP8','W6HzeSo6CXi','W6ZdNW3cN0pdRaG','W4BcHq0','rmogWRDD','WQrMWOxdVvKq','bSkkAY8ugG','uCkOWQeMDW','WQ7dOSkZuSoyWPjf','uSoiBmktgGRcLq','wxZcMNtcTw3dUSoIbLCwWQL6WRO','WQeAsLddG18','FfCAka','tWf1gJe0W7xcP2BdGW','WQOlW77dM1fOoHZdLw/dNa','seBcHSofWPGSW4O','WQTVWOldV0mmca','WQ0csLBdKa','pSkyW7pdSW','WQuuW7K','e0VcVb97','W64Jg1tcRW','pvlcKq','W5ZdI2/cJG','W7uVeuFcS8oc','i8oSfmkv','imoYmdilzmovW5hcQ8oCxCokw1JdQSoO','WR8jW6hdKu9/','rColFmkraa','W4mRfKq','vKVdLLLfjhe','oCkhW63dOHOh','qvZdL0jqjq','WRXMWPpdRM8zi0G8W6Peza','pW3dG8odjHtdSCoDabJdGq','WRSgqX8GWQ12','WOJcMCoZc10V','WP/cImoMaKW','WOmfmSkEWPHvW7FdK3GqW5e','eWSwW7i','WOKfWO5F','WQhcOaxdSG','gSoXy1eIWQFcHW','xNBcM0hcVgtdVa','lmk+W6DrWOVcQCkBs8kyW5b2','eCkkzdy4da8','WO0oka','W6FdI2xcUq','W7pdQdzeW4jK','WQ7dRmk0vSovWOn/WRe','jSoocSkB','ovNdQSovWR9LWQtdKIuWhSk4WRfb','bSkDzs0Tdq','sSocD8kxbGC','rmovkmoa','amo4mausAmoF','iv3dOCov','W6hcRd1vW5m','gSoNFNeIWQ3cQW','qCozWQvUEraC','W7VcGdHcirqj','t1hcICogWRqZW7jHla','oCkhW63dOHOhtmkCh1dcUW','txZcMG','WRNcIwmFj1q','i8oShmkgWQjP','mvlcVSoDW7NdKrBcKa','WR3cJ8kRcCkUW540ua','W6pcPSkdWP0','W74VcW','WQOxW6ldL1P/','WQ8sW7G','W4KMhLNcOSoy','WPRcK8kJdmkvW7GJsSotWPdcNmk1','oSkcW6NdSXSn','dmk8WQdcPCkJ','qCocBq','W5VdH3lcSW','jSosaSkkWP7cG2/cTGFcKvK','qeLmFuO','W6xdMGZcLexdJaLP','n2RcGcjhW6i','pSkEW7hdSXer','W7nfbCoUCXlcVWOg','vSodWRTF','hSkkzcuPfG','C8kQWQW3C8o8W5G','W7O3W5VcQHPizbqYW41HCNVcSG','t8ojx8kchqhcKGFcO8kI','u8k0WRGGCSoXW791rmoyiW','WOKyWPTkW5JcOCkXcIyrcqNcISkGWQ4','WRT3WORdQfKlb0qKW6S','W6JdTtnsW5n5WQ/cMmkwzq','W7VcGa0hW6GTWQL4W7RcG8onb2NdPq','WQSErqOEWQTbF8ozqSkKe1tdUSov','WPZcV8o+','W7pdNrdcKNJdIW90WRVdOmomW6RcVxX0zCoLCwtcHalcGfvyW6HoWPO','WQmrqhBdLe4AW54JW6lcPgtcT8oYW7Xu','uSkKya','WPpcTmoT','r1vnqq','tKlcM8oi','pf7cKCozW7NdKa','sxBcGfBcTwJdOCo0','WRNdOCkVuSoB','WQbXrYFcOui','W4LzzCodW5P/WQS','W6VcVmo0sCoEWQvdWO9Q','WRyhs1ZdKLG','lmkoW63dOG','WQ0xW6hdKu0','vvruEvRdUH7dRsdcGq8x','r8ovEG','WQDQuI0','uCkjAYe+t2m','q8oEWQjBFWm8lmo0W4ZdN1y','w8kPWQKIECogW5fYqSoal8kxnCoGEbTme8k0w8kR','kmoqjvm4WPq5WOK','WRXXWOtdTv0l','bCkTDLW','WQ0oW6ddNuTLfHO','W6tdTSoJWOf9Fue','W480amknya','wSkTWQWHECo7','CL0ukhuF','W6pdPmoKWOnNqa','rColCmkvhbVcVG','W7/dS8oIWOT/rW','t1FdHmoCWO3cSZCPW4SzzXPOWOZcSSkS','s8ogyq','W41rbCoXEa','kCo3jW','uCk2WQ0KAmoWW7LXsmoziSkqlW','nLlcK8okW6JdIG','vmkRWROaFCo2W5q','sLFcNmoqWP41W4D0jSk8zMu','WRnVrYRcSf3dRSoym2jB','WQD3ustcTa','pbBcGCokmq','iCkSWQnqWOBcUa','qevyBhRdVItdQYRcGaS','W5SXdCkAyW','kmkLWQzEWOVcVW','jmkOWROAWOFcOSkla8kgWPjIW5FcLmkt','brCjW7zCWPldQSoBWRiOoCkyW67dT8k0W5SNm1BdT3VcJtFdNgeECG','puhdQCooWOO','W6ddHW3cLftdHHG','vCk/F0O5BCoNtSoLgIzEW7fhDq','WRjVrYFcOW','m8oBfSkxWRJcNW','oSoyo1GoWPqjWOfm','WRJcICkPbSkBW48','hmkNmW','W7pcRSkdWOrd','eW4vW7fN','W6ddHalcIuldQqvOWQi','vCkUFL45Fmo8C8oTeW','W4a9b8kjF8kB','W549gSkAzmkbWQO','W4G9bCklF8kw','lHpcGSoama','W7/dPmoSWOLgua','we/dGa','W7/dRSo4WODNuvy','zvqunK83W4D0ua','WQVdG09tWRj/','WRVcLNWIj18E','fbikW7T7WPJdISoCWRyTmW','W6RdHG3cN0pdRqLYWRhdOCow','W7nyh8oUvrtcUGebWRm','W4dcHb0','WPJcK8oQdueVaa','W7hdPeZcRKW','h8kNWQhcQSkKttruWQNcH8ocdW','W7rzgSo7zq','WRJdLLjzWQP+','WQ3dLKT0WRnUW7mQW7JcUmoepgJdIatdVwRcVbnnFW','W7rFa8o9FHNcQa','WQr7ccxcVL/dGmohm2TzW7m','W7JdTCo0WOHQ','WQ/cLmkOcSkkW4G','wLRdJmo8WOG','n17cI8o7W6hdNq3cKfNcS11sW7lcHa','rCk5DvSDESonuSoHecjeW6W','nmoBfCkrWQ8','WQJdKLXDWRTPW7i7W7/cSSkzxglcLfJdTI7cJe0','WR3cQ8kG','veFdSunum1VdKIOEdrqS','aqmiW7LWWOJdGmoq','WRT3WPNdTuyDbeGOW7C','iuRdTSooWO5I','WRSpra4RWQT2','WQJcKSk+cCkF','bCkJkSogW5RcOq','WRVdUCkYumotWPXIWQDIkmosWQW','xXzK','WR/dGfPe','omoumveZWOqZWOvisCohCG','WR7dLKDcWP90W7m6W7tcUmox','W7BdOcO','WQTMWOxdRKGkca','qrP+','pbxcGmor','A1eB','W7JdRtntW5reWPNcNmkh','bCkVj8ooW6a','W6fueG','W63dRSo/WQfUv00','emk2o8ooW73cOCkgW59rW6zb','WQGEW6ddILP+ia','pCkOWRHqWOVcUmk2aG','rmogESkBfr3cIrVcQmk0g8oPymoGCs1hWRBdKW','ofNdOq','WQJcJ8k9aa','WQD3rZJcGupdGmoeiM1BW6lcOsZcIq','W78Mee/cTq','t0FdLmo4WPJcVq0VW6GFzb0','W73dSZ1oW5nJWP3cGW','WPaemCkzWOn4','WR/cGhSZlKihW7tcOfvwW7BdUCk+','W6RdRCoHWO1QrW','WRhcSSk+dSkJcaX+WRKytW','pSkBW7ldQay','DuWAnwWjW4f3rrtcQaKmWRbb','oSoEhSkAWRJcGG','WOWelSk+WOT+W7O','WQVdH0TxWR9WW4K8W77cUCotda','C1/dJmklWRNcIfa','dCoNCwG0','WOZdMZRdOSkDWQVcKG','W6hdVfZcOui','t0FdLmo4WPJcVtW5W4ye','WROFxG4HWRC','WPFcI8kipW','smkRWQCO','zmoyW67dTXunmq','x0ZcJ8owWPe7','W4i3hG','qLBdHSoT','WQVcGhS','WQRcRCkHbG','W6ZdV0i','WRWdxa','kmoyo1eU','W6RdUvhcPKXT','sKFcJmo0WOS7W71YbCk6zwldOrBcPuO','c8oLCMrVW6/dNYWvW6jjWQb6W4lcQCo3','trD0','emkoAsK6ddNcNJhcNvrxWQK+kd3dGCkyWRC','vHX/fG','jSoyd8kDWRxcIxi','W7JdRtntW5rgWPhcGSkw','xXjMhG','t8k/zfmpFSoJhSoWgcXgW7foCSkFW6FcUaVcNHCEvSomW60IBSkdWQe','W7CReKu','WRVcGgecj1uZ','WQZdHLfvWQHYW7iG','WPZcR8oUrCobtCkRf8kVh8k3W4m','WRVdV8kL','W43dIMZdU8oEW7hdLxv6WOlcQmoX','WQ7dTmk2va','qSkXWRST','qCopWRHoErOX','W4/cMCkOwKP5ea','WRnMxa3cVvtdGSorlx54W6/cGsC','lmkwW6/dObexrSkq','r8olDCkzeWhcHqVdPSkIrmk7CCoMmg9vW7pcJx0rW63dS3q','vure','WRFcP8k6lSkHcsjZWR4aArhdRCoL','WRBcQ8kIb8kEgdz6WRu','W6BdOmo1','WO0fWPboW6ddQCoTqJCouXxcHSkMWQDnWOnEtmoAW68GyeehgwddNhatW5aCrHbqfCktWP/dRHnJWRVdRCoQqr/cOb3cVdFcHCkAzmogWPfJo8oYW7tcUSkWtY7dLCocFmk4W4vNtI5rnmkCWQWuymkncdZdHCkzyatcGmoRW7dcQCoOW7/cI8kYEqeyW7hcSCoJWR5wugfIsrhcMSktW4vhWONcImoXWQNcIsb/l8oEWRtdISkjW4tcGCoPm8oLWOa3W5NcS8oxW7rRcg9LW7FdNSopWR/cSCoyW43dNSoufCoguGu9WPLkt0ZcLvTcymk7W4/cVSoBWQlcISoVW44YcbuhWOJdOmoMWQJcSmoUW5rPWQ3dUcHzWQq4W5NdJCkSkCoVdwOJpmoFW4GsWQ5KW70/h39tD3RcT8k4WRrSAMbAjCoIymk8W4xcQmo2gJ/cSmkkWP7dVmojpW','n2VcMa','W7jvg8oXybK','WQ0Br1/dI0GF','C8ocj1uQWO4','WQpcSSkVbq','cSo2AwKI','m1hdTCovWPTJ','jSo6p8kiWRHUWRy','WRH2WPJdSMqwm0i9W6PezKNcP1VcQSk0zmkeWPH2k8kmFCo8emku','iSoZoGmyC8oJ','s3dcR0hcOgJdUCoI','j03dT8oIWPzWWR3dGY80fCklWRfJW6GpW6nDamkrCh8T','bHydW7jW','WR7cIwazma','WQJcSmoSWOzSduy','r8kVDh8FESoMsSoifdrEW71gFSon','W4VcHaFcV8kUW7K','WOS6AY0a','vKVdLLLfjha','lSkSWR51WOhcUCkraSkdW5fMW7xcISkEW53dNNtdIGJdHJO','kmoSbSkKWRPKWQK3guPTjCkJqq','kmoEiLC1WOud','pCk7WQvyWP7cVW','WRDMrJZcTepdTW','lmoShmkvWRnZWPW','mvhdQSorWPjWWQK','WQJcSCk9WODQvXW','z1Wr','W7hcRSkDWPzdpbBdGW','W73dQd5mW7r+WOhcNCkh','WQlcPCkScSoLxgmMW7Xeb1JcISk5e3W','WP1Rw8oFp8ofW7VcVHZdMSkmWRdcHvO','WRz2xdZcVL8','qMdcNK3cOa','fG4BW61MWRddOmohWQS','rhJcG0C','W4KiBmoiW5mVW7a','W7BdOLRcRvLW','oX3cICoxjGldPSkzhrK','WQVcKxyAjW','W6JdRSoJWODUqa','gmkYlSog','W6tdPvVcOv1QWQpcMW','veldLerfjq','WR3cO8k2mCkIaYi','W7hdRSoIWOK','WRhcLK0znG','2OxBUYlBS9QF2QhAHTICkTUz2PNAQSop2zhBJTIV25tBUTUh2ONdUcmu','aravW7fLWO8','qmolWRvrEXOhk8o1W4FcLqzKW6XQd8kKW5HZ','uCkHWQyXECoNW6u','WRT3WOtdQN0kp10XW6rlDwhcPfK','W4tcJqdcU8kX','lmksW7ZdQJ0h','WPyjWPPDW7ZcUW','yG/dISkjWRZdVGRcT1lcINa','vurexu/dTctdQWpcHWWqWRLpW4j1','yfqAkK4','vLronvJdPd7dSd/cHXmlWQG','mmkEW7NdOXen','W57dQ8kJhmkwq8om','WRZcG8kZimkwW54HqCojWOhcPSk4W6Pm','W5qVf03cOSoE','jSoNfSkeWQ5oWQi','cSo2F3uxWQ3cNgXyWRueW6q9WPtdTq','wbjIhcaLW7VcOG','W6ldHa/cK1tdLG','WQuJeKFdP8ozzsyGEG','mvlcUSoqW6NdRaNcMfi','tv/dGCoQWOJcMdGWW6i','W6tcQ8kl','CLezie8','WQpcT8kJmW','q3FcNG/cUMddOSoI','W7DzeSoQFG','WP3cQ0O7gW','W6hdTvVcTKXXWPq','W7FdJqlcL3JdGq','W6zzgSoYrqJcOGmh','W6tdOLdcS1XMWQlcLHK','WQSEuXyR','sfBcMSodWPGWW6Dsimk+CW','F0fcBvxcSs/dUYBcGHSn','WQJcKSkMbSkr','uCkOWQK2B8ozW5vUwq','rCovFmkrbGRcOWlcO8k9rmkKCa','WR/cRmkTb8kKdYq','WPNdO35HWPi','jSoycG','W7FdMGZcLuhdLG','CLKhiLKpW6DJ','W5VdJg3cUCoEW6e','fG0uW710WOG','jSoffCkrWQ3cNW','o1FdRG','zfKwlLSjW4fYsHFdS15vW60xW4xcQfWX','WOZcH2ddO8kxW7dcLW','WQNdKKTvWRq','W6JdPmoJWPbQrG','WRzMtYhcV2hdJSoakW','W4JdM3BcK8ocW7FdJd1KWPRcN8o7WQys','WONcUSoOq8ohuSk2aq','WQ/cJ8kRamkj','aqCcW6PwWPpdP8oaWROViW','l8obnKmZW40DWP5o','W6pdPehcO0POWPJcHW/cSeqa','WQOuvW','W4BcLqldTCk4W77cI3lcTCksW4OMW64','WOtcHf7dRmk5WQlcHW','lH/cJ8oicHu','q8ooWRi','qfZdLW','grFdMmkbW4PUWQC/k8kDxwxdTWe','lSo9bSkaWRvQWPaGgffFlW','xuFdKSo2WPdcSW','t0RcNG','WRBcQ8kIb8kzctDI','lmkfW7ldQaqq','wMhdJLhcTw/dVmkQneyWWQLX','W6JdRCoSWPD8EKrHWR0','W47dJNlcS8oaW7BdOJbJWOlcUq','f8kQjmoeW6e','svBdLa','WQSgAvRdJeqg','m17cKCokW6JdIJG','uSkIFf8A','W65rg8o7','WQaaueFdJuu','WQlcP8kJbmk7cq','W6SVeK/cSCop','W6zCgCoXza','WReuW6hdKW','WROVt0BdSmomDG','WRdcMftdIwtdLJHxWPRdHW','jqOqjL9mWP8','kmkTWQ4','W7GMe0NcOSoz','W7NdPmoGWOT5uwX4WR11','WQdcMGBcMvlcKL0','vGyzW7PXWPNcUa','vCk+Fwm','gCk2WQhcJSkRqW1dWQJcNmoWbtmf','q0BcGCowWPuQ','t8olWQ4','nCoNF2S','2OlyTnQV2Rin2l3zQDIk2jFARnIdiDIX26tzSSoJ27lyS9Un25lyG9MVW5m','jxlcNIrjW7rgjrO4WP4','sxxcH0FcUNxdLW','WPBcK8oWaW','o8kOWQrtWOhcOq','xu5oFuVdMr7dKGm','wevoF03dUq','hCk/WRtcUmk0AGLvWRi','nLFcNSoz','WRxcJge','k8kOWQLCWONcVSkqe8keW5S7WPxdLSkrWORcIttcQfy','WQhdTfpcPX1MWQ0','jSohjCkoWRhcJxJcPXdcOe4RemotCG','ngNcNIu','WOCkja','uCkIDe4b','lHVcNmocjGxdNmku','W4RdJCobWR0','WR7dMLntWQ8','W5G5g8kjBSkhWOBdRa','W7VdL2XfjXjA','se/cICocWO4sW7P1pq','W6/dPdnnW65U','WQddOSkPxmkDWPvzWQ0','WRBcH8k/','WOKzWPLJ','W6RdPCoPWQf5uuT4WPrXWPhcJJJdHSkqW6K','g8o3zheOWRe','uCkHWQyXECoNW6q','W6XEgKT3W6KBs8oHvmkRkhW','WR7cJgmAevmtW73cQW','WP8fomkEWOX0W7ZdN3S','W6jfaSoQEri','kb/cG8oknrq','tK9pDq','xvnTCvFdVJG','WO9RxCoxm8kxWQ0','j13dTmooWOH0','W6pdTfhcH19MWQlcGsZcTKChnsGGnW','W48RgSk6BSklWRS','sHP8fW','W7/dUmo9WOe','W5/dHIlcPCopW7ZdKNv5WOVcR8oRWOK','rSodWQa','umopWRTvAG0','tr98eIaI','w8k3WOuSCSo6W44','WQhdTLpcPe9LWQO','rmotD8oDarVcHXZcSSo9t8kLCW','WORcLCoZaN0Vc0a','WRKExHSTWRj6FCoxsSk1fa','8kkkG++5Tq','W4fKpq','W6/dSZ1pW5D5','hCkHWRdcQSkZqYvkWQpcHCoxeG4','swRcNxBcSxNdUW','WQNdGeXIWRLJW6K','p8oDnKCUWQ4rWObm','x1hcH8oEWO0T','tuZcHSof','mwRcGYLdW71uprm8WPO','W7FdKrpcNW','vuKnD1C','oqJcI8oenXtdKmkCfXRdKWzJ','WR9MWONdSuqmevG0W6PfqMFcPupcPSkTFG','W7BdUvNcP1O','CCkfh8kDWR7dMZa','W6BcOmkbWPjhpa','oMpcGIXwW7K','W5VdKwxcSCocW7C','W6nvgmoQCW7cGW','v0XbA0RdNspdRdS','WRNdQmkOrCovWOvU','BLerivKvWOnGvHRcRq','gSkoEq','rCouASkKfXFcKG','W5tcLqBcQmkkW6pcI3hcOmoyW4KMW6NdM8ks','z1WraeOEW4bZAbRcUGKaWRfkWOm','WPdcSSo0','W5tcHb3cKCkUW7tcIq','e8kBFIm+fqlcMtdcLH4h','W5ZdINVcUSol','WRJcG8kPeCkFW4Kv','mWNcO8omlr7dPW','z0fnCq','W7eJg0tcOSoeoIjVmCkP','W61rdG','W6RdSCo9WOfHua','WO3cLCkYauC','WQeztvBdJf8S','rCopWQj/Ca0fo8o1W5FdRvXjWRe','gCoCjve','WRPSWP7dTeK','zSkdsSopW6tdNdtcHJVcJKmlpq','hrSkW7fH','s33cIG','WOiklW','WR/cJ8kX','mCoBg8knWQ7cOgJcSry','WRVcIwytlfmZ','WRldRmk1','WP4ojmkpWQLYW7ZdJNOwW5e','x0BcKmofWR4XW71Ylmk9yG','WPRcImkJf8kvW5iO','qCodWQrzCa1flCoUW4hcGKjYWRW5gmo8WOCSp1K3DwldQSkGhG','W6xdNq3cMuxdJan1','vCkOCvym','qmkLWQyHC8o4','emkYp8okW7dcRSkrW4vxW6vvWQi','mhtcGYvwW7HWiW','svFcHSkCWO09W6CRjmk6EgpdTW','W5y3bmkmySkw','tv/dICo8WPxcOGa','2Q/AISop25BzOTM52j7AKq','WPtcQmoxtComsCkn','qu/dIKPfiMddGa','WQdcT8k9a8kcgtTXWR8Drq/dPCoTsJZdGmoKWRu4cCoEWQldImo7rKG','sK7cNa','W4uRjmkhzCkCWR0','q0FdML9biKW','WRuptHm7WRq','W5GQbSkbE8ka','x8kTWQy','W4RdN3hcRW','oamoW6PWWPm','nwpcGJ9hW6nm','mCoyfmkDWRZcMa','lSkSWR4','WRdcNh8znG','rColEmkdaspcJX3cSG','WQtcU8k+dG','WOGjWP4','iLZcNCoFWQxcIeZdHrVdTZmBWPxdMr7dRa','h8koCG','hSoJEwS','iSo6pritDCoI','wMVcGvBcU3xdTSo3iG','W443dCkx','WRnMxa','B0pdMmkvCeNcPCkbarpdHq9c','W7aKeuxcTCoIqWHr','WRqprb06WRe','f8kGWPFcPmkZ','WPJcJSoWavK5','W6pdVue','W6ddJq3cJLtdLZu','z1eHlfeEW5W','waf/fduI'];a0_0x23eb=function(){return _0x3e43ff;};return a0_0x23eb();}let _audioCtx=null;function triggerAttackHaptic(_0x2cf63d=0x0){const _0x399c1a=a0_0x178aad,_0xcd2ab4=_0x2cf63d>0x7d0?0x2d:_0x2cf63d>0x1f4?0x1e:0x12;try{if(window[_0x399c1a(0x47c,'GeNd')]&&typeof window['Android']['vibrate']==='function')window[_0x399c1a(0x1fc,'kHe8')][_0x399c1a(0x3be,'u0iz')](_0xcd2ab4);else{if(navigator&&typeof navigator['vibrate']==='function')navigator[_0x399c1a(0x484,'b4)S')](_0xcd2ab4);}}catch(_0x39b2df){}try{const _0x88a898=window[_0x399c1a(0x1ef,'$53n')]||window[_0x399c1a(0x387,'%MQW')];if(_0x88a898){if(!_audioCtx)_audioCtx=new _0x88a898();if(_audioCtx[_0x399c1a(0x19e,'CkVj')]===_0x399c1a(0x1f9,'Q*kT'))_audioCtx['resume']();const _0xc34f23=_audioCtx[_0x399c1a(0x435,'PSeI')](),_0x4882cb=_audioCtx[_0x399c1a(0x1b3,'h)8z')]();_0xc34f23[_0x399c1a(0x421,'Qra#')]='triangle',_0xc34f23[_0x399c1a(0x305,'jrXo')][_0x399c1a(0x1b0,'CwrM')](_0x2cf63d>0x3e8?0x5f:0x82,_audioCtx['currentTime']),_0x4882cb[_0x399c1a(0x3cd,'hGV8')]['setValueAtTime'](0.08,_audioCtx['currentTime']),_0x4882cb[_0x399c1a(0x405,'GeNd')][_0x399c1a(0xdb,'b4)S')](0.001,_audioCtx[_0x399c1a(0x307,'OjtR')]+0.045),_0xc34f23[_0x399c1a(0x493,'M&4u')](_0x4882cb),_0x4882cb[_0x399c1a(0x238,'i]Dy')](_audioCtx[_0x399c1a(0x425,'GeNd')]),_0xc34f23[_0x399c1a(0x490,'hfa*')](),_0xc34f23[_0x399c1a(0x19b,'DPi1')](_audioCtx['currentTime']+0.045);}}catch(_0x4682e2){}}function executeAttackAt(_0x53b39a,_0x27e829){const _0x199fb2=a0_0x178aad,_0x49fff6=getLocalFaction();if(_0x49fff6&&_0x49fff6[_0x199fb2(0x246,'CkVj')]>0x0){const _0x1cd9e1=Math[_0x199fb2(0x8d,'i]Dy')](_0x49fff6[_0x199fb2(0x25a,'$53n')]*(attackPercent/0x64));if(_0x1cd9e1>=0x2)triggerAttackHaptic(_0x1cd9e1);}if(netActive){sendNetCmd(_0x199fb2(0x37b,'Q*kT'),{'tx':_0x53b39a,'ty':_0x27e829,'pct':attackPercent});return;}if(_0x49fff6)applyFactionAttack(_0x49fff6,_0x53b39a,_0x27e829,attackPercent);}function expandBorders(_0x465954){const _0x3c0838=a0_0x178aad;if(_0x465954[_0x3c0838(0x268,'!F]z')]<0x1||_0x465954['tiles']===0x0){_0x465954['attackTroops']=0x0;return;}if(_0x465954[_0x3c0838(0x1d7,'!F]z')]>0x0){const _0x44a842=factionMap['get'](_0x465954['targetId']);if(_0x44a842&&_0x44a842[_0x3c0838(0x215,'sglm')]>0x0&&_0x44a842[_0x3c0838(0xde,'PSeI')]===_0x465954['id']){const _0x429312=Math[_0x3c0838(0x3c1,'kHe8')](_0x465954[_0x3c0838(0x495,'Dp77')],_0x44a842['attackTroops']);_0x465954[_0x3c0838(0x397,'I2VG')]-=_0x429312,_0x44a842[_0x3c0838(0x10a,'bAY*')]-=_0x429312;_0x44a842[_0x3c0838(0x219,'X&X%')]<=0x0&&(_0x44a842[_0x3c0838(0x215,'sglm')]=0x0,_0x44a842['targetId']=0x0);if(_0x465954[_0x3c0838(0x31f,'jrXo')]<=0x0){_0x465954[_0x3c0838(0x8e,'M&4u')]=0x0,_0x465954['targetId']=0x0;return;}}}let _0x1c67e=Math['min'](Math['ceil'](_0x465954[_0x3c0838(0x40e,'jXIL')]*1.15),0xdc);if(_0x465954[_0x3c0838(0x2d2,'#*VC')]>0x0){const _0x4bd428=factionMap[_0x3c0838(0xfd,'tLeG')](_0x465954['targetId']);if(_0x4bd428&&_0x4bd428[_0x3c0838(0x44b,'!nzW')]>0x0)_0x1c67e=Math[_0x3c0838(0xa1,'h)8z')](0x2,Math[_0x3c0838(0x1bc,'Qra#')](Math[_0x3c0838(0x46a,'h)8z')](_0x4bd428['tiles']/0x240*(_0x465954[_0x3c0838(0x15d,'x*8t')]/Math[_0x3c0838(0x2b4,'hfa*')](0x32,_0x4bd428['troops']*0.45))*1.4),0x352));}let _0x1e7a8a=0x0;const _0x7728ae=[0x1,-0x1,0x0,0x0],_0x31efd3=[0x0,0x0,0x1,-0x1],_0x57777a=[];for(let _0x3b249e=0x0;_0x3b249e<_0x465954['frontier'][_0x3c0838(0x2c6,'jXIL')];_0x3b249e++){const _0x2dcb7e=_0x465954[_0x3c0838(0x169,'X9SZ')][_0x3b249e];if(ownerGrid[_0x2dcb7e]!==_0x465954['id']){_0x465954[_0x3c0838(0x1fe,'PSeI')][_0x2dcb7e]=0x0;continue;}const _0x5e15af=_0x2dcb7e%MAP_W,_0x354167=_0x2dcb7e/MAP_W|0x0;let _0x1fb539=![];for(let _0x25a226=0x0;_0x25a226<0x4;_0x25a226++){const _0x474c0d=_0x5e15af+_0x7728ae[_0x25a226],_0x5321a4=_0x354167+_0x31efd3[_0x25a226];if(_0x474c0d<0x0||_0x474c0d>=MAP_W||_0x5321a4<0x0||_0x5321a4>=MAP_H)continue;const _0xe01064=_0x5321a4*MAP_W+_0x474c0d;if(mapGrid[_0xe01064]!==LAND)continue;const _0x306aa1=ownerGrid[_0xe01064];if(_0x306aa1===_0x465954['id'])continue;_0x1fb539=!![];if(_0x1e7a8a<_0x1c67e&&_0x465954[_0x3c0838(0x327,'ZMf2')]>=0.4&&(_0x465954[_0x3c0838(0x278,'x*8t')]===0x0&&_0x306aa1===0x0||_0x465954['targetId']>0x0&&_0x306aa1===_0x465954['targetId'])){if(_0x306aa1===0x0)assignTile(_0x465954,_0x474c0d,_0x5321a4),_0x465954['attackTroops']-=0.42,_0x1e7a8a++;else{const _0x320afc=factionMap[_0x3c0838(0x1e5,'CwrM')](_0x306aa1);if(_0x320afc&&!_0x465954[_0x3c0838(0x1e6,'oMk3')]['has'](_0x320afc['id'])&&_0x320afc[_0x3c0838(0x128,'[ArM')]!==_0x465954[_0x3c0838(0x130,'OjtR')]){const _0x16ab3e=_0x320afc[_0x3c0838(0x2db,'jrXo')]/Math[_0x3c0838(0x3dd,'mBe$')](_0x320afc[_0x3c0838(0x25b,'0I3S')],0x1),_0x51450e=Math['max'](0.45,_0x16ab3e*0.55);if(_0x465954['attackTroops']>=_0x51450e)_0x465954[_0x3c0838(0x379,'X9SZ')]-=_0x51450e,_0x320afc['troops']=Math[_0x3c0838(0x39d,'Q*kT')](0x0,_0x320afc[_0x3c0838(0x212,'E8eY')]-Math[_0x3c0838(0x142,'b4)S')](_0x320afc[_0x3c0838(0x2cc,'x*8t')],_0x16ab3e*0.85)),assignTile(_0x465954,_0x474c0d,_0x5321a4),_0x1e7a8a++;else _0x465954['attackTroops']=0x0;}}}}if(_0x1fb539)_0x57777a['push'](_0x2dcb7e);else _0x465954['inFrontier'][_0x2dcb7e]=0x0;}_0x465954[_0x3c0838(0x3f6,'kHe8')]=_0x57777a,_0x1e7a8a===0x0&&(_0x465954[_0x3c0838(0x430,'u8xK')]+=Math[_0x3c0838(0x25e,'MX%u')](_0x465954[_0x3c0838(0x215,'sglm')]*0.85),_0x465954[_0x3c0838(0x253,'4GaI')]=0x0,_0x465954[_0x3c0838(0x31b,'tLeG')]=0x0);}function runChampionAIForFaction(_0x383c63){const _0x1703de=a0_0x178aad;if(!_0x383c63||_0x383c63[_0x1703de(0x429,'x*8t')]===0x0||_0x383c63[_0x1703de(0x11a,'u8xK')]>_0x383c63[_0x1703de(0x9c,'DPi1')]*0.18)return;let _0x452378=![],_0x1e5453=null,_0x28b02c=null;const _0x312e3e=new Set(),_0x3523ca=[0x1,-0x1,0x0,0x0],_0x10a2a2=[0x0,0x0,0x1,-0x1];for(let _0x4c25ff=0x0;_0x4c25ff<_0x383c63[_0x1703de(0x3f6,'kHe8')][_0x1703de(0x1be,'Yzko')];_0x4c25ff++){const _0x5870f5=_0x383c63['frontier'][_0x4c25ff];if(ownerGrid[_0x5870f5]!==_0x383c63['id'])continue;const _0x12ff0c=_0x5870f5%MAP_W,_0x693b14=_0x5870f5/MAP_W|0x0;for(let _0x4f65ca=0x0;_0x4f65ca<0x4;_0x4f65ca++){const _0xbf5c6c=_0x12ff0c+_0x3523ca[_0x4f65ca],_0xd856d9=_0x693b14+_0x10a2a2[_0x4f65ca];if(_0xbf5c6c>=0x0&&_0xbf5c6c<MAP_W&&_0xd856d9>=0x0&&_0xd856d9<MAP_H&&mapGrid[_0xd856d9*MAP_W+_0xbf5c6c]===LAND){const _0x605677=ownerGrid[_0xd856d9*MAP_W+_0xbf5c6c];if(_0x605677===0x0)_0x452378=!![];else{if(_0x605677!==_0x383c63['id']){_0x312e3e[_0x1703de(0x199,'u0iz')](_0x605677);const _0x2e16c0=factionMap[_0x1703de(0x330,'0I3S')](_0x605677);if(_0x2e16c0&&_0x2e16c0['tiles']>0x0&&!_0x383c63[_0x1703de(0x282,'hfa*')][_0x1703de(0x482,'PSeI')](_0x605677)&&_0x2e16c0[_0x1703de(0x323,'CkVj')]!==_0x383c63['teamId']){if(_0x2e16c0['isMinor']){if(!_0x1e5453||_0x2e16c0[_0x1703de(0x3c0,'GeNd')]<_0x1e5453['troops'])_0x1e5453=_0x2e16c0;}else{if(!_0x28b02c||_0x2e16c0['troops']<_0x28b02c[_0x1703de(0x313,'MX%u')])_0x28b02c=_0x2e16c0;}}}}}}}if(_0x452378&&_0x383c63[_0x1703de(0x381,'OjtR')]>0x41){const _0x38e073=Math['floor'](_0x383c63['troops']*0.19);_0x383c63[_0x1703de(0x30f,'i]Dy')]-=_0x38e073,_0x383c63['attackTroops']+=_0x38e073,_0x383c63[_0x1703de(0x12a,'!nzW')]=0x0;return;}if(_0x1e5453&&_0x383c63[_0x1703de(0x313,'MX%u')]>_0x1e5453[_0x1703de(0x264,'!nzW')]*1.8&&_0x383c63[_0x1703de(0x13e,'mBe$')]>_0x383c63['tiles']*0x7){const _0x4bbb96=Math[_0x1703de(0x284,'cv(F')](_0x383c63[_0x1703de(0x100,'X&X%')]*0.18);_0x383c63[_0x1703de(0x311,'ifpn')]-=_0x4bbb96,_0x383c63[_0x1703de(0x22d,'OjtR')]+=_0x4bbb96,_0x383c63[_0x1703de(0x2af,'cv(F')]=_0x1e5453['id'];return;}const _0x250940=factions[_0x1703de(0x1f8,'cv(F')](_0x38e0c9=>_0x38e0c9[_0x1703de(0x14f,'Dp77')]>0x0&&!_0x38e0c9['isMinor']&&_0x38e0c9[_0x1703de(0x140,'73&e')]!==_0x383c63[_0x1703de(0x4a7,'sglm')])[_0x1703de(0x20c,'Qra#')];if(gameMode==='br'&&_0x250940>0x2&&_0x383c63[_0x1703de(0x46c,'I2VG')][_0x1703de(0x217,'[ArM')]<0x2)for(let _0x40b211 of _0x312e3e){const _0x284a5d=factionMap[_0x1703de(0x9e,'%MQW')](_0x40b211);if(_0x284a5d&&!_0x284a5d['isMinor']&&!_0x383c63[_0x1703de(0x102,'!F]z')][_0x1703de(0x463,'jrXo')](_0x40b211)&&_0x284a5d[_0x1703de(0x264,'!nzW')]>=_0x383c63[_0x1703de(0x2e6,']pTY')]*0.9){_0x383c63['allies'][_0x1703de(0x205,'tLeG')](_0x40b211),_0x284a5d['allies'][_0x1703de(0x1a9,'jXIL')](_0x383c63['id']),spawnEmote(_0x284a5d['centerX'],_0x284a5d[_0x1703de(0xef,'ifpn')],'🤝',_0x284a5d['id']);break;}}else{if(_0x250940<=0x1&&_0x383c63['allies']['size']>0x0)_0x383c63[_0x1703de(0x9a,'b4)S')][_0x1703de(0x3eb,'Q*kT')]();}if(_0x28b02c){const _0x491537=Math['max'](0x9c4,_0x383c63[_0x1703de(0xc3,']pTY')]*0x78);if(_0x383c63[_0x1703de(0x212,'E8eY')]>_0x28b02c[_0x1703de(0x417,'tLeG')]*1.35&&_0x383c63[_0x1703de(0x431,'Q*kT')]>_0x383c63['tiles']*0xd||_0x383c63[_0x1703de(0x3da,'h)8z')]>_0x491537*0.7){const _0x33fd5d=Math['floor'](_0x383c63[_0x1703de(0x417,'tLeG')]*0.32);_0x383c63[_0x1703de(0x3c0,'GeNd')]-=_0x33fd5d,_0x383c63[_0x1703de(0x7c,']pTY')]+=_0x33fd5d,_0x383c63[_0x1703de(0x357,'CkVj')]=_0x28b02c['id'];return;}}const _0x58b1e8=netActive?currentTick*LOCKSTEP_TICK_MS:performance['now']();if(_0x58b1e8>shipCooldown&&ships[_0x1703de(0x187,'!F]z')](_0x10fb98=>_0x10fb98[_0x1703de(0x40c,'OjtR')]===_0x383c63['id'])[_0x1703de(0x1db,'PSeI')]<0x2&&_0x383c63['troops']>_0x383c63['tiles']*0xe){const _0xf0687a=findRandomLand(0x1e);if(_0xf0687a&&ownerGrid[_0xf0687a['y']*MAP_W+_0xf0687a['x']]!==_0x383c63['id']){const _0x19a381=getExactCoastalPixel(ownerGrid[_0xf0687a['y']*MAP_W+_0xf0687a['x']],_0xf0687a['x'],_0xf0687a['y']);if(_0x19a381){const _0x69e602=getAttackerLaunchCoast(_0x383c63['id'],_0x19a381['x'],_0x19a381['y']);if(_0x69e602){const _0x2b8c9d=Math[_0x1703de(0x32f,'DPi1')](_0x383c63[_0x1703de(0x2db,'jrXo')]*0.16);_0x2b8c9d>=0x28&&(_0x383c63[_0x1703de(0x25a,'$53n')]-=_0x2b8c9d,ships[_0x1703de(0x16d,'Q*kT')]({'ownerId':_0x383c63['id'],'color':_0x383c63[_0x1703de(0x445,'Q*kT')],'troops':_0x2b8c9d,'x':_0x69e602['x'],'y':_0x69e602['y'],'tx':_0x19a381['x'],'ty':_0x19a381['y']}),shipCooldown=_0x58b1e8+0xdac);}}}}}function updateBotAI(_0x5098eb,_0x392aa6){const _0xca7cc7=a0_0x178aad;if(!_0x5098eb[_0xca7cc7(0x3e6,'i]Dy')]||_0x5098eb[_0xca7cc7(0x189,'i]Dy')]===0x0)return;_0x5098eb[_0xca7cc7(0x3d9,'mBe$')]-=_0x392aa6;if(_0x5098eb[_0xca7cc7(0x168,'ZMf2')]>0x0)return;const _0x40d877=DIFFICULTY_CFG[difficulty]||DIFFICULTY_CFG[_0xca7cc7(0x150,'i]Dy')];_0x5098eb[_0xca7cc7(0x43d,'jXIL')]=_0x5098eb[_0xca7cc7(0x43b,'73&e')]?0x960+matchRandom()*0x7d0:_0x40d877[_0xca7cc7(0x261,'u0iz')]+matchRandom()*_0x40d877[_0xca7cc7(0xbd,'Yzko')];if(gameMode===_0xca7cc7(0xa6,'Q*kT')&&!_0x5098eb['isMinor']&&_0x5098eb[_0xca7cc7(0x17a,'PSeI')]>0x258)_0x5098eb['aiTimer']=0x1c2;const _0x23fb63=_0x5098eb['isMinor']?0x5f:0x8c;if(_0x5098eb[_0xca7cc7(0x21c,'%MQW')]<_0x23fb63||_0x5098eb[_0xca7cc7(0x8b,'mBe$')]>_0x5098eb[_0xca7cc7(0x42f,'k[Ca')]*0.3)return;const _0x2a2b0b=_0x40d877['sendPctMax']-_0x40d877[_0xca7cc7(0x242,'u8xK')]+0x1;let _0x535050=_0x5098eb[_0xca7cc7(0x3b9,'tLeG')]?0x6+Math[_0xca7cc7(0x25e,'MX%u')](matchRandom()*0x4):_0x40d877[_0xca7cc7(0x161,'CkVj')]+Math[_0xca7cc7(0x23a,'[ArM')](matchRandom()*_0x2a2b0b);if(!_0x5098eb[_0xca7cc7(0x331,'E8eY')]&&_0x5098eb[_0xca7cc7(0x2cc,'x*8t')]>_0x5098eb[_0xca7cc7(0x19c,'oMk3')]*0x23)_0x535050=Math[_0xca7cc7(0x158,'jXIL')](_0x535050,0x19);const _0x45d550=Math[_0xca7cc7(0x3f7,'bAY*')](_0x5098eb[_0xca7cc7(0x12c,'PSeI')]*(_0x535050/0x64));if(_0x45d550<0x5)return;if(!_0x5098eb[_0xca7cc7(0x375,'kHe8')]&&_0x5098eb[_0xca7cc7(0x420,']pTY')]>0x0&&matchRandom()<_0x40d877[_0xca7cc7(0x26b,'(*$4')]){const _0x42dde4=factionMap['get'](_0x5098eb['lastAttackerId']);if(_0x42dde4&&_0x42dde4['tiles']>0x0&&!_0x5098eb[_0xca7cc7(0x23b,'MX%u')][_0xca7cc7(0x482,'PSeI')](_0x42dde4['id'])&&_0x42dde4[_0xca7cc7(0x303,'i]Dy')]!==_0x5098eb[_0xca7cc7(0xec,'4GaI')]){_0x5098eb[_0xca7cc7(0x42f,'k[Ca')]-=_0x45d550,_0x5098eb[_0xca7cc7(0x2a7,'tLeG')]+=_0x45d550,_0x5098eb['targetId']=_0x42dde4['id'],_0x5098eb[_0xca7cc7(0x3f5,'u0iz')]=0x0;return;}}const _0x407f69=new Set();let _0x461586=![];const _0x52c792=[0x1,-0x1,0x0,0x0],_0x1e4b2f=[0x0,0x0,0x1,-0x1];for(let _0x43a75a=0x0;_0x43a75a<_0x5098eb['frontier'][_0xca7cc7(0x1a6,'!F]z')];_0x43a75a+=0x2){const _0x1ccff9=_0x5098eb[_0xca7cc7(0x1f6,'i]Dy')][_0x43a75a];if(ownerGrid[_0x1ccff9]!==_0x5098eb['id'])continue;const _0x336a88=_0x1ccff9%MAP_W,_0xe3c360=_0x1ccff9/MAP_W|0x0;for(let _0x1008d6=0x0;_0x1008d6<0x4;_0x1008d6++){const _0x31dc16=_0x336a88+_0x52c792[_0x1008d6],_0x17f7ce=_0xe3c360+_0x1e4b2f[_0x1008d6];if(_0x31dc16>=0x0&&_0x31dc16<MAP_W&&_0x17f7ce>=0x0&&_0x17f7ce<MAP_H&&mapGrid[_0x17f7ce*MAP_W+_0x31dc16]===LAND){const _0x4b7a55=ownerGrid[_0x17f7ce*MAP_W+_0x31dc16];if(_0x4b7a55===0x0)_0x461586=!![];else{if(_0x4b7a55!==_0x5098eb['id'])_0x407f69[_0xca7cc7(0x2d1,'mBe$')](_0x4b7a55);}}}}if(_0x461586)_0x5098eb[_0xca7cc7(0x2db,'jrXo')]-=_0x45d550,_0x5098eb[_0xca7cc7(0x3b3,'DPi1')]+=_0x45d550,_0x5098eb[_0xca7cc7(0x310,'mBe$')]=0x0;else{if(_0x407f69[_0xca7cc7(0x27b,'$53n')]>0x0){let _0x6087df=null,_0x2a7ac2=-Infinity;_0x407f69[_0xca7cc7(0x22c,'kHe8')](_0x3c741c=>{const _0x56e7fe=_0xca7cc7,_0x441ee=factionMap['get'](_0x3c741c);if(_0x441ee&&_0x441ee[_0x56e7fe(0x7d,'ZMf2')]>0x0&&!_0x5098eb[_0x56e7fe(0x182,'X&X%')][_0x56e7fe(0x320,'E8eY')](_0x3c741c)&&_0x441ee['teamId']!==_0x5098eb['teamId']){let _0x219e5a=_0x5098eb[_0x56e7fe(0x2e6,']pTY')]-_0x441ee[_0x56e7fe(0x467,'b4)S')]+(_0x441ee['isMinor']?0x320:0x0);if(!_0x5098eb['isMinor']&&!_0x441ee[_0x56e7fe(0xce,'73&e')])_0x219e5a+=_0x40d877['targetPlayerBonus']||0x0;_0x219e5a>_0x2a7ac2&&(_0x2a7ac2=_0x219e5a,_0x6087df=_0x441ee);}}),_0x6087df&&(_0x6087df[_0xca7cc7(0x39a,'CkVj')]||_0x5098eb['troops']>_0x6087df[_0xca7cc7(0x212,'E8eY')]*1.4||matchRandom()<_0x40d877[_0xca7cc7(0x2dc,'CkVj')])&&(_0x5098eb[_0xca7cc7(0x225,'hfa*')]-=_0x45d550,_0x5098eb[_0xca7cc7(0x268,'!F]z')]+=_0x45d550,_0x5098eb[_0xca7cc7(0x35a,'GeNd')]=_0x6087df['id']);}else{if(!_0x5098eb[_0xca7cc7(0x2bd,'ZMf2')]&&!ships[_0xca7cc7(0x143,'$53n')](_0x3d2049=>_0x3d2049['ownerId']===_0x5098eb['id'])&&matchRandom()<_0x40d877[_0xca7cc7(0x24f,'Q*kT')]){let _0x1e02c4=null,_0x2aac65=Infinity;for(let _0x429daa of factions){if(_0x429daa['id']===_0x5098eb['id']||_0x429daa['tiles']===0x0||_0x429daa[_0xca7cc7(0x120,'PSeI')]===_0x5098eb[_0xca7cc7(0x2eb,'cv(F')]||_0x5098eb['allies'][_0xca7cc7(0x125,'h)8z')](_0x429daa['id']))continue;const _0x1dcf5c=Math[_0xca7cc7(0x2d7,'CwrM')](_0x429daa[_0xca7cc7(0x38d,'Q*kT')]-_0x5098eb[_0xca7cc7(0x1e0,'hGV8')],_0x429daa[_0xca7cc7(0x3d8,'i]Dy')]-_0x5098eb[_0xca7cc7(0x2e8,'kHe8')]);_0x1dcf5c<_0x2aac65&&(_0x2aac65=_0x1dcf5c,_0x1e02c4=_0x429daa);}if(_0x1e02c4){const _0x3c3273=getExactCoastalPixel(_0x1e02c4['id'],_0x5098eb['centerX'],_0x5098eb['centerY']);if(_0x3c3273){const _0xbf54fa=getAttackerLaunchCoast(_0x5098eb['id'],_0x3c3273['x'],_0x3c3273['y']);_0xbf54fa&&(_0x5098eb['troops']-=_0x45d550,ships['push']({'ownerId':_0x5098eb['id'],'color':_0x5098eb[_0xca7cc7(0x483,'u0iz')],'troops':_0x45d550,'x':_0xbf54fa['x'],'y':_0xbf54fa['y'],'tx':_0x3c3273['x'],'ty':_0x3c3273['y']}));}}}}}}function stepSimulation(_0xb8f20){const _0x4d1b6a=a0_0x178aad,_0x345725=DIFFICULTY_CFG[difficulty]||DIFFICULTY_CFG[_0x4d1b6a(0x3c2,'ifpn')];for(let _0x154727=ships[_0x4d1b6a(0x16e,'g#&T')]-0x1;_0x154727>=0x0;_0x154727--){const _0x25a295=ships[_0x154727],_0x5f44a3=_0x25a295['tx']-_0x25a295['x'],_0x27b0f9=_0x25a295['ty']-_0x25a295['y'],_0x350748=Math[_0x4d1b6a(0x441,'h)8z')](_0x5f44a3,_0x27b0f9);if(_0x350748<1.8){const _0x3e4c9f=Math[_0x4d1b6a(0x23a,'[ArM')](_0x25a295['tx']),_0x2b0987=Math[_0x4d1b6a(0x27d,'Yzko')](_0x25a295['ty']);if(_0x3e4c9f>=0x0&&_0x3e4c9f<MAP_W&&_0x2b0987>=0x0&&_0x2b0987<MAP_H&&mapGrid[_0x2b0987*MAP_W+_0x3e4c9f]===LAND){const _0x30e577=factionMap['get'](_0x25a295['ownerId']);if(_0x30e577&&_0x30e577['tiles']>0x0){const _0x3b8d66=ownerGrid[_0x2b0987*MAP_W+_0x3e4c9f];if(_0x3b8d66===0x0)assignTile(_0x30e577,_0x3e4c9f,_0x2b0987),_0x30e577['attackTroops']+=_0x25a295[_0x4d1b6a(0x122,'#*VC')],_0x30e577[_0x4d1b6a(0x21b,'(*$4')]=0x0;else{if(_0x3b8d66!==_0x30e577['id']){const _0x40198b=factionMap[_0x4d1b6a(0x1eb,'Yzko')](_0x3b8d66);if(_0x40198b&&!_0x30e577[_0x4d1b6a(0x1f7,'1BgO')][_0x4d1b6a(0x391,'I2VG')](_0x40198b['id'])&&_0x40198b[_0x4d1b6a(0x464,'GeNd')]!==_0x30e577['teamId'])assignTile(_0x30e577,_0x3e4c9f,_0x2b0987),_0x30e577[_0x4d1b6a(0x268,'!F]z')]+=_0x25a295[_0x4d1b6a(0x430,'u8xK')],_0x30e577[_0x4d1b6a(0x262,']pTY')]=_0x40198b['id'];else _0x30e577[_0x4d1b6a(0x3fd,'hGV8')]+=_0x25a295['troops'];}else _0x30e577[_0x4d1b6a(0x2e6,']pTY')]+=_0x25a295['troops'];}}}ships['splice'](_0x154727,0x1);}else{const _0x41092b=0.026*_0xb8f20;_0x25a295['x']+=_0x5f44a3/_0x350748*_0x41092b,_0x25a295['y']+=_0x27b0f9/_0x350748*_0x41092b;}}growthTickTimer+=_0xb8f20;const _0x329489=growthTickTimer>=0x28a;if(_0x329489)growthTickTimer=0x0;for(let _0x142fdc of factions){if(_0x142fdc[_0x4d1b6a(0x359,'73&e')]===0x0)continue;if(_0x329489){const _0xffad5c=_0x142fdc[_0x4d1b6a(0x1c6,'u0iz')]>_0x142fdc[_0x4d1b6a(0x254,'Q*kT')]*0xc?1.25:0x1,_0x134002=Math[_0x4d1b6a(0x23e,'DPi1')](0x2,Math['floor']((_0x142fdc[_0x4d1b6a(0x19c,'oMk3')]*0.14+_0x142fdc[_0x4d1b6a(0x9c,'DPi1')]*0.024)*_0xffad5c));let _0x1bf728=_0x142fdc['isMinor']?Math[_0x4d1b6a(0xe0,'u8xK')](0x1,Math[_0x4d1b6a(0x3f7,'bAY*')](_0x134002*0.35)):_0x142fdc[_0x4d1b6a(0x15c,'ifpn')]?Math['max'](0x1,Math['floor'](_0x134002*_0x345725['botGrowthMult'])):_0x134002;if(gameMode===_0x4d1b6a(0x280,'k[Ca')&&_0x142fdc['isBot']&&!_0x142fdc[_0x4d1b6a(0x36a,'sglm')]&&_0x142fdc[_0x4d1b6a(0x47e,'jrXo')]===0x2&&(difficulty===_0x4d1b6a(0x20b,'OjtR')||difficulty===_0x4d1b6a(0x3bf,'X9SZ')))_0x1bf728=Math['max'](0x1,Math['floor'](_0x1bf728*0.92));else{if(gameMode===_0x4d1b6a(0x124,'hGV8')&&_0x142fdc[_0x4d1b6a(0x2e4,'oMk3')]&&!_0x142fdc['isMinor']){const _0x56fc90={'easy':0x4,'medium':0xc,'hard':0x18,'vhard':0x28,'extreme':0x3c};_0x1bf728+=_0x56fc90[difficulty]||0xc;}}const _0x28e0de=Math[_0x4d1b6a(0x3cc,'I2VG')](0x9c4,_0x142fdc['tiles']*0x78);_0x142fdc['troops']=Math[_0x4d1b6a(0xa7,'0I3S')](_0x142fdc[_0x4d1b6a(0x37c,'bAY*')]+_0x1bf728,_0x28e0de),_0x142fdc[_0x4d1b6a(0x166,'GeNd')]=_0x1bf728;}updateBotAI(_0x142fdc,_0xb8f20);if(_0x142fdc[_0x4d1b6a(0x31f,'jrXo')]>0x0)expandBorders(_0x142fdc);}const _0x48229a=getLocalFaction();if(_0x48229a&&gameState==='PLAYING'&&typeof endGame===_0x4d1b6a(0x458,'bAY*')){if(_0x48229a[_0x4d1b6a(0x388,'jrXo')]===0x0){endGame(![]);return;}const _0x391ea4=factions[_0x4d1b6a(0x22b,'Qra#')](_0x39b922=>_0x39b922['tiles']>0x0&&_0x39b922['id']!==_0x48229a['id']&&_0x39b922[_0x4d1b6a(0x247,'hfa*')]!==_0x48229a[_0x4d1b6a(0x407,'u0iz')]&&!_0x48229a[_0x4d1b6a(0x33e,'Yzko')][_0x4d1b6a(0x3ab,'!F]z')](_0x39b922['id']))[_0x4d1b6a(0x476,'#*VC')],_0xc08c=totalLandTiles>0x0?_0x48229a['tiles']/totalLandTiles*0x64:0x0;if(_0x391ea4===0x0||_0xc08c>=99.5){endGame(!![]);return;}const _0x3fad50=totalLandTiles>0x0?Math[_0x4d1b6a(0x481,'!WE2')](0x0,...factions['filter'](_0x3cece8=>_0x3cece8['id']!==_0x48229a['id']&&_0x3cece8[_0x4d1b6a(0x120,'PSeI')]!==_0x48229a[_0x4d1b6a(0x410,'X9SZ')]&&!_0x48229a[_0x4d1b6a(0x448,'$53n')][_0x4d1b6a(0x96,'cv(F')](_0x3cece8['id']))[_0x4d1b6a(0x129,'Dp77')](_0x574973=>_0x574973[_0x4d1b6a(0x388,'jrXo')]/totalLandTiles*0x64)):0x0;_0x3fad50>=99.5&&endGame(![]);}}function updateGame(_0x3d0b3e){const _0x349c6c=a0_0x178aad;if(gameState!=='PLAYING')return;if(!netActive){if(autoActive){const _0x119ce2=Math['ceil']((autoEndTime-performance['now']())/0x3e8),_0xb3bdba=document[_0x349c6c(0x17e,'Dp77')](_0x349c6c(0x2f0,'sglm'));if(_0x119ce2<=0x0)autoActive=![],_0xb3bdba&&(_0xb3bdba[_0x349c6c(0x428,'[ArM')][_0x349c6c(0x255,'73&e')](_0x349c6c(0x385,'sglm')),_0xb3bdba[_0x349c6c(0x1f4,'MX%u')]=t(_0x349c6c(0x44c,'cv(F')));else{_0xb3bdba&&(_0xb3bdba[_0x349c6c(0x40d,'g#&T')][_0x349c6c(0x418,'kHe8')](_0x349c6c(0x39f,'Dp77')),_0xb3bdba['textContent']=''[_0x349c6c(0x1b1,'E8eY')](t('aiActive'),'\x20(')[_0x349c6c(0x3f1,'jrXo')](_0x119ce2,'s)'));const _0x2f94c2=getLocalFaction();if(_0x2f94c2)runChampionAIForFaction(_0x2f94c2);}}stepSimulation(_0x3d0b3e);return;}const _0x3d0dc0=typeof getServerNow===_0x349c6c(0x21e,'M&4u')?getServerNow():Date[_0x349c6c(0x297,'jrXo')](),_0x483627=Math[_0x349c6c(0x248,'u0iz')](0x0,Math['floor']((_0x3d0dc0-matchStartAt)/LOCKSTEP_TICK_MS));let _0x23d343=0x0;while(currentTick<_0x483627&&_0x23d343<0x78){_0x23d343++;for(const [_0x3d98c2,_0x491a1d]of cmdQueue[_0x349c6c(0xa3,'MX%u')]()){if(_0x3d98c2<=currentTick){for(const _0x31332a of _0x491a1d){const _0x3d99d9=factionMap['get'](uidToFactionId['get'](_0x31332a[_0x349c6c(0x45c,'I2VG')]));if(!_0x3d99d9)continue;if(_0x31332a['type']===_0x349c6c(0x49a,'kHe8'))applyFactionAttack(_0x3d99d9,_0x31332a['tx'],_0x31332a['ty'],_0x31332a[_0x349c6c(0x196,'$53n')]||0xf);else{if(_0x31332a[_0x349c6c(0x1f3,'ifpn')]==='AI')_0x3d99d9['aiActive']=Boolean(_0x31332a['on']),_0x3d99d9[_0x349c6c(0xfb,'oMk3')]=_0x31332a['on']?currentTick+0x4b0:0x0;else{if(_0x31332a['type']==='GIFT'){const _0x128600=factionMap[_0x349c6c(0x1d4,'k[Ca')](_0x31332a['toId']);_0x128600&&_0x3d99d9['troops']>_0x31332a['amt']&&(_0x3d99d9[_0x349c6c(0x13e,'mBe$')]-=_0x31332a[_0x349c6c(0x3bc,'OjtR')],_0x128600[_0x349c6c(0x1c1,'M&4u')]+=_0x31332a[_0x349c6c(0x2b6,'1BgO')],spawnEmote(_0x128600[_0x349c6c(0x2bf,'g#&T')],_0x128600[_0x349c6c(0x399,'$53n')],'💰+'[_0x349c6c(0xbe,'0I3S')](_0x31332a[_0x349c6c(0x3d7,'jrXo')]),_0x128600['id']));}else{if(_0x31332a['type']==='ALLY'){const _0x2961a4=factionMap[_0x349c6c(0x3c6,'x*8t')](_0x31332a['toId']);_0x2961a4&&(_0x3d99d9[_0x349c6c(0x2f8,'i]Dy')][_0x349c6c(0x2b1,'sglm')](_0x2961a4['id']),_0x2961a4[_0x349c6c(0x3f2,'CkVj')][_0x349c6c(0x274,'Q*kT')](_0x3d99d9['id']),spawnEmote(_0x2961a4[_0x349c6c(0x472,'X&X%')],_0x2961a4[_0x349c6c(0xef,'ifpn')],'🤝',_0x2961a4['id']));}else{if(_0x31332a[_0x349c6c(0x1d8,'MX%u')]==='EMOTE')spawnEmote(_0x31332a['x'],_0x31332a['y'],_0x31332a[_0x349c6c(0x4a4,'OjtR')],_0x31332a[_0x349c6c(0x40a,'73&e')]||_0x3d99d9['id']);}}}}}cmdQueue[_0x349c6c(0x4a0,'kHe8')](_0x3d98c2);}}if(currentTick%0x7===0x0){for(let _0x29ee1e of factions)if(!_0x29ee1e[_0x349c6c(0x3d5,'4GaI')]&&_0x29ee1e[_0x349c6c(0x1e8,'Qra#')]&&currentTick<_0x29ee1e[_0x349c6c(0xbb,'x*8t')])runChampionAIForFaction(_0x29ee1e);}const _0x46ea13=getLocalFaction(),_0x2ae8f9=document[_0x349c6c(0x444,'bAY*')](_0x349c6c(0x49d,'b4)S'));if(_0x46ea13&&_0x2ae8f9){if(_0x46ea13['aiActive']&&currentTick<_0x46ea13[_0x349c6c(0x144,'Dp77')]){const _0x32201f=Math[_0x349c6c(0x45d,'kHe8')]((_0x46ea13[_0x349c6c(0x2fa,'Qra#')]-currentTick)*LOCKSTEP_TICK_MS/0x3e8);_0x2ae8f9[_0x349c6c(0x3a9,'MX%u')][_0x349c6c(0x416,'4GaI')]('ai-on'),_0x2ae8f9[_0x349c6c(0x468,'!F]z')]=''[_0x349c6c(0x23d,'$53n')](t(_0x349c6c(0x18b,'$53n')),'\x20(')[_0x349c6c(0x38a,'#*VC')](_0x32201f,'s)');}else _0x46ea13[_0x349c6c(0xac,'jrXo')]=![],autoActive=![],_0x2ae8f9[_0x349c6c(0xb9,'GeNd')]['remove'](_0x349c6c(0x154,'GeNd')),_0x2ae8f9[_0x349c6c(0x3ad,'OjtR')]=t(_0x349c6c(0x118,'Q*kT'));}stepSimulation(LOCKSTEP_TICK_MS),currentTick++;}}function render(){const _0x485d33=a0_0x178aad;ctx[_0x485d33(0x23c,'(*$4')]=_0x485d33(0x478,'CwrM'),ctx[_0x485d33(0x488,'!nzW')](0x0,0x0,canvas[_0x485d33(0x1bb,'Yzko')],canvas[_0x485d33(0x95,'PSeI')]),ctx[_0x485d33(0x2a2,'h)8z')](),ctx['translate'](cam['x'],cam['y']),ctx[_0x485d33(0x3b1,'u8xK')](cam[_0x485d33(0x369,'sglm')],cam['zoom']),ctx[_0x485d33(0x21a,'kHe8')]=![],ctx[_0x485d33(0x1e3,'OjtR')](mapCanvas,0x0,0x0);if(gameState===_0x485d33(0x30d,'73&e')){for(let _0x4aee48 of previewBotDots){ctx[_0x485d33(0x14c,'g#&T')](),ctx[_0x485d33(0x116,'g#&T')](_0x4aee48['x'],_0x4aee48['y'],2.2,0x0,Math['PI']*0x2),ctx[_0x485d33(0x12e,'u8xK')]=_0x485d33(0x13d,'PSeI'),ctx[_0x485d33(0x36f,'h)8z')]();}const _0x561a2d=3.8+Math['sin'](performance[_0x485d33(0x460,'oMk3')]()*0.008)*1.1;typeof activeLobbyPlayers!==_0x485d33(0x112,'DPi1')&&activeLobbyPlayers['forEach'](_0x5a60bf=>{const _0x3bb5ad=_0x485d33;_0x5a60bf&&_0x5a60bf[_0x3bb5ad(0xdf,'73&e')]&&(ctx[_0x3bb5ad(0x15e,'4GaI')](),ctx['arc'](_0x5a60bf[_0x3bb5ad(0x47f,'Yzko')]['x'],_0x5a60bf[_0x3bb5ad(0x406,'oMk3')]['y'],_0x561a2d,0x0,Math['PI']*0x2),ctx[_0x3bb5ad(0x365,'oMk3')]=_0x3bb5ad(0x457,'kHe8'),ctx[_0x3bb5ad(0xfe,'$53n')](),ctx[_0x3bb5ad(0x486,'sglm')](),ctx[_0x3bb5ad(0x2a8,'!F]z')](_0x5a60bf[_0x3bb5ad(0x1a0,'M&4u')]['x'],_0x5a60bf['spawn']['y'],2.8,0x0,Math['PI']*0x2),ctx[_0x3bb5ad(0x198,'b4)S')]=_0x3bb5ad(0x218,'I2VG'),ctx['fill']());}),spawnPoint&&(ctx[_0x485d33(0x319,'[ArM')](),ctx[_0x485d33(0x216,'PSeI')](spawnPoint['x'],spawnPoint['y'],4.5,0x0,Math['PI']*0x2),ctx['fillStyle']=_0x485d33(0x415,'tLeG'),ctx[_0x485d33(0x1ea,'#*VC')](),ctx['lineWidth']=1.2,ctx['strokeStyle']=_0x485d33(0x21d,'u8xK'),ctx[_0x485d33(0x477,'i]Dy')]());}for(let _0x2ca5d0 of ships){ctx['beginPath'](),ctx['arc'](_0x2ca5d0['x'],_0x2ca5d0['y'],2.4,0x0,Math['PI']*0x2),ctx[_0x485d33(0x304,'Q*kT')]=_0x2ca5d0['color'],ctx['fill'](),ctx[_0x485d33(0x499,'cv(F')]=0.7,ctx[_0x485d33(0x103,'%MQW')]=_0x485d33(0x414,'ifpn'),ctx[_0x485d33(0x328,'0I3S')]();}const _0x2bcac5=netActive?myFactionId:0x1;ctx[_0x485d33(0x44d,'CkVj')]=_0x485d33(0x318,'hfa*'),ctx[_0x485d33(0x1c7,'%MQW')]='middle';for(let _0x185eb2 of factions){if(_0x185eb2[_0x485d33(0x246,'CkVj')]<0xf&&_0x185eb2['id']!==_0x2bcac5||_0x185eb2['tiles']===0x0)continue;const _0x5dc219=Math[_0x485d33(0x497,'CwrM')](_0x185eb2[_0x485d33(0xe2,'#*VC')]/Math['PI']);let _0x440aa0=Math[_0x485d33(0x400,'GeNd')](3.5,Math[_0x485d33(0x350,'oMk3')](_0x5dc219*0.42,0x16));if(_0x185eb2['id']===_0x2bcac5&&_0x185eb2[_0x485d33(0x31c,'$53n')]<0x3c)_0x440aa0=4.2;if(_0x440aa0*cam[_0x485d33(0xd1,'1BgO')]<4.5&&_0x185eb2['id']!==_0x2bcac5)continue;const _0x21aef4=_0x185eb2['id']===_0x2bcac5||!_0x185eb2[_0x485d33(0x3b9,'tLeG')],_0x39223a=_0x21aef4?_0x185eb2[_0x485d33(0x139,'MX%u')]+_0x440aa0*0.62:_0x185eb2[_0x485d33(0x3c4,'1BgO')];if(_0x21aef4){const _0x244b28=_0x185eb2['tiles']*0xa+_0x185eb2['troops'];let _0x4110ca=!![];for(let _0x2858b6 of factions){if(_0x2858b6['id']!==_0x185eb2['id']&&_0x2858b6[_0x485d33(0x2fd,'mBe$')]>0x0&&_0x2858b6[_0x485d33(0x1f5,'sglm')]*0xa+_0x2858b6['troops']>_0x244b28){_0x4110ca=![];break;}}ctx[_0x485d33(0x270,'CkVj')]=_0x485d33(0x84,'cv(F')[_0x485d33(0x113,'b4)S')](_0x440aa0,_0x485d33(0x408,'GeNd'));const _0x429fb0=_0x185eb2[_0x485d33(0x1b5,'OjtR')]-_0x440aa0*0.48;ctx['lineWidth']=Math[_0x485d33(0x345,'X&X%')](0.5,_0x440aa0*0.14),ctx[_0x485d33(0x40f,'cv(F')]=_0x485d33(0x3cb,'Qra#'),ctx[_0x485d33(0x263,'%MQW')](_0x185eb2[_0x485d33(0x334,'Q*kT')],_0x185eb2['centerX'],_0x429fb0),ctx['fillStyle']=_0x185eb2['id']===_0x2bcac5?'#ffeaa7':_0x485d33(0x376,'jrXo'),ctx[_0x485d33(0x32a,'!WE2')](_0x185eb2[_0x485d33(0x18c,'hfa*')],_0x185eb2['centerX'],_0x429fb0);let _0x2109b6=_0x429fb0-_0x440aa0*0.65;if(_0x185eb2[_0x485d33(0x419,'i]Dy')]&&FLAG_IMGS[_0x185eb2['flag']]){const _0x48803b=_0x440aa0*1.45,_0xfe4940=_0x440aa0*0.96,_0x3ce85b=_0x2109b6-_0xfe4940;ctx[_0x485d33(0x17f,'X&X%')](FLAG_IMGS[_0x185eb2['flag']],_0x185eb2['centerX']-_0x48803b/0x2,_0x3ce85b,_0x48803b,_0xfe4940),ctx[_0x485d33(0x3e5,'MX%u')]=0.35,ctx['strokeStyle']=_0x485d33(0x1cf,'jrXo'),ctx['strokeRect'](_0x185eb2[_0x485d33(0x302,'jrXo')]-_0x48803b/0x2,_0x3ce85b,_0x48803b,_0xfe4940),_0x2109b6=_0x3ce85b-_0x440aa0*0.25;}_0x4110ca&&(ctx[_0x485d33(0x382,'OjtR')]=''['concat'](Math[_0x485d33(0x355,'k[Ca')](5.5,_0x440aa0*1.15),_0x485d33(0x32c,'CwrM')),ctx[_0x485d33(0x378,'Dp77')]('👑',_0x185eb2['centerX'],_0x2109b6-_0x440aa0*0.45));}const _0xb9d180=_0x440aa0*(_0x21aef4?0.85:0x1);ctx[_0x485d33(0x1b8,'cv(F')]=_0x485d33(0x15b,'73&e')['concat'](_0xb9d180,_0x485d33(0x258,'[ArM'));const _0x12a745=formatTroops(_0x185eb2['troops']);ctx['lineWidth']=Math[_0x485d33(0x27a,'!nzW')](0.45,_0xb9d180*0.14),ctx[_0x485d33(0x465,'jrXo')]=_0x485d33(0x29c,'hGV8'),ctx[_0x485d33(0x86,'X&X%')](_0x12a745,_0x185eb2[_0x485d33(0x38d,'Q*kT')],_0x39223a),ctx[_0x485d33(0x2b3,'!WE2')]=_0x185eb2['id']===_0x2bcac5?_0x485d33(0x3f0,'!F]z'):_0x485d33(0x33a,'Yzko'),ctx['fillText'](_0x12a745,_0x185eb2[_0x485d33(0x174,'k[Ca')],_0x39223a);}const _0x597775=performance[_0x485d33(0x209,'tLeG')]();for(let _0x44ad6e=emotes[_0x485d33(0x1e7,'ZMf2')]-0x1;_0x44ad6e>=0x0;_0x44ad6e--){const _0x3956eb=emotes[_0x44ad6e],_0x5c1641=_0x597775-_0x3956eb[_0x485d33(0x354,'1BgO')];if(_0x5c1641>0x2710){emotes[_0x485d33(0x40b,'[ArM')](_0x44ad6e,0x1);continue;}let _0x3e1c02=_0x3956eb['x'],_0x35a450=_0x3956eb['y'],_0x162e8f=0xb;const _0x1fc73b=_0x3956eb[_0x485d33(0x21f,'hfa*')]?factionMap[_0x485d33(0x409,'bAY*')](_0x3956eb['ownerId']):null;if(_0x1fc73b&&_0x1fc73b['tiles']>0x0){const _0x1d1b64=Math['sqrt'](_0x1fc73b[_0x485d33(0x18f,'MX%u')]/Math['PI']);let _0x4527a2=Math['max'](3.5,Math[_0x485d33(0x395,'tLeG')](_0x1d1b64*0.42,0x16));if(_0x1fc73b['id']===_0x2bcac5&&_0x1fc73b[_0x485d33(0x137,'OjtR')]<0x3c)_0x4527a2=4.2;_0x162e8f=Math['max'](5.5,_0x4527a2*1.35),_0x3e1c02=_0x1fc73b[_0x485d33(0x1c4,'u0iz')];const _0x3f0d16=_0x1fc73b['centerY']-_0x4527a2*0.48;let _0x49491f=_0x3f0d16-_0x4527a2*0.85;if(_0x1fc73b[_0x485d33(0x34f,'Qra#')]&&FLAG_IMGS[_0x1fc73b[_0x485d33(0x180,'jXIL')]])_0x49491f-=_0x4527a2*1.15;_0x35a450=_0x49491f-_0x162e8f*0.35;}ctx[_0x485d33(0x22e,'[ArM')]=_0x5c1641>0x2328?0x1-(_0x5c1641-0x2328)/0x3e8:0x1,ctx[_0x485d33(0x177,'kHe8')]=_0x485d33(0xe9,'(*$4')[_0x485d33(0xbe,'0I3S')](_0x162e8f,_0x485d33(0x371,'ifpn')),ctx[_0x485d33(0x474,'k[Ca')]=Math[_0x485d33(0x26d,'bAY*')](0.6,_0x162e8f*0.14),ctx[_0x485d33(0x348,'1BgO')]=_0x485d33(0x2d4,'!WE2'),ctx[_0x485d33(0xdc,'E8eY')](_0x3956eb[_0x485d33(0x1de,'!nzW')],_0x3e1c02,_0x35a450),ctx[_0x485d33(0x2d3,'bAY*')]='#fff',ctx[_0x485d33(0x1e9,'$53n')](_0x3956eb[_0x485d33(0x14a,'ZMf2')],_0x3e1c02,_0x35a450),ctx[_0x485d33(0x383,'1BgO')]=0x1;}ctx[_0x485d33(0x244,'GeNd')]();}function buildSignalsGrid(_0x5063d4,_0xd776f2,_0x504ecb){const _0x350fb9=a0_0x178aad,_0x4d631d=document[_0x350fb9(0xb1,'E8eY')]('div');return _0x4d631d[_0x350fb9(0x32d,'hfa*')]=_0x350fb9(0x3af,'X&X%'),['🔥','⚔️',_0x350fb9(0x37a,']pTY'),'🏹','💣','💥','⬆️','⬇️','⬅️','➡️','🎯','🆘'][_0x350fb9(0xc0,'CkVj')](_0x403fec=>{const _0x442037=_0x350fb9,_0x9a2f69=document[_0x442037(0x25d,'u8xK')]('button');_0x9a2f69[_0x442037(0x384,'i]Dy')]=_0x442037(0x28e,'X9SZ'),_0x9a2f69[_0x442037(0x183,'M&4u')]=_0x403fec,_0x9a2f69[_0x442037(0x259,'hfa*')][_0x442037(0x132,'k[Ca')]='width:38px;height:38px;border-radius:50%;border:1.5px\x20solid\x20#38bdf8;background:#0f2940;color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;',_0x9a2f69[_0x442037(0xe4,'X9SZ')](_0x442037(0x4a2,'E8eY'),_0x27f0b8=>{const _0x552e17=_0x442037;_0x27f0b8[_0x552e17(0x285,'mBe$')]();if(netActive)sendNetCmd('EMOTE',{'x':_0x5063d4,'y':_0xd776f2,'txt':_0x403fec,'ownerId':_0x504ecb});else spawnEmote(_0x5063d4,_0xd776f2,_0x403fec,_0x504ecb);document[_0x552e17(0xaf,'(*$4')]('diplo-bar')[_0x552e17(0x34e,'4GaI')]['add'](_0x552e17(0xa8,'hGV8'));}),_0x4d631d['appendChild'](_0x9a2f69);}),_0x4d631d;}function openContextMenu(_0x42447f,_0x3cc5bf,_0x386eb7,_0x460816){const _0x25f2dd=a0_0x178aad,_0x2ece3f=document[_0x25f2dd(0x2b2,'!WE2')](_0x25f2dd(0x163,'x*8t')),_0x10299a=document[_0x25f2dd(0x93,'u8xK')]('diplo-dynamic-body'),_0x13f128=getLocalFaction();if(!_0x2ece3f||!_0x10299a||!_0x13f128)return;_0x10299a['innerHTML']='',_0x2ece3f[_0x25f2dd(0x426,'DPi1')][_0x25f2dd(0x459,'PSeI')](_0x25f2dd(0x1a7,'Q*kT'));const _0x2b8a25=Math[_0x25f2dd(0xe8,'Yzko')](window['innerWidth']-0x87,Math['max'](0x87,_0x3cc5bf*cam['zoom']+cam['x'])),_0x56d60c=Math[_0x25f2dd(0x395,'tLeG')](window[_0x25f2dd(0x1cc,'k[Ca')]-0x87,Math[_0x25f2dd(0x26d,'bAY*')](0x73,_0x386eb7*cam[_0x25f2dd(0x119,'OjtR')]+cam['y']));_0x2ece3f[_0x25f2dd(0x252,'jrXo')][_0x25f2dd(0x294,'0I3S')]=_0x2b8a25+'px',_0x2ece3f[_0x25f2dd(0x2bb,'hGV8')][_0x25f2dd(0x30e,'MX%u')]=_0x56d60c+'px';const _0x3e1ecf=_0x25f2dd(0x3de,'DPi1'),_0x2b06d0=_0x25f2dd(0x2b5,'b4)S');if(_0x42447f==='SELF'){const _0x423d9a=document[_0x25f2dd(0x436,'(*$4')](_0x25f2dd(0x496,'tLeG'));_0x423d9a['className']=_0x25f2dd(0x3f9,'4GaI');const _0x507a0c=document[_0x25f2dd(0x3ec,'oMk3')](_0x25f2dd(0xed,'M&4u'));_0x507a0c[_0x25f2dd(0x213,'cv(F')]=_0x25f2dd(0x48e,'Qra#'),_0x507a0c['textContent']='🏳️',_0x507a0c[_0x25f2dd(0x266,'$53n')]['cssText']=_0x3e1ecf+_0x25f2dd(0x315,'mBe$');const _0x56abc3=document[_0x25f2dd(0xd4,'tLeG')](_0x25f2dd(0x109,'i]Dy'));_0x56abc3[_0x25f2dd(0x1f3,'ifpn')]=_0x25f2dd(0x4a1,'0I3S'),_0x56abc3[_0x25f2dd(0x442,'(*$4')]='😊',_0x56abc3[_0x25f2dd(0x3fb,'73&e')]['cssText']=_0x3e1ecf+'background:#f59e0b;';const _0xb97708=document[_0x25f2dd(0xfa,'Q*kT')](_0x25f2dd(0x191,'#*VC'));_0xb97708[_0x25f2dd(0x151,'jXIL')]='circle-sub-grid\x20hidden-grid';const _0x5b1c1c=document[_0x25f2dd(0x18a,']pTY')]('button');_0x5b1c1c[_0x25f2dd(0x3c9,'!WE2')]=_0x25f2dd(0x1f0,'cv(F'),_0x5b1c1c['textContent']='🧹',_0x5b1c1c[_0x25f2dd(0xd0,'GeNd')][_0x25f2dd(0x132,'k[Ca')]=_0x2b06d0+'background:#334155;',_0x5b1c1c[_0x25f2dd(0x131,'%MQW')]('click',_0x200cc5=>{const _0x442267=_0x25f2dd;_0x200cc5['stopPropagation'](),playerFlag='',localStorage[_0x442267(0x33f,'hfa*')](_0x442267(0x447,'hGV8')),_0x13f128[_0x442267(0x47b,'u0iz')]='',refreshFlagIcons(),updateUI(),_0x2ece3f[_0x442267(0x8a,'CkVj')]['add'](_0x442267(0x1a7,'Q*kT'));}),_0xb97708[_0x25f2dd(0x32e,'ifpn')](_0x5b1c1c),Object['keys'](FLAGS_DATA)[_0x25f2dd(0x275,'hfa*')](_0x436bb1=>{const _0x23470e=_0x25f2dd,_0x456a90=document[_0x23470e(0x22a,'kHe8')]('button');_0x456a90[_0x23470e(0x46e,'g#&T')]=_0x23470e(0x49e,'sglm'),_0x456a90[_0x23470e(0x22f,'[ArM')][_0x23470e(0x37e,'CwrM')]=_0x2b06d0+_0x23470e(0x29e,'I2VG'),_0x456a90[_0x23470e(0x3d3,'Yzko')]=_0x23470e(0x2f9,'Yzko')[_0x23470e(0x148,'kHe8')](getFlagDataUrl(_0x436bb1),'\x22\x20style=\x22width:23px;height:15px;border-radius:2px;pointer-events:none;\x22>'),_0x456a90['addEventListener']('click',_0xaf16da=>{const _0x4295ec=_0x23470e;_0xaf16da[_0x4295ec(0x117,'M&4u')](),playerFlag=_0x436bb1,localStorage['setItem'](_0x4295ec(0x165,'Q*kT'),_0x436bb1),_0x13f128[_0x4295ec(0x1aa,'X&X%')]=_0x436bb1,refreshFlagIcons(),updateUI(),_0x2ece3f[_0x4295ec(0x17c,'k[Ca')][_0x4295ec(0x324,'X&X%')](_0x4295ec(0x286,'MX%u'));}),_0xb97708[_0x23470e(0x1ff,'kHe8')](_0x456a90);});const _0x282ef2=document['createElement'](_0x25f2dd(0x372,'X&X%'));_0x282ef2[_0x25f2dd(0x380,'(*$4')]='circle-sub-grid\x20hidden-grid',['😀','😂','😎','😡','😭','😱','🤔','🥳','😈','💀','👑','❤️'][_0x25f2dd(0x4a5,'X&X%')](_0x2091d1=>{const _0x366617=_0x25f2dd,_0x3e2f76=document[_0x366617(0x37d,'4GaI')](_0x366617(0xc6,'1BgO'));_0x3e2f76[_0x366617(0x2aa,'!F]z')]=_0x366617(0x107,'X&X%'),_0x3e2f76[_0x366617(0x3ac,'k[Ca')]=_0x2091d1,_0x3e2f76[_0x366617(0x2dd,'oMk3')][_0x366617(0x1e1,'X&X%')]=_0x2b06d0+_0x366617(0x351,'x*8t'),_0x3e2f76[_0x366617(0x2ee,'sglm')](_0x366617(0x28c,'jrXo'),_0x3316ef=>{const _0x545949=_0x366617;_0x3316ef[_0x545949(0x204,'X9SZ')]();if(netActive)sendNetCmd('EMOTE',{'x':_0x13f128[_0x545949(0x38f,'!F]z')],'y':_0x13f128[_0x545949(0x16a,'mBe$')],'txt':_0x2091d1,'ownerId':_0x13f128['id']});else spawnEmote(_0x13f128['centerX'],_0x13f128[_0x545949(0xef,'ifpn')],_0x2091d1,_0x13f128['id']);_0x2ece3f[_0x545949(0x428,'[ArM')][_0x545949(0x324,'X&X%')]('hidden');}),_0x282ef2[_0x366617(0x283,'!WE2')](_0x3e2f76);}),_0x507a0c[_0x25f2dd(0x207,'E8eY')](_0x25f2dd(0x20e,'!F]z'),_0x13a13c=>{const _0x332eb0=_0x25f2dd;_0x13a13c['stopPropagation']();const _0x58c6ca=_0xb97708[_0x332eb0(0x24a,'mBe$')][_0x332eb0(0x20d,'CwrM')]('hidden-grid');_0xb97708[_0x332eb0(0x18e,'Dp77')][_0x332eb0(0x38c,'ifpn')](_0x332eb0(0x3ea,'1BgO'),!_0x58c6ca),_0x282ef2[_0x332eb0(0x4a9,'Yzko')][_0x332eb0(0x48c,'Dp77')](_0x332eb0(0x39c,'Yzko'));}),_0x56abc3[_0x25f2dd(0x394,'mBe$')](_0x25f2dd(0xad,'ifpn'),_0x40169f=>{const _0x330795=_0x25f2dd;_0x40169f[_0x330795(0x27c,'[ArM')]();const _0xba0ff1=_0x282ef2[_0x330795(0x3e1,'ZMf2')]['contains'](_0x330795(0x41e,'u8xK'));_0x282ef2[_0x330795(0x2a1,'bAY*')][_0x330795(0x292,'OjtR')]('hidden-grid',!_0xba0ff1),_0xb97708[_0x330795(0x38e,'sglm')][_0x330795(0x80,'Yzko')](_0x330795(0x3ea,'1BgO'));}),_0x423d9a[_0x25f2dd(0x1c5,'cv(F')](_0x507a0c,_0x56abc3),_0x10299a[_0x25f2dd(0x4a8,'i]Dy')](_0x423d9a,_0xb97708,_0x282ef2);return;}if(_0x42447f===_0x25f2dd(0xa2,'!WE2')){const _0x5bb1b9=document['createElement'](_0x25f2dd(0x329,'OjtR'));_0x5bb1b9[_0x25f2dd(0x157,'X&X%')]=_0x25f2dd(0x179,'x*8t');const _0x224e90=document[_0x25f2dd(0x18a,']pTY')]('button');_0x224e90[_0x25f2dd(0x3dc,'1BgO')]=_0x25f2dd(0x2d6,'[ArM'),_0x224e90[_0x25f2dd(0x26c,'73&e')]='⚔️',_0x224e90[_0x25f2dd(0x494,'DPi1')]['cssText']=_0x3e1ecf+_0x25f2dd(0xf3,'!nzW'),_0x224e90[_0x25f2dd(0x147,'bAY*')]('click',_0x4a38b1=>{const _0x33f2cd=_0x25f2dd;_0x4a38b1[_0x33f2cd(0x393,'jXIL')](),executeAttackAt(_0x3cc5bf,_0x386eb7),_0x2ece3f[_0x33f2cd(0x24a,'mBe$')][_0x33f2cd(0x2d1,'mBe$')](_0x33f2cd(0xb3,'ifpn'));}),_0x5bb1b9[_0x25f2dd(0x276,'DPi1')](_0x224e90),_0x10299a[_0x25f2dd(0x32e,'ifpn')](_0x5bb1b9);return;}const _0x282f0a=factionMap[_0x25f2dd(0x3c6,'x*8t')](_0x460816);if(!_0x282f0a)return;if(_0x42447f===_0x25f2dd(0x301,'oMk3')){const _0x130e40=document[_0x25f2dd(0xff,'MX%u')](_0x25f2dd(0x298,'X9SZ'));_0x130e40[_0x25f2dd(0x2fb,'0I3S')]=_0x25f2dd(0x81,'ifpn');const _0x21f241=document[_0x25f2dd(0x181,'Dp77')](_0x25f2dd(0x164,']pTY'));_0x21f241[_0x25f2dd(0x136,'CwrM')]='button',_0x21f241[_0x25f2dd(0x87,'%MQW')]='⚔️',_0x21f241[_0x25f2dd(0x47d,'%MQW')][_0x25f2dd(0x37f,'73&e')]=_0x3e1ecf+_0x25f2dd(0x8c,'4GaI'),_0x21f241[_0x25f2dd(0x361,'hfa*')]('click',_0x24c6b4=>{const _0x49f40b=_0x25f2dd;_0x24c6b4['stopPropagation'](),executeAttackAt(_0x3cc5bf,_0x386eb7),_0x2ece3f[_0x49f40b(0x24a,'mBe$')][_0x49f40b(0x11e,'(*$4')](_0x49f40b(0x454,'1BgO'));});const _0x5b928a=document[_0x25f2dd(0x188,'g#&T')]('button');_0x5b928a[_0x25f2dd(0xf0,'M&4u')]=_0x25f2dd(0x1f0,'cv(F'),_0x5b928a['textContent']='🤝',_0x5b928a[_0x25f2dd(0x306,'X9SZ')]['cssText']=_0x3e1ecf+_0x25f2dd(0x83,'jXIL'),_0x5b928a[_0x25f2dd(0x438,'hGV8')](_0x25f2dd(0x404,'CkVj'),_0x15126d=>{const _0x44251e=_0x25f2dd;_0x15126d[_0x44251e(0x49b,']pTY')]();if(_0x13f128[_0x44251e(0x20f,'[ArM')]/(_0x282f0a[_0x44251e(0x1da,'I2VG')]+0x1)>=0.65&&Math[_0x44251e(0x34b,'x*8t')]()<0.75){if(netActive)sendNetCmd(_0x44251e(0x3f8,'ZMf2'),{'toId':_0x282f0a['id']});else _0x13f128[_0x44251e(0x2e1,'u0iz')][_0x44251e(0x324,'X&X%')](_0x282f0a['id']),_0x282f0a['allies'][_0x44251e(0x3a6,'CwrM')](_0x13f128['id']),spawnEmote(_0x282f0a[_0x44251e(0x123,'!WE2')],_0x282f0a['centerY'],'🤝',_0x282f0a['id']);}else spawnEmote(_0x282f0a[_0x44251e(0x26e,'%MQW')],_0x282f0a['centerY'],'❌',_0x282f0a['id']);_0x2ece3f[_0x44251e(0xb5,'1BgO')][_0x44251e(0x33d,'x*8t')]('hidden');});const _0xc832f1=document['createElement'](_0x25f2dd(0x335,'E8eY'));_0xc832f1['type']='button',_0xc832f1[_0x25f2dd(0x31d,']pTY')]='😊',_0xc832f1[_0x25f2dd(0xeb,'X&X%')][_0x25f2dd(0x392,'PSeI')]=_0x3e1ecf+_0x25f2dd(0xc8,'M&4u');const _0x2345d5=buildSignalsGrid(_0x282f0a[_0x25f2dd(0x2ce,'ZMf2')],_0x282f0a[_0x25f2dd(0x1d3,'I2VG')],_0x282f0a['id']);_0xc832f1[_0x25f2dd(0x36d,'jrXo')]('click',_0x4d6fa3=>{const _0x276e48=_0x25f2dd;_0x4d6fa3[_0x276e48(0x285,'mBe$')](),_0x2345d5['classList']['toggle'](_0x276e48(0x469,'OjtR'));}),_0x130e40[_0x25f2dd(0x24b,'73&e')](_0x21f241,_0x5b928a,_0xc832f1),_0x10299a[_0x25f2dd(0x39e,'hfa*')](_0x130e40,_0x2345d5);return;}if(_0x42447f===_0x25f2dd(0x492,'0I3S')){const _0x102873=document[_0x25f2dd(0x427,'hfa*')](_0x25f2dd(0x3a8,'$53n'));_0x102873[_0x25f2dd(0x424,'i]Dy')]=_0x25f2dd(0x434,'Yzko');const _0x652d7e=document[_0x25f2dd(0x11f,'I2VG')](_0x25f2dd(0x367,'Q*kT'));_0x652d7e['type']=_0x25f2dd(0xf8,'GeNd'),_0x652d7e[_0x25f2dd(0xfc,'I2VG')]='💰',_0x652d7e['style'][_0x25f2dd(0x1d0,'hGV8')]=_0x3e1ecf+_0x25f2dd(0x2e7,'X&X%'),_0x652d7e[_0x25f2dd(0x16b,'u0iz')](_0x25f2dd(0x18d,'b4)S'),_0x4a7ef5=>{const _0x29fb69=_0x25f2dd;_0x4a7ef5[_0x29fb69(0x200,'b4)S')]();const _0x34d2cc=Math[_0x29fb69(0x193,'PSeI')](_0x13f128[_0x29fb69(0x48f,'0I3S')]*(attackPercent/0x64));if(_0x34d2cc>=0x5&&_0x13f128[_0x29fb69(0x48f,'0I3S')]>_0x34d2cc){if(netActive)sendNetCmd(_0x29fb69(0x3e4,'ZMf2'),{'toId':_0x282f0a['id'],'amt':_0x34d2cc});else _0x13f128[_0x29fb69(0x313,'MX%u')]-=_0x34d2cc,_0x282f0a[_0x29fb69(0x32b,'cv(F')]+=_0x34d2cc,spawnEmote(_0x282f0a[_0x29fb69(0x123,'!WE2')],_0x282f0a[_0x29fb69(0x3d8,'i]Dy')],'💰+'[_0x29fb69(0x15a,'PSeI')](_0x34d2cc),_0x282f0a['id']),updateUI();}else spawnEmote(_0x13f128[_0x29fb69(0x363,'kHe8')],_0x13f128[_0x29fb69(0x2c8,'u0iz')],'⚠️',_0x13f128['id']);_0x2ece3f[_0x29fb69(0x30a,'kHe8')]['add']('hidden');});const _0x44790a=document[_0x25f2dd(0x41d,'x*8t')]('button');_0x44790a[_0x25f2dd(0x3c9,'!WE2')]=_0x25f2dd(0x362,'hGV8'),_0x44790a[_0x25f2dd(0x45e,'ifpn')]='😊',_0x44790a['style'][_0x25f2dd(0x36e,'GeNd')]=_0x3e1ecf+_0x25f2dd(0x25f,'73&e');const _0x12f17f=buildSignalsGrid(_0x282f0a[_0x25f2dd(0x449,'CwrM')],_0x282f0a[_0x25f2dd(0x46f,'Qra#')],_0x282f0a['id']);_0x44790a['addEventListener'](_0x25f2dd(0x3fa,'g#&T'),_0x52b2ab=>{const _0x105021=_0x25f2dd;_0x52b2ab[_0x105021(0x485,'g#&T')](),_0x12f17f[_0x105021(0x2d8,']pTY')][_0x105021(0x38c,'ifpn')](_0x105021(0x390,'mBe$'));}),_0x102873[_0x25f2dd(0xaa,'ifpn')](_0x652d7e,_0x44790a);if(_0x282f0a[_0x25f2dd(0x1ac,'I2VG')]!==_0x13f128['teamId']){const _0x45d69a=document[_0x25f2dd(0x181,'Dp77')](_0x25f2dd(0x186,'g#&T'));_0x45d69a['type']='button',_0x45d69a['textContent']='💔',_0x45d69a[_0x25f2dd(0x398,'ifpn')][_0x25f2dd(0x24c,'oMk3')]=_0x3e1ecf+_0x25f2dd(0x279,'PSeI'),_0x45d69a['addEventListener'](_0x25f2dd(0x14b,'M&4u'),_0x432da1=>{const _0x4c9e6f=_0x25f2dd;_0x432da1[_0x4c9e6f(0x2e9,'%MQW')](),executeAttackAt(_0x3cc5bf,_0x386eb7),_0x2ece3f['classList'][_0x4c9e6f(0x3a6,'CwrM')](_0x4c9e6f(0x2f1,'cv(F'));}),_0x102873['appendChild'](_0x45d69a);}_0x10299a['append'](_0x102873,_0x12f17f);}}let singleTapTimer=null,lastTapInfo={'x':-0x1,'y':-0x1,'owner':-0x1,'time':0x0};function handleMapTap(_0x43d0cd,_0x59ae56){const _0x6dc622=a0_0x178aad,_0x2e0601=getLocalFaction();if(!_0x2e0601||_0x2e0601[_0x6dc622(0x31c,'$53n')]===0x0)return;const _0x12764e=mapGrid[_0x59ae56*MAP_W+_0x43d0cd],_0x29c735=document['getElementById'](_0x6dc622(0x403,'i]Dy')),_0x7d2d24=_0x29c735&&!_0x29c735[_0x6dc622(0x3c8,'PSeI')]['contains']('hidden');if(_0x12764e===SEA){clearTimeout(singleTapTimer);if(_0x7d2d24)_0x29c735[_0x6dc622(0x40d,'g#&T')][_0x6dc622(0x29d,'h)8z')]('hidden');lastTapInfo={'x':-0x1,'y':-0x1,'owner':-0x1,'time':0x0};return;}const _0x3e5ed7=ownerGrid[_0x59ae56*MAP_W+_0x43d0cd],_0x5a7c30=performance[_0x6dc622(0x314,'!nzW')](),_0xf9826f=_0x5a7c30-lastTapInfo[_0x6dc622(0x1fa,'X&X%')]<0x140&&lastTapInfo[_0x6dc622(0x1b7,'E8eY')]===_0x3e5ed7&&Math[_0x6dc622(0xb6,'k[Ca')](_0x43d0cd-lastTapInfo['x'],_0x59ae56-lastTapInfo['y'])<0x2a;if(_0xf9826f){clearTimeout(singleTapTimer),lastTapInfo={'x':-0x1,'y':-0x1,'owner':-0x1,'time':0x0};if(_0x7d2d24)_0x29c735[_0x6dc622(0x35c,'OjtR')][_0x6dc622(0x2fc,'#*VC')](_0x6dc622(0x221,'kHe8'));if(_0x3e5ed7===_0x2e0601['id']){openContextMenu('SELF',_0x43d0cd,_0x59ae56,_0x2e0601['id']);return;}if(_0x3e5ed7>0x0){const _0x5e7b69=factionMap[_0x6dc622(0x3d1,'[ArM')](_0x3e5ed7);if(_0x5e7b69&&(_0x2e0601[_0x6dc622(0x1ec,'M&4u')][_0x6dc622(0x91,'u0iz')](_0x3e5ed7)||_0x5e7b69[_0x6dc622(0x13a,'hGV8')]===_0x2e0601['teamId'])){const _0x396425=Math[_0x6dc622(0x230,'CkVj')](_0x2e0601['troops']*(attackPercent/0x64));if(_0x396425>=0x5&&_0x2e0601[_0x6dc622(0x3d6,'Dp77')]>_0x396425){if(netActive)sendNetCmd(_0x6dc622(0x28f,'!WE2'),{'toId':_0x5e7b69['id'],'amt':_0x396425});else _0x2e0601[_0x6dc622(0x431,'Q*kT')]-=_0x396425,_0x5e7b69[_0x6dc622(0x9c,'DPi1')]+=_0x396425,spawnEmote(_0x5e7b69[_0x6dc622(0x265,'X9SZ')],_0x5e7b69[_0x6dc622(0x2c8,'u0iz')],'💰+'[_0x6dc622(0x2de,'hfa*')](_0x396425),_0x5e7b69['id']),updateUI();}return;}}executeAttackAt(_0x43d0cd,_0x59ae56);return;}if(_0x7d2d24){clearTimeout(singleTapTimer),_0x29c735['classList'][_0x6dc622(0x106,'oMk3')](_0x6dc622(0x452,'M&4u')),lastTapInfo={'x':_0x43d0cd,'y':_0x59ae56,'owner':_0x3e5ed7,'time':_0x5a7c30};return;}lastTapInfo={'x':_0x43d0cd,'y':_0x59ae56,'owner':_0x3e5ed7,'time':_0x5a7c30},clearTimeout(singleTapTimer),singleTapTimer=setTimeout(()=>{const _0x38ed74=_0x6dc622;lastTapInfo[_0x38ed74(0xf4,'GeNd')]=0x0;if(_0x3e5ed7===_0x2e0601['id'])openContextMenu(_0x38ed74(0x46b,'I2VG'),_0x43d0cd,_0x59ae56,_0x2e0601['id']);else{if(_0x3e5ed7===0x0)openContextMenu(_0x38ed74(0x1ba,'1BgO'),_0x43d0cd,_0x59ae56,0x0);else{const _0x4c49e9=factionMap[_0x38ed74(0x104,'$53n')](_0x3e5ed7);if(!_0x4c49e9)return;const _0x28a5eb=_0x2e0601[_0x38ed74(0x374,'h)8z')][_0x38ed74(0x229,'g#&T')](_0x3e5ed7)||_0x4c49e9[_0x38ed74(0x47e,'jrXo')]===_0x2e0601[_0x38ed74(0x410,'X9SZ')];openContextMenu(_0x28a5eb?_0x38ed74(0x44a,'b4)S'):_0x38ed74(0x3e9,'hfa*'),_0x43d0cd,_0x59ae56,_0x3e5ed7);}}},0x96);}function screenToMap(_0x15d3f7,_0x16c802){const _0x5f490f=a0_0x178aad,_0x3faca0=canvas[_0x5f490f(0x2c9,'x*8t')]();return{'x':Math[_0x5f490f(0x2ef,'mBe$')]((_0x15d3f7-_0x3faca0[_0x5f490f(0x1bf,'ZMf2')]-cam['x'])/cam[_0x5f490f(0x34a,'Dp77')]),'y':Math[_0x5f490f(0x240,']pTY')]((_0x16c802-_0x3faca0[_0x5f490f(0x208,'u8xK')]-cam['y'])/cam['zoom'])};}let isDragging=![],lastTouch={'x':0x0,'y':0x0},startTouch={'x':0x0,'y':0x0},initialPinchDist=0x0,initialZoom=0x1,wasPinching=![];canvas[a0_0x178aad(0x42b,'M&4u')]('touchstart',_0x574a98=>{const _0x428178=a0_0x178aad;if(_0x574a98[_0x428178(0x479,'[ArM')][_0x428178(0x2ec,'b4)S')]===0x1){isDragging=!![],wasPinching=![];const _0x33e2f0=_0x574a98[_0x428178(0x1d1,'CwrM')]['item'](0x0);lastTouch={'x':_0x33e2f0[_0x428178(0x349,'CwrM')],'y':_0x33e2f0['clientY']},startTouch={'x':_0x33e2f0['clientX'],'y':_0x33e2f0['clientY']};}else{if(_0x574a98[_0x428178(0x111,'!WE2')][_0x428178(0x38b,'1BgO')]===0x2){isDragging=![],wasPinching=!![];const _0x53f019=_0x574a98[_0x428178(0x2a0,'MX%u')][_0x428178(0x2df,'DPi1')](0x0),_0x2bd285=_0x574a98[_0x428178(0x89,'$53n')][_0x428178(0x46d,'4GaI')](0x1);initialPinchDist=Math['hypot'](_0x53f019[_0x428178(0x1b6,'%MQW')]-_0x2bd285[_0x428178(0x49c,'Q*kT')],_0x53f019[_0x428178(0xf5,'[ArM')]-_0x2bd285[_0x428178(0xf6,'cv(F')]),initialZoom=cam[_0x428178(0x1b2,'mBe$')];}}},{'passive':!![]}),canvas[a0_0x178aad(0x207,'E8eY')](a0_0x178aad(0x85,'ifpn'),_0x502f09=>{const _0x49743a=a0_0x178aad;_0x502f09['preventDefault']();if(_0x502f09[_0x49743a(0x257,'Q*kT')][_0x49743a(0x3ef,'OjtR')]===0x1&&isDragging&&!wasPinching){const _0x84c73a=_0x502f09['touches'][_0x49743a(0x10d,'CwrM')](0x0);cam['x']+=_0x84c73a[_0x49743a(0x1c9,'X9SZ')]-lastTouch['x'],cam['y']+=_0x84c73a[_0x49743a(0x3aa,'oMk3')]-lastTouch['y'],lastTouch={'x':_0x84c73a[_0x49743a(0xf7,']pTY')],'y':_0x84c73a[_0x49743a(0x3ce,'g#&T')]};}else{if(_0x502f09['touches'][_0x49743a(0x1a6,'!F]z')]===0x2){wasPinching=!![];const _0x3f06e9=_0x502f09[_0x49743a(0x2cb,'(*$4')]['item'](0x0),_0x1d6246=_0x502f09[_0x49743a(0x1ae,'!F]z')]['item'](0x1),_0x5bf484=Math[_0x49743a(0x3c7,'oMk3')](_0x3f06e9[_0x49743a(0x3f3,'mBe$')]-_0x1d6246[_0x49743a(0x3a0,'E8eY')],_0x3f06e9[_0x49743a(0x41c,'4GaI')]-_0x1d6246[_0x49743a(0x127,'u0iz')]);if(initialPinchDist>0xa){const _0x1e484c=(_0x3f06e9[_0x49743a(0x224,'PSeI')]+_0x1d6246['clientX'])/0x2,_0x562751=(_0x3f06e9[_0x49743a(0x114,'i]Dy')]+_0x1d6246['clientY'])/0x2,_0x635483=Math[_0x49743a(0x26f,'h)8z')](cam['maxZoom'],Math[_0x49743a(0x35f,'$53n')](cam[_0x49743a(0x13b,'MX%u')],initialZoom*(_0x5bf484/ initialPinchDist)));cam['x']=_0x1e484c-(_0x1e484c-cam['x'])*(_0x635483/cam[_0x49743a(0x3fe,'X&X%')]),cam['y']=_0x562751-(_0x562751-cam['y'])*(_0x635483/cam['zoom']),cam[_0x49743a(0x167,'(*$4')]=_0x635483;}}}},{'passive':![]}),canvas[a0_0x178aad(0x105,'MX%u')](a0_0x178aad(0x3fc,'Q*kT'),_0x35983b=>{const _0x308937=a0_0x178aad;if(_0x35983b[_0x308937(0x479,'[ArM')][_0x308937(0x1db,'PSeI')]===0x0&&!wasPinching){if(Math['hypot'](lastTouch['x']-startTouch['x'],lastTouch['y']-startTouch['y'])<0x12){const _0x22eb02=screenToMap(startTouch['x'],startTouch['y']);if(_0x22eb02['x']>=0x0&&_0x22eb02['x']<MAP_W&&_0x22eb02['y']>=0x0&&_0x22eb02['y']<MAP_H){if(gameState===_0x308937(0x2c7,'X9SZ')&&mapGrid[_0x22eb02['y']*MAP_W+_0x22eb02['x']]===LAND){spawnPoint=_0x22eb02;if(!isOnlineMode)document['getElementById'](_0x308937(0x12d,'kHe8'))?.['classList'][_0x308937(0x36c,'!nzW')]('hidden');else{if(typeof roomRef!=='undefined'&&roomRef)roomRef['child'](_0x308937(0x3e3,']pTY')[_0x308937(0x440,'h)8z')](MY_DEVICE_ID,_0x308937(0x2b9,'(*$4')))[_0x308937(0x451,'X9SZ')](_0x22eb02)[_0x308937(0x317,'73&e')](()=>{});}}else gameState===_0x308937(0x194,'u8xK')&&handleMapTap(_0x22eb02['x'],_0x22eb02['y']);}}}_0x35983b[_0x308937(0x412,'GeNd')][_0x308937(0x3d4,'X9SZ')]===0x0&&(isDragging=![],wasPinching=![]);}),document[a0_0x178aad(0x48d,'OjtR')]('btn-play')?.[a0_0x178aad(0x29b,'OjtR')]('click',()=>{const _0x44daf9=a0_0x178aad,_0xbbd5ef=document['getElementById'](_0x44daf9(0x2ff,'CwrM'));playerName=_0xbbd5ef&&_0xbbd5ef[_0x44daf9(0x135,'!nzW')][_0x44daf9(0x471,'!F]z')]()?_0xbbd5ef[_0x44daf9(0x23f,'#*VC')]['trim']():_0x44daf9(0x26a,'73&e'),localStorage[_0x44daf9(0x396,'jXIL')](_0x44daf9(0x433,'CwrM'),playerName),generateMap(),generatePreviewDots(),centerCamera(),spawnPoint=null,gameState=_0x44daf9(0x10f,'M&4u'),document[_0x44daf9(0x343,'4GaI')](_0x44daf9(0x413,'E8eY'))?.['classList'][_0x44daf9(0x48c,'Dp77')](_0x44daf9(0x14d,'GeNd')),document[_0x44daf9(0x2ae,'[ArM')]('lobby-top-bar')[_0x44daf9(0x1cb,'Dp77')]['display']='none',document[_0x44daf9(0x31a,'ifpn')]('btn-match-back')[_0x44daf9(0x2c2,']pTY')][_0x44daf9(0x2cf,'!nzW')]=_0x44daf9(0x101,'Qra#'),showBattleControls(![]),document['getElementById'](_0x44daf9(0x35e,'!F]z'))?.[_0x44daf9(0x16c,'$53n')][_0x44daf9(0x373,'X&X%')](_0x44daf9(0x29a,'jrXo')),document[_0x44daf9(0x115,'M&4u')](_0x44daf9(0x1a4,'hGV8'))?.[_0x44daf9(0x241,'i]Dy')][_0x44daf9(0x368,'CkVj')](_0x44daf9(0x2f1,'cv(F')),document[_0x44daf9(0x25c,'Qra#')]('btn-start-now')?.[_0x44daf9(0x8a,'CkVj')][_0x44daf9(0x2d1,'mBe$')](_0x44daf9(0x1d6,'bAY*')),updateMapIntelCard(),isOnlineMode&&(spawnPoint=findRandomLand(0x14),startMatchFlow());}),document['getElementById'](a0_0x178aad(0x377,'PSeI'))?.[a0_0x178aad(0xa5,'CkVj')](a0_0x178aad(0xe5,'X&X%'),()=>{if(gameState!=='SPAWN'||!spawnPoint||isOnlineMode)return;startMatchFlow();}),document['getElementById']('btn-autopilot')?.['addEventListener'](a0_0x178aad(0x220,'GeNd'),()=>{const _0x2373fd=a0_0x178aad;if(gameState!=='PLAYING')return;if(netActive){const _0x3612d3=getLocalFaction(),_0x2533c9=!(_0x3612d3&&_0x3612d3[_0x2373fd(0x2c0,'CwrM')]);sendNetCmd('AI',{'on':_0x2533c9});}else{autoActive=!autoActive,autoEndTime=autoActive?performance[_0x2373fd(0x1b9,'M&4u')]()+0xea60:0x0;const _0x3833a2=document[_0x2373fd(0x487,'GeNd')]('btn-autopilot');_0x3833a2&&!autoActive&&(_0x3833a2['classList'][_0x2373fd(0x2b7,'Q*kT')](_0x2373fd(0xd2,'tLeG')),_0x3833a2['textContent']=t(_0x2373fd(0x1a1,'#*VC')));}}),document[a0_0x178aad(0xaf,'(*$4')](a0_0x178aad(0x45f,'h)8z'))?.[a0_0x178aad(0x1c0,'g#&T')]('click',()=>{const _0x1028d4=a0_0x178aad,_0x5bbbe8=Math['min'](cam[_0x1028d4(0x152,'GeNd')],cam['zoom']*1.35);cam['x']=canvas[_0x1028d4(0x461,'%MQW')]/0x2-(canvas[_0x1028d4(0x300,'Q*kT')]/0x2-cam['x'])*(_0x5bbbe8/cam['zoom']),cam['y']=canvas[_0x1028d4(0x231,'x*8t')]/0x2-(canvas[_0x1028d4(0x223,'hfa*')]/0x2-cam['y'])*(_0x5bbbe8/cam[_0x1028d4(0x155,'0I3S')]),cam['zoom']=_0x5bbbe8;}),document[a0_0x178aad(0x281,'oMk3')](a0_0x178aad(0x1df,'bAY*'))?.[a0_0x178aad(0x2ee,'sglm')](a0_0x178aad(0x2ea,'jXIL'),()=>{const _0x2a50a4=a0_0x178aad,_0x5e4133=Math[_0x2a50a4(0x7e,'sglm')](cam['minZoom'],cam[_0x2a50a4(0x339,'M&4u')]/1.35);cam['x']=canvas[_0x2a50a4(0x90,'!nzW')]/0x2-(canvas[_0x2a50a4(0x356,'u8xK')]/0x2-cam['x'])*(_0x5e4133/cam[_0x2a50a4(0x290,'kHe8')]),cam['y']=canvas[_0x2a50a4(0x10b,'MX%u')]/0x2-(canvas[_0x2a50a4(0x8f,'!F]z')]/0x2-cam['y'])*(_0x5e4133/cam[_0x2a50a4(0x29f,'h)8z')]),cam[_0x2a50a4(0x2e3,'hfa*')]=_0x5e4133;}),document[a0_0x178aad(0x93,'u8xK')](a0_0x178aad(0x2a9,'ifpn'))?.[a0_0x178aad(0x29b,'OjtR')]('click',()=>{const _0x32e71a=a0_0x178aad;attackPercent=Math[_0x32e71a(0x184,'ifpn')](0x64,attackPercent+0x5),updateUI();}),document[a0_0x178aad(0x3a1,'X&X%')](a0_0x178aad(0x3b5,'OjtR'))?.[a0_0x178aad(0x147,'bAY*')](a0_0x178aad(0x1ad,'kHe8'),()=>{attackPercent=Math['max'](0x5,attackPercent-0x5),updateUI();});function triggerGameVibrate(_0x4ed90b=0x16){const _0x2edb09=a0_0x178aad;try{if(window['Android']&&typeof window[_0x2edb09(0x3ae,'$53n')]['vibrate']===_0x2edb09(0x3b0,'i]Dy'))window[_0x2edb09(0x1dd,'g#&T')]['vibrate'](_0x4ed90b);else{if(navigator&&typeof navigator[_0x2edb09(0x13c,'CkVj')]===_0x2edb09(0x15f,'CkVj'))navigator[_0x2edb09(0xb4,'oMk3')](_0x4ed90b);}}catch(_0x59263e){}}const sTrack=document[a0_0x178aad(0x281,'oMk3')]('slider-track');if(sTrack){const updateSliderFromTouch=_0x1eb35d=>{const _0x47d048=a0_0x178aad,_0x7865f1=sTrack[_0x47d048(0x256,'73&e')](),_0x16d343=Math[_0x47d048(0x3a3,'%MQW')]((0x1-(_0x1eb35d-_0x7865f1['top'])/_0x7865f1['height'])*0x64),_0x332c2b=Math[_0x47d048(0x2b4,'hfa*')](0x1,Math[_0x47d048(0x260,'!WE2')](0x64,_0x16d343));_0x332c2b!==attackPercent&&(attackPercent=_0x332c2b,updateUI());};sTrack['addEventListener'](a0_0x178aad(0x7f,'Yzko'),_0x4667e3=>{const _0x300df7=a0_0x178aad;_0x4667e3[_0x300df7(0x239,'u8xK')]();if(_0x4667e3['touches']&&_0x4667e3[_0x300df7(0xab,'#*VC')][0x0])updateSliderFromTouch(_0x4667e3[_0x300df7(0x1af,'PSeI')][0x0]['clientY']);},{'passive':!![]}),sTrack[a0_0x178aad(0x29b,'OjtR')]('touchmove',_0x3bb6e1=>{const _0x205711=a0_0x178aad;_0x3bb6e1[_0x205711(0x145,'kHe8')](),_0x3bb6e1['stopPropagation']();if(_0x3bb6e1[_0x205711(0x249,'hfa*')]&&_0x3bb6e1[_0x205711(0x170,'Yzko')][0x0])updateSliderFromTouch(_0x3bb6e1[_0x205711(0x251,'Dp77')][0x0][_0x205711(0x432,'x*8t')]);},{'passive':![]}),sTrack[a0_0x178aad(0x43a,'b4)S')](a0_0x178aad(0xe7,'(*$4'),_0x27d81d=>{const _0x5d902d=a0_0x178aad;_0x27d81d[_0x5d902d(0xc4,'MX%u')](),updateSliderFromTouch(_0x27d81d[_0x5d902d(0x3b7,'0I3S')]);});}document[a0_0x178aad(0x9d,'k[Ca')](a0_0x178aad(0x134,'!nzW'))?.['addEventListener'](a0_0x178aad(0xe7,'(*$4'),()=>{const _0x5d78cc=a0_0x178aad,_0x30839b=getLocalFaction();_0x30839b&&_0x30839b[_0x5d78cc(0x327,'ZMf2')]>0x0&&(_0x30839b['troops']+=Math[_0x5d78cc(0x450,'jXIL')](_0x30839b['attackTroops']*0.85),_0x30839b[_0x5d78cc(0x2a7,'tLeG')]=0x0,_0x30839b[_0x5d78cc(0x2f7,'h)8z')]=0x0,updateUI());}),document[a0_0x178aad(0x2f3,'$53n')](a0_0x178aad(0x321,'jXIL'))?.[a0_0x178aad(0x2c5,'u8xK')]('click',()=>{const _0x14ada3=a0_0x178aad,_0x174a6d=getLocalFaction();if(!_0x174a6d||_0x174a6d[_0x14ada3(0x153,'PSeI')]===0x0||_0x174a6d[_0x14ada3(0x27e,'0I3S')]<=0x0)return;const _0x152bda=Math['floor'](_0x174a6d[_0x14ada3(0x2cc,'x*8t')]*(attackPercent/0x64));if(_0x152bda<0x2)return;triggerAttackHaptic(_0x174a6d[_0x14ada3(0x288,'73&e')]+_0x152bda),netActive?sendNetCmd(_0x14ada3(0xc9,'CkVj'),{'tx':Math[_0x14ada3(0xd7,'CwrM')](_0x174a6d[_0x14ada3(0x2cd,'[ArM')]),'ty':Math['floor'](_0x174a6d[_0x14ada3(0x2ac,'X&X%')]),'pct':attackPercent,'boost':!![]}):(_0x174a6d[_0x14ada3(0x1da,'I2VG')]-=_0x152bda,_0x174a6d['attackTroops']+=_0x152bda,updateUI());});let lastFrameTime=performance[a0_0x178aad(0x293,'GeNd')](),uiSyncTimer=0x0;function mainLoop(_0x58cdc1){const _0x1855e5=a0_0x178aad,_0xbfee2e=Math[_0x1855e5(0x271,'mBe$')](0x64,_0x58cdc1-lastFrameTime);lastFrameTime=_0x58cdc1,gameState===_0x1855e5(0x43e,'DPi1')&&(updateGame(_0xbfee2e),updateMapVisuals(),uiSyncTimer+=_0xbfee2e,uiSyncTimer>=0xdc&&(uiSyncTimer=0x0,updateUI())),render(),requestAnimationFrame(mainLoop);}if(typeof initUIEvents===a0_0x178aad(0x411,'oMk3'))initUIEvents();resizeCanvas(),generateMap(),generatePreviewDots(),centerCamera(),requestAnimationFrame(mainLoop),function setupManualAllianceFeed(){const _0x27d039=a0_0x178aad,_0x2e6013=document[_0x27d039(0x1a5,'hGV8')]('style');_0x2e6013[_0x27d039(0x232,'sglm')]='\x0a\x20\x20\x20\x20#ew-diplo-feed\x20{\x20position:\x20fixed;\x20right:\x208px;\x20bottom:\x2072px;\x20z-index:\x2098;\x20display:\x20flex;\x20flex-direction:\x20column;\x20align-items:\x20flex-end;\x20gap:\x204px;\x20pointer-events:\x20none;\x20max-width:\x2082vw;\x20}\x0a\x20\x20\x20\x20.ew-feed-row\x20{\x20display:\x20inline-flex;\x20align-items:\x20center;\x20gap:\x204px;\x20background:\x20transparent;\x20pointer-events:\x20auto;\x20animation:\x20ewFeedIn\x200.18s\x20ease-out;\x20}\x0a\x20\x20\x20\x20.ew-feed-text\x20{\x20background:\x20rgba(8,\x2018,\x2028,\x200.75);\x20color:\x20#f8fafc;\x20font-size:\x2011px;\x20font-weight:\x20700;\x20padding:\x203px\x207px;\x20border-radius:\x204px;\x20text-shadow:\x200\x201px\x202px\x20#000;\x20white-space:\x20nowrap;\x20overflow:\x20hidden;\x20text-overflow:\x20ellipsis;\x20max-width:\x2056vw;\x20}\x0a\x20\x20\x20\x20.ew-accept-pill\x20{\x20background:\x20#16a34a;\x20color:\x20#fff;\x20border:\x201px\x20solid\x20#4ade80;\x20border-radius:\x204px;\x20padding:\x203px\x208px;\x20font-size:\x2011px;\x20font-weight:\x20800;\x20cursor:\x20pointer;\x20box-shadow:\x200\x202px\x206px\x20rgba(0,0,0,0.65);\x20white-space:\x20nowrap;\x20}\x0a\x20\x20\x20\x20.ew-reject-pill\x20{\x20background:\x20#dc2626;\x20color:\x20#fff;\x20border:\x201px\x20solid\x20#f87171;\x20border-radius:\x204px;\x20padding:\x203px\x206px;\x20font-size:\x2011px;\x20font-weight:\x20900;\x20cursor:\x20pointer;\x20box-shadow:\x200\x202px\x206px\x20rgba(0,0,0,0.65);\x20line-height:\x201;\x20}\x0a\x20\x20\x20\x20@keyframes\x20ewFeedIn\x20{\x20from\x20{\x20opacity:\x200;\x20transform:\x20translateY(6px);\x20}\x20to\x20{\x20opacity:\x201;\x20transform:\x20translateY(0);\x20}\x20}\x0a\x20\x20',document['head'][_0x27d039(0x49f,'bAY*')](_0x2e6013);const _0x49ef76=document[_0x27d039(0x178,'!F]z')](_0x27d039(0x1ed,'M&4u'));_0x49ef76['id']='ew-diplo-feed',document[_0x27d039(0x3d0,'GeNd')][_0x27d039(0x1e4,'cv(F')](_0x49ef76);const _0x77199=new Map(),_0x10de85=new Map();function _0x1a6ac0(){const _0x7722ae=_0x27d039,_0x48d531=typeof getLangCode===_0x7722ae(0x2a6,'73&e')?getLangCode():'ar';if(_0x48d531==='tr')return{'req':_0x7722ae(0x3e2,'h)8z'),'btn':_0x7722ae(0x11b,'CwrM'),'ok':_0x7722ae(0x308,'sglm'),'sent':_0x7722ae(0x2a3,'u8xK'),'rej':_0x7722ae(0x1a2,'M&4u')};if(_0x48d531==='en')return{'req':_0x7722ae(0x94,'DPi1'),'btn':'Accept','ok':_0x7722ae(0x12f,'I2VG'),'sent':_0x7722ae(0x2b0,'PSeI'),'rej':_0x7722ae(0x43c,'bAY*')};return{'req':_0x7722ae(0x347,'%MQW'),'btn':'قبول','ok':_0x7722ae(0x43f,'oMk3'),'sent':_0x7722ae(0x2e5,'ifpn'),'rej':_0x7722ae(0x3b8,'#*VC')};}function _0x5d95d4(_0x4fee50){const _0x404e1e=_0x27d039,_0x3cbe2e=document[_0x404e1e(0x18a,']pTY')](_0x404e1e(0x439,'0I3S'));_0x3cbe2e['className']=_0x404e1e(0x3e0,'0I3S'),_0x3cbe2e[_0x404e1e(0xc2,'Qra#')]=_0x404e1e(0xea,'I2VG')[_0x404e1e(0xc1,'k[Ca')](_0x4fee50,_0x404e1e(0x291,'cv(F')),_0x49ef76[_0x404e1e(0x32e,'ifpn')](_0x3cbe2e),setTimeout(()=>_0x3cbe2e[_0x404e1e(0x255,'73&e')](),0x1194);}window[_0x27d039(0x3bb,'!WE2')]=function(_0x2d5e21){const _0x7ff85a=_0x27d039;if(_0x10de85[_0x7ff85a(0x96,'cv(F')](_0x2d5e21))return;const _0x5993f8=_0x1a6ac0(),_0x520258=document[_0x7ff85a(0x455,'#*VC')]('div');_0x520258['className']=_0x7ff85a(0x1d2,'x*8t');const _0x2d1344=document[_0x7ff85a(0x386,'CkVj')](_0x7ff85a(0x2ba,'!WE2'));_0x2d1344[_0x7ff85a(0x272,'bAY*')]=_0x7ff85a(0xae,'E8eY'),_0x2d1344[_0x7ff85a(0x19f,'0I3S')]=''[_0x7ff85a(0x312,']pTY')](_0x2d5e21,':\x20')['concat'](_0x5993f8[_0x7ff85a(0x126,'PSeI')]),_0x520258[_0x7ff85a(0x1b4,'M&4u')](_0x2d1344),_0x49ef76[_0x7ff85a(0x24d,']pTY')](_0x520258);const _0x4cd8cf=setTimeout(()=>{_0x10de85['delete'](_0x2d5e21),_0x520258['remove']();},0x3a98);_0x10de85[_0x7ff85a(0x269,'h)8z')](_0x2d5e21,{'row':_0x520258,'lbl':_0x2d1344,'timer':_0x4cd8cf});},window['resolveOutgoingAlliance']=function(_0x36edc8,_0x424816){const _0x51a338=_0x27d039,_0x4101e6=_0x1a6ac0(),_0x888a99=_0x10de85[_0x51a338(0x330,'0I3S')](_0x36edc8);if(_0x888a99)clearTimeout(_0x888a99['timer']),_0x10de85[_0x51a338(0x245,'GeNd')](_0x36edc8),_0x888a99[_0x51a338(0x98,'u0iz')][_0x51a338(0xfc,'I2VG')]=''[_0x51a338(0x171,'4GaI')](_0x36edc8,':\x20')[_0x51a338(0x15a,'PSeI')](_0x424816?_0x4101e6['ok']:_0x4101e6[_0x51a338(0x3ca,'b4)S')]),setTimeout(()=>_0x888a99[_0x51a338(0x138,'Dp77')]['remove'](),0x1194);else _0x424816&&_0x5d95d4(''[_0x51a338(0x15a,'PSeI')](_0x36edc8,':\x20')[_0x51a338(0x443,'CkVj')](_0x4101e6['ok']));},window[_0x27d039(0x236,']pTY')]=function(_0x4d85d0,_0x1c60fa){const _0x28f0e5=_0x27d039,_0x150078=typeof getLocalFaction===_0x28f0e5(0x17b,'GeNd')?getLocalFaction():factionMap[_0x28f0e5(0xe1,'!F]z')](0x1),_0x31b382=factionMap['get'](_0x4d85d0);if(!_0x150078||!_0x31b382||_0x31b382[_0x28f0e5(0x19c,'oMk3')]===0x0||_0x150078[_0x28f0e5(0x23b,'MX%u')][_0x28f0e5(0x320,'E8eY')](_0x4d85d0)||_0x31b382['teamId']===_0x150078[_0x28f0e5(0x35d,'bAY*')])return;if(_0x77199[_0x28f0e5(0xd6,'i]Dy')](_0x4d85d0))return;const _0x326138=_0x1a6ac0(),_0x1c3ec9=document[_0x28f0e5(0x455,'#*VC')](_0x28f0e5(0x108,'b4)S'));_0x1c3ec9[_0x28f0e5(0x491,'hGV8')]=_0x28f0e5(0x1c8,'CkVj');const _0x21565a=document['createElement']('span');_0x21565a[_0x28f0e5(0x489,'u0iz')]=_0x28f0e5(0xee,'b4)S'),_0x21565a[_0x28f0e5(0x99,'b4)S')]=''[_0x28f0e5(0x41f,'tLeG')](_0x31b382[_0x28f0e5(0x4a6,'x*8t')],'\x20')[_0x28f0e5(0x45a,'Dp77')](_0x326138[_0x28f0e5(0x446,'!F]z')]);const _0x4856eb=document['createElement'](_0x28f0e5(0x146,'CwrM'));_0x4856eb[_0x28f0e5(0x370,'hfa*')]=_0x28f0e5(0x197,'MX%u'),_0x4856eb['className']='ew-accept-pill',_0x4856eb[_0x28f0e5(0x45e,'ifpn')]=_0x326138['btn'];const _0xdc09af=document[_0x28f0e5(0x30b,'PSeI')](_0x28f0e5(0x401,'b4)S'));_0xdc09af['type']='button',_0xdc09af[_0x28f0e5(0x97,'h)8z')]='ew-reject-pill',_0xdc09af['textContent']='✕';const _0x33e720=()=>{const _0x235f28=_0x28f0e5,_0x311038=_0x77199[_0x235f28(0x1d4,'k[Ca')](_0x4d85d0);_0x311038&&(clearTimeout(_0x311038[_0x235f28(0x11d,'!nzW')]),_0x77199['delete'](_0x4d85d0));};_0x4856eb[_0x28f0e5(0x30c,'!WE2')]=_0x5ea855=>{const _0x4c7090=_0x28f0e5;_0x5ea855['stopPropagation'](),_0x33e720(),_0x4856eb[_0x4c7090(0x336,'!WE2')](),_0xdc09af[_0x4c7090(0xbc,'0I3S')](),_0x21565a['textContent']=''[_0x4c7090(0x148,'kHe8')](_0x31b382[_0x4c7090(0x2d9,'CwrM')],':\x20')[_0x4c7090(0x3c5,'MX%u')](_0x326138['ok']);netActive?sendNetCmd(_0x4c7090(0x358,'hfa*'),{'toId':_0x4d85d0}):(_0x150078['allies'][_0x4c7090(0x199,'u0iz')](_0x4d85d0),_0x31b382[_0x4c7090(0x3f2,'CkVj')][_0x4c7090(0xcf,'PSeI')](_0x150078['id']),spawnEmote(_0x31b382[_0x4c7090(0x466,'!nzW')],_0x31b382[_0x4c7090(0x139,'MX%u')],'🤝',_0x31b382['id']));if(typeof _0x1c60fa==='function')_0x1c60fa();setTimeout(()=>_0x1c3ec9[_0x4c7090(0x2b7,'Q*kT')](),0x1194);},_0xdc09af[_0x28f0e5(0x2b8,'E8eY')]=_0x444d20=>{const _0x268729=_0x28f0e5;_0x444d20[_0x268729(0x2f6,'hGV8')](),_0x33e720(),_0x1c3ec9[_0x268729(0x41a,'sglm')](),spawnEmote(_0x31b382['centerX'],_0x31b382[_0x268729(0x9b,'PSeI')],'❌',_0x31b382['id']);},_0x1c3ec9['append'](_0x21565a,_0x4856eb,_0xdc09af),_0x49ef76[_0x28f0e5(0xba,'1BgO')](_0x1c3ec9);const _0x57d66e=setTimeout(()=>{const _0x148cba=_0x28f0e5;_0x33e720(),_0x1c3ec9[_0x148cba(0x337,'Yzko')]();},0x3a98);_0x77199[_0x28f0e5(0x295,'oMk3')](_0x4d85d0,{'row':_0x1c3ec9,'timer':_0x57d66e});};const _0xd9a477=Set[_0x27d039(0x3cf,'CwrM')][_0x27d039(0x33d,'x*8t')];Set['prototype'][_0x27d039(0xdd,'ifpn')]=function(_0x42f7a1){const _0x3bc123=_0x27d039,_0x52848d=typeof getLocalFaction===_0x3bc123(0x458,'bAY*')?getLocalFaction():factionMap[_0x3bc123(0x92,'E8eY')](0x1);if(_0x52848d&&this===_0x52848d[_0x3bc123(0x3e8,'ifpn')]&&typeof _0x42f7a1==='number'&&_0x42f7a1!==_0x52848d['id']){const _0x372bb6=new Error()[_0x3bc123(0x309,'$53n')]||'';if(_0x372bb6['includes'](_0x3bc123(0x2c1,'!nzW'))||_0x372bb6[_0x3bc123(0xda,'Qra#')](_0x3bc123(0x498,'M&4u')))return window[_0x3bc123(0x206,'i]Dy')](_0x42f7a1),this;}return _0xd9a477['call'](this,_0x42f7a1);},setInterval(()=>{const _0xbf4ff7=_0x27d039;if(typeof gameState===_0xbf4ff7(0x47a,'Yzko')||gameState!==_0xbf4ff7(0x175,'0I3S')||netActive)return;if(gameMode!=='br'||_0x77199[_0xbf4ff7(0x1ce,'b4)S')]>=0x2)return;const _0x77ab2a=typeof getLocalFaction===_0xbf4ff7(0xc7,'!nzW')?getLocalFaction():factionMap[_0xbf4ff7(0x3c6,'x*8t')](0x1);if(!_0x77ab2a||_0x77ab2a[_0xbf4ff7(0x190,'[ArM')]===0x0)return;const _0x37e91c=factions[_0xbf4ff7(0xb0,'M&4u')](_0x3814d7=>_0x3814d7['isBot']&&!_0x3814d7[_0xbf4ff7(0x3bd,'GeNd')]&&_0x3814d7['tiles']>0x0&&!_0x77ab2a['allies']['has'](_0x3814d7['id'])&&_0x3814d7['teamId']!==_0x77ab2a[_0xbf4ff7(0x267,'DPi1')]&&typeof isBorderingTarget===_0xbf4ff7(0x2e0,'jrXo')&&isBorderingTarget(_0x77ab2a,_0x3814d7['id']));if(_0x37e91c[_0xbf4ff7(0x38b,'1BgO')]>0x0&&Math[_0xbf4ff7(0x3b2,'kHe8')]()<0.25){const _0x20619d=_0x37e91c[Math[_0xbf4ff7(0xca,'u0iz')](Math['random']()*_0x37e91c[_0xbf4ff7(0x1a6,'!F]z')])];window[_0xbf4ff7(0x2be,'%MQW')](_0x20619d['id']);}},0x2328),setInterval(()=>{const _0x3c2bd0=_0x27d039;typeof gameState!==_0x3c2bd0(0x172,'(*$4')&&gameState!=='PLAYING'&&(_0x49ef76[_0x3c2bd0(0x34c,'sglm')]='',_0x77199[_0x3c2bd0(0x1c2,'PSeI')](),_0x10de85[_0x3c2bd0(0x156,'X9SZ')]());},0x1f4);}();
-/* === إصلاح شريط قبول/إلغاء التحالف في الأسفل === */
-(function fixBottomAllianceBar() {
-  const styleFix = document.createElement('style');
-  styleFix.textContent = `
-    #ew-diplo-feed {
-      left: 50% !important;
-      right: auto !important;
-      transform: translateX(-50%) !important;
-      bottom: 85px !important;
-      align-items: center !important;
-      width: 92vw !important;
-      max-width: 380px !important;
-      z-index: 9999 !important;
-    }
-    .ew-feed-row {
-      background: rgba(8, 22, 36, 0.95) !important;
-      border: 1.5px solid #38bdf8 !important;
-      border-radius: 10px !important;
-      padding: 6px 10px !important;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.85) !important;
-      justify-content: space-between !important;
-      width: 100% !important;
-    }
-    .ew-feed-text {
-      background: transparent !important;
-      font-size: 12.5px !important;
-      max-width: none !important;
-      flex: 1 !important;
-    }
-  `;
-  document.head.appendChild(styleFix);
+// === game.js (1/2): محرك القتال الموحّد، تهيئة الأنماط، والتوسع والإنزال البحري ===
+const canvas = document.getElementById('gameCanvas'), ctx = canvas.getContext('2d');
+let cam = { x: 0, y: 0, zoom: 1, minZoom: 0.25, maxZoom: 12 }, gameState = 'MENU', spawnPoint = null;
+let factions = [], factionMap = new Map(), ships = [], emotes = [], previewBotDots = [], growthTickTimer = 0;
+let autoActive = false, autoEndTime = 0, shipCooldown = 0;
 
-  document.addEventListener('click', function (e) {
-    const btn = e.target.closest('#diplo-bar button');
-    if (btn && btn.textContent.trim() === '🤝') {
-      const me = typeof getLocalFaction === 'function' ? getLocalFaction() : null;
-      if (!me) return;
-      const bar = document.getElementById('diplo-bar');
-      if (!bar) return;
-      const rect = bar.getBoundingClientRect();
-      const mapPt = typeof screenToMap === 'function'
-        ? screenToMap(rect.left + rect.width / 2, rect.top + rect.height / 2)
-        : null;
-      if (mapPt && typeof ownerGrid !== 'undefined') {
-        const targetId = ownerGrid[mapPt.y * MAP_W + mapPt.x];
-        const targetFac = targetId ? factionMap.get(targetId) : null;
-        if (targetFac && targetFac.id !== me.id && !me.allies.has(targetFac.id)) {
-          if (typeof window.notifyOutgoingAlliance === 'function') {
-            window.notifyOutgoingAlliance(targetFac.name);
-          }
-          if (!netActive) {
-            setTimeout(() => {
-              const accepted = me.troops / (targetFac.troops + 1) >= 0.65;
-              if (accepted) {
-                me.allies.add(targetFac.id);
-                targetFac.allies.add(me.id);
-                if (typeof spawnEmote === 'function') spawnEmote(targetFac.centerX, targetFac.centerY, '🤝', targetFac.id);
-              } else {
-                if (typeof spawnEmote === 'function') spawnEmote(targetFac.centerX, targetFac.centerY, '❌', targetFac.id);
-              }
-              if (typeof window.resolveOutgoingAlliance === 'function') {
-                window.resolveOutgoingAlliance(targetFac.name, accepted);
-              }
-            }, 900);
+const DIFFICULTY_CFG = {
+  easy:    { botGrowthMult: 0.55, aiIntervalMin: 2200, aiIntervalRand: 1500, sendPctMin: 10, sendPctMax: 14, shipChance: 0.25, aggression: 0.35, defendChance: 0.40, targetPlayerBonus: 0 },
+  medium:  { botGrowthMult: 0.80, aiIntervalMin: 1600, aiIntervalRand: 1200, sendPctMin: 12, sendPctMax: 16, shipChance: 0.45, aggression: 0.55, defendChance: 0.60, targetPlayerBonus: 100 },
+  hard:    { botGrowthMult: 1.00, aiIntervalMin: 1100, aiIntervalRand: 900,  sendPctMin: 14, sendPctMax: 18, shipChance: 0.65, aggression: 0.72, defendChance: 0.78, targetPlayerBonus: 300 },
+  vhard:   { botGrowthMult: 1.18, aiIntervalMin: 850,  aiIntervalRand: 700,  sendPctMin: 16, sendPctMax: 21, shipChance: 0.80, aggression: 0.85, defendChance: 0.88, targetPlayerBonus: 550 },
+  extreme: { botGrowthMult: 1.35, aiIntervalMin: 650,  aiIntervalRand: 500,  sendPctMin: 18, sendPctMax: 24, shipChance: 0.92, aggression: 0.95, defendChance: 0.96, targetPlayerBonus: 850 }
+};
+
+const TEAM_PALETTES = {
+  br10: ['#2ecc71', '#27ae60', '#e74c3c', '#c0392b', '#3498db', '#2980b9', '#f1c40f', '#f39c12', '#9b59b6', '#8e44ad', '#1abc9c', '#16a085', '#e67e22', '#d35400', '#e84393', '#fd79a8', '#00cec9', '#0984e3', '#6c5ce7', '#fdcb6e'],
+  teams2: ['#2ecc71', '#e74c3c'], teams3: ['#2ecc71', '#e74c3c', '#3498db'], teams4: ['#2ecc71', '#e74c3c', '#3498db', '#f1c40f'],
+  whiteShades: ['#ffffff', '#f5f6fa', '#dcdde1', '#ecf0f1', '#dfe4ea'],
+  blackShades: ['#1e272e', '#2f3640', '#192a56', '#2c3e50', '#111111']
+};
+const BOT_NAMES = ['Emre', 'Mehmet', 'Burak', 'Kerem', 'Deniz', 'Mert', 'Omar', 'Tariq', 'Zaid', 'Kareem', 'Sami', 'Youssef', 'Liam', 'Noah', 'Mason', 'Logan', 'Tyler', 'Ethan', 'Lukas', 'Matteo', 'Hugo', 'Leon', 'Enzo', 'Felix'];
+
+function hexToRgb(hex) {
+  const num = parseInt((hex || '#2ecc71').replace('#', ''), 16);
+  return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+}
+function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; centerCamera(); }
+window.addEventListener('resize', resizeCanvas);
+
+function centerCamera() {
+  const baseFit = Math.min(canvas.width / MAP_W, canvas.height / MAP_H);
+  cam.minZoom = baseFit * 0.65; cam.zoom = baseFit * 1.85;
+  cam.x = (canvas.width - MAP_W * cam.zoom) / 2; cam.y = (canvas.height - MAP_H * cam.zoom) / 2;
+}
+function focusCameraOnSpawn(pt) {
+  if (!pt) return;
+  cam.zoom = Math.min(cam.maxZoom, Math.max(cam.minZoom, 3.2));
+  cam.x = (canvas.width / 2) - (pt.x * cam.zoom); cam.y = (canvas.height / 2) - (pt.y * cam.zoom);
+}
+function getLocalFaction() { return factionMap.get((typeof netActive !== 'undefined' && netActive) ? myFactionId : 1); }
+function addToFrontier(f, idx) { if (f.inFrontier[idx] === 0) { f.inFrontier[idx] = 1; f.frontier.push(idx); } }
+
+function assignTile(f, x, y) {
+  const idx = y * MAP_W + x, prevOwner = ownerGrid[idx];
+  if (prevOwner === f.id) return;
+  if (prevOwner > 0) {
+    const enemy = factionMap.get(prevOwner);
+    if (enemy && enemy.tiles > 0) {
+      enemy.tiles--; enemy.sumX -= x; enemy.sumY -= y; enemy.inFrontier[idx] = 0;
+      enemy.lastAttackerId = f.id; enemy.attackedAt = netActive ? (currentTick * LOCKSTEP_TICK_MS) : performance.now();
+      if (enemy.tiles > 0) { enemy.centerX = enemy.sumX / enemy.tiles; enemy.centerY = enemy.sumY / enemy.tiles; }
+      const dxL = [1, -1, 0, 0], dyL = [0, 0, 1, -1];
+      for (let d = 0; d < 4; d++) {
+        const ex = x + dxL[d], ey = y + dyL[d];
+        if (ex >= 0 && ex < MAP_W && ey >= 0 && ey < MAP_H && ownerGrid[ey * MAP_W + ex] === enemy.id) addToFrontier(enemy, ey * MAP_W + ex);
+      }
+    }
+  }
+  ownerGrid[idx] = f.id; f.tiles++; f.sumX += x; f.sumY += y;
+  f.centerX = f.sumX / f.tiles; f.centerY = f.sumY / f.tiles;
+  addToFrontier(f, idx); markTileDirty(x, y);
+}
+
+function createFaction(id, name, color, teamId, x, y, isBot, isMinor, flagCode = '') {
+  const f = {
+    id, name, color, teamId, rgb: hexToRgb(color), flag: id === 1 && !netActive ? playerFlag : flagCode,
+    troops: isMinor ? (120 + Math.floor(matchRandom() * 100)) : 624, lastGain: 0, tiles: 0,
+    frontier: [], inFrontier: new Uint8Array(MAP_W * MAP_H), attackTroops: 0, targetId: 0,
+    lastAttackerId: 0, attackedAt: 0, allies: new Set(), centerX: x, centerY: y, sumX: 0, sumY: 0,
+    isBot, isMinor, aiActive: false, aiEndTime: 0,
+    aiTimer: isMinor ? (2200 + matchRandom() * 2500) : (600 + matchRandom() * 1000)
+  };
+  factions.push(f); factionMap.set(id, f);
+  const r = isMinor ? 6 : 9;
+  for (let dy = -r; dy <= r; dy++) {
+    for (let dx = -r; dx <= r; dx++) {
+      if (dx * dx + dy * dy <= r * r) {
+        const nx = x + dx, ny = y + dy;
+        if (nx >= 0 && nx < MAP_W && ny >= 0 && ny < MAP_H && mapGrid[ny * MAP_W + nx] === LAND && ownerGrid[ny * MAP_W + nx] === 0) assignTile(f, nx, ny);
+      }
+    }
+  }
+  return f;
+}
+
+function findRandomLand(minDistFromSpawn) {
+  for (let tries = 0; tries < 400; tries++) {
+    const rx = 40 + Math.floor(matchRandom() * (MAP_W - 80)), ry = 40 + Math.floor(matchRandom() * (MAP_H - 80));
+    if (mapGrid[ry * MAP_W + rx] === LAND && ownerGrid[ry * MAP_W + rx] === 0) {
+      if (!spawnPoint || Math.hypot(rx - spawnPoint.x, ry - spawnPoint.y) > minDistFromSpawn) return { x: rx, y: ry };
+    }
+  }
+  return null;
+}
+
+function generatePreviewDots() {
+  previewBotDots = [];
+  for (let i = 0; i < 140; i++) {
+    const rx = 25 + Math.floor(Math.random() * (MAP_W - 50)), ry = 25 + Math.floor(Math.random() * (MAP_H - 50));
+    if (mapGrid[ry * MAP_W + rx] === LAND) previewBotDots.push({ x: rx, y: ry });
+  }
+}
+function initBattle(remotePlayers = []) {
+  factions = []; factionMap.clear(); ships = []; emotes = []; ownerGrid.fill(0);
+  if (baseBuf32 && liveBuf32) liveBuf32.set(baseBuf32);
+  dirtyMinX = 0; dirtyMinY = 0; dirtyMaxX = MAP_W - 1; dirtyMaxY = MAP_H - 1; hasDirtyTiles = true;
+
+  const pal = TEAM_PALETTES[gameMode] || null;
+  const savedCol = netActive ? playerColor : (localStorage.getItem('tp_player_color') || playerColor);
+  let pCol = gameMode === 'zombie' ? '#ffffff' : savedCol, pTeam = 1;
+  if (gameMode.startsWith('teams') && pal) {
+    const idx = pal.indexOf(pCol);
+    pTeam = idx >= 0 ? (idx + 1) : 1;
+  }
+
+  createFaction(1, playerName, pCol, pTeam, spawnPoint.x, spawnPoint.y, false, false, playerFlag);
+  let nextId = 2;
+
+  remotePlayers.forEach((rp, idx) => {
+    let rCol = rp.color || '#3498db', rTeam = 2 + idx;
+    if (gameMode === 'zombie') { rTeam = 1; rCol = TEAM_PALETTES.whiteShades[(idx + 1) % 5]; }
+    else if (gameMode.startsWith('teams') && pal) {
+      const tIdx = pal.indexOf(rCol);
+      rTeam = tIdx >= 0 ? (tIdx + 1) : ((idx + 1) % pal.length) + 1;
+      rCol = pal[rTeam - 1];
+    }
+    const pt = rp.spawn || findRandomLand(50);
+    if (pt) createFaction(nextId++, rp.name || 'Player', rCol, rTeam, pt.x, pt.y, false, false, rp.flag || '');
+  });
+
+  const humanCount = 1 + remotePlayers.length;
+  if (gameMode === '1v1') {
+    if (humanCount < 2) {
+      const pt = findRandomLand(200);
+      if (pt) {
+        const bot = createFaction(nextId++, BOT_NAMES[0], '#e74c3c', 2, pt.x, pt.y, true, false);
+        const multMap = { easy: 1.25, medium: 1.6, hard: 2.0, vhard: 2.5, extreme: 3.0 };
+        bot.troops = Math.round(624 * (multMap[difficulty] || 1.6)); bot.aiTimer = 300;
+      }
+    }
+  } else if (gameMode === 'zombie') {
+    for (let i = 0; i < Math.max(0, 8 - humanCount); i++) {
+      const pt = findRandomLand(35);
+      if (pt) createFaction(nextId++, 'Guard ' + (i + 1), TEAM_PALETTES.whiteShades[i % 5], 1, pt.x, pt.y, true, false);
+    }
+    for (let i = 0; i < 14; i++) {
+      const pt = findRandomLand(75);
+      if (pt) createFaction(nextId++, 'Shadow ' + (i + 1), TEAM_PALETTES.blackShades[i % 5], 2, pt.x, pt.y, true, false);
+    }
+  } else if (gameMode.startsWith('teams') && pal) {
+    for (let i = 0; i < Math.max(0, 24 - humanCount); i++) {
+      const tIdx = (i + 1) % pal.length, pt = findRandomLand(50);
+      if (pt) createFaction(nextId++, BOT_NAMES[i % BOT_NAMES.length], pal[tIdx], tIdx + 1, pt.x, pt.y, true, false);
+    }
+  } else {
+    for (let i = 0; i < Math.max(0, 25 - humanCount); i++) {
+      const pt = findRandomLand(55);
+      if (pt) createFaction(nextId++, BOT_NAMES[i % BOT_NAMES.length], TEAM_PALETTES.br10[i % 20], nextId, pt.x, pt.y, true, false);
+    }
+  }
+
+  if (gameMode !== '1v1') {
+    for (let i = 0; i < 140; i++) {
+      const pt = findRandomLand(20);
+      if (pt) createFaction(nextId++, 'Bot', '#7f8c8d', 999 + i, pt.x, pt.y, true, true);
+    }
+  }
+
+  for (let a of factions) {
+    a.allies.clear();
+    for (let b of factions) {
+      if (a.id !== b.id && !a.isMinor && !b.isMinor && a.teamId === b.teamId) a.allies.add(b.id);
+    }
+  }
+  updateMapVisuals();
+}
+
+function beginActualMatch(remotePlayers = []) {
+  document.getElementById('spawn-msg')?.classList.add('hidden');
+  document.getElementById('map-intel-card')?.classList.add('hidden');
+  if (!netActive) initBattle(remotePlayers);
+  gameState = 'PLAYING'; autoActive = false;
+  showBattleControls(true); focusCameraOnSpawn(spawnPoint); updateUI();
+}
+
+function isBorderingTarget(f, targetId) {
+  const dxL = [1, -1, 0, 0], dyL = [0, 0, 1, -1];
+  for (let i = 0; i < f.frontier.length; i++) {
+    const idx = f.frontier[i];
+    if (ownerGrid[idx] !== f.id) continue;
+    const cx = idx % MAP_W, cy = (idx / MAP_W) | 0;
+    for (let d = 0; d < 4; d++) {
+      const nx = cx + dxL[d], ny = cy + dyL[d];
+      if (nx >= 0 && nx < MAP_W && ny >= 0 && ny < MAP_H && mapGrid[ny * MAP_W + nx] === LAND && ownerGrid[ny * MAP_W + nx] === targetId) return true;
+    }
+  }
+  return false;
+}
+function getExactCoastalPixel(targetOwnerId, refX, refY) {
+  let bestPt = null, bestDist = Infinity;
+  for (let y = 1; y < MAP_H - 1; y++) {
+    for (let x = 1; x < MAP_W - 1; x++) {
+      const idx = y * MAP_W + x;
+      if (mapGrid[idx] !== LAND || ownerGrid[idx] !== targetOwnerId) continue;
+      if (mapGrid[idx - 1] === SEA || mapGrid[idx + 1] === SEA || mapGrid[idx - MAP_W] === SEA || mapGrid[idx + MAP_W] === SEA) {
+        const d = Math.hypot(x - refX, y - refY);
+        if (d < bestDist) { bestDist = d; bestPt = { x, y }; }
+      }
+    }
+  }
+  return bestPt;
+}
+
+function getAttackerLaunchCoast(attackerId, targetX, targetY) {
+  let bestCoast = null, bestDist = Infinity;
+  for (let y = 1; y < MAP_H - 1; y += 2) {
+    for (let x = 1; x < MAP_W - 1; x += 2) {
+      const idx = y * MAP_W + x;
+      if (ownerGrid[idx] !== attackerId) continue;
+      if (mapGrid[idx - 1] === SEA || mapGrid[idx + 1] === SEA || mapGrid[idx - MAP_W] === SEA || mapGrid[idx + MAP_W] === SEA) {
+        const d = Math.hypot(x - targetX, y - targetY);
+        if (d < bestDist) { bestDist = d; bestCoast = { x, y }; }
+      }
+    }
+  }
+  return bestCoast;
+}
+
+function spawnEmote(x, y, text, ownerId = 0) {
+  let targetOwner = ownerId;
+  if (!targetOwner) {
+    let bestD = Infinity;
+    for (let f of factions) {
+      if (f.tiles > 0) {
+        const d = Math.hypot(f.centerX - x, f.centerY - y);
+        if (d < bestD) { bestD = d; targetOwner = f.id; }
+      }
+    }
+  }
+  if (targetOwner > 0) emotes = emotes.filter(e => e.ownerId !== targetOwner);
+  emotes.push({ x, y, text, ownerId: targetOwner, born: performance.now() });
+}
+
+function applyFactionAttack(attacker, tx, ty, pct) {
+  if (!attacker || attacker.tiles === 0 || tx < 0 || tx >= MAP_W || ty < 0 || ty >= MAP_H || mapGrid[ty * MAP_W + tx] !== LAND) return;
+  const clickedOwner = ownerGrid[ty * MAP_W + tx];
+  if (clickedOwner === attacker.id) return;
+  const sendAmount = Math.floor(attacker.troops * (pct / 100));
+  if (sendAmount < 2) return;
+
+  if (clickedOwner > 0 && attacker.allies.has(clickedOwner)) {
+    const allyObj = factionMap.get(clickedOwner);
+    if (allyObj && allyObj.teamId !== attacker.teamId) {
+      attacker.allies.delete(clickedOwner); allyObj.allies.delete(attacker.id);
+      spawnEmote(allyObj.centerX, allyObj.centerY, '💔', allyObj.id);
+    } else return;
+  }
+
+  if (isBorderingTarget(attacker, clickedOwner)) {
+    attacker.troops -= sendAmount;
+    if (attacker.targetId === clickedOwner && attacker.attackTroops > 0) attacker.attackTroops += sendAmount;
+    else {
+      if (attacker.attackTroops > 0) attacker.troops += Math.floor(attacker.attackTroops * 0.85);
+      attacker.attackTroops = sendAmount; attacker.targetId = clickedOwner;
+    }
+    return;
+  }
+
+  const targetObj = clickedOwner > 0 ? factionMap.get(clickedOwner) : null;
+  if (targetObj && targetObj.teamId === attacker.teamId) return;
+
+  const landingPt = getExactCoastalPixel(clickedOwner, tx, ty);
+  if (landingPt) {
+    const launchPt = getAttackerLaunchCoast(attacker.id, landingPt.x, landingPt.y);
+    if (launchPt) {
+      attacker.troops -= sendAmount;
+      ships.push({ ownerId: attacker.id, color: attacker.color, troops: sendAmount, x: launchPt.x, y: launchPt.y, tx: landingPt.x, ty: landingPt.y });
+      return;
+    }
+  }
+  if (attacker === getLocalFaction()) spawnEmote(tx, ty, '🚫', attacker.id);
+}
+
+let _audioCtx = null;
+function triggerAttackHaptic(troopCount = 0) {
+  const ms = troopCount > 2000 ? 45 : troopCount > 500 ? 30 : 18;
+  try {
+    if (window.Android && typeof window.Android.vibrate === 'function') window.Android.vibrate(ms);
+    else if (navigator && typeof navigator.vibrate === 'function') navigator.vibrate(ms);
+  } catch (e) {}
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) {
+      if (!_audioCtx) _audioCtx = new AC();
+      if (_audioCtx.state === 'suspended') _audioCtx.resume();
+      const osc = _audioCtx.createOscillator(), gain = _audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(troopCount > 1000 ? 95 : 130, _audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.08, _audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, _audioCtx.currentTime + 0.045);
+      osc.connect(gain); gain.connect(_audioCtx.destination);
+      osc.start(); osc.stop(_audioCtx.currentTime + 0.045);
+    }
+  } catch (e) {}
+}
+
+
+function executeAttackAt(tx, ty) {
+  const me = getLocalFaction();
+  if (me && me.tiles > 0) {
+    const sendAmt = Math.floor(me.troops * (attackPercent / 100));
+    if (sendAmt >= 2) triggerAttackHaptic(sendAmt);
+  }
+  if (netActive) { sendNetCmd('ATK', { tx, ty, pct: attackPercent }); return; }
+  if (me) applyFactionAttack(me, tx, ty, attackPercent);
+}
+
+
+function expandBorders(f) {
+  if (f.attackTroops < 1 || f.tiles === 0) { f.attackTroops = 0; return; }
+  if (f.targetId > 0) {
+    const te = factionMap.get(f.targetId);
+    if (te && te.attackTroops > 0 && te.targetId === f.id) {
+      const clash = Math.min(f.attackTroops, te.attackTroops);
+      f.attackTroops -= clash; te.attackTroops -= clash;
+      if (te.attackTroops <= 0) { te.attackTroops = 0; te.targetId = 0; }
+      if (f.attackTroops <= 0) { f.attackTroops = 0; f.targetId = 0; return; }
+    }
+  }
+
+  let maxSteps = Math.min(Math.ceil(f.attackTroops * 1.15), 220);
+  if (f.targetId > 0) {
+    const enemy = factionMap.get(f.targetId);
+    if (enemy && enemy.tiles > 0) maxSteps = Math.max(2, Math.min(Math.ceil((enemy.tiles / 576) * (f.attackTroops / Math.max(50, enemy.troops * 0.45)) * 1.4), 850));
+  }
+
+  let stepsDone = 0;
+  const dxL = [1, -1, 0, 0], dyL = [0, 0, 1, -1], newFrontier = [];
+  for (let i = 0; i < f.frontier.length; i++) {
+    const idx = f.frontier[i];
+    if (ownerGrid[idx] !== f.id) { f.inFrontier[idx] = 0; continue; }
+    const cx = idx % MAP_W, cy = (idx / MAP_W) | 0;
+    let hasValid = false;
+    for (let d = 0; d < 4; d++) {
+      const nx = cx + dxL[d], ny = cy + dyL[d];
+      if (nx < 0 || nx >= MAP_W || ny < 0 || ny >= MAP_H) continue;
+      const nIdx = ny * MAP_W + nx;
+      if (mapGrid[nIdx] !== LAND) continue;
+      const tOwn = ownerGrid[nIdx];
+      if (tOwn === f.id) continue;
+      hasValid = true;
+      if (stepsDone < maxSteps && f.attackTroops >= 0.4 && ((f.targetId === 0 && tOwn === 0) || (f.targetId > 0 && tOwn === f.targetId))) {
+        if (tOwn === 0) { assignTile(f, nx, ny); f.attackTroops -= 0.42; stepsDone++; }
+        else {
+          const enemy = factionMap.get(tOwn);
+          if (enemy && !f.allies.has(enemy.id) && enemy.teamId !== f.teamId) {
+            const ept = enemy.troops / Math.max(enemy.tiles, 1), cost = Math.max(0.45, ept * 0.55);
+            if (f.attackTroops >= cost) {
+              f.attackTroops -= cost; enemy.troops = Math.max(0, enemy.troops - Math.min(enemy.troops, ept * 0.85));
+              assignTile(f, nx, ny); stepsDone++;
+            } else f.attackTroops = 0;
           }
         }
       }
     }
-  }, true);
+    if (hasValid) newFrontier.push(idx); else f.inFrontier[idx] = 0;
+  }
+  f.frontier = newFrontier;
+  if (stepsDone === 0) { f.troops += Math.floor(f.attackTroops * 0.85); f.attackTroops = 0; f.targetId = 0; }
+}
+
+function runChampionAIForFaction(f) {
+  if (!f || f.tiles === 0 || f.attackTroops > f.troops * 0.18) return;
+  let hasEmpty = false, minorTarget = null, weakestMajor = null;
+  const neighbors = new Set(), dxL = [1, -1, 0, 0], dyL = [0, 0, 1, -1];
+
+  for (let i = 0; i < f.frontier.length; i++) {
+    const idx = f.frontier[i];
+    if (ownerGrid[idx] !== f.id) continue;
+    const cx = idx % MAP_W, cy = (idx / MAP_W) | 0;
+    for (let d = 0; d < 4; d++) {
+      const nx = cx + dxL[d], ny = cy + dyL[d];
+      if (nx >= 0 && nx < MAP_W && ny >= 0 && ny < MAP_H && mapGrid[ny * MAP_W + nx] === LAND) {
+        const own = ownerGrid[ny * MAP_W + nx];
+        if (own === 0) hasEmpty = true;
+        else if (own !== f.id) {
+          neighbors.add(own);
+          const enemy = factionMap.get(own);
+          if (enemy && enemy.tiles > 0 && !f.allies.has(own) && enemy.teamId !== f.teamId) {
+            if (enemy.isMinor) { if (!minorTarget || enemy.troops < minorTarget.troops) minorTarget = enemy; }
+            else { if (!weakestMajor || enemy.troops < weakestMajor.troops) weakestMajor = enemy; }
+          }
+        }
+      }
+    }
+  }
+
+  if (hasEmpty && f.troops > 65) { const send = Math.floor(f.troops * 0.19); f.troops -= send; f.attackTroops += send; f.targetId = 0; return; }
+  if (minorTarget && f.troops > minorTarget.troops * 1.8 && f.troops > f.tiles * 7) { const send = Math.floor(f.troops * 0.18); f.troops -= send; f.attackTroops += send; f.targetId = minorTarget.id; return; }
+
+  const activeEnemiesCount = factions.filter(x => x.tiles > 0 && !x.isMinor && x.teamId !== f.teamId).length;
+  if (gameMode === 'br' && activeEnemiesCount > 2 && f.allies.size < 2) {
+    for (let nid of neighbors) {
+      const nb = factionMap.get(nid);
+      if (nb && !nb.isMinor && !f.allies.has(nid) && nb.troops >= f.troops * 0.9) {
+        f.allies.add(nid); nb.allies.add(f.id); spawnEmote(nb.centerX, nb.centerY, '🤝', nb.id); break;
+      }
+    }
+  } else if (activeEnemiesCount <= 1 && f.allies.size > 0) f.allies.clear();
+
+  if (weakestMajor) {
+    const maxCap = Math.max(2500, f.tiles * 120);
+    if ((f.troops > weakestMajor.troops * 1.35 && f.troops > f.tiles * 13) || f.troops > maxCap * 0.70) {
+      const send = Math.floor(f.troops * 0.32); f.troops -= send; f.attackTroops += send; f.targetId = weakestMajor.id; return;
+    }
+  }
+
+  const now = netActive ? (currentTick * LOCKSTEP_TICK_MS) : performance.now();
+  if (now > shipCooldown && ships.filter(s => s.ownerId === f.id).length < 2 && f.troops > f.tiles * 14) {
+    const backTarget = findRandomLand(30);
+    if (backTarget && ownerGrid[backTarget.y * MAP_W + backTarget.x] !== f.id) {
+      const landingPt = getExactCoastalPixel(ownerGrid[backTarget.y * MAP_W + backTarget.x], backTarget.x, backTarget.y);
+      if (landingPt) {
+        const launchPt = getAttackerLaunchCoast(f.id, landingPt.x, landingPt.y);
+        if (launchPt) {
+          const send = Math.floor(f.troops * 0.16);
+          if (send >= 40) {
+            f.troops -= send;
+            ships.push({ ownerId: f.id, color: f.color, troops: send, x: launchPt.x, y: launchPt.y, tx: landingPt.x, ty: landingPt.y });
+            shipCooldown = now + 3500;
+          }
+        }
+      }
+    }
+  }
+}
+
+function updateBotAI(f, dt) {
+  if (!f.isBot || f.tiles === 0) return;
+  f.aiTimer -= dt;
+  if (f.aiTimer > 0) return;
+
+  const cfg = DIFFICULTY_CFG[difficulty] || DIFFICULTY_CFG.easy;
+  f.aiTimer = f.isMinor ? (2400 + matchRandom() * 2000) : (cfg.aiIntervalMin + matchRandom() * cfg.aiIntervalRand);
+  if (gameMode === '1v1' && !f.isMinor && f.aiTimer > 600) f.aiTimer = 450;
+
+  const minTroops = f.isMinor ? 95 : 140;
+  if (f.troops < minTroops || f.attackTroops > f.troops * 0.30) return;
+
+  const pctRange = cfg.sendPctMax - cfg.sendPctMin + 1;
+  let pct = f.isMinor ? (6 + Math.floor(matchRandom() * 4)) : (cfg.sendPctMin + Math.floor(matchRandom() * pctRange));
+  if (!f.isMinor && f.troops > f.tiles * 35) pct = Math.max(pct, 25);
+
+  const sendAmount = Math.floor(f.troops * (pct / 100));
+  if (sendAmount < 5) return;
+
+  if (!f.isMinor && f.lastAttackerId > 0 && matchRandom() < cfg.defendChance) {
+    const attacker = factionMap.get(f.lastAttackerId);
+    if (attacker && attacker.tiles > 0 && !f.allies.has(attacker.id) && attacker.teamId !== f.teamId) {
+      f.troops -= sendAmount; f.attackTroops += sendAmount; f.targetId = attacker.id; f.lastAttackerId = 0; return;
+    }
+  }
+
+  const neighbors = new Set();
+  let hasEmpty = false;
+  const dxL = [1, -1, 0, 0], dyL = [0, 0, 1, -1];
+  for (let i = 0; i < f.frontier.length; i += 2) {
+    const idx = f.frontier[i];
+    if (ownerGrid[idx] !== f.id) continue;
+    const cx = idx % MAP_W, cy = (idx / MAP_W) | 0;
+    for (let d = 0; d < 4; d++) {
+      const nx = cx + dxL[d], ny = cy + dyL[d];
+      if (nx >= 0 && nx < MAP_W && ny >= 0 && ny < MAP_H && mapGrid[ny * MAP_W + nx] === LAND) {
+        const own = ownerGrid[ny * MAP_W + nx];
+        if (own === 0) hasEmpty = true; else if (own !== f.id) neighbors.add(own);
+      }
+    }
+  }
+
+  if (hasEmpty) { f.troops -= sendAmount; f.attackTroops += sendAmount; f.targetId = 0; }
+  else if (neighbors.size > 0) {
+    let bestTarget = null, bestScore = -Infinity;
+    neighbors.forEach(nid => {
+      const enemy = factionMap.get(nid);
+      if (enemy && enemy.tiles > 0 && !f.allies.has(nid) && enemy.teamId !== f.teamId) {
+        let score = (f.troops - enemy.troops) + (enemy.isMinor ? 800 : 0);
+        if (!f.isMinor && !enemy.isBot) score += (cfg.targetPlayerBonus || 0);
+        if (score > bestScore) { bestScore = score; bestTarget = enemy; }
+      }
+    });
+    if (bestTarget && (bestTarget.isMinor || f.troops > bestTarget.troops * 1.4 || matchRandom() < cfg.aggression)) {
+      f.troops -= sendAmount; f.attackTroops += sendAmount; f.targetId = bestTarget.id;
+    }
+  } else if (!f.isMinor && !ships.some(s => s.ownerId === f.id) && matchRandom() < cfg.shipChance) {
+    let targetEnemy = null, minD = Infinity;
+    for (let other of factions) {
+      if (other.id === f.id || other.tiles === 0 || other.teamId === f.teamId || f.allies.has(other.id)) continue;
+      const d = Math.hypot(other.centerX - f.centerX, other.centerY - f.centerY);
+      if (d < minD) { minD = d; targetEnemy = other; }
+    }
+    if (targetEnemy) {
+      const landingPt = getExactCoastalPixel(targetEnemy.id, f.centerX, f.centerY);
+      if (landingPt) {
+        const launchPt = getAttackerLaunchCoast(f.id, landingPt.x, landingPt.y);
+        if (launchPt) {
+          f.troops -= sendAmount;
+          ships.push({ ownerId: f.id, color: f.color, troops: sendAmount, x: launchPt.x, y: launchPt.y, tx: landingPt.x, ty: landingPt.y });
+        }
+      }
+    }
+  }
+}
+
+function stepSimulation(dt) {
+  const cfg = DIFFICULTY_CFG[difficulty] || DIFFICULTY_CFG.easy;
+  for (let i = ships.length - 1; i >= 0; i--) {
+    const s = ships[i], dx = s.tx - s.x, dy = s.ty - s.y, dist = Math.hypot(dx, dy);
+    if (dist < 1.8) {
+      const lx = Math.floor(s.tx), ly = Math.floor(s.ty);
+      if (lx >= 0 && lx < MAP_W && ly >= 0 && ly < MAP_H && mapGrid[ly * MAP_W + lx] === LAND) {
+        const f = factionMap.get(s.ownerId);
+        if (f && f.tiles > 0) {
+          const targetOwner = ownerGrid[ly * MAP_W + lx];
+          if (targetOwner === 0) { assignTile(f, lx, ly); f.attackTroops += s.troops; f.targetId = 0; }
+          else if (targetOwner !== f.id) {
+            const enemy = factionMap.get(targetOwner);
+            if (enemy && !f.allies.has(enemy.id) && enemy.teamId !== f.teamId) {
+              assignTile(f, lx, ly); f.attackTroops += s.troops; f.targetId = enemy.id;
+            } else f.troops += s.troops;
+          } else f.troops += s.troops;
+        }
+      }
+      ships.splice(i, 1);
+    } else { const speed = 0.026 * dt; s.x += (dx / dist) * speed; s.y += (dy / dist) * speed; }
+  }
+
+  growthTickTimer += dt;
+  const shouldGrow = growthTickTimer >= 650;
+  if (shouldGrow) growthTickTimer = 0;
+
+  for (let f of factions) {
+    if (f.tiles === 0) continue;
+    if (shouldGrow) {
+      const savingsBonus = f.troops > f.tiles * 12 ? 1.25 : 1.0;
+      const baseGrowth = Math.max(2, Math.floor((f.tiles * 0.14 + f.troops * 0.024) * savingsBonus));
+      let finalGrowth = f.isMinor ? Math.max(1, Math.floor(baseGrowth * 0.35)) : (f.isBot ? Math.max(1, Math.floor(baseGrowth * cfg.botGrowthMult)) : baseGrowth);
+      if (gameMode === 'zombie' && f.isBot && !f.isMinor && f.teamId === 2 && (difficulty === 'easy' || difficulty === 'medium')) finalGrowth = Math.max(1, Math.floor(finalGrowth * 0.92));
+      else if (gameMode === '1v1' && f.isBot && !f.isMinor) {
+        const bonusMap = { easy: 4, medium: 12, hard: 24, vhard: 40, extreme: 60 };
+        finalGrowth += (bonusMap[difficulty] || 12);
+      }
+      const maxCap = Math.max(2500, f.tiles * 120);
+      f.troops = Math.min(f.troops + finalGrowth, maxCap); f.lastGain = finalGrowth;
+    }
+    updateBotAI(f, dt);
+    if (f.attackTroops > 0) expandBorders(f);
+  }
+    const me = getLocalFaction();
+  if (me && gameState === 'PLAYING' && typeof endGame === 'function') {
+    if (me.tiles === 0) {
+      endGame(false);
+      return;
+    }
+        const enemiesLeft = factions.filter(x => x.tiles > 0 && x.id !== me.id && x.teamId !== me.teamId && !me.allies.has(x.id)).length;
+    const myPct = totalLandTiles > 0 ? (me.tiles / totalLandTiles) * 100 : 0;
+    if (enemiesLeft === 0 || myPct >= 99.5) {
+      endGame(true);
+      return;
+    }
+    const maxEnemyPct = totalLandTiles > 0 ? Math.max(0, ...factions.filter(x => x.id !== me.id && x.teamId !== me.teamId && !me.allies.has(x.id)).map(x => (x.tiles / totalLandTiles) * 100)) : 0;
+    if (maxEnemyPct >= 99.5) {
+      endGame(false);
+    }
+
+  }
+
+}
+
+function updateGame(dt) {
+  if (gameState !== 'PLAYING') return;
+  if (!netActive) {
+    if (autoActive) {
+      const rem = Math.ceil((autoEndTime - performance.now()) / 1000);
+      const botBtn = document.getElementById('btn-autopilot');
+      if (rem <= 0) { autoActive = false; if (botBtn) { botBtn.classList.remove('ai-on'); botBtn.textContent = t('aiIdle'); } }
+      else { if (botBtn) { botBtn.classList.add('ai-on'); botBtn.textContent = `${t('aiActive')} (${rem}s)`; } const me = getLocalFaction(); if (me) runChampionAIForFaction(me); }
+    }
+    stepSimulation(dt); return;
+  }
+
+    const nowServer = (typeof getServerNow === 'function') ? getServerNow() : Date.now();
+  const targetTick = Math.max(0, Math.floor((nowServer - matchStartAt) / LOCKSTEP_TICK_MS));
+  let catchUp = 0;
+  while (currentTick < targetTick && catchUp < 120) {
+    catchUp++;
+    for (const [tKey, cmds] of cmdQueue.entries()) {
+      if (tKey <= currentTick) {
+        for (const c of cmds) {
+          const f = factionMap.get(uidToFactionId.get(c.uid));
+          if (!f) continue;
+          if (c.type === 'ATK') applyFactionAttack(f, c.tx, c.ty, c.pct || 15);
+          else if (c.type === 'AI') { f.aiActive = Boolean(c.on); f.aiEndTime = c.on ? (currentTick + 1200) : 0; }
+          else if (c.type === 'GIFT') {
+            const toF = factionMap.get(c.toId);
+            if (toF && f.troops > c.amt) { f.troops -= c.amt; toF.troops += c.amt; spawnEmote(toF.centerX, toF.centerY, `💰+${c.amt}`, toF.id); }
+          } else if (c.type === 'ALLY') {
+            const toF = factionMap.get(c.toId);
+            if (toF) { f.allies.add(toF.id); toF.allies.add(f.id); spawnEmote(toF.centerX, toF.centerY, '🤝', toF.id); }
+          } else if (c.type === 'EMOTE') spawnEmote(c.x, c.y, c.txt, c.ownerId || f.id);
+        }
+        cmdQueue.delete(tKey);
+      }
+    }
+
+    if (currentTick % 7 === 0) {
+      for (let f of factions) if (!f.isBot && f.aiActive && currentTick < f.aiEndTime) runChampionAIForFaction(f);
+    }
+    const me = getLocalFaction(), botBtn = document.getElementById('btn-autopilot');
+    if (me && botBtn) {
+      if (me.aiActive && currentTick < me.aiEndTime) {
+        const remSec = Math.ceil(((me.aiEndTime - currentTick) * LOCKSTEP_TICK_MS) / 1000);
+        botBtn.classList.add('ai-on'); botBtn.textContent = `${t('aiActive')} (${remSec}s)`;
+      } else { me.aiActive = false; autoActive = false; botBtn.classList.remove('ai-on'); botBtn.textContent = t('aiIdle'); }
+    }
+    stepSimulation(LOCKSTEP_TICK_MS); currentTick++;
+  }
+}
+function render() {
+  ctx.fillStyle = '#072540'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.save(); ctx.translate(cam.x, cam.y); ctx.scale(cam.zoom, cam.zoom);
+  ctx.imageSmoothingEnabled = false; ctx.drawImage(mapCanvas, 0, 0);
+
+  if (gameState === 'SPAWN') {
+    for (let d of previewBotDots) { ctx.beginPath(); ctx.arc(d.x, d.y, 2.2, 0, Math.PI * 2); ctx.fillStyle = 'rgba(203,213,225,0.45)'; ctx.fill(); }
+    const pulse = 3.8 + Math.sin(performance.now() * 0.008) * 1.1;
+    if (typeof activeLobbyPlayers !== 'undefined') {
+      activeLobbyPlayers.forEach(rp => {
+        if (rp && rp.spawn) {
+          ctx.beginPath(); ctx.arc(rp.spawn.x, rp.spawn.y, pulse, 0, Math.PI * 2); ctx.fillStyle = 'rgba(250,204,21,0.35)'; ctx.fill();
+          ctx.beginPath(); ctx.arc(rp.spawn.x, rp.spawn.y, 2.8, 0, Math.PI * 2); ctx.fillStyle = '#facc15'; ctx.fill();
+        }
+      });
+    }
+    if (spawnPoint) {
+      ctx.beginPath(); ctx.arc(spawnPoint.x, spawnPoint.y, 4.5, 0, Math.PI * 2); ctx.fillStyle = '#22c55e'; ctx.fill();
+      ctx.lineWidth = 1.2; ctx.strokeStyle = '#fff'; ctx.stroke();
+    }
+  }
+
+  for (let s of ships) {
+    ctx.beginPath(); ctx.arc(s.x, s.y, 2.4, 0, Math.PI * 2); ctx.fillStyle = s.color; ctx.fill();
+    ctx.lineWidth = 0.7; ctx.strokeStyle = '#ffffff'; ctx.stroke();
+  }
+
+  const meId = netActive ? myFactionId : 1;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  for (let f of factions) {
+    if ((f.tiles < 15 && f.id !== meId) || f.tiles === 0) continue;
+    const radius = Math.sqrt(f.tiles / Math.PI);
+    let fontSize = Math.max(3.5, Math.min(radius * 0.42, 22));
+    if (f.id === meId && f.tiles < 60) fontSize = 4.2;
+    if (fontSize * cam.zoom < 4.5 && f.id !== meId) continue;
+
+    const showTag = (f.id === meId || !f.isMinor);
+    const numY = showTag ? f.centerY + fontSize * 0.62 : f.centerY;
+    if (showTag) {
+      const myPower = f.tiles * 10 + f.troops;
+      let isLeader = true;
+      for (let other of factions) { if (other.id !== f.id && other.tiles > 0 && (other.tiles * 10 + other.troops) > myPower) { isLeader = false; break; } }
+      ctx.font = `900 ${fontSize}px sans-serif`;
+      const nameY = f.centerY - fontSize * 0.48;
+      ctx.lineWidth = Math.max(0.5, fontSize * 0.14); ctx.strokeStyle = 'rgba(0,0,0,0.92)'; ctx.strokeText(f.name, f.centerX, nameY);
+      ctx.fillStyle = f.id === meId ? '#ffeaa7' : '#ffffff'; ctx.fillText(f.name, f.centerX, nameY);
+
+      let topOffset = nameY - fontSize * 0.65;
+      if (f.flag && FLAG_IMGS[f.flag]) {
+        const fw = fontSize * 1.45, fh = fontSize * 0.96, fy = topOffset - fh;
+        ctx.drawImage(FLAG_IMGS[f.flag], f.centerX - fw / 2, fy, fw, fh);
+        ctx.lineWidth = 0.35; ctx.strokeStyle = '#000'; ctx.strokeRect(f.centerX - fw / 2, fy, fw, fh);
+        topOffset = fy - fontSize * 0.25;
+      }
+      if (isLeader) { ctx.font = `${Math.max(5.5, fontSize * 1.15)}px sans-serif`; ctx.fillText('👑', f.centerX, topOffset - fontSize * 0.45); }
+    }
+
+    const numFont = fontSize * (showTag ? 0.85 : 1.0);
+    ctx.font = `700 ${numFont}px monospace`;
+    const numStr = formatTroops(f.troops);
+    ctx.lineWidth = Math.max(0.45, numFont * 0.14); ctx.strokeStyle = 'rgba(0,0,0,0.92)'; ctx.strokeText(numStr, f.centerX, numY);
+    ctx.fillStyle = f.id === meId ? '#55efc4' : '#e0f7fa'; ctx.fillText(numStr, f.centerX, numY);
+  }
+
+  const now = performance.now();
+  for (let i = emotes.length - 1; i >= 0; i--) {
+    const em = emotes[i], age = now - em.born;
+    if (age > 10000) { emotes.splice(i, 1); continue; }
+    let drawX = em.x, drawY = em.y, emSize = 11;
+    const owner = em.ownerId ? factionMap.get(em.ownerId) : null;
+    if (owner && owner.tiles > 0) {
+      const radius = Math.sqrt(owner.tiles / Math.PI);
+      let fontSize = Math.max(3.5, Math.min(radius * 0.42, 22));
+      if (owner.id === meId && owner.tiles < 60) fontSize = 4.2;
+      emSize = Math.max(5.5, fontSize * 1.35); drawX = owner.centerX;
+      const nameY = owner.centerY - fontSize * 0.48;
+      let topY = nameY - fontSize * 0.85;
+      if (owner.flag && FLAG_IMGS[owner.flag]) topY -= fontSize * 1.15;
+      drawY = topY - emSize * 0.35;
+    }
+    ctx.globalAlpha = age > 9000 ? 1 - ((age - 9000) / 1000) : 1;
+    ctx.font = `bold ${emSize}px sans-serif`;
+    ctx.lineWidth = Math.max(0.6, emSize * 0.14); ctx.strokeStyle = 'rgba(0,0,0,0.85)'; ctx.strokeText(em.text, drawX, drawY);
+    ctx.fillStyle = '#fff'; ctx.fillText(em.text, drawX, drawY); ctx.globalAlpha = 1;
+  }
+  ctx.restore();
+}
+/* === الدوائر العائمة === */
+function buildSignalsGrid(targetX, targetY, targetOwnerId) {
+  const grid = document.createElement('div');
+  grid.className = 'circle-sub-grid hidden-grid';
+  ['🔥', '⚔️', '🛡️', '🏹', '💣', '💥', '⬆️', '⬇️', '⬅️', '➡️', '🎯', '🆘'].forEach(sig => {
+    const sb = document.createElement('button');
+    sb.type = 'button'; sb.textContent = sig;
+    sb.style.cssText = 'width:38px;height:38px;border-radius:50%;border:1.5px solid #38bdf8;background:#0f2940;color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;';
+    sb.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (netActive) sendNetCmd('EMOTE', { x: targetX, y: targetY, txt: sig, ownerId: targetOwnerId });
+      else spawnEmote(targetX, targetY, sig, targetOwnerId);
+      document.getElementById('diplo-bar').classList.add('hidden');
+    });
+    grid.appendChild(sb);
+  });
+  return grid;
+}
+
+function openContextMenu(mode, tx, ty, targetId) {
+  const dBar = document.getElementById('diplo-bar'), body = document.getElementById('diplo-dynamic-body'), me = getLocalFaction();
+  if (!dBar || !body || !me) return;
+  body.innerHTML = ''; dBar.classList.remove('hidden');
+
+  const sx = Math.min(window.innerWidth - 135, Math.max(135, tx * cam.zoom + cam.x));
+  const sy = Math.min(window.innerHeight - 135, Math.max(115, ty * cam.zoom + cam.y));
+  dBar.style.left = sx + 'px'; dBar.style.top = sy + 'px';
+
+  const mainBtnStyle = 'width:50px;height:50px;border-radius:50%;border:2.5px solid #ffffff;color:#fff;font-size:22px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 5px 14px rgba(0,0,0,0.85);flex-shrink:0;';
+  const subBtnStyle = 'width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.85);color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 3px 8px rgba(0,0,0,0.85);';
+
+  if (mode === 'SELF') {
+    const row = document.createElement('div'); row.className = 'circle-main-row';
+    const tFlags = document.createElement('button'); tFlags.type = 'button'; tFlags.textContent = '🏳️'; tFlags.style.cssText = mainBtnStyle + 'background:#0284c7;';
+    const tFaces = document.createElement('button'); tFaces.type = 'button'; tFaces.textContent = '😊'; tFaces.style.cssText = mainBtnStyle + 'background:#f59e0b;';
+    const pFlags = document.createElement('div'); pFlags.className = 'circle-sub-grid hidden-grid';
+
+    const clr = document.createElement('button'); clr.type = 'button'; clr.textContent = '🧹'; clr.style.cssText = subBtnStyle + 'background:#334155;';
+    clr.addEventListener('click', (e) => {
+      e.stopPropagation(); playerFlag = ''; localStorage.removeItem('tp_player_flag');
+      me.flag = ''; refreshFlagIcons(); updateUI(); dBar.classList.add('hidden');
+    });
+    pFlags.appendChild(clr);
+
+    Object.keys(FLAGS_DATA).forEach(code => {
+      const fb = document.createElement('button'); fb.type = 'button'; fb.style.cssText = subBtnStyle + 'background:#0f2940;';
+      fb.innerHTML = `<img src="${getFlagDataUrl(code)}" style="width:23px;height:15px;border-radius:2px;pointer-events:none;">`;
+      fb.addEventListener('click', (e) => {
+        e.stopPropagation(); playerFlag = code; localStorage.setItem('tp_player_flag', code);
+        me.flag = code; refreshFlagIcons(); updateUI(); dBar.classList.add('hidden');
+      });
+      pFlags.appendChild(fb);
+    });
+
+    const pFaces = document.createElement('div'); pFaces.className = 'circle-sub-grid hidden-grid';
+    ['😀', '😂', '😎', '😡', '😭', '😱', '🤔', '🥳', '😈', '💀', '👑', '❤️'].forEach(em => {
+      const eb = document.createElement('button'); eb.type = 'button'; eb.textContent = em; eb.style.cssText = subBtnStyle + 'background:#0f2940;';
+      eb.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (netActive) sendNetCmd('EMOTE', { x: me.centerX, y: me.centerY, txt: em, ownerId: me.id });
+        else spawnEmote(me.centerX, me.centerY, em, me.id);
+        dBar.classList.add('hidden');
+      });
+      pFaces.appendChild(eb);
+    });
+
+    tFlags.addEventListener('click', (e) => { e.stopPropagation(); const w = pFlags.classList.contains('hidden-grid'); pFlags.classList.toggle('hidden-grid', !w); pFaces.classList.add('hidden-grid'); });
+    tFaces.addEventListener('click', (e) => { e.stopPropagation(); const w = pFaces.classList.contains('hidden-grid'); pFaces.classList.toggle('hidden-grid', !w); pFlags.classList.add('hidden-grid'); });
+    row.append(tFlags, tFaces); body.append(row, pFlags, pFaces); return;
+  }
+
+  if (mode === 'EMPTY') {
+    const row = document.createElement('div'); row.className = 'circle-main-row';
+    const bAtk = document.createElement('button'); bAtk.type = 'button'; bAtk.textContent = '⚔️'; bAtk.style.cssText = mainBtnStyle + 'background:#22c55e;';
+    bAtk.addEventListener('click', (e) => { e.stopPropagation(); executeAttackAt(tx, ty); dBar.classList.add('hidden'); });
+    row.appendChild(bAtk); body.appendChild(row); return;
+  }
+
+  const target = factionMap.get(targetId);
+  if (!target) return;
+
+  if (mode === 'ENEMY') {
+    const row = document.createElement('div'); row.className = 'circle-main-row';
+    const bAtk = document.createElement('button'); bAtk.type = 'button'; bAtk.textContent = '⚔️'; bAtk.style.cssText = mainBtnStyle + 'background:#dc2626;';
+    bAtk.addEventListener('click', (e) => { e.stopPropagation(); executeAttackAt(tx, ty); dBar.classList.add('hidden'); });
+    const bAlly = document.createElement('button'); bAlly.type = 'button'; bAlly.textContent = '🤝'; bAlly.style.cssText = mainBtnStyle + 'background:#16a34a;';
+    bAlly.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if ((me.troops / (target.troops + 1)) >= 0.65 && Math.random() < 0.75) {
+        if (netActive) sendNetCmd('ALLY', { toId: target.id });
+        else { me.allies.add(target.id); target.allies.add(me.id); spawnEmote(target.centerX, target.centerY, '🤝', target.id); }
+      } else spawnEmote(target.centerX, target.centerY, '❌', target.id);
+      dBar.classList.add('hidden');
+    });
+    const bSig = document.createElement('button'); bSig.type = 'button'; bSig.textContent = '😊'; bSig.style.cssText = mainBtnStyle + 'background:#f59e0b;';
+    const sigBox = buildSignalsGrid(target.centerX, target.centerY, target.id);
+    bSig.addEventListener('click', (e) => { e.stopPropagation(); sigBox.classList.toggle('hidden-grid'); });
+    row.append(bAtk, bAlly, bSig); body.append(row, sigBox); return;
+  }
+
+  if (mode === 'FRIEND') {
+    const row = document.createElement('div'); row.className = 'circle-main-row';
+    const bSup = document.createElement('button'); bSup.type = 'button'; bSup.textContent = '💰'; bSup.style.cssText = mainBtnStyle + 'background:#d97706;';
+    bSup.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const gift = Math.floor(me.troops * (attackPercent / 100));
+      if (gift >= 5 && me.troops > gift) {
+        if (netActive) sendNetCmd('GIFT', { toId: target.id, amt: gift });
+        else { me.troops -= gift; target.troops += gift; spawnEmote(target.centerX, target.centerY, `💰+${gift}`, target.id); updateUI(); }
+      } else spawnEmote(me.centerX, me.centerY, '⚠️', me.id);
+      dBar.classList.add('hidden');
+    });
+    const bSig = document.createElement('button'); bSig.type = 'button'; bSig.textContent = '😊'; bSig.style.cssText = mainBtnStyle + 'background:#f59e0b;';
+    const sigBox = buildSignalsGrid(target.centerX, target.centerY, target.id);
+    bSig.addEventListener('click', (e) => { e.stopPropagation(); sigBox.classList.toggle('hidden-grid'); });
+    row.append(bSup, bSig);
+    if (target.teamId !== me.teamId) {
+      const bBreak = document.createElement('button'); bBreak.type = 'button'; bBreak.textContent = '💔'; bBreak.style.cssText = mainBtnStyle + 'background:#dc2626;';
+      bBreak.addEventListener('click', (e) => { e.stopPropagation(); executeAttackAt(tx, ty); dBar.classList.add('hidden'); });
+      row.appendChild(bBreak);
+    }
+    body.append(row, sigBox);
+  }
+}
+
+/* === نظام الضغطة الواحدة السريعة وإغلاق الدوائر عند لمس مكان آخر === */
+let singleTapTimer = null;
+let lastTapInfo = { x: -1, y: -1, owner: -1, time: 0 };
+
+function handleMapTap(tx, ty) {
+  const me = getLocalFaction();
+  if (!me || me.tiles === 0) return;
+  
+  const clickedType = mapGrid[ty * MAP_W + tx];
+  const dBar = document.getElementById('diplo-bar');
+  const isMenuOpen = dBar && !dBar.classList.contains('hidden');
+  
+  if (clickedType === SEA) {
+    clearTimeout(singleTapTimer);
+    if (isMenuOpen) dBar.classList.add('hidden');
+    lastTapInfo = { x: -1, y: -1, owner: -1, time: 0 };
+    return;
+  }
+  
+  const clickedOwner = ownerGrid[ty * MAP_W + tx];
+  const now = performance.now();
+  const isDoubleTap = (now - lastTapInfo.time < 320) &&
+    (lastTapInfo.owner === clickedOwner) &&
+    (Math.hypot(tx - lastTapInfo.x, ty - lastTapInfo.y) < 42);
+  
+  if (isDoubleTap) {
+    clearTimeout(singleTapTimer);
+    lastTapInfo = { x: -1, y: -1, owner: -1, time: 0 };
+    if (isMenuOpen) dBar.classList.add('hidden');
+    
+    if (clickedOwner === me.id) { openContextMenu('SELF', tx, ty, me.id); return; }
+    
+    if (clickedOwner > 0) {
+      const target = factionMap.get(clickedOwner);
+      if (target && (me.allies.has(clickedOwner) || target.teamId === me.teamId)) {
+        const gift = Math.floor(me.troops * (attackPercent / 100));
+        if (gift >= 5 && me.troops > gift) {
+          if (netActive) sendNetCmd('GIFT', { toId: target.id, amt: gift });
+          else {
+            me.troops -= gift;
+            target.troops += gift;
+            spawnEmote(target.centerX, target.centerY, `💰+${gift}`, target.id);
+            updateUI();
+          }
+        }
+        return;
+      }
+    }
+    executeAttackAt(tx, ty);
+    return;
+  }
+  
+  if (isMenuOpen) {
+    clearTimeout(singleTapTimer);
+    dBar.classList.add('hidden');
+    lastTapInfo = { x: tx, y: ty, owner: clickedOwner, time: now };
+    return;
+  }
+  
+  lastTapInfo = { x: tx, y: ty, owner: clickedOwner, time: now };
+  clearTimeout(singleTapTimer);
+  
+  singleTapTimer = setTimeout(() => {
+    lastTapInfo.time = 0;
+    if (clickedOwner === me.id) openContextMenu('SELF', tx, ty, me.id);
+    else if (clickedOwner === 0) openContextMenu('EMPTY', tx, ty, 0);
+    else {
+      const target = factionMap.get(clickedOwner);
+      if (!target) return;
+      const isFriend = me.allies.has(clickedOwner) || target.teamId === me.teamId;
+      openContextMenu(isFriend ? 'FRIEND' : 'ENEMY', tx, ty, clickedOwner);
+    }
+  }, 150);
+}
+
+function screenToMap(sx, sy) {
+  const rect = canvas.getBoundingClientRect();
+  return { x: Math.floor((sx - rect.left - cam.x) / cam.zoom), y: Math.floor((sy - rect.top - cam.y) / cam.zoom) };
+}
+let isDragging = false, lastTouch = { x: 0, y: 0 }, startTouch = { x: 0, y: 0 };
+let initialPinchDist = 0, initialZoom = 1, wasPinching = false;
+
+canvas.addEventListener('touchstart', (e) => {
+  if (e.touches.length === 1) {
+    isDragging = true; wasPinching = false;
+    const t = e.touches.item(0);
+    lastTouch = { x: t.clientX, y: t.clientY };
+    startTouch = { x: t.clientX, y: t.clientY };
+  } else if (e.touches.length === 2) {
+    isDragging = false; wasPinching = true;
+    const t1 = e.touches.item(0), t2 = e.touches.item(1);
+    initialPinchDist = Math.hypot(t1.clientX - t2.clientX, t1.clientY - t2.clientY);
+    initialZoom = cam.zoom;
+  }
+}, { passive: true });
+
+canvas.addEventListener('touchmove', (e) => {
+  e.preventDefault();
+  if (e.touches.length === 1 && isDragging && !wasPinching) {
+    const t = e.touches.item(0);
+    cam.x += t.clientX - lastTouch.x;
+    cam.y += t.clientY - lastTouch.y;
+    lastTouch = { x: t.clientX, y: t.clientY };
+  } else if (e.touches.length === 2) {
+    wasPinching = true;
+    const t1 = e.touches.item(0), t2 = e.touches.item(1);
+    const dist = Math.hypot(t1.clientX - t2.clientX, t1.clientY - t2.clientY);
+    if (initialPinchDist > 10) {
+      const midX = (t1.clientX + t2.clientX) / 2, midY = (t1.clientY + t2.clientY) / 2;
+      const newZoom = Math.min(cam.maxZoom, Math.max(cam.minZoom, initialZoom * (dist / initialPinchDist)));
+      cam.x = midX - (midX - cam.x) * (newZoom / cam.zoom);
+      cam.y = midY - (midY - cam.y) * (newZoom / cam.zoom);
+      cam.zoom = newZoom;
+    }
+  }
+}, { passive: false });
+
+canvas.addEventListener('touchend', (e) => {
+  if (e.touches.length === 0 && !wasPinching) {
+    if (Math.hypot(lastTouch.x - startTouch.x, lastTouch.y - startTouch.y) < 18) {
+      const pos = screenToMap(startTouch.x, startTouch.y);
+      if (pos.x >= 0 && pos.x < MAP_W && pos.y >= 0 && pos.y < MAP_H) {
+        if (gameState === 'SPAWN' && mapGrid[pos.y * MAP_W + pos.x] === LAND) {
+          spawnPoint = pos;
+          if (!isOnlineMode) document.getElementById('btn-start-now')?.classList.remove('hidden');
+          else if (typeof roomRef !== 'undefined' && roomRef) roomRef.child(`players/${MY_DEVICE_ID}/spawn`).set(pos).catch(() => {});
+        } else if (gameState === 'PLAYING') {
+          handleMapTap(pos.x, pos.y);
+        }
+      }
+    }
+  }
+  if (e.touches.length === 0) { isDragging = false; wasPinching = false; }
+});
+
+document.getElementById('btn-play')?.addEventListener('click', () => {
+  const inp = document.getElementById('inp-name');
+  playerName = (inp && inp.value.trim()) ? inp.value.trim() : 'user';
+  localStorage.setItem('tp_player_name', playerName);
+
+  generateMap();
+  generatePreviewDots();
+  centerCamera();
+  spawnPoint = null;
+  gameState = 'SPAWN';
+
+  document.getElementById('lobby-screen')?.classList.add('hidden');
+  document.getElementById('lobby-top-bar').style.display = 'none';
+  document.getElementById('btn-match-back').style.display = 'inline-flex';
+
+  showBattleControls(false);
+  document.getElementById('zoom-box')?.classList.remove('hidden');
+  document.getElementById('spawn-msg')?.classList.remove('hidden');
+  document.getElementById('btn-start-now')?.classList.add('hidden');
+  updateMapIntelCard();
+
+  if (isOnlineMode) {
+    spawnPoint = findRandomLand(20);
+    startMatchFlow();
+  }
+});
+
+document.getElementById('btn-start-now')?.addEventListener('click', () => {
+  if (gameState !== 'SPAWN' || !spawnPoint || isOnlineMode) return;
+  startMatchFlow();
+});
+
+document.getElementById('btn-autopilot')?.addEventListener('click', () => {
+  if (gameState !== 'PLAYING') return;
+  if (netActive) {
+    const me = getLocalFaction();
+    const nextState = !(me && me.aiActive);
+    sendNetCmd('AI', { on: nextState });
+  } else {
+    autoActive = !autoActive;
+    autoEndTime = autoActive ? (performance.now() + 60000) : 0;
+    const botBtn = document.getElementById('btn-autopilot');
+    if (botBtn && !autoActive) {
+      botBtn.classList.remove('ai-on');
+      botBtn.textContent = t('aiIdle');
+    }
+  }
+});
+
+document.getElementById('z-in')?.addEventListener('click', () => {
+  const newZoom = Math.min(cam.maxZoom, cam.zoom * 1.35);
+  cam.x = (canvas.width / 2) - ((canvas.width / 2) - cam.x) * (newZoom / cam.zoom);
+  cam.y = (canvas.height / 2) - ((canvas.height / 2) - cam.y) * (newZoom / cam.zoom);
+  cam.zoom = newZoom;
+});
+
+document.getElementById('z-out')?.addEventListener('click', () => {
+  const newZoom = Math.max(cam.minZoom, cam.zoom / 1.35);
+  cam.x = (canvas.width / 2) - ((canvas.width / 2) - cam.x) * (newZoom / cam.zoom);
+  cam.y = (canvas.height / 2) - ((canvas.height / 2) - cam.y) * (newZoom / cam.zoom);
+  cam.zoom = newZoom;
+});
+
+document.getElementById('btn-pct-plus')?.addEventListener('click', () => {
+  attackPercent = Math.min(100, attackPercent + 5);
+  updateUI();
+});
+
+document.getElementById('btn-pct-minus')?.addEventListener('click', () => {
+  attackPercent = Math.max(5, attackPercent - 5);
+  updateUI();
+});
+
+/* === تفعيل تمرير الإصبع على الشريط الطولي للجنود + دعم الاهتزاز === */
+function triggerGameVibrate(ms = 22) {
+  try {
+    if (window.Android && typeof window.Android.vibrate === 'function') window.Android.vibrate(ms);
+    else if (navigator && typeof navigator.vibrate === 'function') navigator.vibrate(ms);
+  } catch (e) {}
+}
+
+const sTrack = document.getElementById('slider-track');
+if (sTrack) {
+  const updateSliderFromTouch = (clientY) => {
+    const r = sTrack.getBoundingClientRect();
+    const rawPct = Math.round((1 - (clientY - r.top) / r.height) * 100);
+    const clamped = Math.max(1, Math.min(100, rawPct));
+    if (clamped !== attackPercent) {
+      attackPercent = clamped;
+      updateUI();
+    }
+  };
+  sTrack.addEventListener('touchstart', (e) => {
+    e.stopPropagation();
+    if (e.touches && e.touches[0]) updateSliderFromTouch(e.touches[0].clientY);
+  }, { passive: true });
+  sTrack.addEventListener('touchmove', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.touches && e.touches[0]) updateSliderFromTouch(e.touches[0].clientY);
+  }, { passive: false });
+  sTrack.addEventListener('click', (e) => {
+    e.stopPropagation();
+    updateSliderFromTouch(e.clientY);
+  });
+}
+
+
+document.getElementById('atk-cancel-btn')?.addEventListener('click', () => {
+  const me = getLocalFaction();
+  if (me && me.attackTroops > 0) {
+    me.troops += Math.floor(me.attackTroops * 0.85);
+    me.attackTroops = 0;
+    me.targetId = 0;
+    updateUI();
+  }
+});
+document.getElementById('atk-boost-btn')?.addEventListener('click', () => {
+  const me = getLocalFaction();
+  if (!me || me.tiles === 0 || me.attackTroops <= 0) return;
+  const boostAmt = Math.floor(me.troops * (attackPercent / 100));
+  if (boostAmt < 2) return;
+  triggerAttackHaptic(me.attackTroops + boostAmt);
+  if (netActive) {
+    sendNetCmd('ATK', { tx: Math.floor(me.centerX), ty: Math.floor(me.centerY), pct: attackPercent, boost: true });
+  } else {
+    me.troops -= boostAmt;
+    me.attackTroops += boostAmt;
+    updateUI();
+  }
+});
+
+let lastFrameTime = performance.now();
+let uiSyncTimer = 0;
+
+function mainLoop(now) {
+  const dt = Math.min(100, now - lastFrameTime);
+  lastFrameTime = now;
+
+  if (gameState === 'PLAYING') {
+    updateGame(dt);
+    updateMapVisuals();
+    uiSyncTimer += dt;
+    if (uiSyncTimer >= 220) {
+      uiSyncTimer = 0;
+      updateUI();
+    }
+  }
+
+  render();
+  requestAnimationFrame(mainLoop);
+}
+
+if (typeof initUIEvents === 'function') initUIEvents();
+resizeCanvas();
+generateMap();
+generatePreviewDots();
+centerCamera();
+requestAnimationFrame(mainLoop);
+
+// === الجزء 37: نظام طلبات التحالف اليدوية المحدّث للأونلاين والبطل ===
+(function setupManualAllianceFeed() {
+  const s = document.createElement('style');
+  s.textContent = `
+    #ew-diplo-feed { position: fixed; right: 8px; bottom: 72px; z-index: 98; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; pointer-events: none; max-width: 82vw; }
+    .ew-feed-row { display: inline-flex; align-items: center; gap: 4px; background: transparent; pointer-events: auto; animation: ewFeedIn 0.18s ease-out; }
+    .ew-feed-text { background: rgba(8, 18, 28, 0.75); color: #f8fafc; font-size: 11px; font-weight: 700; padding: 3px 7px; border-radius: 4px; text-shadow: 0 1px 2px #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 56vw; }
+    .ew-accept-pill { background: #16a34a; color: #fff; border: 1px solid #4ade80; border-radius: 4px; padding: 3px 8px; font-size: 11px; font-weight: 800; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.65); white-space: nowrap; }
+    .ew-reject-pill { background: #dc2626; color: #fff; border: 1px solid #f87171; border-radius: 4px; padding: 3px 6px; font-size: 11px; font-weight: 900; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.65); line-height: 1; }
+    @keyframes ewFeedIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  `;
+  document.head.appendChild(s);
+
+  const feedBox = document.createElement('div');
+  feedBox.id = 'ew-diplo-feed';
+  document.body.appendChild(feedBox);
+
+  const pendingIncoming = new Map();
+  const pendingOutgoing = new Map();
+
+  function getTexts() {
+    const l = typeof getLangCode === 'function' ? getLangCode() : 'ar';
+    if (l === 'tr') return { req: 'saldırmazlık paktı talep ediyor.', btn: 'Kabul et', ok: 'Kabul edildi', sent: 'ittifak teklifi gönderildi...', rej: 'Reddedildi' };
+    if (l === 'en') return { req: 'requests a non-aggression pact.', btn: 'Accept', ok: 'Accepted', sent: 'alliance request sent...', rej: 'Declined' };
+    return { req: 'يطلب معاهدة عدم اعتداء.', btn: 'قبول', ok: 'تم القبول', sent: 'تم إرسال طلب التحالف...', rej: 'تم الرفض' };
+  }
+
+  function showStatusNotice(text) {
+    const row = document.createElement('div');
+    row.className = 'ew-feed-row';
+    row.innerHTML = `<span class="ew-feed-text">${text}</span>`;
+    feedBox.appendChild(row);
+    setTimeout(() => row.remove(), 4500);
+  }
+
+  window.pushOutgoingAllianceRequest = function (targetName) {
+    if (pendingOutgoing.has(targetName)) return;
+    const txt = getTexts();
+    const row = document.createElement('div');
+    row.className = 'ew-feed-row';
+    const lbl = document.createElement('span');
+    lbl.className = 'ew-feed-text';
+    lbl.textContent = `${targetName}: ${txt.sent}`;
+    row.appendChild(lbl);
+    feedBox.appendChild(row);
+
+    const timer = setTimeout(() => { pendingOutgoing.delete(targetName); row.remove(); }, 15000);
+    pendingOutgoing.set(targetName, { row, lbl, timer });
+  };
+
+  window.resolveOutgoingAlliance = function (targetName, isAccepted) {
+    const txt = getTexts();
+    const item = pendingOutgoing.get(targetName);
+    if (item) {
+      clearTimeout(item.timer);
+      pendingOutgoing.delete(targetName);
+      item.lbl.textContent = `${targetName}: ${isAccepted ? txt.ok : txt.rej}`;
+      setTimeout(() => item.row.remove(), 4500);
+    } else if (isAccepted) {
+      showStatusNotice(`${targetName}: ${txt.ok}`);
+    }
+  };
+
+  window.pushIncomingAllianceRequest = function (senderId, onAcceptCallback) {
+    const me = typeof getLocalFaction === 'function' ? getLocalFaction() : factionMap.get(1);
+    const sender = factionMap.get(senderId);
+    if (!me || !sender || sender.tiles === 0 || me.allies.has(senderId) || sender.teamId === me.teamId) return;
+    if (pendingIncoming.has(senderId)) return;
+
+    const txt = getTexts();
+    const row = document.createElement('div');
+    row.className = 'ew-feed-row';
+
+    const lbl = document.createElement('span');
+    lbl.className = 'ew-feed-text';
+    lbl.textContent = `${sender.name} ${txt.req}`;
+
+    const btnAccept = document.createElement('button');
+    btnAccept.type = 'button';
+    btnAccept.className = 'ew-accept-pill';
+    btnAccept.textContent = txt.btn;
+
+    const btnReject = document.createElement('button');
+    btnReject.type = 'button';
+    btnReject.className = 'ew-reject-pill';
+    btnReject.textContent = '✕';
+
+    const cleanup = () => {
+      const item = pendingIncoming.get(senderId);
+      if (item) { clearTimeout(item.timer); pendingIncoming.delete(senderId); }
+    };
+
+    btnAccept.onclick = (e) => {
+      e.stopPropagation();
+      cleanup();
+      btnAccept.remove();
+      btnReject.remove();
+      lbl.textContent = `${sender.name}: ${txt.ok}`;
+      if (netActive) {
+        sendNetCmd('ALLY', { toId: senderId });
+      } else {
+        me.allies.add(senderId);
+        sender.allies.add(me.id);
+        spawnEmote(sender.centerX, sender.centerY, '🤝', sender.id);
+      }
+      if (typeof onAcceptCallback === 'function') onAcceptCallback();
+      setTimeout(() => row.remove(), 4500);
+    };
+
+    btnReject.onclick = (e) => {
+      e.stopPropagation();
+      cleanup();
+      row.remove();
+      spawnEmote(sender.centerX, sender.centerY, '❌', sender.id);
+    };
+
+    row.append(lbl, btnAccept, btnReject);
+    feedBox.appendChild(row);
+
+    const timer = setTimeout(() => { cleanup(); row.remove(); }, 15000);
+    pendingIncoming.set(senderId, { row, timer });
+  };
+
+  // 1. منع التحالف التلقائي في ذكاء البطل (runChampionAIForFaction) وتحويله لطلب يدوي
+  const origAdd = Set.prototype.add;
+  Set.prototype.add = function (val) {
+    const me = typeof getLocalFaction === 'function' ? getLocalFaction() : factionMap.get(1);
+    if (me && this === me.allies && typeof val === 'number' && val !== me.id) {
+      const callerStack = (new Error().stack || '');
+      if (callerStack.includes('runChampionAIForFaction') || callerStack.includes('setupChampionAI')) {
+        window.pushIncomingAllianceRequest(val);
+        return this;
+      }
+    }
+    return origAdd.call(this, val);
+  };
+
+  // 2. طلبات تحالف يدوية من البوتات المجاورة في وضع البوتات فقط
+  setInterval(() => {
+    if (typeof gameState === 'undefined' || gameState !== 'PLAYING' || netActive) return;
+    if (gameMode !== 'br' || pendingIncoming.size >= 2) return;
+    const me = typeof getLocalFaction === 'function' ? getLocalFaction() : factionMap.get(1);
+    if (!me || me.tiles === 0) return;
+
+    const candidates = factions.filter(f =>
+      f.isBot && !f.isMinor && f.tiles > 0 &&
+      !me.allies.has(f.id) && f.teamId !== me.teamId &&
+      typeof isBorderingTarget === 'function' && isBorderingTarget(me, f.id)
+    );
+    if (candidates.length > 0 && Math.random() < 0.25) {
+      const pick = candidates[Math.floor(Math.random() * candidates.length)];
+      window.pushIncomingAllianceRequest(pick.id);
+    }
+  }, 9000);
+
+  setInterval(() => {
+    if (typeof gameState !== 'undefined' && gameState !== 'PLAYING') {
+      feedBox.innerHTML = '';
+      pendingIncoming.clear();
+      pendingOutgoing.clear();
+    }
+  }, 500);
 })();

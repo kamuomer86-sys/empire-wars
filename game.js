@@ -1156,7 +1156,7 @@ requestAnimationFrame(mainLoop);
     const l = typeof getLangCode === 'function' ? getLangCode() : 'ar';
     if (l === 'tr') return { req: 'saldırmazlık paktı talep ediyor.', btn: 'Kabul et', ok: 'Kabul edildi', sent: 'ittifak teklifi gönderildi...', rej: 'Reddedildi' };
     if (l === 'en') return { req: 'requests a non-aggression pact.', btn: 'Accept', ok: 'Accepted', sent: 'alliance request sent...', rej: 'Declined' };
-    return { req: 'يطلب معاهدة عدم اعتداء.', btn: 'قبول', ok: 'تم القبول', sent: 'تم إرسال طلب التحالف...', rej: 'تم الرفض' };
+    return { req: 'يطلب معاهدة عدم اعتداء', btn: 'قبول', ok: 'تم القبول', sent: 'تم إرسال طلب التحالف...', rej: 'تم الرفض' };
   }
 
   function showStatusNotice(text) {

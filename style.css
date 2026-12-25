@@ -8,11 +8,10 @@
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-body,
-html {
+body, html {
   width: 100%;
   min-height: 100%;
-  overflow-x: clip;
+  overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior-y: auto;
   touch-action: pan-y;
@@ -22,16 +21,24 @@ html {
 
 /* تعطيل اللمس والتمرير والسحب للتحديث تماماً بمجرد دخول المعركة */
 html:has(#lobby-screen.hidden),
-body:has(#lobby-screen.hidden),
-html:has(#lobby-screen.hidden) canvas,
-body:has(#lobby-screen.hidden) canvas {
+body:has(#lobby-screen.hidden) {
   height: 100%;
   overflow: hidden;
   overscroll-behavior: none;
   touch-action: none;
 }
+
 body:not(:has(#lobby-screen.hidden)) canvas {
   display: none !important;
+}
+
+#lobby-screen::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url('icon-512.png') center center / cover no-repeat;
+  background-color: #07131d;
 }
 
 

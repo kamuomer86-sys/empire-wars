@@ -182,17 +182,17 @@ canvas {
 }
 
 /* === القائمة الرئيسية === */
+/* === القائمة الرئيسية === */
 .overlay {
   position: relative;
   width: 100%;
-  min-height: 100vh;
-  background: url('icon-512.png') center center / cover no-repeat fixed;
-  overscroll-behavior-y: auto;
+  min-height: 100dvh;
+  background: transparent;
+  overflow-y: visible;
   touch-action: pan-y;
   z-index: 100;
-  padding: 48px 10px 120px 10px;
+  padding: 48px 10px 80px 10px;
 }
-
 
 .overlay * {
   touch-action: pan-y;

@@ -80,6 +80,14 @@ function createFaction(id, name, color, teamId, x, y, isBot, isMinor, flagCode =
       }
     }
   }
+    if (f.tiles === 0) {
+    const fallback = findRandomLand(5);
+    if (fallback) {
+      f.centerX = fallback.x;
+      f.centerY = fallback.y;
+      assignTile(f, fallback.x, fallback.y);
+    }
+  }
   return f;
 }
 
@@ -547,7 +555,7 @@ function stepSimulation(dt) {
   }
 
   const me = getLocalFaction();
-  if (me && gameState === 'PLAYING' && typeof endGame === 'function') {
+  if (me && gameState === 'PLAYING' && typeof endGame === 'function' && (!netActive || currentTick > 40)) {
     if (me.tiles === 0) { endGame(false); return; }
     const enemiesLeft = factions.filter(x => x.tiles > 0 && x.id !== me.id && x.teamId !== me.teamId && !me.allies.has(x.id)).length;
     const myPct = totalLandTiles > 0 ? (me.tiles / totalLandTiles) * 100 : 0;
@@ -979,6 +987,7 @@ canvas.addEventListener('touchend', (e) => {
       if (pos.x >= 0 && pos.x < MAP_W && pos.y >= 0 && pos.y < MAP_H) {
         if (gameState === 'SPAWN' && mapGrid[pos.y * MAP_W + pos.x] === LAND) {
           spawnPoint = pos;
+          if (typeof syncMySpawnToRoom === 'function') syncMySpawnToRoom(pos);
           if (!isOnlineMode) document.getElementById('btn-start-now')?.classList.remove('hidden');
         } else if (gameState === 'PLAYING') {
           handleMapTap(pos.x, pos.y);
@@ -1286,6 +1295,7 @@ window.addEventListener('mouseup', (e) => {
     if (pos.x >= 0 && pos.x < MAP_W && pos.y >= 0 && pos.y < MAP_H) {
       if (gameState === 'SPAWN' && mapGrid[pos.y * MAP_W + pos.x] === LAND) {
         spawnPoint = pos;
+        if (typeof syncMySpawnToRoom === 'function') syncMySpawnToRoom(pos);
         if (!isOnlineMode) document.getElementById('btn-start-now')?.classList.remove('hidden');
       } else if (gameState === 'PLAYING') {
         handleMapTap(pos.x, pos.y);

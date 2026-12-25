@@ -16,6 +16,22 @@ function matchRandom() {
   return _seededState / 4294967296;
 }
 
+function generateDeterministicMap(seed) {
+  setMatchSeed(seed);
+  const origRand = Math.random;
+  Math.random = matchRandom;
+  try {
+    generateMap();
+  } finally {
+    Math.random = origRand;
+  }
+}
+
+function syncMySpawnToRoom(pt) {
+  if (!netActive || !roomRef || !pt) return;
+  roomRef.child(`players/${MY_DEVICE_ID}/spawn`).set({ x: pt.x, y: pt.y }).catch(() => {});
+}
+
 function initFirebaseCore() {
   if (!ONLINE_CONFIG.enabled || typeof firebase === 'undefined') return false;
   try {
@@ -46,11 +62,7 @@ function startGlobalOnlineCounter() {
   const dbUrl = ONLINE_CONFIG.databaseURL.replace(/\/$/, '');
 
   const heartbeat = () => {
-    const payload = {
-      uid: MY_DEVICE_ID,
-      name: playerName || 'user',
-      ts: Date.now()
-    };
+    const payload = { uid: MY_DEVICE_ID, name: playerName || 'user', ts: Date.now() };
     myPresRef.set(payload).catch(() => {
       fetch(`${dbUrl}/global_presence/${MY_DEVICE_ID}.json`, {
         method: 'PUT',
@@ -69,9 +81,8 @@ function startGlobalOnlineCounter() {
     const now = Date.now();
     let activeCount = 0;
     Object.entries(val).forEach(([k, v]) => {
-      if (v && typeof v.ts === 'number' && (now - v.ts) < 25000) {
-        activeCount++;
-      } else if (v && typeof v.ts === 'number' && (now - v.ts) >= 45000) {
+      if (v && typeof v.ts === 'number' && (now - v.ts) < 25000) activeCount++;
+      else if (v && typeof v.ts === 'number' && (now - v.ts) >= 45000) {
         netDb.ref(`global_presence/${k}`).remove().catch(() => {});
       }
     });
@@ -126,9 +137,18 @@ function getServerNow() {
   return Date.now() + serverTimeOffset;
 }
 
+async function waitForValidLandSpawn() {
+  for (let i = 0; i < 20; i++) {
+    const pt = findRandomLand(20);
+    if (pt) return pt;
+    await new Promise(r => setTimeout(r, 120));
+  }
+  return { x: Math.floor(MAP_W / 2), y: Math.floor(MAP_H / 2) };
+}
+
 async function startMatchFlow() {
   if (!isOnlineMode) {
-    if (!spawnPoint) spawnPoint = findRandomLand(20);
+    if (!spawnPoint) spawnPoint = await waitForValidLandSpawn();
     cleanupNetworkSession();
     beginActualMatch([]);
     return;
@@ -178,22 +198,21 @@ async function startMatchFlow() {
   if (!chosenRoomId) {
     chosenRoomId = `R_${getServerNow()}_${Math.random().toString(36).substring(2, 6).toUpperCase()}`;
     const newSeed = Math.floor(Math.random() * 999999) + 1;
+    const resolvedMap = (selectedMapType === 'random') ? 'world' : selectedMapType;
     roomData = {
       status: 'waiting',
       seed: newSeed,
       startAt: getServerNow() + (ONLINE_CONFIG.waitSeconds * 1000),
       mode: gameMode,
-      map: selectedMapType
+      map: resolvedMap
     };
     await lobbyRef.child(chosenRoomId).set(roomData);
   }
 
-  // توحيد الخريطة والبذرة قبل توليد الخريطة أو اختيار نقطة البداية
   if (roomData.map && roomData.map !== selectedMapType) {
     selectedMapType = roomData.map;
   }
-  setMatchSeed(roomData.seed || 123456);
-  generateMap();
+  generateDeterministicMap(roomData.seed || 123456);
   generatePreviewDots();
   centerCamera();
   updateMapIntelCard();
@@ -202,7 +221,9 @@ async function startMatchFlow() {
   roomRef = lobbyRef.child(chosenRoomId);
   const myPlayerRef = roomRef.child(`players/${MY_DEVICE_ID}`);
 
-  spawnPoint = findRandomLand(20);
+  if (!spawnPoint) {
+    spawnPoint = await waitForValidLandSpawn();
+  }
   await myPlayerRef.set({
     uid: MY_DEVICE_ID,
     name: playerName,
@@ -278,9 +299,10 @@ function launchDeterministicOnlineMatch(roomVal) {
 
   if (roomVal.map && roomVal.map !== selectedMapType) {
     selectedMapType = roomVal.map;
-    generateMap();
+    generateDeterministicMap(roomVal.seed || 123456);
+  } else {
+    setMatchSeed(roomVal.seed || 123456);
   }
-  setMatchSeed(roomVal.seed || 123456);
 
   if (roomRef && roomVal.status !== 'playing') {
     roomRef.update({ status: 'playing' }).catch(() => {});
@@ -311,19 +333,18 @@ function launchDeterministicOnlineMatch(roomVal) {
     playerColor = hostP.color || '#2ecc71';
     playerFlag = hostP.flag || '';
     spawnPoint = hostP.spawn || spawnPoint;
-    
+
     initBattle(orderedPlayers.slice(1));
-    
+
     playerName = origName;
     playerColor = origCol;
     playerFlag = origFlag;
     spawnPoint = origSpawn;
-    }
-    else {
-      initBattle();
-    }
-    
-    beginActualMatch();
-    }
-    
-    startGlobalOnlineCounter();
+  } else {
+    initBattle([]);
+  }
+
+  beginActualMatch([]);
+}
+
+startGlobalOnlineCounter();

@@ -204,6 +204,10 @@ async function startMatchFlow() {
     await lobbyRef.child(chosenRoomId).set(roomData);
   }
 
+    roomRef.child('syncState').on('value', s => {
+    if (myFactionId !== 1 && s.exists()) applyAuthoritativeSnapshot(s.val());
+  });
+
   if (roomData.map && roomData.map !== selectedMapType) {
     selectedMapType = roomData.map;
   }
@@ -341,5 +345,72 @@ function launchDeterministicOnlineMatch(roomVal) {
 
   beginActualMatch([]);
 }
+
+// === مزامنة وتصحيح الخريطة والجنود تلقائياً كل 3 ثوانٍ (RLE Snapshot) ===
+function encodeOwnerGridRLE() {
+  let out = [], cur = ownerGrid[0], cnt = 1;
+  for (let i = 1; i < ownerGrid.length; i++) {
+    const v = ownerGrid[i];
+    if (v === cur) cnt++;
+    else { out.push(cur + ':' + cnt); cur = v; cnt = 1; }
+  }
+  out.push(cur + ':' + cnt);
+  return out.join(',');
+}
+
+function applyAuthoritativeSnapshot(snapData) {
+  if (!snapData || !snapData.g || !snapData.f || myFactionId === 1) return;
+  const parts = snapData.g.split(',');
+  let idx = 0;
+  for (let p of parts) {
+    const sep = p.indexOf(':');
+    if (sep < 0) continue;
+    const owner = Number(p.slice(0, sep));
+    const count = Number(p.slice(sep + 1));
+    for (let k = 0; k < count && idx < ownerGrid.length; k++, idx++) {
+      ownerGrid[idx] = owner;
+    }
+  }
+
+  for (let f of factions) {
+    f.tiles = 0; f.sumX = 0; f.sumY = 0; f.frontier = []; f.inFrontier.fill(0);
+  }
+
+  const dxL = [1, -1, 0, 0], dyL = [0, 0, 1, -1];
+  for (let y = 0; y < MAP_H; y++) {
+    for (let x = 0; x < MAP_W; x++) {
+      const i = y * MAP_W + x, oid = ownerGrid[i];
+      if (oid > 0) {
+        const f = factionMap.get(oid);
+        if (f) {
+          f.tiles++; f.sumX += x; f.sumY += y;
+          for (let d = 0; d < 4; d++) {
+            const nx = x + dxL[d], ny = y + dyL[d];
+            if (nx >= 0 && nx < MAP_W && ny >= 0 && ny < MAP_H && ownerGrid[ny * MAP_W + nx] !== oid) {
+              addToFrontier(f, i); break;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  for (let item of snapData.f) {
+    const f = factionMap.get(item.id);
+    if (!f) continue;
+    f.troops = item.tr; f.attackTroops = item.atk; f.targetId = item.tid;
+    if (f.tiles > 0) { f.centerX = f.sumX / f.tiles; f.centerY = f.sumY / f.tiles; }
+  }
+
+  dirtyMinX = 0; dirtyMinY = 0; dirtyMaxX = MAP_W - 1; dirtyMaxY = MAP_H - 1; hasDirtyTiles = true;
+  if (typeof updateMapVisuals === 'function') updateMapVisuals();
+  if (typeof updateUI === 'function') updateUI();
+}
+
+setInterval(() => {
+  if (!netActive || !roomRef || gameState !== 'PLAYING' || myFactionId !== 1) return;
+  const fList = factions.map(f => ({ id: f.id, tr: Math.floor(f.troops), atk: Math.floor(f.attackTroops), tid: f.targetId }));
+  roomRef.child('syncState').set({ tick: currentTick, g: encodeOwnerGridRLE(), f: fList }).catch(() => {});
+}, 3000);
 
 startGlobalOnlineCounter();

@@ -690,7 +690,7 @@ function render() {
       for (let other of factions) { if (other.id !== f.id && other.tiles > 0 && (other.tiles * 10 + other.troops) > myPower) { isLeader = false; break; } }
       ctx.font = `900 ${fontSize}px sans-serif`;
       const nameY = f.centerY - fontSize * 0.48;
-      ctx.lineWidth = Math.max(0.5, fontSize * 0.14); ctx.strokeStyle = 'rgba(0,0,0,0.92)'; ctx.strokeText(f.name, f.centerX, nameY);
+      if (cam.zoom > 0.75 || f.id === meId) { ctx.lineWidth = Math.max(0.5, fontSize * 0.14); ctx.strokeStyle = 'rgba(0,0,0,0.85)'; ctx.strokeText(f.name, f.centerX, nameY); }
       ctx.fillStyle = f.id === meId ? '#ffeaa7' : '#ffffff'; ctx.fillText(f.name, f.centerX, nameY);
 
       let topOffset = nameY - fontSize * 0.65;
@@ -706,7 +706,7 @@ function render() {
     const numFont = fontSize * (showTag ? 0.85 : 1.0);
     ctx.font = `700 ${numFont}px monospace`;
     const numStr = formatTroops(f.troops);
-    ctx.lineWidth = Math.max(0.45, numFont * 0.14); ctx.strokeStyle = 'rgba(0,0,0,0.92)'; ctx.strokeText(numStr, f.centerX, numY);
+    if (cam.zoom > 0.75 || f.id === meId) { ctx.lineWidth = Math.max(0.45, numFont * 0.14); ctx.strokeStyle = 'rgba(0,0,0,0.85)'; ctx.strokeText(numStr, f.centerX, numY); }
     ctx.fillStyle = f.id === meId ? '#55efc4' : '#e0f7fa'; ctx.fillText(numStr, f.centerX, numY);
   }
 

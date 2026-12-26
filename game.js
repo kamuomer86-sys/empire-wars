@@ -708,7 +708,7 @@ function render() {
     const owner = em.ownerId ? factionMap.get(em.ownerId) : null;
     if (owner && owner.tiles > 0) {
       const radius = Math.sqrt(owner.tiles / Math.PI);
-      let fontSize = Math.max(3.5, Math.min(radius * 0.42, 22));
+      let fontSize = Math.max(3.5, Math.min(radius * 0.28, 58));
       if (owner.id === meId && owner.tiles < 60) fontSize = 4.2;
       emSize = Math.max(5.5, fontSize * 1.35); drawX = owner.centerX;
       const nameY = owner.centerY - fontSize * 0.48;

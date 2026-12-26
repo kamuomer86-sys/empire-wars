@@ -752,7 +752,7 @@ function openContextMenu(mode, tx, ty, targetId) {
     menuAutoHideTimer = setTimeout(() => {
       dBar.classList.add('hidden');
       lastTapInfo = { x: -1, y: -1, owner: -1, time: 0 };
-    }, 4000);
+    }, 8000);
   };
   dBar._openedAt = performance.now();
   if (!dBar._guardBound) {

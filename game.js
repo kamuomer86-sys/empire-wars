@@ -865,7 +865,7 @@ function openContextMenu(mode, tx, ty, targetId) {
 }
 
 /* === نظام الضغطة الواحدة السريعة وإغلاق الدوائر عند لمس مكان آخر === */
-let singleTapTimer = null;
+let menuAutoHideTimer = null;
 let lastTapInfo = { x: -1, y: -1, owner: -1, time: 0 };
 
 function handleMapTap(tx, ty) {
@@ -877,7 +877,7 @@ function handleMapTap(tx, ty) {
   const isMenuOpen = dBar && !dBar.classList.contains('hidden');
 
   if (clickedType === SEA) {
-    clearTimeout(singleTapTimer);
+    clearTimeout(menuAutoHideTimer);
     if (isMenuOpen) dBar.classList.add('hidden');
     lastTapInfo = { x: -1, y: -1, owner: -1, time: 0 };
     return;
@@ -885,16 +885,19 @@ function handleMapTap(tx, ty) {
 
   const clickedOwner = ownerGrid[ty * MAP_W + tx];
   const now = performance.now();
-  const isDoubleTap = (now - lastTapInfo.time < 320) &&
+
+  // الضغطة الثانية خلال 2.5 ثانية على نفس الأرض -> هجوم فوري وإخفاء الدوائر
+  const isSecondTapWithinWindow = isMenuOpen &&
+    (now - lastTapInfo.time <= 2500) &&
     (lastTapInfo.owner === clickedOwner) &&
-    (Math.hypot(tx - lastTapInfo.x, ty - lastTapInfo.y) < 42);
+    (Math.hypot(tx - lastTapInfo.x, ty - lastTapInfo.y) < 55);
 
-  if (isDoubleTap) {
-    clearTimeout(singleTapTimer);
+  if (isSecondTapWithinWindow) {
+    clearTimeout(menuAutoHideTimer);
+    dBar.classList.add('hidden');
     lastTapInfo = { x: -1, y: -1, owner: -1, time: 0 };
-    if (isMenuOpen) dBar.classList.add('hidden');
 
-    if (clickedOwner === me.id) { openContextMenu('SELF', tx, ty, me.id); return; }
+    if (clickedOwner === me.id) return;
 
     if (clickedOwner > 0) {
       const target = factionMap.get(clickedOwner);
@@ -916,28 +919,29 @@ function handleMapTap(tx, ty) {
     return;
   }
 
-  if (isMenuOpen) {
-    clearTimeout(singleTapTimer);
-    dBar.classList.add('hidden');
-    lastTapInfo = { x: tx, y: ty, owner: clickedOwner, time: now };
-    return;
+  // الضغطة الأولى (أو بعد انتهاء الـ 2.5 ثانية) -> إظهار الدوائر العائمة فوراً
+  clearTimeout(menuAutoHideTimer);
+  lastTapInfo = { x: tx, y: ty, owner: clickedOwner, time: now };
+
+  if (clickedOwner === me.id) {
+    openContextMenu('SELF', tx, ty, me.id);
+  } else if (clickedOwner === 0) {
+    openContextMenu('EMPTY', tx, ty, 0);
+  } else {
+    const target = factionMap.get(clickedOwner);
+    if (!target) return;
+    const isFriend = me.allies.has(clickedOwner) || target.teamId === me.teamId;
+    openContextMenu(isFriend ? 'FRIEND' : 'ENEMY', tx, ty, clickedOwner);
   }
 
-  lastTapInfo = { x: tx, y: ty, owner: clickedOwner, time: now };
-  clearTimeout(singleTapTimer);
-
-  singleTapTimer = setTimeout(() => {
-    lastTapInfo.time = 0;
-    if (clickedOwner === me.id) openContextMenu('SELF', tx, ty, me.id);
-    else if (clickedOwner === 0) openContextMenu('EMPTY', tx, ty, 0);
-    else {
-      const target = factionMap.get(clickedOwner);
-      if (!target) return;
-      const isFriend = me.allies.has(clickedOwner) || target.teamId === me.teamId;
-      openContextMenu(isFriend ? 'FRIEND' : 'ENEMY', tx, ty, clickedOwner);
-    }
-  }, 150);
+  // إخفاء الدوائر العائمة تلقائياً بعد 2.5 ثانية
+  menuAutoHideTimer = setTimeout(() => {
+    const bar = document.getElementById('diplo-bar');
+    if (bar) bar.classList.add('hidden');
+    lastTapInfo = { x: -1, y: -1, owner: -1, time: 0 };
+  }, 2500);
 }
+
 
 function screenToMap(sx, sy) {
   const rect = canvas.getBoundingClientRect();

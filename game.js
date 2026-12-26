@@ -765,8 +765,9 @@ function openContextMenu(mode, tx, ty, targetId) {
     }, true);
   }
 
-  const sx = Math.min(window.innerWidth - 135, Math.max(135, tx * cam.zoom + cam.x));
-  const sy = Math.min(window.innerHeight - 135, Math.max(115, ty * cam.zoom + cam.y));
+    const sx = Math.min(window.innerWidth - 135, Math.max(135, tx * cam.zoom + cam.x));
+  const rawSy = (ty * cam.zoom + cam.y) - 65;
+  const sy = rawSy < 95 ? (ty * cam.zoom + cam.y) + 65 : rawSy;
   dBar.style.left = sx + 'px'; dBar.style.top = sy + 'px';
 
   const mainBtnStyle = 'width:50px;height:50px;border-radius:50%;border:2.5px solid #ffffff;color:#fff;font-size:22px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 5px 14px rgba(0,0,0,0.85);flex-shrink:0;';

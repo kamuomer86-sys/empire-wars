@@ -904,9 +904,9 @@ let lastTapInfo = { x: -1, y: -1, owner: -1, time: 0 };
   const now = performance.now();
 
   // ضغطتان سريعتان متتاليتان (أقل من 350ms) -> هجوم فوري للأعداء والأراضي الفارغة فقط
-  const isQuickDoubleTap = (now - lastTapInfo.time <= 350) &&
+  const isQuickDoubleTap = (now - lastTapInfo.time <= 650) &&
     (lastTapInfo.owner === clickedOwner) &&
-    (Math.hypot(tx - lastTapInfo.x, ty - lastTapInfo.y) < 45);
+    (Math.hypot(tx - lastTapInfo.x, ty - lastTapInfo.y) < 120);
 
   if (isQuickDoubleTap) {
     clearTimeout(menuAutoHideTimer);

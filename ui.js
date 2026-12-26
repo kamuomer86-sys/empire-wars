@@ -699,10 +699,15 @@ function initUIEvents() {
     getFlagDataUrl(code);
   });
 
-  if (typeof buildLobbyFlagGrid === 'function') {
-    buildLobbyFlagGrid();
-  }
+    // توليد روابط الصور للأعلام الثلاثة وتحديث الأيقونة فقط بدون تكرار زر القائمة
+  ['CIR', 'KB', 'KC'].forEach(code => {
+    delete FLAG_DATA_URLS[code];
+    delete FLAG_IMGS[code];
+    getFlagDataUrl(code);
+  });
+
   if (typeof refreshFlagIcons === 'function') {
     refreshFlagIcons();
   }
 })();
+

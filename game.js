@@ -796,9 +796,19 @@ function openContextMenu(mode, tx, ty, targetId) {
       pFlags.appendChild(fb);
     });
 
-    const pFaces = document.createElement('div'); pFaces.className = 'circle-sub-grid hidden-grid';
-    ['😀', '😂', '😎', '😡', '😭', '😱', '🤔', '🥳', '😈', '💀', '👑', '❤️'].forEach(em => {
-      const eb = document.createElement('button'); eb.type = 'button'; eb.textContent = em; eb.style.cssText = subBtnStyle + 'background:#0f2940;';
+        const pFaces = document.createElement('div'); pFaces.className = 'circle-sub-grid hidden-grid';
+    pFaces.addEventListener('touchstart', (e) => e.stopPropagation(), { passive: true });
+    pFaces.addEventListener('touchmove', (e) => e.stopPropagation(), { passive: true });
+
+    [
+      '😀', '😂', '😎', '😡', '😭', '😱',
+      '🤔', '🥳', '😈', '💀', '👑', '❤️',
+      '⬆️', '⬇️', '⬅️', '➡️', '↗️', '↘️',
+      '↙️', '↖️', '⚔️', '🛡️', '💰', 'HELP'
+    ].forEach(em => {
+      const eb = document.createElement('button'); eb.type = 'button'; eb.textContent = em;
+      const isTxt = em.length > 2;
+      eb.style.cssText = subBtnStyle + `background:#0f2940;${isTxt ? 'font-size:10.5px;font-weight:900;letter-spacing:-0.5px;color:#fde047;' : ''}`;
       eb.addEventListener('click', (e) => {
         e.stopPropagation();
         if (netActive) sendNetCmd('EMOTE', { x: me.centerX, y: me.centerY, txt: em, ownerId: me.id });
@@ -807,6 +817,7 @@ function openContextMenu(mode, tx, ty, targetId) {
       });
       pFaces.appendChild(eb);
     });
+
 
     tFlags.addEventListener('click', (e) => { e.stopPropagation(); const w = pFlags.classList.contains('hidden-grid'); pFlags.classList.toggle('hidden-grid', !w); pFaces.classList.add('hidden-grid'); });
     tFaces.addEventListener('click', (e) => { e.stopPropagation(); const w = pFaces.classList.contains('hidden-grid'); pFaces.classList.toggle('hidden-grid', !w); pFlags.classList.add('hidden-grid'); });

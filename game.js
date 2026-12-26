@@ -1134,27 +1134,26 @@ document.getElementById('atk-boost-btn')?.addEventListener('click', () => {
   }
 });
 
-let lastFrameTime = performance.now(), uiSyncTimer = 0, mapVisualTimer = 0;
+let uiSyncTimer = 0, mapVisualTimer = 0;
 
-function mainLoop(now) {
-  const dt = Math.min(100, now - lastFrameTime);
-  lastFrameTime = now;
-
+setInterval(() => {
   if (gameState === 'PLAYING') {
-    updateGame(dt);
-    mapVisualTimer += dt;
-    if (mapVisualTimer >= 130) {
+    updateGame(50);
+    mapVisualTimer += 50;
+    if (mapVisualTimer >= 120) {
       mapVisualTimer = 0;
-      updateMapVisuals();
+      if (!document.hidden) updateMapVisuals();
     }
-    uiSyncTimer += dt;
-    if (uiSyncTimer >= 220) {
+    uiSyncTimer += 50;
+    if (uiSyncTimer >= 250) {
       uiSyncTimer = 0;
-      updateUI();
+      if (!document.hidden) updateUI();
     }
   }
+}, 50);
 
-  render();
+function mainLoop() {
+  if (!document.hidden) render();
   requestAnimationFrame(mainLoop);
 }
 

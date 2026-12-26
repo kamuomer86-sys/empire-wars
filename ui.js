@@ -643,15 +643,23 @@ function initUIEvents() {
     kcr: `<svg xmlns="${ns}" viewBox="0 0 90 60"><rect width="90" height="20" fill="#0095d9"/><rect y="20" width="90" height="20" fill="#008a3e"/><rect y="40" width="90" height="20" fill="#e11d48"/><circle cx="45" cy="30" r="9.5" fill="#fff"/><circle cx="45" cy="27" r="5" fill="#facc15"/><path d="M36,33 L41,28 L45,31 L49,27 L54,33 Z" fill="#008a3e"/></svg>`,
     kbr: `<svg xmlns="${ns}" viewBox="0 0 90 60"><rect width="90" height="20" fill="#0095d9"/><rect y="20" width="90" height="20" fill="#ffffff"/><rect y="40" width="90" height="20" fill="#008a3e"/><circle cx="45" cy="30" r="10" fill="#0095d9" stroke="#fff" stroke-width="1"/><path d="M35.5,31 L41,25 L44,28 L47.5,24 L54.5,31 L54.5,33 L35.5,33 Z" fill="#ffffff"/><path d="M35.5,31.5 L54.5,31.5 A10,10 0 0,1 35.5,31.5 Z" fill="#008a3e"/></svg>`
   };
+  const fGrid = document.getElementById('lobby-flag-grid');
   Object.entries(newFlags).forEach(([code, svg]) => {
     FLAGS_DATA[code] = svg;
+    const url = 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
     if (typeof FLAG_IMGS !== 'undefined') {
-      const img = new Image();
-      img.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
-      FLAG_IMGS[code] = img;
+      const img = new Image(); img.src = url; FLAG_IMGS[code] = img;
+    }
+    if (fGrid && !fGrid.querySelector(`[data-cauc="${code}"]`)) {
+      const item = document.createElement('button');
+      item.type = 'button'; item.dataset.cauc = code;
+      item.innerHTML = `<img src="${url}" style="width:24px;height:16px;">`;
+      item.addEventListener('click', () => {
+        playerFlag = code; localStorage.setItem('tp_player_flag', code);
+        refreshFlagIcons(); syncProfileMetadata(); fGrid.classList.add('hidden');
+      });
+      fGrid.appendChild(item);
     }
   });
-
-  buildLobbyFlagGrid();
   refreshFlagIcons();
 })();

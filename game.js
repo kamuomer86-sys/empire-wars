@@ -1352,3 +1352,25 @@ canvas.addEventListener('wheel', (e) => {
   cam.y = e.clientY - (e.clientY - cam.y) * (newZoom / cam.zoom);
   cam.zoom = newZoom;
 }, { passive: false });
+// === توفير البطارية ومنع سخونة الهاتف ===
+(function() {
+  const origRAF = window.requestAnimationFrame;
+  let lastFrameTime = 0;
+  const minFrameDelay = 1000 / 40; // 40 إطار/ثانية ناعمة وتوفر 33% من البطارية
+
+  window.requestAnimationFrame = function(cb) {
+    return origRAF.call(window, function(now) {
+      // إيقاف الرسم تماماً عند إطفاء الشاشة أو الخروج من اللعبة
+      if (document.hidden) {
+        setTimeout(() => window.requestAnimationFrame(cb), 250);
+        return;
+      }
+      if (now - lastFrameTime >= minFrameDelay) {
+        lastFrameTime = now;
+        cb(now);
+      } else {
+        window.requestAnimationFrame(cb);
+      }
+    });
+  };
+})();

@@ -680,7 +680,7 @@ function render() {
     const radius = Math.sqrt(f.tiles / Math.PI);
     let fontSize = Math.max(3.5, Math.min(radius * 0.28, 58));
     if (f.id === meId && f.tiles < 60) fontSize = 4.2;
-    if (fontSize * cam.zoom < 4.5 && f.id !== meId) continue;
+    if (fontSize * cam.zoom < 7.5 && f.id !== meId) continue;
 
     const showTag = (f.id === meId || !f.isMinor);
     const numY = showTag ? f.centerY + fontSize * 0.62 : f.centerY;

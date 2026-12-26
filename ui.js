@@ -634,85 +634,75 @@ function initUIEvents() {
   syncDualModeUI();
   refreshDeviceRankBadge();
 }
-// === إضافة أعلام الشركس، قراتشاي-تشيركيسيا، ونالتشيك (قباردينو-بلقاريا) ===
-(function addMyFlags() {
-  function drawFlag(fn) {
-    const c = document.createElement('canvas');
-    c.width = 90; c.height = 60;
-    fn(c.getContext('2d'));
-    return c.toDataURL('image/png');
-  }
+// === إضافة أعلام: الشركس، قبردينو بلقاريا، وقراتشاي-تشيركيسيا ===
+(function registerCaucasianFlags() {
+  if (typeof FLAGS_DATA === 'undefined' || typeof renderFlagToCanvas !== 'function') return;
 
-  const list = [
-    {
-      code: 'circassia',
-      url: drawFlag(ctx => {
-        ctx.fillStyle = '#006633'; ctx.fillRect(0, 0, 90, 60);
-        ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2.4;
-        [[45,11],[31,14],[59,14],[20,22],[70,22],[15,35],[75,35],[19,48],[71,48],[34,24],[45,22],[56,24]].forEach(([x, y]) => {
-          ctx.beginPath();
-          for (let i = 0; i < 5; i++) {
-            const a = (i * 4 * Math.PI) / 5 - Math.PI / 2;
-            ctx[i === 0 ? 'moveTo' : 'lineTo'](x + 4.2 * Math.cos(a), y + 4.2 * Math.sin(a));
-          }
-          ctx.closePath(); ctx.fill();
-        });
-        ctx.beginPath();
-        ctx.moveTo(45, 29); ctx.lineTo(45, 53);
-        ctx.moveTo(33, 34); ctx.lineTo(57, 50);
-        ctx.moveTo(57, 34); ctx.lineTo(33, 50);
-        ctx.stroke();
-      })
-    },
-    {
-      code: 'kcr',
-      url: drawFlag(ctx => {
-        ctx.fillStyle = '#0095d9'; ctx.fillRect(0, 0, 90, 20);
-        ctx.fillStyle = '#008a3e'; ctx.fillRect(0, 20, 90, 20);
-        ctx.fillStyle = '#e11d48'; ctx.fillRect(0, 40, 90, 20);
-        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(45, 30, 9.5, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(45, 27, 5, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#008a3e'; ctx.beginPath();
-        ctx.moveTo(36, 33); ctx.lineTo(41, 28); ctx.lineTo(45, 31); ctx.lineTo(49, 27); ctx.lineTo(54, 33);
-        ctx.closePath(); ctx.fill();
-      })
-    },
-    {
-      code: 'kbr',
-      url: drawFlag(ctx => {
-        ctx.fillStyle = '#0095d9'; ctx.fillRect(0, 0, 90, 20);
-        ctx.fillStyle = '#fff'; ctx.fillRect(0, 20, 90, 20);
-        ctx.fillStyle = '#008a3e'; ctx.fillRect(0, 40, 90, 20);
-        ctx.save(); ctx.beginPath(); ctx.arc(45, 30, 9.5, 0, Math.PI * 2); ctx.clip();
-        ctx.fillStyle = '#0095d9'; ctx.fillRect(35, 20, 20, 11);
-        ctx.fillStyle = '#008a3e'; ctx.fillRect(35, 31, 20, 10);
-        ctx.fillStyle = '#fff'; ctx.beginPath();
-        ctx.moveTo(35, 31); ctx.lineTo(41, 25); ctx.lineTo(44, 28); ctx.lineTo(48, 24); ctx.lineTo(55, 31);
-        ctx.closePath(); ctx.fill(); ctx.restore();
-      })
+  FLAGS_DATA['CIR'] = { t: 'cir', c: ['#006a38', '#f1c40f'] }; // علم الشركس (أخضر مع 12 نجمة و3 أسهم)
+  FLAGS_DATA['KB']  = { t: 'kb',  c: ['#0072ce', '#ffffff', '#009b3a'] }; // قبردينو بلقاريا
+  FLAGS_DATA['KC']  = { t: 'kc',  c: ['#0072ce', '#009b3a', '#e30a17'] }; // قراتشاي-تشيركيسيا
+
+  const origRenderFlag = renderFlagToCanvas;
+  window.renderFlagToCanvas = function(cvs, code) {
+    const f = FLAGS_DATA[code];
+    if (!f || !cvs || !['cir', 'kb', 'kc'].includes(f.t)) {
+      return origRenderFlag(cvs, code);
     }
-  ];
+    const w = cvs.width, h = cvs.height, ctx = cvs.getContext('2d');
+    ctx.clearRect(0, 0, w, h);
 
-  const fGrid = document.getElementById('lobby-flag-grid');
-  if (!fGrid) return;
-
-  list.forEach(({ code, url }) => {
-    try { FLAGS_DATA[code] = url; } catch (e) {}
-    try { const img = new Image(); img.src = url; FLAG_IMGS[code] = img; } catch (e) {}
-
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.innerHTML = `<img src="${url}" style="width:24px;height:16px;pointer-events:none;">`;
-    btn.onclick = () => {
-      playerFlag = code;
-      localStorage.setItem('tp_player_flag', code);
-      const preview = document.querySelector('#btn-toggle-flag img, .flag-preview');
-      if (preview) preview.src = url;
-      try { refreshFlagIcons(); } catch (e) {}
-      try { syncProfileMetadata(); } catch (e) {}
-      fGrid.classList.add('hidden');
-    };
-    fGrid.appendChild(btn);
+    if (f.t === 'cir') {
+      ctx.fillStyle = f.c[0];
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = f.c[1];
+      // رسم قوس الـ 9 نجوم العليا و3 نجوم أفقية
+      for (let i = 0; i < 9; i++) {
+        const ang = Math.PI + (Math.PI * (i + 1)) / 10;
+        const sx = w * 0.5 + Math.cos(ang) * (w * 0.34);
+        const sy = h * 0.52 + Math.sin(ang) * (h * 0.34);
+        ctx.beginPath(); ctx.arc(sx, sy, Math.max(0.8, h * 0.045), 0, Math.PI * 2); ctx.fill();
+      }
+      [0.36, 0.5, 0.64].forEach(rx => {
+        ctx.beginPath(); ctx.arc(w * rx, h * 0.52, Math.max(0.8, h * 0.045), 0, Math.PI * 2); ctx.fill();
+      });
+      // رسم 3 أسهم متقاطعة في المنتصف والأسفل
+      ctx.strokeStyle = f.c[1];
+      ctx.lineWidth = Math.max(0.9, h * 0.055);
+      [[-0.22, 0.85, 0.22, 0.58], [0.22, 0.85, -0.22, 0.58], [0, 0.9, 0, 0.54]].forEach(a => {
+        ctx.beginPath();
+        ctx.moveTo(w * (0.5 + a[0]), h * a[1]);
+        ctx.lineTo(w * (0.5 + a[2]), h * a[3]);
+        ctx.stroke();
+      });
+    } else if (f.t === 'kb') {
+      ctx.fillStyle = f.c[0]; ctx.fillRect(0, 0, w, h / 3);
+      ctx.fillStyle = f.c[1]; ctx.fillRect(0, h / 3, w, h / 3);
+      ctx.fillStyle = f.c[2]; ctx.fillRect(0, (h * 2) / 3, w, h / 3);
+      // دائرة جبل إلبروس في المنتصف
+      ctx.fillStyle = f.c[0];
+      ctx.beginPath(); ctx.arc(w / 2, h / 2, h * 0.14, Math.PI, 0); ctx.fill();
+      ctx.fillStyle = f.c[2];
+      ctx.beginPath(); ctx.arc(w / 2, h / 2, h * 0.14, 0, Math.PI); ctx.fill();
+    } else if (f.t === 'kc') {
+      ctx.fillStyle = f.c[0]; ctx.fillRect(0, 0, w, h / 3);
+      ctx.fillStyle = f.c[1]; ctx.fillRect(0, h / 3, w, h / 3);
+      ctx.fillStyle = f.c[2]; ctx.fillRect(0, (h * 2) / 3, w, h / 3);
+      // قرص الشمس الذهبي
+      ctx.fillStyle = '#f1c40f';
+      ctx.beginPath(); ctx.arc(w / 2, h / 2, h * 0.13, 0, Math.PI * 2); ctx.fill();
+    }
+  };
+  // توليد روابط الصور للأعلام الثلاثة وتحديث قائمة اللوبي فوراً
+  ['CIR', 'KB', 'KC'].forEach(code => {
+    delete FLAG_DATA_URLS[code];
+    delete FLAG_IMGS[code];
+    getFlagDataUrl(code);
   });
-})();
 
+  if (typeof buildLobbyFlagGrid === 'function') {
+    buildLobbyFlagGrid();
+  }
+  if (typeof refreshFlagIcons === 'function') {
+    refreshFlagIcons();
+  }
+})();

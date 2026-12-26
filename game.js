@@ -1360,7 +1360,7 @@ canvas.addEventListener('wheel', (e) => {
   window.requestAnimationFrame = function(cb) {
     return origRAF.call(window, function(now) {
       // إيقاف الرسم تماماً عند إطفاء الشاشة أو الخروج من اللعبة
-      if (document.hidden) {
+            if (document.hidden && !netActive) {
         setTimeout(() => window.requestAnimationFrame(cb), 250);
         return;
       }

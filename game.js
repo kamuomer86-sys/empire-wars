@@ -885,10 +885,6 @@ function openContextMenu(mode, tx, ty, targetId) {
 let menuAutoHideTimer = null;
 let lastTapInfo = { x: -1, y: -1, owner: -1, time: 0 };
 
-function handleMapTap(tx, ty) {
-  const me = getLocalFaction();
-  if (!me || me.tiles === 0) return;
-
   function handleMapTap(tx, ty) {
   const me = getLocalFaction();
   if (!me || me.tiles === 0) return;

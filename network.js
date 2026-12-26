@@ -204,10 +204,6 @@ async function startMatchFlow() {
     await lobbyRef.child(chosenRoomId).set(roomData);
   }
 
-    roomRef.child('syncState').on('value', s => {
-    if (myFactionId !== 1 && s.exists()) applyAuthoritativeSnapshot(s.val());
-  });
-
   if (roomData.map && roomData.map !== selectedMapType) {
     selectedMapType = roomData.map;
   }
@@ -218,6 +214,10 @@ async function startMatchFlow() {
 
   currentRoomId = chosenRoomId;
   roomRef = lobbyRef.child(chosenRoomId);
+        roomRef.child('syncState').on('value', s => {
+    if (myFactionId !== 1 && s.exists()) applyAuthoritativeSnapshot(s.val());
+  });
+
   const myPlayerRef = roomRef.child(`players/${MY_DEVICE_ID}`);
 
   if (!spawnPoint) {

@@ -651,9 +651,7 @@ function initUIEvents() {
       FLAG_IMGS[code] = img;
     }
   });
-    });
+
   buildLobbyFlagGrid();
   refreshFlagIcons();
-})();
-
 })();

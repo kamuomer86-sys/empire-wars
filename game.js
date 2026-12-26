@@ -754,6 +754,16 @@ function openContextMenu(mode, tx, ty, targetId) {
       lastTapInfo = { x: -1, y: -1, owner: -1, time: 0 };
     }, 4000);
   };
+  dBar._openedAt = performance.now();
+  if (!dBar._guardBound) {
+    dBar._guardBound = true;
+    dBar.addEventListener('click', (e) => {
+      if (performance.now() - (dBar._openedAt || 0) < 260) {
+        e.stopImmediatePropagation();
+        e.preventDefault();
+      }
+    }, true);
+  }
 
   const sx = Math.min(window.innerWidth - 135, Math.max(135, tx * cam.zoom + cam.x));
   const sy = Math.min(window.innerHeight - 135, Math.max(115, ty * cam.zoom + cam.y));

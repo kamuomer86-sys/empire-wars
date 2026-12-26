@@ -889,6 +889,10 @@ function handleMapTap(tx, ty) {
   const me = getLocalFaction();
   if (!me || me.tiles === 0) return;
 
+  function handleMapTap(tx, ty) {
+  const me = getLocalFaction();
+  if (!me || me.tiles === 0) return;
+
   const clickedType = mapGrid[ty * MAP_W + tx];
   const dBar = document.getElementById('diplo-bar');
   const isMenuOpen = dBar && !dBar.classList.contains('hidden');
@@ -903,32 +907,21 @@ function handleMapTap(tx, ty) {
   const clickedOwner = ownerGrid[ty * MAP_W + tx];
   const now = performance.now();
 
-  // الضغطة الثانية خلال 2.5 ثانية على نفس الأرض -> هجوم فوري وإخفاء الدوائر
-  const isSecondTapWithinWindow = isMenuOpen &&
-    (now - lastTapInfo.time <= 2500) &&
+  // ضغطتان سريعتان متتاليتان (أقل من 350ms) -> هجوم فوري للأعداء والأراضي الفارغة فقط
+  const isQuickDoubleTap = (now - lastTapInfo.time <= 350) &&
     (lastTapInfo.owner === clickedOwner) &&
-    (Math.hypot(tx - lastTapInfo.x, ty - lastTapInfo.y) < 55);
+    (Math.hypot(tx - lastTapInfo.x, ty - lastTapInfo.y) < 45);
 
-  if (isSecondTapWithinWindow) {
+  if (isQuickDoubleTap) {
     clearTimeout(menuAutoHideTimer);
-    dBar.classList.add('hidden');
+    if (isMenuOpen) dBar.classList.add('hidden');
     lastTapInfo = { x: -1, y: -1, owner: -1, time: 0 };
 
     if (clickedOwner === me.id) return;
-
     if (clickedOwner > 0) {
       const target = factionMap.get(clickedOwner);
+      // لا يحدث شيء عند الضغطتين على أرض حليف أو نفس الفريق
       if (target && (me.allies.has(clickedOwner) || target.teamId === me.teamId)) {
-        const gift = Math.floor(me.troops * (attackPercent / 100));
-        if (gift >= 5 && me.troops > gift) {
-          if (netActive) sendNetCmd('GIFT', { toId: target.id, amt: gift });
-          else {
-            me.troops -= gift;
-            target.troops += gift;
-            spawnEmote(target.centerX, target.centerY, `💰+${gift}`, target.id);
-            updateUI();
-          }
-        }
         return;
       }
     }
@@ -936,7 +929,15 @@ function handleMapTap(tx, ty) {
     return;
   }
 
-  // الضغطة الأولى (أو بعد انتهاء الـ 2.5 ثانية) -> إظهار الدوائر العائمة فوراً
+  // إذا كانت الدوائر العائمة مفتوحة حالياً -> إغلاقها فقط
+  if (isMenuOpen) {
+    clearTimeout(menuAutoHideTimer);
+    dBar.classList.add('hidden');
+    lastTapInfo = { x: tx, y: ty, owner: clickedOwner, time: now };
+    return;
+  }
+
+  // الدوائر مغلقة -> إظهار الدوائر العائمة وإخفاؤها تلقائياً بعد 2.5 ثانية
   clearTimeout(menuAutoHideTimer);
   lastTapInfo = { x: tx, y: ty, owner: clickedOwner, time: now };
 
@@ -951,11 +952,9 @@ function handleMapTap(tx, ty) {
     openContextMenu(isFriend ? 'FRIEND' : 'ENEMY', tx, ty, clickedOwner);
   }
 
-  // إخفاء الدوائر العائمة تلقائياً بعد 2.5 ثانية
   menuAutoHideTimer = setTimeout(() => {
     const bar = document.getElementById('diplo-bar');
     if (bar) bar.classList.add('hidden');
-    lastTapInfo = { x: -1, y: -1, owner: -1, time: 0 };
   }, 2500);
 }
 

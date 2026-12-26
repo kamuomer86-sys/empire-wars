@@ -1286,12 +1286,14 @@ requestAnimationFrame(mainLoop);
 })();
 
 // === دعم الماوس وعجلة التقريب للابتوب ===
-let mouseDown = false, mouseMoved = false, lastMouse = { x: 0, y: 0 };
+let mouseDown = false, mouseMoved = false, lastMouse = { x: 0, y: 0 }, lastTouchTime = 0;
+canvas.addEventListener('touchstart', () => { lastTouchTime = performance.now(); }, { passive: true });
 canvas.addEventListener('mousedown', (e) => {
-  if (e.button !== 0) return;
+  if (e.button !== 0 || (performance.now() - lastTouchTime) < 600) return;
   mouseDown = true; mouseMoved = false;
   lastMouse = { x: e.clientX, y: e.clientY };
 });
+
 window.addEventListener('mousemove', (e) => {
   if (!mouseDown) return;
   const dx = e.clientX - lastMouse.x, dy = e.clientY - lastMouse.y;

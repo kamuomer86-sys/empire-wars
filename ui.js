@@ -635,77 +635,84 @@ function initUIEvents() {
   refreshDeviceRankBadge();
 }
 // === إضافة أعلام الشركس، قراتشاي-تشيركيسيا، ونالتشيك (قباردينو-بلقاريا) ===
-(function injectCaucasusFlags() {
-  if (typeof FLAGS_DATA === 'undefined') return;
-
-  function makeFlagPng(drawFn) {
+(function addMyFlags() {
+  function drawFlag(fn) {
     const c = document.createElement('canvas');
     c.width = 90; c.height = 60;
-    const ctx = c.getContext('2d');
-    drawFn(ctx);
+    fn(c.getContext('2d'));
     return c.toDataURL('image/png');
   }
 
-  const pngFlags = {
-    circassia: makeFlagPng(ctx => {
-      ctx.fillStyle = '#006633'; ctx.fillRect(0, 0, 90, 60);
-      ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2.4;
-      const stars = [[45,11],[31,14],[59,14],[20,22],[70,22],[15,35],[75,35],[19,48],[71,48],[34,24],[45,22],[56,24]];
-      stars.forEach(([sx, sy]) => {
+  const list = [
+    {
+      code: 'circassia',
+      url: drawFlag(ctx => {
+        ctx.fillStyle = '#006633'; ctx.fillRect(0, 0, 90, 60);
+        ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2.4;
+        [[45,11],[31,14],[59,14],[20,22],[70,22],[15,35],[75,35],[19,48],[71,48],[34,24],[45,22],[56,24]].forEach(([x, y]) => {
+          ctx.beginPath();
+          for (let i = 0; i < 5; i++) {
+            const a = (i * 4 * Math.PI) / 5 - Math.PI / 2;
+            ctx[i === 0 ? 'moveTo' : 'lineTo'](x + 4.2 * Math.cos(a), y + 4.2 * Math.sin(a));
+          }
+          ctx.closePath(); ctx.fill();
+        });
         ctx.beginPath();
-        for (let i = 0; i < 5; i++) {
-          const a = (i * 4 * Math.PI) / 5 - Math.PI / 2;
-          ctx[i === 0 ? 'moveTo' : 'lineTo'](sx + 4.2 * Math.cos(a), sy + 4.2 * Math.sin(a));
-        }
+        ctx.moveTo(45, 29); ctx.lineTo(45, 53);
+        ctx.moveTo(33, 34); ctx.lineTo(57, 50);
+        ctx.moveTo(57, 34); ctx.lineTo(33, 50);
+        ctx.stroke();
+      })
+    },
+    {
+      code: 'kcr',
+      url: drawFlag(ctx => {
+        ctx.fillStyle = '#0095d9'; ctx.fillRect(0, 0, 90, 20);
+        ctx.fillStyle = '#008a3e'; ctx.fillRect(0, 20, 90, 20);
+        ctx.fillStyle = '#e11d48'; ctx.fillRect(0, 40, 90, 20);
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(45, 30, 9.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(45, 27, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#008a3e'; ctx.beginPath();
+        ctx.moveTo(36, 33); ctx.lineTo(41, 28); ctx.lineTo(45, 31); ctx.lineTo(49, 27); ctx.lineTo(54, 33);
         ctx.closePath(); ctx.fill();
-      });
-      ctx.beginPath();
-      ctx.moveTo(45, 29); ctx.lineTo(45, 53);
-      ctx.moveTo(33, 34); ctx.lineTo(57, 50);
-      ctx.moveTo(57, 34); ctx.lineTo(33, 50);
-      ctx.stroke();
-    }),
-    kcr: makeFlagPng(ctx => {
-      ctx.fillStyle = '#0095d9'; ctx.fillRect(0, 0, 90, 20);
-      ctx.fillStyle = '#008a3e'; ctx.fillRect(0, 20, 90, 20);
-      ctx.fillStyle = '#e11d48'; ctx.fillRect(0, 40, 90, 20);
-      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(45, 30, 9.5, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(45, 27, 5, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#008a3e'; ctx.beginPath();
-      ctx.moveTo(36, 33); ctx.lineTo(41, 28); ctx.lineTo(45, 31); ctx.lineTo(49, 27); ctx.lineTo(54, 33);
-      ctx.closePath(); ctx.fill();
-    }),
-    kbr: makeFlagPng(ctx => {
-      ctx.fillStyle = '#0095d9'; ctx.fillRect(0, 0, 90, 20);
-      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 20, 90, 20);
-      ctx.fillStyle = '#008a3e'; ctx.fillRect(0, 40, 90, 20);
-      ctx.save(); ctx.beginPath(); ctx.arc(45, 30, 9.5, 0, Math.PI * 2); ctx.clip();
-      ctx.fillStyle = '#0095d9'; ctx.fillRect(35, 20, 20, 11);
-      ctx.fillStyle = '#008a3e'; ctx.fillRect(35, 31, 20, 10);
-      ctx.fillStyle = '#ffffff'; ctx.beginPath();
-      ctx.moveTo(35, 31); ctx.lineTo(41, 25); ctx.lineTo(44, 28); ctx.lineTo(48, 24); ctx.lineTo(55, 31);
-      ctx.closePath(); ctx.fill(); ctx.restore();
-    })
-  };
+      })
+    },
+    {
+      code: 'kbr',
+      url: drawFlag(ctx => {
+        ctx.fillStyle = '#0095d9'; ctx.fillRect(0, 0, 90, 20);
+        ctx.fillStyle = '#fff'; ctx.fillRect(0, 20, 90, 20);
+        ctx.fillStyle = '#008a3e'; ctx.fillRect(0, 40, 90, 20);
+        ctx.save(); ctx.beginPath(); ctx.arc(45, 30, 9.5, 0, Math.PI * 2); ctx.clip();
+        ctx.fillStyle = '#0095d9'; ctx.fillRect(35, 20, 20, 11);
+        ctx.fillStyle = '#008a3e'; ctx.fillRect(35, 31, 20, 10);
+        ctx.fillStyle = '#fff'; ctx.beginPath();
+        ctx.moveTo(35, 31); ctx.lineTo(41, 25); ctx.lineTo(44, 28); ctx.lineTo(48, 24); ctx.lineTo(55, 31);
+        ctx.closePath(); ctx.fill(); ctx.restore();
+      })
+    }
+  ];
 
   const fGrid = document.getElementById('lobby-flag-grid');
-  Object.entries(pngFlags).forEach(([code, dataUrl]) => {
-    FLAGS_DATA[code] = dataUrl;
-    if (typeof FLAG_IMGS !== 'undefined') {
-      const img = new Image(); img.src = dataUrl; FLAG_IMGS[code] = img;
-    }
-    if (fGrid) {
-      const old = fGrid.querySelector(`[data-cauc="${code}"]`);
-      if (old) old.remove();
-      const item = document.createElement('button');
-      item.type = 'button'; item.dataset.cauc = code;
-      item.innerHTML = `<img src="${dataUrl}" style="width:24px;height:16px;">`;
-      item.addEventListener('click', () => {
-        playerFlag = code; localStorage.setItem('tp_player_flag', code);
-        refreshFlagIcons(); syncProfileMetadata(); fGrid.classList.add('hidden');
-      });
-      fGrid.appendChild(item);
-    }
+  if (!fGrid) return;
+
+  list.forEach(({ code, url }) => {
+    try { FLAGS_DATA[code] = url; } catch (e) {}
+    try { const img = new Image(); img.src = url; FLAG_IMGS[code] = img; } catch (e) {}
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.innerHTML = `<img src="${url}" style="width:24px;height:16px;pointer-events:none;">`;
+    btn.onclick = () => {
+      playerFlag = code;
+      localStorage.setItem('tp_player_flag', code);
+      const preview = document.querySelector('#btn-toggle-flag img, .flag-preview');
+      if (preview) preview.src = url;
+      try { refreshFlagIcons(); } catch (e) {}
+      try { syncProfileMetadata(); } catch (e) {}
+      fGrid.classList.add('hidden');
+    };
+    fGrid.appendChild(btn);
   });
-  refreshFlagIcons();
 })();
+

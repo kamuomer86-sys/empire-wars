@@ -668,7 +668,7 @@ function render() {
   for (let f of factions) {
     if ((f.tiles < 15 && f.id !== meId) || f.tiles === 0) continue;
     const radius = Math.sqrt(f.tiles / Math.PI);
-    let fontSize = Math.max(3.5, Math.min(radius * 0.42, 22));
+    let fontSize = Math.max(3.5, Math.min(radius * 0.28, 58));
     if (f.id === meId && f.tiles < 60) fontSize = 4.2;
     if (fontSize * cam.zoom < 4.5 && f.id !== meId) continue;
 

@@ -637,23 +637,69 @@ function initUIEvents() {
 // === إضافة أعلام الشركس، قراتشاي-تشيركيسيا، ونالتشيك (قباردينو-بلقاريا) ===
 (function injectCaucasusFlags() {
   if (typeof FLAGS_DATA === 'undefined') return;
-  const ns = 'http://www.' + 'w3.org/2000/svg';
-  const newFlags = {
-    circassia: `<svg xmlns="${ns}" viewBox="0 0 90 60"><rect width="90" height="60" fill="#006633"/><g fill="#facc15"><polygon points="45,7 46.2,10.5 49.8,10.5 46.9,12.6 48,16 45,13.9 42,16 43.1,12.6 40.2,10.5 43.8,10.5"/><polygon points="31,10 32,13 35,13 32.6,14.8 33.5,17.8 31,16 28.5,17.8 29.4,14.8 27,13 30,13"/><polygon points="59,10 60,13 63,13 60.6,14.8 61.5,17.8 59,16 56.5,17.8 57.4,14.8 55,13 58,13"/><polygon points="20,18 21,21 24,21 21.6,22.8 22.5,25.8 20,24 17.5,25.8 18.4,22.8 16,21 19,21"/><polygon points="70,18 71,21 74,21 71.6,22.8 72.5,25.8 70,24 67.5,25.8 68.4,22.8 66,21 69,21"/><polygon points="15,31 16,34 19,34 16.6,35.8 17.5,38.8 15,37 12.5,38.8 13.4,35.8 11,34 14,34"/><polygon points="75,31 76,34 79,34 76.6,35.8 77.5,38.8 75,37 72.5,38.8 73.4,35.8 71,34 74,34"/><polygon points="19,44 20,47 23,47 20.6,48.8 21.5,51.8 19,50 16.5,51.8 17.4,48.8 15,47 18,47"/><polygon points="71,44 72,47 75,47 72.6,48.8 73.5,51.8 71,50 68.5,51.8 69.4,48.8 67,47 70,47"/><polygon points="34,21 34.8,23.2 37,23.2 35.2,24.5 35.9,26.7 34,25.4 32.1,26.7 32.8,24.5 31,23.2 33.2,23.2"/><polygon points="45,19 45.8,21.2 48,21.2 46.2,22.5 46.9,24.7 45,23.4 43.1,24.7 43.8,22.5 42,21.2 44.2,21.2"/><polygon points="56,21 56.8,23.2 59,23.2 57.2,24.5 57.9,26.7 56,25.4 54.1,26.7 54.8,24.5 53,23.2 55.2,23.2"/><path d="M45,28 L45,52 M33,33 L57,49 M57,33 L33,49" stroke="#facc15" stroke-width="2.4" stroke-linecap="round"/></g></svg>`,
-    kcr: `<svg xmlns="${ns}" viewBox="0 0 90 60"><rect width="90" height="20" fill="#0095d9"/><rect y="20" width="90" height="20" fill="#008a3e"/><rect y="40" width="90" height="20" fill="#e11d48"/><circle cx="45" cy="30" r="9.5" fill="#fff"/><circle cx="45" cy="27" r="5" fill="#facc15"/><path d="M36,33 L41,28 L45,31 L49,27 L54,33 Z" fill="#008a3e"/></svg>`,
-    kbr: `<svg xmlns="${ns}" viewBox="0 0 90 60"><rect width="90" height="20" fill="#0095d9"/><rect y="20" width="90" height="20" fill="#ffffff"/><rect y="40" width="90" height="20" fill="#008a3e"/><circle cx="45" cy="30" r="10" fill="#0095d9" stroke="#fff" stroke-width="1"/><path d="M35.5,31 L41,25 L44,28 L47.5,24 L54.5,31 L54.5,33 L35.5,33 Z" fill="#ffffff"/><path d="M35.5,31.5 L54.5,31.5 A10,10 0 0,1 35.5,31.5 Z" fill="#008a3e"/></svg>`
+
+  function makeFlagPng(drawFn) {
+    const c = document.createElement('canvas');
+    c.width = 90; c.height = 60;
+    const ctx = c.getContext('2d');
+    drawFn(ctx);
+    return c.toDataURL('image/png');
+  }
+
+  const pngFlags = {
+    circassia: makeFlagPng(ctx => {
+      ctx.fillStyle = '#006633'; ctx.fillRect(0, 0, 90, 60);
+      ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2.4;
+      const stars = [[45,11],[31,14],[59,14],[20,22],[70,22],[15,35],[75,35],[19,48],[71,48],[34,24],[45,22],[56,24]];
+      stars.forEach(([sx, sy]) => {
+        ctx.beginPath();
+        for (let i = 0; i < 5; i++) {
+          const a = (i * 4 * Math.PI) / 5 - Math.PI / 2;
+          ctx[i === 0 ? 'moveTo' : 'lineTo'](sx + 4.2 * Math.cos(a), sy + 4.2 * Math.sin(a));
+        }
+        ctx.closePath(); ctx.fill();
+      });
+      ctx.beginPath();
+      ctx.moveTo(45, 29); ctx.lineTo(45, 53);
+      ctx.moveTo(33, 34); ctx.lineTo(57, 50);
+      ctx.moveTo(57, 34); ctx.lineTo(33, 50);
+      ctx.stroke();
+    }),
+    kcr: makeFlagPng(ctx => {
+      ctx.fillStyle = '#0095d9'; ctx.fillRect(0, 0, 90, 20);
+      ctx.fillStyle = '#008a3e'; ctx.fillRect(0, 20, 90, 20);
+      ctx.fillStyle = '#e11d48'; ctx.fillRect(0, 40, 90, 20);
+      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(45, 30, 9.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(45, 27, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#008a3e'; ctx.beginPath();
+      ctx.moveTo(36, 33); ctx.lineTo(41, 28); ctx.lineTo(45, 31); ctx.lineTo(49, 27); ctx.lineTo(54, 33);
+      ctx.closePath(); ctx.fill();
+    }),
+    kbr: makeFlagPng(ctx => {
+      ctx.fillStyle = '#0095d9'; ctx.fillRect(0, 0, 90, 20);
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 20, 90, 20);
+      ctx.fillStyle = '#008a3e'; ctx.fillRect(0, 40, 90, 20);
+      ctx.save(); ctx.beginPath(); ctx.arc(45, 30, 9.5, 0, Math.PI * 2); ctx.clip();
+      ctx.fillStyle = '#0095d9'; ctx.fillRect(35, 20, 20, 11);
+      ctx.fillStyle = '#008a3e'; ctx.fillRect(35, 31, 20, 10);
+      ctx.fillStyle = '#ffffff'; ctx.beginPath();
+      ctx.moveTo(35, 31); ctx.lineTo(41, 25); ctx.lineTo(44, 28); ctx.lineTo(48, 24); ctx.lineTo(55, 31);
+      ctx.closePath(); ctx.fill(); ctx.restore();
+    })
   };
+
   const fGrid = document.getElementById('lobby-flag-grid');
-  Object.entries(newFlags).forEach(([code, svg]) => {
-    FLAGS_DATA[code] = svg;
-    const url = 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+  Object.entries(pngFlags).forEach(([code, dataUrl]) => {
+    FLAGS_DATA[code] = dataUrl;
     if (typeof FLAG_IMGS !== 'undefined') {
-      const img = new Image(); img.src = url; FLAG_IMGS[code] = img;
+      const img = new Image(); img.src = dataUrl; FLAG_IMGS[code] = img;
     }
-    if (fGrid && !fGrid.querySelector(`[data-cauc="${code}"]`)) {
+    if (fGrid) {
+      const old = fGrid.querySelector(`[data-cauc="${code}"]`);
+      if (old) old.remove();
       const item = document.createElement('button');
       item.type = 'button'; item.dataset.cauc = code;
-      item.innerHTML = `<img src="${url}" style="width:24px;height:16px;">`;
+      item.innerHTML = `<img src="${dataUrl}" style="width:24px;height:16px;">`;
       item.addEventListener('click', () => {
         playerFlag = code; localStorage.setItem('tp_player_flag', code);
         refreshFlagIcons(); syncProfileMetadata(); fGrid.classList.add('hidden');

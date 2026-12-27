@@ -64,23 +64,43 @@ function startGlobalOnlineCounter() {
   const presRoot = netDb.ref('rooms/presence');
   const myPresRef = presRoot.child(presId);
 
+  let offset = 0, entries = {};
+
+  // لا يُحسب إلا من أرسل نبضة خلال آخر 90 ثانية
+  const refreshCount = () => {
+    const now = Date.now() + offset;
+    const alive = Object.values(entries).filter(v => v && now - (v.ts || 0) < 90000);
+    renderGlobalOnlineCount(alive.length);
+  };
+
   const heartbeat = () => {
     myPresRef.set({
       uid: presId,
       name: playerName || 'user',
       ts: firebase.database.ServerValue.TIMESTAMP
     }).catch(() => {});
+    refreshCount();
   };
 
-  heartbeat();
-  myPresRef.onDisconnect().remove().catch(() => {});
+  netDb.ref('.info/serverTimeOffset').on('value', s => { offset = s.val() || 0; refreshCount(); });
+
+  // يعاد تسجيل الحذف التلقائي بعد كل إعادة اتصال
+  netDb.ref('.info/connected').on('value', s => {
+    if (s.val() !== true) return;
+    myPresRef.onDisconnect().remove().catch(() => {});
+    heartbeat();
+  });
   clearInterval(globalPresenceInterval);
   globalPresenceInterval = setInterval(heartbeat, 7000);
 
   presRoot.on('value', snap => {
-    const val = snap.val() || {};
-    const keys = Object.keys(val);
-    renderGlobalOnlineCount(Math.max(1, keys.length));
+    entries = snap.val() || {};
+    // حذف السجلات المهجورة منذ أكثر من 10 دقائق
+    const now = Date.now() + offset;
+    Object.entries(entries).forEach(([key, v]) => {
+      if (key !== presId && v && v.ts && now - v.ts > 600000) presRoot.child(key).remove().catch(() => {});
+    });
+    refreshCount();
   });
 }
 

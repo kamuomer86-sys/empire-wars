@@ -917,3 +917,11 @@ canvas {
 #ew-diplo-feed { left: auto !important; right: 8px !important; transform: none !important; bottom: 72px !important; align-items: flex-end !important; width: auto !important; max-width: 85vw !important; background: transparent !important; }
 .ew-feed-row { background: transparent !important; border: none !important; box-shadow: none !important; padding: 2px 0 !important; width: auto !important; justify-content: flex-end !important; }
 .ew-feed-text { background: transparent !important; border: none !important; box-shadow: none !important; color: #ffffff !important; text-shadow: 0 1px 3px #000, 0 0 5px #000 !important; font-size: 12px !important; font-weight: 800 !important; }
+#diplo-bar {
+  max-width: 94vw !important;
+}
+.circle-sub-grid {
+  max-height: 155px !important;
+  overflow-y: auto !important;
+  pointer-events: auto !important;
+}

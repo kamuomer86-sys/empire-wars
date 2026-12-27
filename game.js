@@ -738,7 +738,8 @@ function render() {
 function buildSignalsGrid(targetX, targetY, targetOwnerId) {
   const grid = document.createElement('div');
   grid.className = 'circle-sub-grid hidden-grid';
-  ['🔥', '⚔️', '🛡️', '🏹', '💣', '💥', '⬆️', '⬇️', '⬅️', '➡️', '🎯', '🆘'].forEach(sig => {
+  ['🔥', '⚔️', '🛡️', '🏹', '💣', '💥', '⬆️', '⬇️', '⬅️', '➡️','↗️', '↘️',
+      '↙️', '↖️', '⚔️', '🛡️', '💰','🎯', '🆘'].forEach(sig => {
     const sb = document.createElement('button');
     sb.type = 'button'; sb.textContent = sig;
     sb.style.cssText = 'width:38px;height:38px;border-radius:50%;border:1.5px solid #38bdf8;background:#0f2940;color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;';

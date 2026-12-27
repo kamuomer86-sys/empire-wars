@@ -1,1 +1,1388 @@
-const a0_0x1fe86a=a0_0x4197;(function(_0x5e1691,_0xe3e4c){const _0xfc5a95=a0_0x4197,_0xea2e39=_0x5e1691();while(!![]){try{const _0x155ac4=parseInt(_0xfc5a95(0x1ee))/0x1+parseInt(_0xfc5a95(0x218))/0x2*(parseInt(_0xfc5a95(0x1ac))/0x3)+parseInt(_0xfc5a95(0x138))/0x4+parseInt(_0xfc5a95(0x201))/0x5*(-parseInt(_0xfc5a95(0x10f))/0x6)+-parseInt(_0xfc5a95(0x1bd))/0x7+parseInt(_0xfc5a95(0x197))/0x8+-parseInt(_0xfc5a95(0x226))/0x9;if(_0x155ac4===_0xe3e4c)break;else _0xea2e39['push'](_0xea2e39['shift']());}catch(_0x2b3e00){_0xea2e39['push'](_0xea2e39['shift']());}}}(a0_0x4b8a,0xe4092));const canvas=document[a0_0x1fe86a(0x1be)]('gameCanvas'),ctx=canvas[a0_0x1fe86a(0x16d)]('2d');let cam={'x':0x0,'y':0x0,'zoom':0x1,'minZoom':0.25,'maxZoom':0xc},gameState=a0_0x1fe86a(0x177),spawnPoint=null,factions=[],factionMap=new Map(),ships=[],emotes=[],previewBotDots=[],growthTickTimer=0x0,autoActive=![],autoEndTime=0x0,shipCooldown=0x0;const DIFFICULTY_CFG={'easy':{'botGrowthMult':0.55,'aiIntervalMin':0x898,'aiIntervalRand':0x5dc,'sendPctMin':0xa,'sendPctMax':0xe,'shipChance':0.25,'aggression':0.35,'defendChance':0.4,'targetPlayerBonus':0x0},'medium':{'botGrowthMult':0.8,'aiIntervalMin':0x640,'aiIntervalRand':0x4b0,'sendPctMin':0xc,'sendPctMax':0x10,'shipChance':0.45,'aggression':0.55,'defendChance':0.6,'targetPlayerBonus':0x64},'hard':{'botGrowthMult':0x1,'aiIntervalMin':0x44c,'aiIntervalRand':0x384,'sendPctMin':0xe,'sendPctMax':0x12,'shipChance':0.65,'aggression':0.72,'defendChance':0.78,'targetPlayerBonus':0x12c},'vhard':{'botGrowthMult':1.18,'aiIntervalMin':0x352,'aiIntervalRand':0x2bc,'sendPctMin':0x10,'sendPctMax':0x15,'shipChance':0.8,'aggression':0.85,'defendChance':0.88,'targetPlayerBonus':0x226},'extreme':{'botGrowthMult':1.35,'aiIntervalMin':0x28a,'aiIntervalRand':0x1f4,'sendPctMin':0x12,'sendPctMax':0x18,'shipChance':0.92,'aggression':0.95,'defendChance':0.96,'targetPlayerBonus':0x352}},TEAM_PALETTES={'br10':['#2ecc71','#27ae60','#e74c3c','#c0392b','#3498db',a0_0x1fe86a(0x1e4),'#f1c40f',a0_0x1fe86a(0xfb),a0_0x1fe86a(0x10a),'#8e44ad',a0_0x1fe86a(0x1a4),'#16a085',a0_0x1fe86a(0x1dd),'#d35400','#e84393','#fd79a8','#00cec9','#0984e3','#6c5ce7','#fdcb6e'],'teams2':['#2ecc71',a0_0x1fe86a(0x1e3)],'teams3':['#2ecc71',a0_0x1fe86a(0x1e3),a0_0x1fe86a(0x1ce)],'teams4':['#2ecc71',a0_0x1fe86a(0x1e3),a0_0x1fe86a(0x1ce),a0_0x1fe86a(0x1ff)],'whiteShades':['#ffffff','#f5f6fa','#dcdde1',a0_0x1fe86a(0x11b),'#dfe4ea'],'blackShades':[a0_0x1fe86a(0x141),a0_0x1fe86a(0x13d),'#192a56','#2c3e50',a0_0x1fe86a(0x1fd)]},BOT_NAMES=[a0_0x1fe86a(0x10c),a0_0x1fe86a(0x144),a0_0x1fe86a(0x159),'Kerem',a0_0x1fe86a(0x111),a0_0x1fe86a(0x191),a0_0x1fe86a(0x153),'Tariq','Zaid',a0_0x1fe86a(0x1ba),a0_0x1fe86a(0x21d),a0_0x1fe86a(0x114),'Olivia',a0_0x1fe86a(0x17d),'Charlotte',a0_0x1fe86a(0x18a),a0_0x1fe86a(0x1f2),a0_0x1fe86a(0x151),'Ava','Mia',a0_0x1fe86a(0x1f1),'Luna','Harper',a0_0x1fe86a(0x195),'Sofia',a0_0x1fe86a(0x199),a0_0x1fe86a(0x1a6),a0_0x1fe86a(0x110),a0_0x1fe86a(0x187),'Chloe',a0_0x1fe86a(0x211),a0_0x1fe86a(0x1c1),a0_0x1fe86a(0x180),'Gianna',a0_0x1fe86a(0x18f),'Abigail','Ella','Avery',a0_0x1fe86a(0x1e2),a0_0x1fe86a(0x22d),a0_0x1fe86a(0x1c6),a0_0x1fe86a(0x15f),a0_0x1fe86a(0x1e6),'Nova','Ellie',a0_0x1fe86a(0x154),'Grace',a0_0x1fe86a(0x1c3),a0_0x1fe86a(0x1d2),a0_0x1fe86a(0x210),a0_0x1fe86a(0x215),'Stella','Natalie','Zoey','Leah',a0_0x1fe86a(0x124),'Audrey',a0_0x1fe86a(0x12d),'Bella','Claire',a0_0x1fe86a(0x17b),a0_0x1fe86a(0x1f6),'Paisley','Everly','Anna',a0_0x1fe86a(0x1bc),'Genesis','Aaliyah','Kennedy',a0_0x1fe86a(0x1cd),a0_0x1fe86a(0x112),a0_0x1fe86a(0x20f),a0_0x1fe86a(0x225),a0_0x1fe86a(0x100),'Oliver',a0_0x1fe86a(0x102),a0_0x1fe86a(0x143),'William',a0_0x1fe86a(0x11e),a0_0x1fe86a(0x128),'Benjamin',a0_0x1fe86a(0x198),'Jack','Levi',a0_0x1fe86a(0x193),a0_0x1fe86a(0x22e),'Mateo','Daniel','Michael',a0_0x1fe86a(0x1b3),a0_0x1fe86a(0x179),'Ethan','Logan',a0_0x1fe86a(0x206),a0_0x1fe86a(0x14d),'Jacob',a0_0x1fe86a(0x19b),a0_0x1fe86a(0x136),a0_0x1fe86a(0x1e1),'Joseph','Wyatt',a0_0x1fe86a(0x16c),'Leo',a0_0x1fe86a(0x157),'Julian','Hudson','Grayson',a0_0x1fe86a(0x149),a0_0x1fe86a(0xfd),a0_0x1fe86a(0x1ad),a0_0x1fe86a(0x135),a0_0x1fe86a(0x1fc)];function hexToRgb(_0x3a2783){const _0x299f4a=a0_0x1fe86a,_0x9ce60f=parseInt((_0x3a2783||'#2ecc71')[_0x299f4a(0x1a1)]('#',''),0x10);return{'r':_0x9ce60f>>0x10&0xff,'g':_0x9ce60f>>0x8&0xff,'b':_0x9ce60f&0xff};}function resizeCanvas(){canvas['width']=window['innerWidth'],canvas['height']=window['innerHeight'],centerCamera();}window['addEventListener']('resize',resizeCanvas);function centerCamera(){const _0x5affd9=a0_0x1fe86a,_0x1041ec=Math['min'](canvas['width']/MAP_W,canvas[_0x5affd9(0x11c)]/MAP_H);cam['minZoom']=_0x1041ec*0.65,cam[_0x5affd9(0x1d5)]=_0x1041ec*1.85,cam['x']=(canvas[_0x5affd9(0x104)]-MAP_W*cam['zoom'])/0x2,cam['y']=(canvas['height']-MAP_H*cam[_0x5affd9(0x1d5)])/0x2;}function focusCameraOnSpawn(_0x42f4a3){const _0x235bc0=a0_0x1fe86a;if(!_0x42f4a3)return;cam['zoom']=Math['min'](cam['maxZoom'],Math[_0x235bc0(0x1d6)](cam['minZoom'],3.2)),cam['x']=canvas[_0x235bc0(0x104)]/0x2-_0x42f4a3['x']*cam[_0x235bc0(0x1d5)],cam['y']=canvas['height']/0x2-_0x42f4a3['y']*cam['zoom'];}function getLocalFaction(){const _0x1d176a=a0_0x1fe86a;return factionMap[_0x1d176a(0x13a)](typeof netActive!=='undefined'&&netActive?myFactionId:0x1);}function addToFrontier(_0x127336,_0x2cd8e8){const _0x2c6bab=a0_0x1fe86a;_0x127336[_0x2c6bab(0x12c)][_0x2cd8e8]===0x0&&(_0x127336['inFrontier'][_0x2cd8e8]=0x1,_0x127336['frontier']['push'](_0x2cd8e8));}function assignTile(_0xf8f201,_0x36cfef,_0x4220cd){const _0x187bf1=a0_0x1fe86a,_0x5aaf97=_0x4220cd*MAP_W+_0x36cfef,_0x573814=ownerGrid[_0x5aaf97];if(_0x573814===_0xf8f201['id'])return;if(_0x573814>0x0){const _0x5a653b=factionMap[_0x187bf1(0x13a)](_0x573814);if(_0x5a653b&&_0x5a653b[_0x187bf1(0x1fe)]>0x0){_0x5a653b[_0x187bf1(0x1fe)]--,_0x5a653b['sumX']-=_0x36cfef,_0x5a653b[_0x187bf1(0x18d)]-=_0x4220cd,_0x5a653b[_0x187bf1(0x12c)][_0x5aaf97]=0x0,_0x5a653b[_0x187bf1(0x200)]=_0xf8f201['id'],_0x5a653b[_0x187bf1(0x12e)]=netActive?currentTick*LOCKSTEP_TICK_MS:performance['now']();_0x5a653b[_0x187bf1(0x1fe)]>0x0&&(_0x5a653b[_0x187bf1(0x109)]=_0x5a653b[_0x187bf1(0x19c)]/_0x5a653b[_0x187bf1(0x1fe)],_0x5a653b[_0x187bf1(0x120)]=_0x5a653b[_0x187bf1(0x18d)]/_0x5a653b[_0x187bf1(0x1fe)]);const _0xf8c050=[0x1,-0x1,0x0,0x0],_0x518039=[0x0,0x0,0x1,-0x1];for(let _0x1db5bf=0x0;_0x1db5bf<0x4;_0x1db5bf++){const _0x4d67b2=_0x36cfef+_0xf8c050[_0x1db5bf],_0x22d624=_0x4220cd+_0x518039[_0x1db5bf];if(_0x4d67b2>=0x0&&_0x4d67b2<MAP_W&&_0x22d624>=0x0&&_0x22d624<MAP_H&&ownerGrid[_0x22d624*MAP_W+_0x4d67b2]===_0x5a653b['id'])addToFrontier(_0x5a653b,_0x22d624*MAP_W+_0x4d67b2);}}}ownerGrid[_0x5aaf97]=_0xf8f201['id'],_0xf8f201['tiles']++,_0xf8f201[_0x187bf1(0x19c)]+=_0x36cfef,_0xf8f201['sumY']+=_0x4220cd,_0xf8f201['centerX']=_0xf8f201['sumX']/_0xf8f201['tiles'],_0xf8f201['centerY']=_0xf8f201['sumY']/_0xf8f201['tiles'],addToFrontier(_0xf8f201,_0x5aaf97),markTileDirty(_0x36cfef,_0x4220cd);}function createFaction(_0x1e92e4,_0x28cfac,_0x4e7175,_0x15cf49,_0x17798c,_0x2b028e,_0x100f0c,_0x4a925e,_0xcf0cd1=''){const _0x220ab4=a0_0x1fe86a,_0x50e473={'id':_0x1e92e4,'name':_0x28cfac,'color':_0x4e7175,'teamId':_0x15cf49,'rgb':hexToRgb(_0x4e7175),'flag':_0x1e92e4===0x1&&!netActive?playerFlag:_0xcf0cd1,'troops':_0x4a925e?0x78+Math[_0x220ab4(0x15b)](matchRandom()*0x64):0x270,'lastGain':0x0,'tiles':0x0,'frontier':[],'inFrontier':new Uint8Array(MAP_W*MAP_H),'attackTroops':0x0,'targetId':0x0,'lastAttackerId':0x0,'attackedAt':0x0,'allies':new Set(),'centerX':_0x17798c,'centerY':_0x2b028e,'sumX':0x0,'sumY':0x0,'isBot':_0x100f0c,'isMinor':_0x4a925e,'aiActive':![],'aiEndTime':0x0,'aiTimer':_0x4a925e?0x898+matchRandom()*0x9c4:0x258+matchRandom()*0x3e8};factions[_0x220ab4(0x1d8)](_0x50e473),factionMap[_0x220ab4(0x169)](_0x1e92e4,_0x50e473);const _0x329abd=_0x4a925e?0x6:0x9;for(let _0xc2ccff=-_0x329abd;_0xc2ccff<=_0x329abd;_0xc2ccff++){for(let _0x47ac48=-_0x329abd;_0x47ac48<=_0x329abd;_0x47ac48++){if(_0x47ac48*_0x47ac48+_0xc2ccff*_0xc2ccff<=_0x329abd*_0x329abd){const _0x96e740=_0x17798c+_0x47ac48,_0x86742=_0x2b028e+_0xc2ccff;if(_0x96e740>=0x0&&_0x96e740<MAP_W&&_0x86742>=0x0&&_0x86742<MAP_H&&mapGrid[_0x86742*MAP_W+_0x96e740]===LAND&&ownerGrid[_0x86742*MAP_W+_0x96e740]===0x0)assignTile(_0x50e473,_0x96e740,_0x86742);}}}if(_0x50e473['tiles']===0x0){const _0x17fb17=findRandomLand(0x5);_0x17fb17&&(_0x50e473['centerX']=_0x17fb17['x'],_0x50e473[_0x220ab4(0x120)]=_0x17fb17['y'],assignTile(_0x50e473,_0x17fb17['x'],_0x17fb17['y']));}return _0x50e473;}function a0_0x4b8a(){const _0x507b4c=['lobby-screen','1625444jdnLcO','drawImage','get','alliance\x20request\x20sent...','strokeStyle','#2f3640','div','1v1','💰+','#1e272e','touchstart','Elijah','Mehmet','Kabul\x20edildi','length','startsWith','frequency','Matthew','HELP','shipChance','some','Samuel','touchmove','aiEndTime','spawn','Isabella','time','Omar','Madison','lobby-top-bar','top','Luke','setValueAtTime','Burak','ownerId','floor','EMOTE','resolveOutgoingAlliance','beginPath','Lily','troops','vibrate','timer','btn','btn-play','connect','aiActive','appendChild','text','set','fill','medium','David','getContext','undefined','circle-main-row','touchend','hidden','now','isMinor','defendChance','isBot','classList','MENU','lastGain','Sebastian','onmousedown','Skylar','resume','Emma','getBoundingClientRect','round','Penelope','filter','botGrowthMult','maxZoom','preventDefault','destination','minZoom','Emily','createElement','value','Amelia','pct','attackTroops','sumY','ceil','Aria','background:#0284c7;','Mert','diplo-dynamic-body','Alexander','delete','Camila','قبول','13499432zugokd','Theodore','Scarlett','remove','Asher','sumX','innerHTML','width:50px;height:50px;border-radius:50%;border:2.5px\x20solid\x20#ffffff;color:#fff;font-size:22px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0\x205px\x2014px\x20rgba(0,0,0,0.85);flex-shrink:0;','button','currentTime','replace','ew-feed-row','🛡️','#1abc9c','forEach','Elizabeth','row','SPAWN','SELF','rgba(203,213,225,0.45)','cssText','859641NhLhIq','Gabriel','teamId','ittifak\x20teklifi\x20gönderildi...','stopPropagation','concat','diplo-bar','Mason','restore','#072540','clear','btn-pct-minus','sqrt','className','Kareem','btn-pct-plus','Caroline','12290383yeIvaR','getElementById','easy','span','Violet','background:#22c55e;','Isla','Player','ew-reject-pill','Layla','btn-start-now','textContent','has','allies','\x0a\x20\x20\x20\x20#ew-diplo-feed\x20{\x20position:\x20fixed;\x20right:\x208px;\x20bottom:\x2072px;\x20z-index:\x2098;\x20display:\x20flex;\x20flex-direction:\x20column;\x20align-items:\x20flex-end;\x20gap:\x204px;\x20pointer-events:\x20none;\x20max-width:\x2082vw;\x20}\x0a\x20\x20\x20\x20.ew-feed-row\x20{\x20display:\x20inline-flex;\x20align-items:\x20center;\x20gap:\x204px;\x20background:\x20transparent;\x20pointer-events:\x20auto;\x20animation:\x20ewFeedIn\x200.18s\x20ease-out;\x20}\x0a\x20\x20\x20\x20.ew-feed-text\x20{\x20background:\x20transparent;\x20color:\x20#f8fafc;\x20font-size:\x2011.5px;\x20font-weight:\x20800;\x20padding:\x202px\x204px;\x20text-shadow:\x200\x201px\x203px\x20#000,\x200\x200\x205px\x20#000;\x20white-space:\x20nowrap;\x20overflow:\x20hidden;\x20text-overflow:\x20ellipsis;\x20max-width:\x2056vw;\x20}\x0a\x20\x20\x20\x20.ew-accept-pill\x20{\x20background:\x20#16a34a;\x20color:\x20#fff;\x20border:\x201px\x20solid\x20#4ade80;\x20border-radius:\x204px;\x20padding:\x203px\x208px;\x20font-size:\x2011px;\x20font-weight:\x20800;\x20cursor:\x20pointer;\x20box-shadow:\x200\x202px\x206px\x20rgba(0,0,0,0.65);\x20white-space:\x20nowrap;\x20}\x0a\x20\x20\x20\x20.ew-reject-pill\x20{\x20background:\x20#dc2626;\x20color:\x20#fff;\x20border:\x201px\x20solid\x20#f87171;\x20border-radius:\x204px;\x20padding:\x203px\x206px;\x20font-size:\x2011px;\x20font-weight:\x20900;\x20cursor:\x20pointer;\x20box-shadow:\x200\x202px\x206px\x20rgba(0,0,0,0.65);\x20line-height:\x201;\x20}\x0a\x20\x20\x20\x20@keyframes\x20ewFeedIn\x20{\x20from\x20{\x20opacity:\x200;\x20transform:\x20translateY(6px);\x20}\x20to\x20{\x20opacity:\x201;\x20transform:\x20translateY(0);\x20}\x20}\x0a\x20\x20','hypot','Maya','#3498db','requests\x20a\x20non-aggression\x20pact.','toggle','stop','Willow','ATK','br10','zoom','max','call','push','ALLY_REQ','EMPTY','state','font','#e67e22','lineWidth','#ffffff','whiteShades','John','Hazel','#e74c3c','#2980b9','req','Aurora','trim','\x22\x20style=\x22width:23px;height:15px;border-radius:2px;pointer-events:none;\x22>','mouseup','PLAYING','none','circle-sub-grid\x20hidden-grid','hidden-grid','1129639MuYZzX','#000','pushOutgoingAllianceRequest','Evelyn','Sophia','head','keys','slider-track','Lucy','background:#f59e0b;','click','center','name','aiIdle','Isaac','#111111','tiles','#f1c40f','lastAttackerId','3102865KOgTKu','rej','#fff','add','tp_player_flag','Owen','frontier','random','pushIncomingAllianceRequest','btn-autopilot','owner','size','map-intel-card','arc','Elena','Zoe','Mila','clientX','ENEMY','fillStyle','Riley','function','font-size:10.5px;font-weight:900;letter-spacing:-0.5px;color:#fde047;','2MlauAw','px\x20monospace','setItem','clientY','Android','Sami','GIFT','Bot','append','suspended','requestAnimationFrame','btn-match-back','strokeText','Liam','1796400YsXtzc','Accepted','#e0f7fa','ew-diplo-feed','toId','save','Kabul\x20et','Nora','Jackson','zoom-box','display','#f39c12','entries','Ezra','ALLY_ACC','min','Noah','teams','James','addEventListener','width','bold\x20','map','blackShades','aiIntervalRand','centerX','#9b59b6','targetId','Emre','z-out','aiTimer','6WabgDe','Eleanor','Deniz','Naomi','color','Youssef','FRIEND','flag','amt','background:#334155;','AudioContext','px\x20sans-serif','#ecf0f1','height','inp-name','Henry','spawn-msg','centerY','uid','style','tp_player_name','Savannah','تم\x20القبول','gain','webkitAudioContext','Lucas','z-in','item','touches','inFrontier','Brooklyn','attackedAt','fillText','width:38px;height:38px;border-radius:50%;border:1.5px\x20solid\x20#38bdf8;background:#0f2940;color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;','type','ai-on','rgba(0,0,0,0.85)','background:#0f2940;','Carter','Aiden'];a0_0x4b8a=function(){return _0x507b4c;};return a0_0x4b8a();}function findRandomLand(_0x38c62d){const _0x941acf=a0_0x1fe86a;for(let _0x58f3a1=0x0;_0x58f3a1<0x190;_0x58f3a1++){const _0xf4e6d1=0x28+Math['floor'](matchRandom()*(MAP_W-0x50)),_0x37bc55=0x28+Math[_0x941acf(0x15b)](matchRandom()*(MAP_H-0x50));if(mapGrid[_0x37bc55*MAP_W+_0xf4e6d1]===LAND&&ownerGrid[_0x37bc55*MAP_W+_0xf4e6d1]===0x0){if(!spawnPoint||Math['hypot'](_0xf4e6d1-spawnPoint['x'],_0x37bc55-spawnPoint['y'])>_0x38c62d)return{'x':_0xf4e6d1,'y':_0x37bc55};}}return null;}function generatePreviewDots(){const _0x3e9423=a0_0x1fe86a;previewBotDots=[];for(let _0xc1f772=0x0;_0xc1f772<0x8c;_0xc1f772++){const _0xdf565b=0x19+Math['floor'](Math[_0x3e9423(0x208)]()*(MAP_W-0x32)),_0x4e95a4=0x19+Math['floor'](Math['random']()*(MAP_H-0x32));if(mapGrid[_0x4e95a4*MAP_W+_0xdf565b]===LAND)previewBotDots['push']({'x':_0xdf565b,'y':_0x4e95a4});}}function initBattle(_0x421e3e=[]){const _0x4359e3=a0_0x1fe86a;factions=[],factionMap['clear'](),ships=[],emotes=[],ownerGrid[_0x4359e3(0x16a)](0x0);if(baseBuf32&&liveBuf32)liveBuf32[_0x4359e3(0x169)](baseBuf32);dirtyMinX=0x0,dirtyMinY=0x0,dirtyMaxX=MAP_W-0x1,dirtyMaxY=MAP_H-0x1,hasDirtyTiles=!![];const _0x4ffbcd=TEAM_PALETTES[gameMode]||null,_0x2bee18=netActive?playerColor:localStorage['getItem']('tp_player_color')||playerColor;let _0x4b6265=gameMode==='zombie'?'#ffffff':_0x2bee18,_0x2a427b=0x1;if(gameMode[_0x4359e3(0x147)](_0x4359e3(0x101))&&_0x4ffbcd){const _0x313298=_0x4ffbcd['indexOf'](_0x4b6265);_0x2a427b=_0x313298>=0x0?_0x313298+0x1:0x1;}createFaction(0x1,playerName,_0x4b6265,_0x2a427b,spawnPoint['x'],spawnPoint['y'],![],![],playerFlag);let _0x260576=0x2;_0x421e3e['forEach']((_0x2e4b10,_0x2b21f7)=>{const _0x41e84e=_0x4359e3;let _0x1f5b4e=_0x2e4b10[_0x41e84e(0x113)]||_0x41e84e(0x1ce),_0x5c3fd3=0x2+_0x2b21f7;if(gameMode==='zombie')_0x5c3fd3=0x1,_0x1f5b4e=TEAM_PALETTES['whiteShades'][(_0x2b21f7+0x1)%0x5];else{if(gameMode['startsWith'](_0x41e84e(0x101))&&_0x4ffbcd){const _0x195ee6=_0x4ffbcd['indexOf'](_0x1f5b4e);_0x5c3fd3=_0x195ee6>=0x0?_0x195ee6+0x1:(_0x2b21f7+0x1)%_0x4ffbcd['length']+0x1,_0x1f5b4e=_0x4ffbcd[_0x5c3fd3-0x1];}}const _0x4cb3b1=_0x2e4b10['spawn']||findRandomLand(0x32);if(_0x4cb3b1)createFaction(_0x260576++,_0x2e4b10[_0x41e84e(0x1fa)]||_0x41e84e(0x1c4),_0x1f5b4e,_0x5c3fd3,_0x4cb3b1['x'],_0x4cb3b1['y'],![],![],_0x2e4b10['flag']||'');});const _0x592f27=0x1+_0x421e3e['length'];if(gameMode==='1v1'){if(_0x592f27<0x2){const _0x27883b=findRandomLand(0xc8);if(_0x27883b){const _0x4dc4a0=createFaction(_0x260576++,BOT_NAMES[0x0],_0x4359e3(0x1e3),0x2,_0x27883b['x'],_0x27883b['y'],!![],![]),_0x25ac25={'easy':1.25,'medium':1.6,'hard':0x2,'vhard':2.5,'extreme':0x3};_0x4dc4a0[_0x4359e3(0x160)]=Math[_0x4359e3(0x17f)](0x270*(_0x25ac25[difficulty]||1.6)),_0x4dc4a0['aiTimer']=0x12c;}}}else{if(gameMode==='zombie'){for(let _0xdc377a=0x0;_0xdc377a<Math['max'](0x0,0x8-_0x592f27);_0xdc377a++){const _0x3fe701=findRandomLand(0x23);if(_0x3fe701)createFaction(_0x260576++,'Guard\x20'+(_0xdc377a+0x1),TEAM_PALETTES[_0x4359e3(0x1e0)][_0xdc377a%0x5],0x1,_0x3fe701['x'],_0x3fe701['y'],!![],![]);}for(let _0x2791c7=0x0;_0x2791c7<0xe;_0x2791c7++){const _0x54c00b=findRandomLand(0x4b);if(_0x54c00b)createFaction(_0x260576++,'Shadow\x20'+(_0x2791c7+0x1),TEAM_PALETTES[_0x4359e3(0x107)][_0x2791c7%0x5],0x2,_0x54c00b['x'],_0x54c00b['y'],!![],![]);}}else{if(gameMode[_0x4359e3(0x147)]('teams')&&_0x4ffbcd)for(let _0x34910d=0x0;_0x34910d<Math[_0x4359e3(0x1d6)](0x0,0x18-_0x592f27);_0x34910d++){const _0xf1aede=(_0x34910d+0x1)%_0x4ffbcd['length'],_0x5932f0=findRandomLand(0x32);if(_0x5932f0)createFaction(_0x260576++,BOT_NAMES[_0x34910d%BOT_NAMES['length']],_0x4ffbcd[_0xf1aede],_0xf1aede+0x1,_0x5932f0['x'],_0x5932f0['y'],!![],![]);}else for(let _0x806090=0x0;_0x806090<Math[_0x4359e3(0x1d6)](0x0,0x19-_0x592f27);_0x806090++){const _0x3006eb=findRandomLand(0x37);if(_0x3006eb)createFaction(_0x260576++,BOT_NAMES[_0x806090%BOT_NAMES['length']],TEAM_PALETTES[_0x4359e3(0x1d4)][_0x806090%0x14],_0x260576,_0x3006eb['x'],_0x3006eb['y'],!![],![]);}}}if(gameMode!==_0x4359e3(0x13f))for(let _0x3aebb1=0x0;_0x3aebb1<0x8c;_0x3aebb1++){const _0x5e44d0=findRandomLand(0x14);if(_0x5e44d0)createFaction(_0x260576++,_0x4359e3(0x21f),'#7f8c8d',0x3e7+_0x3aebb1,_0x5e44d0['x'],_0x5e44d0['y'],!![],!![]);}for(let _0x23724c of factions){_0x23724c['allies'][_0x4359e3(0x1b6)]();for(let _0x2c9a16 of factions){if(_0x23724c['id']!==_0x2c9a16['id']&&!_0x23724c[_0x4359e3(0x173)]&&!_0x2c9a16[_0x4359e3(0x173)]&&_0x23724c[_0x4359e3(0x1ae)]===_0x2c9a16[_0x4359e3(0x1ae)])_0x23724c['allies'][_0x4359e3(0x204)](_0x2c9a16['id']);}}updateMapVisuals();}function beginActualMatch(_0x514d91=[]){const _0x176b03=a0_0x1fe86a;document[_0x176b03(0x1be)]('spawn-msg')?.['classList'][_0x176b03(0x204)](_0x176b03(0x171)),document['getElementById'](_0x176b03(0x20d))?.['classList']['add'](_0x176b03(0x171));if(!netActive)initBattle(_0x514d91);gameState=_0x176b03(0x1ea),autoActive=![],showBattleControls(!![]),focusCameraOnSpawn(spawnPoint),updateUI();}function isBorderingTarget(_0x10f8dd,_0x43376b){const _0x4f7aea=a0_0x1fe86a,_0x2be00f=[0x1,-0x1,0x0,0x0],_0xf79a56=[0x0,0x0,0x1,-0x1];for(let _0x1ef537=0x0;_0x1ef537<_0x10f8dd['frontier'][_0x4f7aea(0x146)];_0x1ef537++){const _0x36bbc7=_0x10f8dd[_0x4f7aea(0x207)][_0x1ef537];if(ownerGrid[_0x36bbc7]!==_0x10f8dd['id'])continue;const _0x588c2d=_0x36bbc7%MAP_W,_0x2de060=_0x36bbc7/MAP_W|0x0;for(let _0x3eea4a=0x0;_0x3eea4a<0x4;_0x3eea4a++){const _0x59c6b0=_0x588c2d+_0x2be00f[_0x3eea4a],_0x5e1013=_0x2de060+_0xf79a56[_0x3eea4a];if(_0x59c6b0>=0x0&&_0x59c6b0<MAP_W&&_0x5e1013>=0x0&&_0x5e1013<MAP_H&&mapGrid[_0x5e1013*MAP_W+_0x59c6b0]===LAND&&ownerGrid[_0x5e1013*MAP_W+_0x59c6b0]===_0x43376b)return!![];}}return![];}function getExactCoastalPixel(_0x5e6b71,_0x153a06,_0x46e6ee){let _0x20cd31=null,_0x1b49ec=Infinity;for(let _0x5d182b=0x1;_0x5d182b<MAP_H-0x1;_0x5d182b+=0x2){for(let _0x55afde=0x1;_0x55afde<MAP_W-0x1;_0x55afde+=0x2){const _0x103062=_0x5d182b*MAP_W+_0x55afde;if(mapGrid[_0x103062]!==LAND||ownerGrid[_0x103062]!==_0x5e6b71)continue;if(mapGrid[_0x103062-0x1]===SEA||mapGrid[_0x103062+0x1]===SEA||mapGrid[_0x103062-MAP_W]===SEA||mapGrid[_0x103062+MAP_W]===SEA){const _0x3a2555=Math['hypot'](_0x55afde-_0x153a06,_0x5d182b-_0x46e6ee);_0x3a2555<_0x1b49ec&&(_0x1b49ec=_0x3a2555,_0x20cd31={'x':_0x55afde,'y':_0x5d182b});}}}return _0x20cd31;}function a0_0x4197(_0xd3eff2,_0x44bbcd){_0xd3eff2=_0xd3eff2-0xf9;const _0x4b8a3b=a0_0x4b8a();let _0x4197b7=_0x4b8a3b[_0xd3eff2];return _0x4197b7;}function getAttackerLaunchCoast(_0x46d9d5,_0x369382,_0xf2761){const _0x498e11=a0_0x1fe86a;let _0x4eb2e2=null,_0x139347=Infinity;for(let _0xd79015=0x1;_0xd79015<MAP_H-0x1;_0xd79015+=0x2){for(let _0x3b8592=0x1;_0x3b8592<MAP_W-0x1;_0x3b8592+=0x2){const _0x1f48cb=_0xd79015*MAP_W+_0x3b8592;if(ownerGrid[_0x1f48cb]!==_0x46d9d5)continue;if(mapGrid[_0x1f48cb-0x1]===SEA||mapGrid[_0x1f48cb+0x1]===SEA||mapGrid[_0x1f48cb-MAP_W]===SEA||mapGrid[_0x1f48cb+MAP_W]===SEA){const _0x1f5b12=Math[_0x498e11(0x1cc)](_0x3b8592-_0x369382,_0xd79015-_0xf2761);_0x1f5b12<_0x139347&&(_0x139347=_0x1f5b12,_0x4eb2e2={'x':_0x3b8592,'y':_0xd79015});}}}return _0x4eb2e2;}function spawnEmote(_0xaded87,_0x4e7446,_0x17d5ea,_0x1b09ad=0x0){const _0x34dd70=a0_0x1fe86a;let _0x45b1d5=_0x1b09ad;if(!_0x45b1d5){let _0x3266de=Infinity;for(let _0x61b6d7 of factions){if(_0x61b6d7['tiles']>0x0){const _0x3a5f20=Math['hypot'](_0x61b6d7['centerX']-_0xaded87,_0x61b6d7[_0x34dd70(0x120)]-_0x4e7446);_0x3a5f20<_0x3266de&&(_0x3266de=_0x3a5f20,_0x45b1d5=_0x61b6d7['id']);}}}if(_0x45b1d5>0x0)emotes=emotes[_0x34dd70(0x181)](_0x313e57=>_0x313e57[_0x34dd70(0x15a)]!==_0x45b1d5);emotes['push']({'x':_0xaded87,'y':_0x4e7446,'text':_0x17d5ea,'ownerId':_0x45b1d5,'born':performance['now']()});}function applyFactionAttack(_0xc35232,_0xbbd4b9,_0x193e4b,_0x5e0f9b){const _0x1c3c99=a0_0x1fe86a;if(!_0xc35232||_0xc35232['tiles']===0x0||_0xbbd4b9<0x0||_0xbbd4b9>=MAP_W||_0x193e4b<0x0||_0x193e4b>=MAP_H||mapGrid[_0x193e4b*MAP_W+_0xbbd4b9]!==LAND)return;const _0x5b3d6a=ownerGrid[_0x193e4b*MAP_W+_0xbbd4b9];if(_0x5b3d6a===_0xc35232['id'])return;const _0x593a92=Math['floor'](_0xc35232['troops']*(_0x5e0f9b/0x64));if(_0x593a92<0x2)return;if(_0x5b3d6a>0x0&&_0xc35232[_0x1c3c99(0x1ca)][_0x1c3c99(0x1c9)](_0x5b3d6a)){const _0x48ab5a=factionMap['get'](_0x5b3d6a);if(_0x48ab5a&&_0x48ab5a[_0x1c3c99(0x1ae)]!==_0xc35232['teamId'])_0xc35232['allies']['delete'](_0x5b3d6a),_0x48ab5a['allies'][_0x1c3c99(0x194)](_0xc35232['id']),spawnEmote(_0x48ab5a['centerX'],_0x48ab5a[_0x1c3c99(0x120)],'💔',_0x48ab5a['id']);else return;}if(isBorderingTarget(_0xc35232,_0x5b3d6a)){_0xc35232[_0x1c3c99(0x160)]-=_0x593a92;if(_0xc35232['targetId']===_0x5b3d6a&&_0xc35232[_0x1c3c99(0x18c)]>0x0)_0xc35232[_0x1c3c99(0x18c)]+=_0x593a92;else{if(_0xc35232['attackTroops']>0x0)_0xc35232['troops']+=Math['floor'](_0xc35232['attackTroops']*0.85);_0xc35232[_0x1c3c99(0x18c)]=_0x593a92,_0xc35232['targetId']=_0x5b3d6a;}return;}const _0xf0728d=_0x5b3d6a>0x0?factionMap['get'](_0x5b3d6a):null;if(_0xf0728d&&_0xf0728d['teamId']===_0xc35232[_0x1c3c99(0x1ae)])return;const _0x49a8b4=getExactCoastalPixel(_0x5b3d6a,_0xbbd4b9,_0x193e4b);if(_0x49a8b4){const _0x38a8e5=getAttackerLaunchCoast(_0xc35232['id'],_0x49a8b4['x'],_0x49a8b4['y']);if(_0x38a8e5){_0xc35232['troops']-=_0x593a92,ships['push']({'ownerId':_0xc35232['id'],'color':_0xc35232['color'],'troops':_0x593a92,'x':_0x38a8e5['x'],'y':_0x38a8e5['y'],'tx':_0x49a8b4['x'],'ty':_0x49a8b4['y']});return;}}if(_0xc35232===getLocalFaction())spawnEmote(_0xbbd4b9,_0x193e4b,'🚫',_0xc35232['id']);}let _audioCtx=null;function triggerAttackHaptic(_0x330635=0x0){const _0x585e3b=a0_0x1fe86a,_0x54d7c3=_0x330635>0x7d0?0x2d:_0x330635>0x1f4?0x1e:0x12;try{if(window['Android']&&typeof window[_0x585e3b(0x21c)]['vibrate']===_0x585e3b(0x216))window[_0x585e3b(0x21c)][_0x585e3b(0x161)](_0x54d7c3);else{if(navigator&&typeof navigator['vibrate']===_0x585e3b(0x216))navigator['vibrate'](_0x54d7c3);}}catch(_0x3b9a75){}try{const _0xa8bb78=window[_0x585e3b(0x119)]||window[_0x585e3b(0x127)];if(_0xa8bb78){if(!_audioCtx)_audioCtx=new _0xa8bb78();if(_audioCtx[_0x585e3b(0x1db)]===_0x585e3b(0x221))_audioCtx[_0x585e3b(0x17c)]();const _0x1e26ea=_audioCtx['createOscillator'](),_0x151224=_audioCtx['createGain']();_0x1e26ea[_0x585e3b(0x131)]='triangle',_0x1e26ea[_0x585e3b(0x148)]['setValueAtTime'](_0x330635>0x3e8?0x5f:0x82,_audioCtx['currentTime']),_0x151224['gain'][_0x585e3b(0x158)](0.08,_audioCtx['currentTime']),_0x151224[_0x585e3b(0x126)]['exponentialRampToValueAtTime'](0.001,_audioCtx['currentTime']+0.045),_0x1e26ea['connect'](_0x151224),_0x151224[_0x585e3b(0x165)](_audioCtx[_0x585e3b(0x185)]),_0x1e26ea['start'](),_0x1e26ea[_0x585e3b(0x1d1)](_audioCtx[_0x585e3b(0x1a0)]+0.045);}}catch(_0x90c7f9){}}function executeAttackAt(_0x1bef61,_0x1a6052){const _0xc5b6ad=a0_0x1fe86a,_0x5d4eab=getLocalFaction();if(_0x5d4eab&&_0x5d4eab['tiles']>0x0){const _0x6df09b=Math['floor'](_0x5d4eab[_0xc5b6ad(0x160)]*(attackPercent/0x64));if(_0x6df09b>=0x2)triggerAttackHaptic(_0x6df09b);}if(netActive){sendNetCmd('ATK',{'tx':_0x1bef61,'ty':_0x1a6052,'pct':attackPercent});return;}if(_0x5d4eab)applyFactionAttack(_0x5d4eab,_0x1bef61,_0x1a6052,attackPercent);}function expandBorders(_0x40b948){const _0x498e64=a0_0x1fe86a;if(_0x40b948['attackTroops']<0x1||_0x40b948['tiles']===0x0){_0x40b948['attackTroops']=0x0;return;}if(_0x40b948['targetId']>0x0){const _0x321976=factionMap[_0x498e64(0x13a)](_0x40b948[_0x498e64(0x10b)]);if(_0x321976&&_0x321976['attackTroops']>0x0&&_0x321976[_0x498e64(0x10b)]===_0x40b948['id']){const _0x34f434=Math[_0x498e64(0xff)](_0x40b948['attackTroops'],_0x321976[_0x498e64(0x18c)]);_0x40b948['attackTroops']-=_0x34f434,_0x321976['attackTroops']-=_0x34f434;_0x321976['attackTroops']<=0x0&&(_0x321976['attackTroops']=0x0,_0x321976[_0x498e64(0x10b)]=0x0);if(_0x40b948[_0x498e64(0x18c)]<=0x0){_0x40b948[_0x498e64(0x18c)]=0x0,_0x40b948['targetId']=0x0;return;}}}let _0xa27022=Math[_0x498e64(0xff)](Math['ceil'](_0x40b948[_0x498e64(0x18c)]*1.15),0xdc);if(_0x40b948[_0x498e64(0x10b)]>0x0){const _0x56e5ae=factionMap['get'](_0x40b948[_0x498e64(0x10b)]);if(_0x56e5ae&&_0x56e5ae[_0x498e64(0x1fe)]>0x0)_0xa27022=Math['max'](0x2,Math['min'](Math[_0x498e64(0x18e)](_0x56e5ae[_0x498e64(0x1fe)]/0x240*(_0x40b948['attackTroops']/Math[_0x498e64(0x1d6)](0x32,_0x56e5ae['troops']*0.45))*1.4),0x352));}let _0x1fe338=0x0;const _0x406e2d=[0x1,-0x1,0x0,0x0],_0x463693=[0x0,0x0,0x1,-0x1],_0x1fa7ac=[];for(let _0x5ad2e8=0x0;_0x5ad2e8<_0x40b948['frontier'][_0x498e64(0x146)];_0x5ad2e8++){const _0x48004f=_0x40b948[_0x498e64(0x207)][_0x5ad2e8];if(ownerGrid[_0x48004f]!==_0x40b948['id']){_0x40b948['inFrontier'][_0x48004f]=0x0;continue;}const _0x1075c2=_0x48004f%MAP_W,_0x1c6102=_0x48004f/MAP_W|0x0;let _0x4b9785=![];for(let _0x58f7e3=0x0;_0x58f7e3<0x4;_0x58f7e3++){const _0x305648=_0x1075c2+_0x406e2d[_0x58f7e3],_0xe1c3f2=_0x1c6102+_0x463693[_0x58f7e3];if(_0x305648<0x0||_0x305648>=MAP_W||_0xe1c3f2<0x0||_0xe1c3f2>=MAP_H)continue;const _0x2ba8e1=_0xe1c3f2*MAP_W+_0x305648;if(mapGrid[_0x2ba8e1]!==LAND)continue;const _0x56f1e6=ownerGrid[_0x2ba8e1];if(_0x56f1e6===_0x40b948['id'])continue;_0x4b9785=!![];if(_0x1fe338<_0xa27022&&_0x40b948[_0x498e64(0x18c)]>=0.4&&(_0x40b948[_0x498e64(0x10b)]===0x0&&_0x56f1e6===0x0||_0x40b948['targetId']>0x0&&_0x56f1e6===_0x40b948['targetId'])){if(_0x56f1e6===0x0)assignTile(_0x40b948,_0x305648,_0xe1c3f2),_0x40b948['attackTroops']-=0.42,_0x1fe338++;else{const _0x1ff116=factionMap['get'](_0x56f1e6);if(_0x1ff116&&!_0x40b948['allies'][_0x498e64(0x1c9)](_0x1ff116['id'])&&_0x1ff116['teamId']!==_0x40b948['teamId']){const _0x1560b2=_0x1ff116['troops']/Math[_0x498e64(0x1d6)](_0x1ff116['tiles'],0x1),_0x37dfdb=Math[_0x498e64(0x1d6)](0.45,_0x1560b2*0.55);if(_0x40b948[_0x498e64(0x18c)]>=_0x37dfdb)_0x40b948[_0x498e64(0x18c)]-=_0x37dfdb,_0x1ff116['troops']=Math['max'](0x0,_0x1ff116['troops']-Math['min'](_0x1ff116['troops'],_0x1560b2*0.85)),assignTile(_0x40b948,_0x305648,_0xe1c3f2),_0x1fe338++;else _0x40b948[_0x498e64(0x18c)]=0x0;}}}}if(_0x4b9785)_0x1fa7ac[_0x498e64(0x1d8)](_0x48004f);else _0x40b948[_0x498e64(0x12c)][_0x48004f]=0x0;}_0x40b948[_0x498e64(0x207)]=_0x1fa7ac,_0x1fe338===0x0&&(_0x40b948[_0x498e64(0x160)]+=Math['floor'](_0x40b948['attackTroops']*0.85),_0x40b948['attackTroops']=0x0,_0x40b948[_0x498e64(0x10b)]=0x0);}function runChampionAIForFaction(_0xfbf79){const _0x4586cf=a0_0x1fe86a;if(!_0xfbf79||_0xfbf79['tiles']===0x0||_0xfbf79['attackTroops']>_0xfbf79[_0x4586cf(0x160)]*0.18)return;let _0x54b092=![],_0x48c3a1=null,_0x10ea31=null;const _0x470655=[0x1,-0x1,0x0,0x0],_0x366be8=[0x0,0x0,0x1,-0x1];for(let _0x4c7b36=0x0;_0x4c7b36<_0xfbf79[_0x4586cf(0x207)]['length'];_0x4c7b36++){const _0x580900=_0xfbf79['frontier'][_0x4c7b36];if(ownerGrid[_0x580900]!==_0xfbf79['id'])continue;const _0x1ad7aa=_0x580900%MAP_W,_0x4dddbf=_0x580900/MAP_W|0x0;for(let _0x442c53=0x0;_0x442c53<0x4;_0x442c53++){const _0x4b8caf=_0x1ad7aa+_0x470655[_0x442c53],_0x163bd0=_0x4dddbf+_0x366be8[_0x442c53];if(_0x4b8caf>=0x0&&_0x4b8caf<MAP_W&&_0x163bd0>=0x0&&_0x163bd0<MAP_H&&mapGrid[_0x163bd0*MAP_W+_0x4b8caf]===LAND){const _0x508c78=ownerGrid[_0x163bd0*MAP_W+_0x4b8caf];if(_0x508c78===0x0)_0x54b092=!![];else{if(_0x508c78!==_0xfbf79['id']){const _0x45b530=factionMap[_0x4586cf(0x13a)](_0x508c78);if(_0x45b530&&_0x45b530[_0x4586cf(0x1fe)]>0x0&&!_0xfbf79['allies'][_0x4586cf(0x1c9)](_0x508c78)&&_0x45b530[_0x4586cf(0x1ae)]!==_0xfbf79[_0x4586cf(0x1ae)]){if(_0x45b530[_0x4586cf(0x173)]){if(!_0x48c3a1||_0x45b530[_0x4586cf(0x160)]<_0x48c3a1['troops'])_0x48c3a1=_0x45b530;}else{if(!_0x10ea31||_0x45b530[_0x4586cf(0x160)]<_0x10ea31['troops'])_0x10ea31=_0x45b530;}}}}}}}if(_0x54b092&&_0xfbf79['troops']>0x41){const _0x3dd2a5=Math['floor'](_0xfbf79[_0x4586cf(0x160)]*0.19);_0xfbf79['troops']-=_0x3dd2a5,_0xfbf79['attackTroops']+=_0x3dd2a5,_0xfbf79[_0x4586cf(0x10b)]=0x0;return;}if(_0x48c3a1&&_0xfbf79[_0x4586cf(0x160)]>_0x48c3a1['troops']*1.8&&_0xfbf79[_0x4586cf(0x160)]>_0xfbf79['tiles']*0x7){const _0x2e67a4=Math['floor'](_0xfbf79[_0x4586cf(0x160)]*0.18);_0xfbf79[_0x4586cf(0x160)]-=_0x2e67a4,_0xfbf79[_0x4586cf(0x18c)]+=_0x2e67a4,_0xfbf79['targetId']=_0x48c3a1['id'];return;}const _0x1f8139=factions[_0x4586cf(0x181)](_0x302785=>_0x302785[_0x4586cf(0x1fe)]>0x0&&!_0x302785['isMinor']&&_0x302785[_0x4586cf(0x1ae)]!==_0xfbf79[_0x4586cf(0x1ae)])['length'];if(_0x1f8139<=0x1&&_0xfbf79['allies']['size']>0x0)_0xfbf79[_0x4586cf(0x1ca)]['clear']();if(_0x10ea31){const _0x11c927=Math['max'](0x9c4,_0xfbf79[_0x4586cf(0x1fe)]*0x78);if(_0xfbf79[_0x4586cf(0x160)]>_0x10ea31['troops']*1.35&&_0xfbf79[_0x4586cf(0x160)]>_0xfbf79['tiles']*0xd||_0xfbf79[_0x4586cf(0x160)]>_0x11c927*0.7){const _0x39c07f=Math[_0x4586cf(0x15b)](_0xfbf79[_0x4586cf(0x160)]*0.32);_0xfbf79[_0x4586cf(0x160)]-=_0x39c07f,_0xfbf79['attackTroops']+=_0x39c07f,_0xfbf79[_0x4586cf(0x10b)]=_0x10ea31['id'];return;}}const _0x1c74c9=netActive?currentTick*LOCKSTEP_TICK_MS:performance[_0x4586cf(0x172)]();if(_0x1c74c9>shipCooldown&&ships[_0x4586cf(0x181)](_0x392351=>_0x392351[_0x4586cf(0x15a)]===_0xfbf79['id'])['length']<0x2&&_0xfbf79['troops']>_0xfbf79[_0x4586cf(0x1fe)]*0xe){const _0x538f4b=findRandomLand(0x1e);if(_0x538f4b&&ownerGrid[_0x538f4b['y']*MAP_W+_0x538f4b['x']]!==_0xfbf79['id']){const _0x4e0832=getExactCoastalPixel(ownerGrid[_0x538f4b['y']*MAP_W+_0x538f4b['x']],_0x538f4b['x'],_0x538f4b['y']);if(_0x4e0832){const _0x1d8777=getAttackerLaunchCoast(_0xfbf79['id'],_0x4e0832['x'],_0x4e0832['y']);if(_0x1d8777){const _0x3cb619=Math[_0x4586cf(0x15b)](_0xfbf79['troops']*0.16);_0x3cb619>=0x28&&(_0xfbf79[_0x4586cf(0x160)]-=_0x3cb619,ships[_0x4586cf(0x1d8)]({'ownerId':_0xfbf79['id'],'color':_0xfbf79['color'],'troops':_0x3cb619,'x':_0x1d8777['x'],'y':_0x1d8777['y'],'tx':_0x4e0832['x'],'ty':_0x4e0832['y']}),shipCooldown=_0x1c74c9+0xdac);}}}}}function updateBotAI(_0x190d5e,_0x58030c){const _0x4dfa11=a0_0x1fe86a;if(!_0x190d5e['isBot']||_0x190d5e['tiles']===0x0)return;_0x190d5e['aiTimer']-=_0x58030c;if(_0x190d5e[_0x4dfa11(0x10e)]>0x0)return;const _0x452888=DIFFICULTY_CFG[difficulty]||DIFFICULTY_CFG[_0x4dfa11(0x1bf)];_0x190d5e['aiTimer']=_0x190d5e[_0x4dfa11(0x173)]?0x960+matchRandom()*0x7d0:_0x452888['aiIntervalMin']+matchRandom()*_0x452888[_0x4dfa11(0x108)];if(gameMode===_0x4dfa11(0x13f)&&!_0x190d5e['isMinor']&&_0x190d5e[_0x4dfa11(0x10e)]>0x258)_0x190d5e[_0x4dfa11(0x10e)]=0x1c2;const _0x5c32bc=_0x190d5e['isMinor']?0x5f:0x8c;if(_0x190d5e[_0x4dfa11(0x160)]<_0x5c32bc||_0x190d5e['attackTroops']>_0x190d5e[_0x4dfa11(0x160)]*0.3)return;const _0x3cf532=_0x452888['sendPctMax']-_0x452888['sendPctMin']+0x1;let _0xf9db=_0x190d5e[_0x4dfa11(0x173)]?0x6+Math[_0x4dfa11(0x15b)](matchRandom()*0x4):_0x452888['sendPctMin']+Math['floor'](matchRandom()*_0x3cf532);if(!_0x190d5e[_0x4dfa11(0x173)]&&_0x190d5e[_0x4dfa11(0x160)]>_0x190d5e[_0x4dfa11(0x1fe)]*0x23)_0xf9db=Math[_0x4dfa11(0x1d6)](_0xf9db,0x19);const _0x2c7c76=Math['floor'](_0x190d5e[_0x4dfa11(0x160)]*(_0xf9db/0x64));if(_0x2c7c76<0x5)return;if(!_0x190d5e[_0x4dfa11(0x173)]&&_0x190d5e['lastAttackerId']>0x0&&matchRandom()<_0x452888[_0x4dfa11(0x174)]){const _0x53fe87=factionMap[_0x4dfa11(0x13a)](_0x190d5e[_0x4dfa11(0x200)]);if(_0x53fe87&&_0x53fe87['tiles']>0x0&&!_0x190d5e['allies']['has'](_0x53fe87['id'])&&_0x53fe87[_0x4dfa11(0x1ae)]!==_0x190d5e[_0x4dfa11(0x1ae)]){_0x190d5e[_0x4dfa11(0x160)]-=_0x2c7c76,_0x190d5e[_0x4dfa11(0x18c)]+=_0x2c7c76,_0x190d5e['targetId']=_0x53fe87['id'],_0x190d5e[_0x4dfa11(0x200)]=0x0;return;}}const _0x4e272b=new Set();let _0x259872=![];const _0x5cc370=[0x1,-0x1,0x0,0x0],_0x46f52e=[0x0,0x0,0x1,-0x1];for(let _0x18dcdf=0x0;_0x18dcdf<_0x190d5e[_0x4dfa11(0x207)][_0x4dfa11(0x146)];_0x18dcdf+=0x2){const _0x339ee5=_0x190d5e['frontier'][_0x18dcdf];if(ownerGrid[_0x339ee5]!==_0x190d5e['id'])continue;const _0x533688=_0x339ee5%MAP_W,_0x3549df=_0x339ee5/MAP_W|0x0;for(let _0xa348e7=0x0;_0xa348e7<0x4;_0xa348e7++){const _0x58ec31=_0x533688+_0x5cc370[_0xa348e7],_0x2d00e2=_0x3549df+_0x46f52e[_0xa348e7];if(_0x58ec31>=0x0&&_0x58ec31<MAP_W&&_0x2d00e2>=0x0&&_0x2d00e2<MAP_H&&mapGrid[_0x2d00e2*MAP_W+_0x58ec31]===LAND){const _0x23687d=ownerGrid[_0x2d00e2*MAP_W+_0x58ec31];if(_0x23687d===0x0)_0x259872=!![];else{if(_0x23687d!==_0x190d5e['id'])_0x4e272b[_0x4dfa11(0x204)](_0x23687d);}}}}if(_0x259872)_0x190d5e['troops']-=_0x2c7c76,_0x190d5e['attackTroops']+=_0x2c7c76,_0x190d5e[_0x4dfa11(0x10b)]=0x0;else{if(_0x4e272b[_0x4dfa11(0x20c)]>0x0){let _0x43c24e=null,_0x2907ef=-Infinity;_0x4e272b[_0x4dfa11(0x1a5)](_0x58be28=>{const _0x318058=_0x4dfa11,_0x45bdf4=factionMap['get'](_0x58be28);if(_0x45bdf4&&_0x45bdf4[_0x318058(0x1fe)]>0x0&&!_0x190d5e['allies']['has'](_0x58be28)&&_0x45bdf4['teamId']!==_0x190d5e['teamId']){let _0x492b3f=_0x190d5e['troops']-_0x45bdf4[_0x318058(0x160)]+(_0x45bdf4[_0x318058(0x173)]?0x320:0x0);if(!_0x190d5e[_0x318058(0x173)]&&!_0x45bdf4[_0x318058(0x175)])_0x492b3f+=_0x452888['targetPlayerBonus']||0x0;_0x492b3f>_0x2907ef&&(_0x2907ef=_0x492b3f,_0x43c24e=_0x45bdf4);}}),_0x43c24e&&(_0x43c24e[_0x4dfa11(0x173)]||_0x190d5e[_0x4dfa11(0x160)]>_0x43c24e['troops']*1.4||matchRandom()<_0x452888['aggression'])&&(_0x190d5e['troops']-=_0x2c7c76,_0x190d5e['attackTroops']+=_0x2c7c76,_0x190d5e['targetId']=_0x43c24e['id']);}else{if(!_0x190d5e['isMinor']&&!ships[_0x4dfa11(0x14c)](_0x5b8145=>_0x5b8145['ownerId']===_0x190d5e['id'])&&matchRandom()<_0x452888[_0x4dfa11(0x14b)]){let _0x17e13d=null,_0x51d484=Infinity;for(let _0x86c77 of factions){if(_0x86c77['id']===_0x190d5e['id']||_0x86c77['tiles']===0x0||_0x86c77['teamId']===_0x190d5e['teamId']||_0x190d5e[_0x4dfa11(0x1ca)]['has'](_0x86c77['id']))continue;const _0x22d393=Math[_0x4dfa11(0x1cc)](_0x86c77['centerX']-_0x190d5e[_0x4dfa11(0x109)],_0x86c77[_0x4dfa11(0x120)]-_0x190d5e['centerY']);_0x22d393<_0x51d484&&(_0x51d484=_0x22d393,_0x17e13d=_0x86c77);}if(_0x17e13d){const _0x1f29b4=getExactCoastalPixel(_0x17e13d['id'],_0x190d5e[_0x4dfa11(0x109)],_0x190d5e[_0x4dfa11(0x120)]);if(_0x1f29b4){const _0x3144f7=getAttackerLaunchCoast(_0x190d5e['id'],_0x1f29b4['x'],_0x1f29b4['y']);_0x3144f7&&(_0x190d5e['troops']-=_0x2c7c76,ships[_0x4dfa11(0x1d8)]({'ownerId':_0x190d5e['id'],'color':_0x190d5e['color'],'troops':_0x2c7c76,'x':_0x3144f7['x'],'y':_0x3144f7['y'],'tx':_0x1f29b4['x'],'ty':_0x1f29b4['y']}));}}}}}}function stepSimulation(_0x2f2612){const _0x233090=a0_0x1fe86a,_0x41803a=DIFFICULTY_CFG[difficulty]||DIFFICULTY_CFG['easy'];for(let _0xa025e4=ships[_0x233090(0x146)]-0x1;_0xa025e4>=0x0;_0xa025e4--){const _0x5add09=ships[_0xa025e4],_0x557b57=_0x5add09['tx']-_0x5add09['x'],_0x3d70c3=_0x5add09['ty']-_0x5add09['y'],_0x254afb=Math['hypot'](_0x557b57,_0x3d70c3);if(_0x254afb<1.8){const _0x43abeb=Math['floor'](_0x5add09['tx']),_0x2782db=Math[_0x233090(0x15b)](_0x5add09['ty']);if(_0x43abeb>=0x0&&_0x43abeb<MAP_W&&_0x2782db>=0x0&&_0x2782db<MAP_H&&mapGrid[_0x2782db*MAP_W+_0x43abeb]===LAND){const _0x231628=factionMap[_0x233090(0x13a)](_0x5add09['ownerId']);if(_0x231628&&_0x231628[_0x233090(0x1fe)]>0x0){const _0x12103=ownerGrid[_0x2782db*MAP_W+_0x43abeb];if(_0x12103===0x0)assignTile(_0x231628,_0x43abeb,_0x2782db),_0x231628['attackTroops']+=_0x5add09[_0x233090(0x160)],_0x231628['targetId']=0x0;else{if(_0x12103!==_0x231628['id']){const _0x2a4425=factionMap[_0x233090(0x13a)](_0x12103);if(_0x2a4425&&!_0x231628['allies'][_0x233090(0x1c9)](_0x2a4425['id'])&&_0x2a4425[_0x233090(0x1ae)]!==_0x231628['teamId'])assignTile(_0x231628,_0x43abeb,_0x2782db),_0x231628['attackTroops']+=_0x5add09[_0x233090(0x160)],_0x231628[_0x233090(0x10b)]=_0x2a4425['id'];else _0x231628[_0x233090(0x160)]+=_0x5add09[_0x233090(0x160)];}else _0x231628[_0x233090(0x160)]+=_0x5add09['troops'];}}}ships['splice'](_0xa025e4,0x1);}else{const _0x1586a4=0.026*_0x2f2612;_0x5add09['x']+=_0x557b57/_0x254afb*_0x1586a4,_0x5add09['y']+=_0x3d70c3/_0x254afb*_0x1586a4;}}growthTickTimer+=_0x2f2612;const _0x1329f5=growthTickTimer>=0x28a;if(_0x1329f5)growthTickTimer=0x0;for(let _0x3891ef of factions){if(_0x3891ef[_0x233090(0x1fe)]===0x0)continue;if(_0x1329f5){const _0x5bb51e=_0x3891ef['troops']>_0x3891ef['tiles']*0xc?1.25:0x1,_0x2fa564=Math['max'](0x2,Math['floor']((_0x3891ef[_0x233090(0x1fe)]*0.14+_0x3891ef['troops']*0.024)*_0x5bb51e));let _0xab5c47=_0x3891ef[_0x233090(0x173)]?Math[_0x233090(0x1d6)](0x1,Math[_0x233090(0x15b)](_0x2fa564*0.35)):_0x3891ef[_0x233090(0x175)]?Math['max'](0x1,Math['floor'](_0x2fa564*_0x41803a[_0x233090(0x182)])):_0x2fa564;if(gameMode==='zombie'&&_0x3891ef['isBot']&&!_0x3891ef[_0x233090(0x173)]&&_0x3891ef[_0x233090(0x1ae)]===0x2&&(difficulty==='easy'||difficulty===_0x233090(0x16b)))_0xab5c47=Math[_0x233090(0x1d6)](0x1,Math[_0x233090(0x15b)](_0xab5c47*0.92));else{if(gameMode==='1v1'&&_0x3891ef['isBot']&&!_0x3891ef['isMinor']){const _0x4d6906={'easy':0x4,'medium':0xc,'hard':0x18,'vhard':0x28,'extreme':0x3c};_0xab5c47+=_0x4d6906[difficulty]||0xc;}}const _0x5643e6=Math['max'](0x9c4,_0x3891ef['tiles']*0x78);_0x3891ef[_0x233090(0x160)]=Math['min'](_0x3891ef[_0x233090(0x160)]+_0xab5c47,_0x5643e6),_0x3891ef[_0x233090(0x178)]=_0xab5c47;}updateBotAI(_0x3891ef,_0x2f2612);if(_0x3891ef['attackTroops']>0x0)expandBorders(_0x3891ef);}const _0x437a48=getLocalFaction();if(_0x437a48&&gameState===_0x233090(0x1ea)&&typeof endGame==='function'&&(!netActive||currentTick>0x28)){if(_0x437a48[_0x233090(0x1fe)]===0x0){endGame(![]);return;}const _0x36bd6a=factions[_0x233090(0x181)](_0x1f6dc4=>_0x1f6dc4[_0x233090(0x1fe)]>0x0&&_0x1f6dc4['id']!==_0x437a48['id']&&_0x1f6dc4['teamId']!==_0x437a48[_0x233090(0x1ae)]&&!_0x437a48[_0x233090(0x1ca)]['has'](_0x1f6dc4['id']))['length'],_0x3d3ac9=totalLandTiles>0x0?_0x437a48['tiles']/totalLandTiles*0x64:0x0;if(_0x36bd6a===0x0||_0x3d3ac9>=99.5){endGame(!![]);return;}const _0x32d2c0=totalLandTiles>0x0?Math[_0x233090(0x1d6)](0x0,...factions[_0x233090(0x181)](_0x3a50aa=>_0x3a50aa['id']!==_0x437a48['id']&&_0x3a50aa['teamId']!==_0x437a48[_0x233090(0x1ae)]&&!_0x437a48[_0x233090(0x1ca)]['has'](_0x3a50aa['id']))[_0x233090(0x106)](_0x128773=>_0x128773[_0x233090(0x1fe)]/totalLandTiles*0x64)):0x0;if(_0x32d2c0>=99.5)endGame(![]);}}function updateGame(_0x72f6ea){const _0x1b07f3=a0_0x1fe86a;if(gameState!==_0x1b07f3(0x1ea))return;if(!netActive){if(autoActive){const _0x5d350f=Math[_0x1b07f3(0x18e)]((autoEndTime-performance['now']())/0x3e8),_0x508188=document[_0x1b07f3(0x1be)](_0x1b07f3(0x20a));if(_0x5d350f<=0x0)autoActive=![],_0x508188&&(_0x508188[_0x1b07f3(0x176)][_0x1b07f3(0x19a)]('ai-on'),_0x508188['textContent']=t('aiIdle'));else{_0x508188&&(_0x508188['classList']['add'](_0x1b07f3(0x132)),_0x508188[_0x1b07f3(0x1c8)]=''[_0x1b07f3(0x1b1)](t(_0x1b07f3(0x166)),'\x20(')[_0x1b07f3(0x1b1)](_0x5d350f,'s)'));const _0x269d63=getLocalFaction();if(_0x269d63)runChampionAIForFaction(_0x269d63);}}stepSimulation(_0x72f6ea);return;}const _0x4034c9=typeof getServerNow===_0x1b07f3(0x216)?getServerNow():Date[_0x1b07f3(0x172)](),_0x16eb5c=Math['max'](0x0,Math[_0x1b07f3(0x15b)]((_0x4034c9-matchStartAt)/LOCKSTEP_TICK_MS)),_0x2d1eed=_0x16eb5c-currentTick,_0x10315c=_0x2d1eed>0x50?0x32:_0x2d1eed>0x19?0x19:0x8;let _0x2d5853=0x0;while(currentTick<_0x16eb5c&&_0x2d5853<_0x10315c){_0x2d5853++;for(const [_0x4823af,_0x5ac0ed]of cmdQueue[_0x1b07f3(0xfc)]()){if(_0x4823af<=currentTick){for(const _0x190c40 of _0x5ac0ed){const _0x5a3543=factionMap['get'](uidToFactionId['get'](_0x190c40[_0x1b07f3(0x121)]));if(!_0x5a3543)continue;if(_0x190c40[_0x1b07f3(0x131)]===_0x1b07f3(0x1d3))applyFactionAttack(_0x5a3543,_0x190c40['tx'],_0x190c40['ty'],_0x190c40[_0x1b07f3(0x18b)]||0xf);else{if(_0x190c40['type']==='AI')_0x5a3543['aiActive']=Boolean(_0x190c40['on']),_0x5a3543[_0x1b07f3(0x14f)]=_0x190c40['on']?currentTick+0x4b0:0x0;else{if(_0x190c40[_0x1b07f3(0x131)]===_0x1b07f3(0x21e)){const _0x446d52=factionMap['get'](_0x190c40[_0x1b07f3(0x22a)]);_0x446d52&&_0x5a3543['troops']>_0x190c40['amt']&&(_0x5a3543[_0x1b07f3(0x160)]-=_0x190c40[_0x1b07f3(0x117)],_0x446d52[_0x1b07f3(0x160)]+=_0x190c40['amt'],spawnEmote(_0x446d52['centerX'],_0x446d52[_0x1b07f3(0x120)],'💰+'[_0x1b07f3(0x1b1)](_0x190c40['amt']),_0x446d52['id']));}else{if(_0x190c40[_0x1b07f3(0x131)]===_0x1b07f3(0x1d9)){const _0x443881=getLocalFaction();_0x443881&&_0x190c40['toId']===_0x443881['id']&&typeof window['pushIncomingAllianceRequest']===_0x1b07f3(0x216)&&window[_0x1b07f3(0x209)](_0x5a3543['id']);}else{if(_0x190c40[_0x1b07f3(0x131)]===_0x1b07f3(0xfe)){const _0x2b0b5f=factionMap['get'](_0x190c40[_0x1b07f3(0x22a)]);if(_0x2b0b5f){_0x5a3543['allies']['add'](_0x2b0b5f['id']),_0x2b0b5f['allies'][_0x1b07f3(0x204)](_0x5a3543['id']),spawnEmote(_0x2b0b5f['centerX'],_0x2b0b5f[_0x1b07f3(0x120)],'🤝',_0x2b0b5f['id']);const _0x2726a7=getLocalFaction();_0x2726a7&&_0x2b0b5f['id']===_0x2726a7['id']&&typeof window['resolveOutgoingAlliance']==='function'&&window[_0x1b07f3(0x15d)](_0x5a3543[_0x1b07f3(0x1fa)],!![]);}}else{if(_0x190c40[_0x1b07f3(0x131)]==='ALLY_REJ'){const _0x10ef4b=factionMap[_0x1b07f3(0x13a)](_0x190c40[_0x1b07f3(0x22a)]),_0x542c76=getLocalFaction();if(_0x10ef4b&&_0x542c76&&_0x10ef4b['id']===_0x542c76['id']){spawnEmote(_0x5a3543['centerX'],_0x5a3543[_0x1b07f3(0x120)],'❌',_0x5a3543['id']);if(typeof window[_0x1b07f3(0x15d)]==='function')window[_0x1b07f3(0x15d)](_0x5a3543[_0x1b07f3(0x1fa)],![]);}}else{if(_0x190c40['type']===_0x1b07f3(0x15c))spawnEmote(_0x190c40['x'],_0x190c40['y'],_0x190c40['txt'],_0x190c40[_0x1b07f3(0x15a)]||_0x5a3543['id']);}}}}}}}cmdQueue[_0x1b07f3(0x194)](_0x4823af);}}if(currentTick%0x7===0x0){for(let _0x14275e of factions)if(!_0x14275e['isBot']&&_0x14275e[_0x1b07f3(0x166)]&&currentTick<_0x14275e[_0x1b07f3(0x14f)])runChampionAIForFaction(_0x14275e);}const _0x2bd355=getLocalFaction(),_0xb6bf3c=document['getElementById'](_0x1b07f3(0x20a));if(_0x2bd355&&_0xb6bf3c){if(_0x2bd355[_0x1b07f3(0x166)]&&currentTick<_0x2bd355[_0x1b07f3(0x14f)]){const _0x25bb08=Math[_0x1b07f3(0x18e)]((_0x2bd355[_0x1b07f3(0x14f)]-currentTick)*LOCKSTEP_TICK_MS/0x3e8);_0xb6bf3c['classList']['add'](_0x1b07f3(0x132)),_0xb6bf3c[_0x1b07f3(0x1c8)]=''[_0x1b07f3(0x1b1)](t(_0x1b07f3(0x166)),'\x20(')['concat'](_0x25bb08,'s)');}else _0x2bd355['aiActive']=![],autoActive=![],_0xb6bf3c['classList']['remove']('ai-on'),_0xb6bf3c[_0x1b07f3(0x1c8)]=t('aiIdle');}stepSimulation(LOCKSTEP_TICK_MS),currentTick++;}}function render(){const _0x2a9737=a0_0x1fe86a;ctx['fillStyle']=_0x2a9737(0x1b5),ctx['fillRect'](0x0,0x0,canvas[_0x2a9737(0x104)],canvas[_0x2a9737(0x11c)]),ctx[_0x2a9737(0x22b)](),ctx['translate'](cam['x'],cam['y']),ctx['scale'](cam['zoom'],cam['zoom']),ctx['imageSmoothingEnabled']=![],ctx['drawImage'](mapCanvas,0x0,0x0);if(gameState==='SPAWN'){for(let _0x91efae of previewBotDots){ctx['beginPath'](),ctx[_0x2a9737(0x20e)](_0x91efae['x'],_0x91efae['y'],2.2,0x0,Math['PI']*0x2),ctx['fillStyle']=_0x2a9737(0x1aa),ctx['fill']();}const _0x3e9fb1=3.8+Math['sin'](performance[_0x2a9737(0x172)]()*0.008)*1.1;typeof activeLobbyPlayers!=='undefined'&&activeLobbyPlayers[_0x2a9737(0x1a5)](_0x20eba4=>{const _0x38cf3d=_0x2a9737;_0x20eba4&&_0x20eba4['spawn']&&(ctx[_0x38cf3d(0x15e)](),ctx[_0x38cf3d(0x20e)](_0x20eba4[_0x38cf3d(0x150)]['x'],_0x20eba4['spawn']['y'],_0x3e9fb1,0x0,Math['PI']*0x2),ctx['fillStyle']='rgba(250,204,21,0.35)',ctx[_0x38cf3d(0x16a)](),ctx['beginPath'](),ctx[_0x38cf3d(0x20e)](_0x20eba4[_0x38cf3d(0x150)]['x'],_0x20eba4[_0x38cf3d(0x150)]['y'],2.8,0x0,Math['PI']*0x2),ctx[_0x38cf3d(0x214)]='#facc15',ctx[_0x38cf3d(0x16a)]());}),spawnPoint&&(ctx['beginPath'](),ctx[_0x2a9737(0x20e)](spawnPoint['x'],spawnPoint['y'],4.5,0x0,Math['PI']*0x2),ctx['fillStyle']='#22c55e',ctx['fill'](),ctx['lineWidth']=1.2,ctx[_0x2a9737(0x13c)]=_0x2a9737(0x203),ctx['stroke']());}for(let _0x4cc178 of ships){ctx[_0x2a9737(0x15e)](),ctx['arc'](_0x4cc178['x'],_0x4cc178['y'],2.4,0x0,Math['PI']*0x2),ctx[_0x2a9737(0x214)]=_0x4cc178['color'],ctx['fill'](),ctx['lineWidth']=0.7,ctx[_0x2a9737(0x13c)]=_0x2a9737(0x1df),ctx['stroke']();}const _0x5a134b=netActive?myFactionId:0x1;ctx['textAlign']=_0x2a9737(0x1f9),ctx['textBaseline']='middle';for(let _0xa36a83 of factions){if(_0xa36a83['tiles']<0xf&&_0xa36a83['id']!==_0x5a134b||_0xa36a83[_0x2a9737(0x1fe)]===0x0)continue;const _0x3c677c=Math[_0x2a9737(0x1b8)](_0xa36a83[_0x2a9737(0x1fe)]/Math['PI']);let _0x1c779f=Math['max'](3.5,Math[_0x2a9737(0xff)](_0x3c677c*0.28,0x3a));if(_0xa36a83['id']===_0x5a134b&&_0xa36a83[_0x2a9737(0x1fe)]<0x3c)_0x1c779f=4.2;if(_0x1c779f*cam['zoom']<7.5&&_0xa36a83['id']!==_0x5a134b)continue;const _0x162bfb=_0xa36a83['id']===_0x5a134b||!_0xa36a83[_0x2a9737(0x173)],_0xca7a8a=_0x162bfb?_0xa36a83[_0x2a9737(0x120)]+_0x1c779f*0.62:_0xa36a83['centerY'];if(_0x162bfb){const _0x2ef3ca=_0xa36a83[_0x2a9737(0x1fe)]*0xa+_0xa36a83['troops'];let _0x4bfbce=!![];for(let _0x66f34c of factions){if(_0x66f34c['id']!==_0xa36a83['id']&&_0x66f34c[_0x2a9737(0x1fe)]>0x0&&_0x66f34c[_0x2a9737(0x1fe)]*0xa+_0x66f34c['troops']>_0x2ef3ca){_0x4bfbce=![];break;}}ctx['font']='900\x20'['concat'](_0x1c779f,'px\x20sans-serif');const _0x3ea212=_0xa36a83[_0x2a9737(0x120)]-_0x1c779f*0.48;(cam['zoom']>0.75||_0xa36a83['id']===_0x5a134b)&&(ctx[_0x2a9737(0x1de)]=Math[_0x2a9737(0x1d6)](0.5,_0x1c779f*0.14),ctx[_0x2a9737(0x13c)]=_0x2a9737(0x133),ctx[_0x2a9737(0x224)](_0xa36a83['name'],_0xa36a83[_0x2a9737(0x109)],_0x3ea212));ctx[_0x2a9737(0x214)]=_0xa36a83['id']===_0x5a134b?'#ffeaa7':'#ffffff',ctx[_0x2a9737(0x12f)](_0xa36a83[_0x2a9737(0x1fa)],_0xa36a83['centerX'],_0x3ea212);let _0x1a88db=_0x3ea212-_0x1c779f*0.65;if(_0xa36a83[_0x2a9737(0x116)]&&FLAG_IMGS[_0xa36a83[_0x2a9737(0x116)]]){const _0x441d57=_0x1c779f*1.45,_0x2700c1=_0x1c779f*0.96,_0x40df83=_0x1a88db-_0x2700c1;ctx[_0x2a9737(0x139)](FLAG_IMGS[_0xa36a83['flag']],_0xa36a83[_0x2a9737(0x109)]-_0x441d57/0x2,_0x40df83,_0x441d57,_0x2700c1),ctx['lineWidth']=0.35,ctx['strokeStyle']=_0x2a9737(0x1ef),ctx['strokeRect'](_0xa36a83['centerX']-_0x441d57/0x2,_0x40df83,_0x441d57,_0x2700c1),_0x1a88db=_0x40df83-_0x1c779f*0.25;}_0x4bfbce&&(ctx['font']=''['concat'](Math[_0x2a9737(0x1d6)](5.5,_0x1c779f*1.15),'px\x20sans-serif'),ctx[_0x2a9737(0x12f)]('👑',_0xa36a83[_0x2a9737(0x109)],_0x1a88db-_0x1c779f*0.45));}const _0x450c30=_0x1c779f*(_0x162bfb?0.85:0x1);ctx[_0x2a9737(0x1dc)]='700\x20'[_0x2a9737(0x1b1)](_0x450c30,_0x2a9737(0x219));const _0x1ae8da=formatTroops(_0xa36a83['troops']);(cam[_0x2a9737(0x1d5)]>0.75||_0xa36a83['id']===_0x5a134b)&&(ctx[_0x2a9737(0x1de)]=Math['max'](0.45,_0x450c30*0.14),ctx['strokeStyle']='rgba(0,0,0,0.85)',ctx[_0x2a9737(0x224)](_0x1ae8da,_0xa36a83['centerX'],_0xca7a8a)),ctx[_0x2a9737(0x214)]=_0xa36a83['id']===_0x5a134b?'#55efc4':_0x2a9737(0x228),ctx['fillText'](_0x1ae8da,_0xa36a83[_0x2a9737(0x109)],_0xca7a8a);}const _0x3016c9=performance['now']();for(let _0x31ba5d=emotes[_0x2a9737(0x146)]-0x1;_0x31ba5d>=0x0;_0x31ba5d--){const _0x48955a=emotes[_0x31ba5d],_0x8a592c=_0x3016c9-_0x48955a['born'];if(_0x8a592c>0x2710){emotes['splice'](_0x31ba5d,0x1);continue;}let _0x3da069=_0x48955a['x'],_0x1f1fa5=_0x48955a['y'],_0x1c44e5=0xb;const _0x1df5ca=_0x48955a['ownerId']?factionMap['get'](_0x48955a['ownerId']):null;if(_0x1df5ca&&_0x1df5ca['tiles']>0x0){const _0x4b7f40=Math[_0x2a9737(0x1b8)](_0x1df5ca['tiles']/Math['PI']);let _0x520021=Math['max'](3.5,Math['min'](_0x4b7f40*0.28,0x3a));if(_0x1df5ca['id']===_0x5a134b&&_0x1df5ca['tiles']<0x3c)_0x520021=4.2;_0x1c44e5=Math[_0x2a9737(0x1d6)](5.5,_0x520021*1.35),_0x3da069=_0x1df5ca['centerX'];const _0x1dd7f4=_0x1df5ca['centerY']-_0x520021*0.48;let _0x2390c6=_0x1dd7f4-_0x520021*0.85;if(_0x1df5ca['flag']&&FLAG_IMGS[_0x1df5ca[_0x2a9737(0x116)]])_0x2390c6-=_0x520021*1.15;_0x1f1fa5=_0x2390c6-_0x1c44e5*0.35;}ctx['globalAlpha']=_0x8a592c>0x2328?0x1-(_0x8a592c-0x2328)/0x3e8:0x1,ctx['font']=_0x2a9737(0x105)['concat'](_0x1c44e5,_0x2a9737(0x11a)),ctx['lineWidth']=Math['max'](0.6,_0x1c44e5*0.14),ctx['strokeStyle']='rgba(0,0,0,0.85)',ctx['strokeText'](_0x48955a[_0x2a9737(0x168)],_0x3da069,_0x1f1fa5),ctx[_0x2a9737(0x214)]=_0x2a9737(0x203),ctx['fillText'](_0x48955a['text'],_0x3da069,_0x1f1fa5),ctx['globalAlpha']=0x1;}ctx[_0x2a9737(0x1b4)]();}function buildSignalsGrid(_0xaf6fe3,_0xf86f3e,_0x591c06){const _0x59b8fa=a0_0x1fe86a,_0x519f61=document[_0x59b8fa(0x188)](_0x59b8fa(0x13e));return _0x519f61[_0x59b8fa(0x1b9)]=_0x59b8fa(0x1ec),['🔥','⚔️',_0x59b8fa(0x1a3),'🏹','💣','💥','⬆️','⬇️','⬅️','➡️','↗️','↘️','💰','🎯','🆘'][_0x59b8fa(0x1a5)](_0x4c94c9=>{const _0xa60de9=_0x59b8fa,_0x417304=document['createElement']('button');_0x417304[_0xa60de9(0x131)]=_0xa60de9(0x19f),_0x417304['textContent']=_0x4c94c9,_0x417304[_0xa60de9(0x122)][_0xa60de9(0x1ab)]=_0xa60de9(0x130),_0x417304['addEventListener'](_0xa60de9(0x1f8),_0x2d690f=>{const _0x395c19=_0xa60de9;_0x2d690f['stopPropagation']();if(netActive)sendNetCmd(_0x395c19(0x15c),{'x':_0xaf6fe3,'y':_0xf86f3e,'txt':_0x4c94c9,'ownerId':_0x591c06});else spawnEmote(_0xaf6fe3,_0xf86f3e,_0x4c94c9,_0x591c06);document[_0x395c19(0x1be)](_0x395c19(0x1b2))[_0x395c19(0x176)][_0x395c19(0x204)]('hidden');}),_0x519f61['appendChild'](_0x417304);}),_0x519f61;}function openContextMenu(_0x4148da,_0x501020,_0x2a77a4,_0x36fc88){const _0x593e95=a0_0x1fe86a,_0xf18632=document[_0x593e95(0x1be)](_0x593e95(0x1b2)),_0x3d477b=document[_0x593e95(0x1be)](_0x593e95(0x192)),_0x4ca24b=getLocalFaction();if(!_0xf18632||!_0x3d477b||!_0x4ca24b)return;_0x3d477b[_0x593e95(0x19d)]='',_0xf18632['classList']['remove'](_0x593e95(0x171)),_0xf18632['ontouchstart']=_0xf18632[_0x593e95(0x17a)]=()=>{clearTimeout(menuAutoHideTimer),menuAutoHideTimer=setTimeout(()=>{const _0x4e211c=a0_0x4197;_0xf18632[_0x4e211c(0x176)][_0x4e211c(0x204)]('hidden'),lastTapInfo={'x':-0x1,'y':-0x1,'owner':-0x1,'time':0x0};},0x1f40);},_0xf18632['_openedAt']=performance[_0x593e95(0x172)]();!_0xf18632['_guardBound']&&(_0xf18632['_guardBound']=!![],_0xf18632['addEventListener']('click',_0x1ffbe3=>{const _0x2fed91=_0x593e95;performance[_0x2fed91(0x172)]()-(_0xf18632['_openedAt']||0x0)<0x104&&(_0x1ffbe3['stopImmediatePropagation'](),_0x1ffbe3['preventDefault']());},!![]));const _0x3f2e16=Math[_0x593e95(0xff)](window['innerWidth']-0x87,Math['max'](0x87,_0x501020*cam['zoom']+cam['x'])),_0x40354a=_0x2a77a4*cam['zoom']+cam['y']-0x41,_0x5c2a22=_0x40354a<0x5f?_0x2a77a4*cam['zoom']+cam['y']+0x41:_0x40354a;_0xf18632[_0x593e95(0x122)]['left']=_0x3f2e16+'px',_0xf18632['style'][_0x593e95(0x156)]=_0x5c2a22+'px';const _0x419c23=_0x593e95(0x19e),_0x3b916e='width:38px;height:38px;border-radius:50%;border:1.5px\x20solid\x20rgba(255,255,255,0.85);color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0\x203px\x208px\x20rgba(0,0,0,0.85);';if(_0x4148da===_0x593e95(0x1a9)){const _0x52c452=document['createElement']('div');_0x52c452['className']='circle-main-row';const _0x19f26d=document[_0x593e95(0x188)]('button');_0x19f26d[_0x593e95(0x131)]=_0x593e95(0x19f),_0x19f26d['textContent']='🏳️',_0x19f26d[_0x593e95(0x122)][_0x593e95(0x1ab)]=_0x419c23+_0x593e95(0x190);const _0xb0d8fd=document[_0x593e95(0x188)](_0x593e95(0x19f));_0xb0d8fd[_0x593e95(0x131)]=_0x593e95(0x19f),_0xb0d8fd[_0x593e95(0x1c8)]='😊',_0xb0d8fd[_0x593e95(0x122)][_0x593e95(0x1ab)]=_0x419c23+'background:#f59e0b;';const _0x48b7ff=document['createElement']('div');_0x48b7ff['className']=_0x593e95(0x1ec);const _0x4cc092=document['createElement']('button');_0x4cc092['type']=_0x593e95(0x19f),_0x4cc092[_0x593e95(0x1c8)]='🧹',_0x4cc092[_0x593e95(0x122)][_0x593e95(0x1ab)]=_0x3b916e+_0x593e95(0x118),_0x4cc092['addEventListener']('click',_0x1e3508=>{const _0x34e59c=_0x593e95;_0x1e3508[_0x34e59c(0x1b0)](),playerFlag='',localStorage['removeItem'](_0x34e59c(0x205)),_0x4ca24b['flag']='',refreshFlagIcons(),updateUI(),_0xf18632[_0x34e59c(0x176)]['add'](_0x34e59c(0x171));}),_0x48b7ff[_0x593e95(0x167)](_0x4cc092),Object[_0x593e95(0x1f4)](FLAGS_DATA)[_0x593e95(0x1a5)](_0x1c1dee=>{const _0x1f2292=_0x593e95,_0x3b73a7=document['createElement']('button');_0x3b73a7[_0x1f2292(0x131)]='button',_0x3b73a7['style']['cssText']=_0x3b916e+'background:#0f2940;',_0x3b73a7[_0x1f2292(0x19d)]='<img\x20src=\x22'[_0x1f2292(0x1b1)](getFlagDataUrl(_0x1c1dee),_0x1f2292(0x1e8)),_0x3b73a7['addEventListener'](_0x1f2292(0x1f8),_0x1a908f=>{const _0x16280e=_0x1f2292;_0x1a908f[_0x16280e(0x1b0)](),playerFlag=_0x1c1dee,localStorage[_0x16280e(0x21a)](_0x16280e(0x205),_0x1c1dee),_0x4ca24b[_0x16280e(0x116)]=_0x1c1dee,refreshFlagIcons(),updateUI(),_0xf18632[_0x16280e(0x176)]['add'](_0x16280e(0x171));}),_0x48b7ff[_0x1f2292(0x167)](_0x3b73a7);});const _0x34f97b=document[_0x593e95(0x188)]('div');_0x34f97b['className']=_0x593e95(0x1ec),_0x34f97b['addEventListener'](_0x593e95(0x142),_0x2b14a0=>_0x2b14a0[_0x593e95(0x1b0)](),{'passive':!![]}),_0x34f97b['addEventListener'](_0x593e95(0x14e),_0xedfb9c=>_0xedfb9c['stopPropagation'](),{'passive':!![]}),['😀','😂','😎','😡','😭','😱','🤔','🥳','😈','💀','👑','❤️','⬆️','⬇️','⬅️','➡️','↗️','↘️','↙️','↖️','⚔️','🛡️','💰',_0x593e95(0x14a)][_0x593e95(0x1a5)](_0x34c19e=>{const _0x327fe6=_0x593e95,_0x55a3f6=document[_0x327fe6(0x188)]('button');_0x55a3f6['type']=_0x327fe6(0x19f),_0x55a3f6[_0x327fe6(0x1c8)]=_0x34c19e;const _0x12df32=_0x34c19e[_0x327fe6(0x146)]>0x2;_0x55a3f6[_0x327fe6(0x122)][_0x327fe6(0x1ab)]=_0x3b916e+_0x327fe6(0x134)['concat'](_0x12df32?_0x327fe6(0x217):''),_0x55a3f6[_0x327fe6(0x103)]('click',_0x5d668d=>{const _0x39dcc4=_0x327fe6;_0x5d668d[_0x39dcc4(0x1b0)]();if(netActive)sendNetCmd(_0x39dcc4(0x15c),{'x':_0x4ca24b['centerX'],'y':_0x4ca24b['centerY'],'txt':_0x34c19e,'ownerId':_0x4ca24b['id']});else spawnEmote(_0x4ca24b['centerX'],_0x4ca24b['centerY'],_0x34c19e,_0x4ca24b['id']);_0xf18632[_0x39dcc4(0x176)]['add']('hidden');}),_0x34f97b['appendChild'](_0x55a3f6);}),_0x19f26d[_0x593e95(0x103)](_0x593e95(0x1f8),_0x29468a=>{const _0x5ae32f=_0x593e95;_0x29468a['stopPropagation']();const _0x59ec83=_0x48b7ff[_0x5ae32f(0x176)]['contains']('hidden-grid');_0x48b7ff[_0x5ae32f(0x176)]['toggle'](_0x5ae32f(0x1ed),!_0x59ec83),_0x34f97b[_0x5ae32f(0x176)]['add'](_0x5ae32f(0x1ed));}),_0xb0d8fd[_0x593e95(0x103)](_0x593e95(0x1f8),_0x563cfc=>{const _0x38bdbc=_0x593e95;_0x563cfc['stopPropagation']();const _0x2f618d=_0x34f97b['classList']['contains'](_0x38bdbc(0x1ed));_0x34f97b[_0x38bdbc(0x176)][_0x38bdbc(0x1d0)](_0x38bdbc(0x1ed),!_0x2f618d),_0x48b7ff['classList']['add'](_0x38bdbc(0x1ed));}),_0x52c452[_0x593e95(0x220)](_0x19f26d,_0xb0d8fd),_0x3d477b[_0x593e95(0x220)](_0x52c452,_0x48b7ff,_0x34f97b);return;}if(_0x4148da===_0x593e95(0x1da)){const _0x21ac4a=document['createElement'](_0x593e95(0x13e));_0x21ac4a[_0x593e95(0x1b9)]=_0x593e95(0x16f);const _0x2ca695=document['createElement'](_0x593e95(0x19f));_0x2ca695[_0x593e95(0x131)]=_0x593e95(0x19f),_0x2ca695[_0x593e95(0x1c8)]='⚔️',_0x2ca695['style']['cssText']=_0x419c23+_0x593e95(0x1c2),_0x2ca695['addEventListener']('click',_0x176c8a=>{const _0x21ee70=_0x593e95;_0x176c8a['stopPropagation'](),executeAttackAt(_0x501020,_0x2a77a4),_0xf18632['classList'][_0x21ee70(0x204)](_0x21ee70(0x171));}),_0x21ac4a[_0x593e95(0x167)](_0x2ca695),_0x3d477b[_0x593e95(0x167)](_0x21ac4a);return;}const _0x309612=factionMap['get'](_0x36fc88);if(!_0x309612)return;if(_0x4148da==='ENEMY'){const _0x1f9514=document[_0x593e95(0x188)](_0x593e95(0x13e));_0x1f9514['className']='circle-main-row';const _0x216982=document[_0x593e95(0x188)]('button');_0x216982[_0x593e95(0x131)]='button',_0x216982[_0x593e95(0x1c8)]='⚔️',_0x216982['style']['cssText']=_0x419c23+'background:#dc2626;',_0x216982[_0x593e95(0x103)](_0x593e95(0x1f8),_0x2c4598=>{const _0x477c43=_0x593e95;_0x2c4598[_0x477c43(0x1b0)](),executeAttackAt(_0x501020,_0x2a77a4),_0xf18632['classList']['add'](_0x477c43(0x171));});const _0x24bcd8=document['createElement'](_0x593e95(0x19f));_0x24bcd8['type']='button',_0x24bcd8['textContent']='🤝',_0x24bcd8[_0x593e95(0x122)][_0x593e95(0x1ab)]=_0x419c23+'background:#16a34a;',_0x24bcd8[_0x593e95(0x103)](_0x593e95(0x1f8),_0x2ce5ab=>{const _0x3d330f=_0x593e95;_0x2ce5ab[_0x3d330f(0x1b0)](),typeof window['pushOutgoingAllianceRequest']===_0x3d330f(0x216)&&window[_0x3d330f(0x1f0)](_0x309612['name']),netActive&&!_0x309612['isBot']?sendNetCmd('ALLY_REQ',{'toId':_0x309612['id']}):setTimeout(()=>{const _0x220884=_0x3d330f,_0xa7eabf=_0x4ca24b[_0x220884(0x160)]/(_0x309612['troops']+0x1)>=0.65&&Math[_0x220884(0x208)]()<0.75;if(_0xa7eabf){if(netActive)sendNetCmd(_0x220884(0xfe),{'toId':_0x309612['id']});else _0x4ca24b[_0x220884(0x1ca)]['add'](_0x309612['id']),_0x309612[_0x220884(0x1ca)][_0x220884(0x204)](_0x4ca24b['id']),spawnEmote(_0x309612['centerX'],_0x309612[_0x220884(0x120)],'🤝',_0x309612['id']);}else spawnEmote(_0x309612['centerX'],_0x309612['centerY'],'❌',_0x309612['id']);typeof window[_0x220884(0x15d)]===_0x220884(0x216)&&window[_0x220884(0x15d)](_0x309612['name'],_0xa7eabf);},0x2bc),_0xf18632['classList'][_0x3d330f(0x204)]('hidden');});const _0x55503a=document['createElement'](_0x593e95(0x19f));_0x55503a['type']='button',_0x55503a[_0x593e95(0x1c8)]='😊',_0x55503a[_0x593e95(0x122)]['cssText']=_0x419c23+_0x593e95(0x1f7);const _0x50d6ff=buildSignalsGrid(_0x309612['centerX'],_0x309612[_0x593e95(0x120)],_0x309612['id']);_0x55503a['addEventListener']('click',_0xf41055=>{const _0x35d027=_0x593e95;_0xf41055['stopPropagation'](),_0x50d6ff['classList'][_0x35d027(0x1d0)]('hidden-grid');}),_0x1f9514[_0x593e95(0x220)](_0x216982,_0x24bcd8,_0x55503a),_0x3d477b[_0x593e95(0x220)](_0x1f9514,_0x50d6ff);return;}if(_0x4148da==='FRIEND'){const _0x2d5851=document['createElement']('div');_0x2d5851['className']='circle-main-row';const _0x4de304=document['createElement'](_0x593e95(0x19f));_0x4de304[_0x593e95(0x131)]='button',_0x4de304['textContent']='💰',_0x4de304[_0x593e95(0x122)][_0x593e95(0x1ab)]=_0x419c23+'background:#d97706;',_0x4de304['addEventListener'](_0x593e95(0x1f8),_0x640acc=>{const _0x4b18a4=_0x593e95;_0x640acc[_0x4b18a4(0x1b0)]();const _0x4f8d70=Math['floor'](_0x4ca24b['troops']*(attackPercent/0x64));if(_0x4f8d70>=0x5&&_0x4ca24b['troops']>_0x4f8d70){if(netActive)sendNetCmd(_0x4b18a4(0x21e),{'toId':_0x309612['id'],'amt':_0x4f8d70});else _0x4ca24b['troops']-=_0x4f8d70,_0x309612['troops']+=_0x4f8d70,spawnEmote(_0x309612['centerX'],_0x309612[_0x4b18a4(0x120)],_0x4b18a4(0x140)['concat'](_0x4f8d70),_0x309612['id']),updateUI();}else spawnEmote(_0x4ca24b['centerX'],_0x4ca24b[_0x4b18a4(0x120)],'⚠️',_0x4ca24b['id']);_0xf18632[_0x4b18a4(0x176)][_0x4b18a4(0x204)](_0x4b18a4(0x171));});const _0x55535c=document['createElement'](_0x593e95(0x19f));_0x55535c[_0x593e95(0x131)]='button',_0x55535c['textContent']='😊',_0x55535c[_0x593e95(0x122)][_0x593e95(0x1ab)]=_0x419c23+'background:#f59e0b;';const _0x51eca7=buildSignalsGrid(_0x309612[_0x593e95(0x109)],_0x309612['centerY'],_0x309612['id']);_0x55535c['addEventListener']('click',_0x2a7fbb=>{const _0x35653a=_0x593e95;_0x2a7fbb['stopPropagation'](),_0x51eca7[_0x35653a(0x176)][_0x35653a(0x1d0)]('hidden-grid');}),_0x2d5851['append'](_0x4de304,_0x55535c);if(_0x309612[_0x593e95(0x1ae)]!==_0x4ca24b[_0x593e95(0x1ae)]){const _0x1f79d2=document[_0x593e95(0x188)]('button');_0x1f79d2[_0x593e95(0x131)]=_0x593e95(0x19f),_0x1f79d2['textContent']='💔',_0x1f79d2[_0x593e95(0x122)][_0x593e95(0x1ab)]=_0x419c23+'background:#dc2626;',_0x1f79d2['addEventListener']('click',_0x4ebc80=>{const _0x5f5885=_0x593e95;_0x4ebc80[_0x5f5885(0x1b0)](),executeAttackAt(_0x501020,_0x2a77a4),_0xf18632['classList'][_0x5f5885(0x204)](_0x5f5885(0x171));}),_0x2d5851['appendChild'](_0x1f79d2);}_0x3d477b['append'](_0x2d5851,_0x51eca7);}}let menuAutoHideTimer=null,lastTapInfo={'x':-0x1,'y':-0x1,'owner':-0x1,'time':0x0};function handleMapTap(_0x284e29,_0x4133c9){const _0x4d4389=a0_0x1fe86a,_0x1cb4a2=getLocalFaction();if(!_0x1cb4a2||_0x1cb4a2[_0x4d4389(0x1fe)]===0x0)return;const _0x228689=mapGrid[_0x4133c9*MAP_W+_0x284e29],_0x54005f=document[_0x4d4389(0x1be)]('diplo-bar'),_0x484212=_0x54005f&&!_0x54005f['classList']['contains']('hidden');if(_0x228689===SEA){clearTimeout(menuAutoHideTimer);if(_0x484212)_0x54005f[_0x4d4389(0x176)][_0x4d4389(0x204)]('hidden');lastTapInfo={'x':-0x1,'y':-0x1,'owner':-0x1,'time':0x0};return;}const _0xee2e83=ownerGrid[_0x4133c9*MAP_W+_0x284e29],_0x3dd849=performance['now'](),_0x739018=_0x3dd849-lastTapInfo[_0x4d4389(0x152)]<=0x28a&&lastTapInfo[_0x4d4389(0x20b)]===_0xee2e83&&Math[_0x4d4389(0x1cc)](_0x284e29-lastTapInfo['x'],_0x4133c9-lastTapInfo['y'])<0x78;if(_0x739018){clearTimeout(menuAutoHideTimer);if(_0x484212)_0x54005f['classList'][_0x4d4389(0x204)]('hidden');lastTapInfo={'x':-0x1,'y':-0x1,'owner':-0x1,'time':0x0};if(_0xee2e83===_0x1cb4a2['id'])return;if(_0xee2e83>0x0){const _0x1f97c2=factionMap['get'](_0xee2e83);if(_0x1f97c2&&(_0x1cb4a2['allies'][_0x4d4389(0x1c9)](_0xee2e83)||_0x1f97c2[_0x4d4389(0x1ae)]===_0x1cb4a2[_0x4d4389(0x1ae)]))return;}executeAttackAt(_0x284e29,_0x4133c9);return;}if(_0x484212){clearTimeout(menuAutoHideTimer),_0x54005f[_0x4d4389(0x176)][_0x4d4389(0x204)]('hidden'),lastTapInfo={'x':_0x284e29,'y':_0x4133c9,'owner':_0xee2e83,'time':_0x3dd849};return;}clearTimeout(menuAutoHideTimer),lastTapInfo={'x':_0x284e29,'y':_0x4133c9,'owner':_0xee2e83,'time':_0x3dd849};if(_0xee2e83===_0x1cb4a2['id'])openContextMenu('SELF',_0x284e29,_0x4133c9,_0x1cb4a2['id']);else{if(_0xee2e83===0x0)openContextMenu('EMPTY',_0x284e29,_0x4133c9,0x0);else{const _0x133a17=factionMap[_0x4d4389(0x13a)](_0xee2e83);if(!_0x133a17)return;const _0x5e7e12=_0x1cb4a2['allies'][_0x4d4389(0x1c9)](_0xee2e83)||_0x133a17['teamId']===_0x1cb4a2[_0x4d4389(0x1ae)];openContextMenu(_0x5e7e12?_0x4d4389(0x115):_0x4d4389(0x213),_0x284e29,_0x4133c9,_0xee2e83);}}menuAutoHideTimer=setTimeout(()=>{const _0x311d31=_0x4d4389,_0x89fc05=document[_0x311d31(0x1be)]('diplo-bar');if(_0x89fc05)_0x89fc05[_0x311d31(0x176)]['add'](_0x311d31(0x171));},0x9c4);}function screenToMap(_0x486e39,_0x53efed){const _0x38c397=a0_0x1fe86a,_0x14333c=canvas[_0x38c397(0x17e)]();return{'x':Math['floor']((_0x486e39-_0x14333c['left']-cam['x'])/cam['zoom']),'y':Math[_0x38c397(0x15b)]((_0x53efed-_0x14333c['top']-cam['y'])/cam[_0x38c397(0x1d5)])};}let isDragging=![],lastTouch={'x':0x0,'y':0x0},startTouch={'x':0x0,'y':0x0},initialPinchDist=0x0,initialZoom=0x1,wasPinching=![];canvas[a0_0x1fe86a(0x103)](a0_0x1fe86a(0x142),_0x48a950=>{const _0x1b1692=a0_0x1fe86a;if(_0x48a950['touches'][_0x1b1692(0x146)]===0x1){isDragging=!![],wasPinching=![];const _0x58bed8=_0x48a950[_0x1b1692(0x12b)]['item'](0x0);lastTouch={'x':_0x58bed8['clientX'],'y':_0x58bed8['clientY']},startTouch={'x':_0x58bed8['clientX'],'y':_0x58bed8[_0x1b1692(0x21b)]};}else{if(_0x48a950['touches']['length']===0x2){isDragging=![],wasPinching=!![];const _0x368a37=_0x48a950[_0x1b1692(0x12b)]['item'](0x0),_0x1a8e3b=_0x48a950['touches']['item'](0x1);initialPinchDist=Math[_0x1b1692(0x1cc)](_0x368a37[_0x1b1692(0x212)]-_0x1a8e3b['clientX'],_0x368a37['clientY']-_0x1a8e3b['clientY']),initialZoom=cam[_0x1b1692(0x1d5)];}}},{'passive':!![]}),canvas[a0_0x1fe86a(0x103)](a0_0x1fe86a(0x14e),_0x27c78c=>{const _0x135b5a=a0_0x1fe86a;_0x27c78c['preventDefault']();if(_0x27c78c[_0x135b5a(0x12b)][_0x135b5a(0x146)]===0x1&&isDragging&&!wasPinching){const _0x4f65df=_0x27c78c['touches']['item'](0x0);cam['x']+=_0x4f65df['clientX']-lastTouch['x'],cam['y']+=_0x4f65df['clientY']-lastTouch['y'],lastTouch={'x':_0x4f65df[_0x135b5a(0x212)],'y':_0x4f65df['clientY']};}else{if(_0x27c78c['touches'][_0x135b5a(0x146)]===0x2){wasPinching=!![];const _0xc60a4b=_0x27c78c['touches']['item'](0x0),_0x4b8e06=_0x27c78c['touches'][_0x135b5a(0x12a)](0x1),_0x3e5770=Math[_0x135b5a(0x1cc)](_0xc60a4b['clientX']-_0x4b8e06[_0x135b5a(0x212)],_0xc60a4b['clientY']-_0x4b8e06['clientY']);if(initialPinchDist>0xa){const _0x4c4544=(_0xc60a4b['clientX']+_0x4b8e06[_0x135b5a(0x212)])/0x2,_0x4ae3aa=(_0xc60a4b[_0x135b5a(0x21b)]+_0x4b8e06['clientY'])/0x2,_0x21fcd1=Math[_0x135b5a(0xff)](cam['maxZoom'],Math[_0x135b5a(0x1d6)](cam['minZoom'],initialZoom*(_0x3e5770/ initialPinchDist)));cam['x']=_0x4c4544-(_0x4c4544-cam['x'])*(_0x21fcd1/cam['zoom']),cam['y']=_0x4ae3aa-(_0x4ae3aa-cam['y'])*(_0x21fcd1/cam[_0x135b5a(0x1d5)]),cam['zoom']=_0x21fcd1;}}}},{'passive':![]}),canvas['addEventListener'](a0_0x1fe86a(0x170),_0x222fba=>{const _0x3e01f8=a0_0x1fe86a;if(_0x222fba['touches']['length']===0x0&&!wasPinching){if(Math[_0x3e01f8(0x1cc)](lastTouch['x']-startTouch['x'],lastTouch['y']-startTouch['y'])<0x12){const _0x7aa769=screenToMap(startTouch['x'],startTouch['y']);if(_0x7aa769['x']>=0x0&&_0x7aa769['x']<MAP_W&&_0x7aa769['y']>=0x0&&_0x7aa769['y']<MAP_H){if(gameState===_0x3e01f8(0x1a8)&&mapGrid[_0x7aa769['y']*MAP_W+_0x7aa769['x']]===LAND){spawnPoint=_0x7aa769;if(typeof syncMySpawnToRoom==='function')syncMySpawnToRoom(_0x7aa769);if(!isOnlineMode)document[_0x3e01f8(0x1be)]('btn-start-now')?.[_0x3e01f8(0x176)][_0x3e01f8(0x19a)](_0x3e01f8(0x171));}else gameState===_0x3e01f8(0x1ea)&&handleMapTap(_0x7aa769['x'],_0x7aa769['y']);}}}_0x222fba[_0x3e01f8(0x12b)][_0x3e01f8(0x146)]===0x0&&(isDragging=![],wasPinching=![]);}),document['getElementById'](a0_0x1fe86a(0x164))?.[a0_0x1fe86a(0x103)](a0_0x1fe86a(0x1f8),()=>{const _0x33e16d=a0_0x1fe86a,_0x24a3d0=document[_0x33e16d(0x1be)](_0x33e16d(0x11d));playerName=_0x24a3d0&&_0x24a3d0[_0x33e16d(0x189)]['trim']()?_0x24a3d0[_0x33e16d(0x189)][_0x33e16d(0x1e7)]():'user',localStorage[_0x33e16d(0x21a)](_0x33e16d(0x123),playerName),spawnPoint=null,gameState='SPAWN',document[_0x33e16d(0x1be)](_0x33e16d(0x137))?.[_0x33e16d(0x176)][_0x33e16d(0x204)]('hidden'),document['getElementById'](_0x33e16d(0x155))[_0x33e16d(0x122)]['display']=_0x33e16d(0x1eb),document[_0x33e16d(0x1be)](_0x33e16d(0x223))['style'][_0x33e16d(0xfa)]='inline-flex',showBattleControls(![]),document['getElementById'](_0x33e16d(0xf9))?.['classList'][_0x33e16d(0x19a)]('hidden'),document[_0x33e16d(0x1be)](_0x33e16d(0x11f))?.['classList']['remove']('hidden'),document[_0x33e16d(0x1be)](_0x33e16d(0x1c7))?.[_0x33e16d(0x176)]['add']('hidden'),isOnlineMode?startMatchFlow():(generateMap(),generatePreviewDots(),centerCamera(),updateMapIntelCard());}),document['getElementById'](a0_0x1fe86a(0x1c7))?.[a0_0x1fe86a(0x103)]('click',()=>{if(gameState!=='SPAWN'||!spawnPoint||isOnlineMode)return;startMatchFlow();}),document[a0_0x1fe86a(0x1be)](a0_0x1fe86a(0x20a))?.['addEventListener'](a0_0x1fe86a(0x1f8),()=>{const _0x4f3a74=a0_0x1fe86a;if(gameState!==_0x4f3a74(0x1ea))return;if(netActive){const _0x421d9f=getLocalFaction(),_0x204a99=!(_0x421d9f&&_0x421d9f[_0x4f3a74(0x166)]);sendNetCmd('AI',{'on':_0x204a99});}else{autoActive=!autoActive,autoEndTime=autoActive?performance['now']()+0xea60:0x0;const _0x8c69f0=document[_0x4f3a74(0x1be)]('btn-autopilot');_0x8c69f0&&!autoActive&&(_0x8c69f0['classList'][_0x4f3a74(0x19a)](_0x4f3a74(0x132)),_0x8c69f0['textContent']=t(_0x4f3a74(0x1fb)));}}),document['getElementById'](a0_0x1fe86a(0x129))?.[a0_0x1fe86a(0x103)](a0_0x1fe86a(0x1f8),()=>{const _0x58c9c2=a0_0x1fe86a,_0x4e653b=Math[_0x58c9c2(0xff)](cam['maxZoom'],cam[_0x58c9c2(0x1d5)]*1.05);cam['x']=canvas['width']/0x2-(canvas['width']/0x2-cam['x'])*(_0x4e653b/cam['zoom']),cam['y']=canvas[_0x58c9c2(0x11c)]/0x2-(canvas[_0x58c9c2(0x11c)]/0x2-cam['y'])*(_0x4e653b/cam[_0x58c9c2(0x1d5)]),cam['zoom']=_0x4e653b;}),document['getElementById'](a0_0x1fe86a(0x10d))?.['addEventListener']('click',()=>{const _0x83b068=a0_0x1fe86a,_0x14f44e=Math[_0x83b068(0x1d6)](cam['minZoom'],cam['zoom']/1.08);cam['x']=canvas['width']/0x2-(canvas['width']/0x2-cam['x'])*(_0x14f44e/cam['zoom']),cam['y']=canvas[_0x83b068(0x11c)]/0x2-(canvas['height']/0x2-cam['y'])*(_0x14f44e/cam[_0x83b068(0x1d5)]),cam[_0x83b068(0x1d5)]=_0x14f44e;}),document[a0_0x1fe86a(0x1be)](a0_0x1fe86a(0x1bb))?.[a0_0x1fe86a(0x103)](a0_0x1fe86a(0x1f8),()=>{attackPercent=Math['min'](0x64,attackPercent+0x5),updateUI();}),document[a0_0x1fe86a(0x1be)](a0_0x1fe86a(0x1b7))?.[a0_0x1fe86a(0x103)](a0_0x1fe86a(0x1f8),()=>{const _0x422a17=a0_0x1fe86a;attackPercent=Math[_0x422a17(0x1d6)](0x5,attackPercent-0x5),updateUI();});const sTrack=document[a0_0x1fe86a(0x1be)](a0_0x1fe86a(0x1f5));if(sTrack){const updateSliderFromTouch=_0x48cc25=>{const _0x884b34=a0_0x1fe86a,_0x59ccaf=sTrack[_0x884b34(0x17e)](),_0x5cda35=Math[_0x884b34(0x17f)]((0x1-(_0x48cc25-_0x59ccaf[_0x884b34(0x156)])/_0x59ccaf[_0x884b34(0x11c)])*0x64),_0x56b855=Math['max'](0x1,Math['min'](0x64,_0x5cda35));_0x56b855!==attackPercent&&(attackPercent=_0x56b855,updateUI());};sTrack['addEventListener'](a0_0x1fe86a(0x142),_0x474c64=>{const _0xac11a0=a0_0x1fe86a;_0x474c64['stopPropagation']();if(_0x474c64[_0xac11a0(0x12b)]&&_0x474c64[_0xac11a0(0x12b)][0x0])updateSliderFromTouch(_0x474c64['touches'][0x0][_0xac11a0(0x21b)]);},{'passive':!![]}),sTrack['addEventListener'](a0_0x1fe86a(0x14e),_0x13c1d1=>{const _0x258e8f=a0_0x1fe86a;_0x13c1d1['preventDefault'](),_0x13c1d1['stopPropagation']();if(_0x13c1d1['touches']&&_0x13c1d1[_0x258e8f(0x12b)][0x0])updateSliderFromTouch(_0x13c1d1['touches'][0x0][_0x258e8f(0x21b)]);},{'passive':![]}),sTrack['addEventListener'](a0_0x1fe86a(0x1f8),_0x372d55=>{const _0x2ab30c=a0_0x1fe86a;_0x372d55[_0x2ab30c(0x1b0)](),updateSliderFromTouch(_0x372d55[_0x2ab30c(0x21b)]);});}document[a0_0x1fe86a(0x1be)]('atk-cancel-btn')?.['addEventListener']('click',()=>{const _0x4a6c1e=a0_0x1fe86a,_0x3cf2c1=getLocalFaction();_0x3cf2c1&&_0x3cf2c1[_0x4a6c1e(0x18c)]>0x0&&(_0x3cf2c1[_0x4a6c1e(0x160)]+=Math[_0x4a6c1e(0x15b)](_0x3cf2c1['attackTroops']*0.85),_0x3cf2c1['attackTroops']=0x0,_0x3cf2c1[_0x4a6c1e(0x10b)]=0x0,updateUI());}),document['getElementById']('atk-boost-btn')?.['addEventListener']('click',()=>{const _0x3d4539=a0_0x1fe86a,_0x41fd36=getLocalFaction();if(!_0x41fd36||_0x41fd36[_0x3d4539(0x1fe)]===0x0||_0x41fd36[_0x3d4539(0x18c)]<=0x0)return;const _0x1ae96b=Math['floor'](_0x41fd36['troops']*(attackPercent/0x64));if(_0x1ae96b<0x2)return;triggerAttackHaptic(_0x41fd36[_0x3d4539(0x18c)]+_0x1ae96b),netActive?sendNetCmd('ATK',{'tx':Math['floor'](_0x41fd36['centerX']),'ty':Math[_0x3d4539(0x15b)](_0x41fd36[_0x3d4539(0x120)]),'pct':attackPercent,'boost':!![]}):(_0x41fd36[_0x3d4539(0x160)]-=_0x1ae96b,_0x41fd36[_0x3d4539(0x18c)]+=_0x1ae96b,updateUI());});let uiSyncTimer=0x0,mapVisualTimer=0x0;setInterval(()=>{const _0x19b90c=a0_0x1fe86a;if(gameState===_0x19b90c(0x1ea)){updateGame(0x32),mapVisualTimer+=0x32;if(mapVisualTimer>=0x78){mapVisualTimer=0x0;if(!document[_0x19b90c(0x171)])updateMapVisuals();}uiSyncTimer+=0x32;if(uiSyncTimer>=0xfa){uiSyncTimer=0x0;if(!document[_0x19b90c(0x171)])updateUI();}}},0x32);function mainLoop(){const _0x106b64=a0_0x1fe86a;if(!document[_0x106b64(0x171)])render();requestAnimationFrame(mainLoop);}if(typeof initUIEvents===a0_0x1fe86a(0x216))initUIEvents();resizeCanvas(),generateMap(),generatePreviewDots(),centerCamera(),requestAnimationFrame(mainLoop),function setupManualAllianceFeed(){const _0x301479=a0_0x1fe86a,_0x29d00c=document['createElement']('style');_0x29d00c[_0x301479(0x1c8)]=_0x301479(0x1cb),document[_0x301479(0x1f3)]['appendChild'](_0x29d00c);const _0x234824=document[_0x301479(0x188)](_0x301479(0x13e));_0x234824['id']=_0x301479(0x229),document['body'][_0x301479(0x167)](_0x234824);const _0x4b696b=new Map(),_0x26baf2=new Map();function _0x38a51f(){const _0x283f06=_0x301479,_0x39821a=typeof getLangCode===_0x283f06(0x216)?getLangCode():'ar';if(_0x39821a==='tr')return{'req':'saldırmazlık\x20paktı\x20talep\x20ediyor.','btn':_0x283f06(0x22c),'ok':_0x283f06(0x145),'sent':_0x283f06(0x1af),'rej':'Reddedildi'};if(_0x39821a==='en')return{'req':_0x283f06(0x1cf),'btn':'Accept','ok':_0x283f06(0x227),'sent':_0x283f06(0x13b),'rej':'Declined'};return{'req':'يطلب\x20معاهدة\x20عدم\x20اعتداء','btn':_0x283f06(0x196),'ok':_0x283f06(0x125),'sent':'تم\x20إرسال\x20طلب\x20التحالف...','rej':'تم\x20الرفض'};}function _0x45da49(_0x575ccf){const _0x445c2=_0x301479,_0x63ab4f=document['createElement']('div');_0x63ab4f['className']=_0x445c2(0x1a2),_0x63ab4f['innerHTML']='<span\x20class=\x22ew-feed-text\x22>'['concat'](_0x575ccf,'</span>'),_0x234824[_0x445c2(0x167)](_0x63ab4f),setTimeout(()=>_0x63ab4f['remove'](),0x1194);}window[_0x301479(0x1f0)]=function(_0x4f184b){const _0x1ce292=_0x301479;if(_0x26baf2['has'](_0x4f184b))return;const _0x37245f=_0x38a51f(),_0x46e9f0=document[_0x1ce292(0x188)](_0x1ce292(0x13e));_0x46e9f0['className']=_0x1ce292(0x1a2);const _0x421b17=document[_0x1ce292(0x188)](_0x1ce292(0x1c0));_0x421b17[_0x1ce292(0x1b9)]='ew-feed-text',_0x421b17[_0x1ce292(0x1c8)]=''['concat'](_0x4f184b,':\x20')['concat'](_0x37245f['sent']),_0x46e9f0[_0x1ce292(0x167)](_0x421b17),_0x234824[_0x1ce292(0x167)](_0x46e9f0);const _0x1f94fd=setTimeout(()=>{const _0x593556=_0x1ce292;_0x26baf2['delete'](_0x4f184b),_0x46e9f0[_0x593556(0x19a)]();},0x3a98);_0x26baf2[_0x1ce292(0x169)](_0x4f184b,{'row':_0x46e9f0,'lbl':_0x421b17,'timer':_0x1f94fd});},window[_0x301479(0x15d)]=function(_0xa88d5c,_0x4a49d4){const _0x135abe=_0x301479,_0x558265=_0x38a51f(),_0x1e0c0b=_0x26baf2[_0x135abe(0x13a)](_0xa88d5c);if(_0x1e0c0b)clearTimeout(_0x1e0c0b[_0x135abe(0x162)]),_0x26baf2[_0x135abe(0x194)](_0xa88d5c),_0x1e0c0b['lbl']['textContent']=''[_0x135abe(0x1b1)](_0xa88d5c,':\x20')['concat'](_0x4a49d4?_0x558265['ok']:_0x558265[_0x135abe(0x202)]),setTimeout(()=>_0x1e0c0b[_0x135abe(0x1a7)][_0x135abe(0x19a)](),0x1194);else _0x4a49d4&&_0x45da49(''[_0x135abe(0x1b1)](_0xa88d5c,':\x20')['concat'](_0x558265['ok']));},window['pushIncomingAllianceRequest']=function(_0x37e426){const _0x180cb0=_0x301479,_0x1d78ce=typeof getLocalFaction===_0x180cb0(0x216)?getLocalFaction():factionMap[_0x180cb0(0x13a)](0x1),_0x5874f9=factionMap[_0x180cb0(0x13a)](_0x37e426);if(!_0x1d78ce||!_0x5874f9||_0x5874f9['tiles']===0x0||_0x1d78ce[_0x180cb0(0x1ca)]['has'](_0x37e426)||_0x5874f9['teamId']===_0x1d78ce[_0x180cb0(0x1ae)])return;if(_0x4b696b['has'](_0x37e426))return;const _0xa915ea=_0x38a51f(),_0x541129=document['createElement']('div');_0x541129['className']='ew-feed-row';const _0x5495f1=document['createElement'](_0x180cb0(0x1c0));_0x5495f1[_0x180cb0(0x1b9)]='ew-feed-text',_0x5495f1[_0x180cb0(0x1c8)]=''[_0x180cb0(0x1b1)](_0x5874f9['name'],'\x20')['concat'](_0xa915ea[_0x180cb0(0x1e5)]);const _0x4fded3=document['createElement'](_0x180cb0(0x19f));_0x4fded3['type']=_0x180cb0(0x19f),_0x4fded3[_0x180cb0(0x1b9)]='ew-accept-pill',_0x4fded3['textContent']=_0xa915ea[_0x180cb0(0x163)];const _0x4566cc=document[_0x180cb0(0x188)]('button');_0x4566cc[_0x180cb0(0x131)]=_0x180cb0(0x19f),_0x4566cc[_0x180cb0(0x1b9)]=_0x180cb0(0x1c5),_0x4566cc['textContent']='✕';const _0x85b308=()=>{const _0x156daa=_0x180cb0,_0x4e186d=_0x4b696b['get'](_0x37e426);_0x4e186d&&(clearTimeout(_0x4e186d[_0x156daa(0x162)]),_0x4b696b['delete'](_0x37e426));};_0x4fded3['onclick']=_0x1fd541=>{const _0x2f8e2b=_0x180cb0;_0x1fd541['stopPropagation'](),_0x85b308(),_0x4fded3[_0x2f8e2b(0x19a)](),_0x4566cc['remove'](),_0x5495f1['textContent']=''[_0x2f8e2b(0x1b1)](_0x5874f9[_0x2f8e2b(0x1fa)],':\x20')['concat'](_0xa915ea['ok']),netActive&&!_0x5874f9[_0x2f8e2b(0x175)]?sendNetCmd('ALLY_ACC',{'toId':_0x37e426}):(_0x1d78ce[_0x2f8e2b(0x1ca)]['add'](_0x37e426),_0x5874f9[_0x2f8e2b(0x1ca)][_0x2f8e2b(0x204)](_0x1d78ce['id']),spawnEmote(_0x5874f9['centerX'],_0x5874f9[_0x2f8e2b(0x120)],'🤝',_0x5874f9['id'])),setTimeout(()=>_0x541129[_0x2f8e2b(0x19a)](),0x1194);},_0x4566cc['onclick']=_0xac28ec=>{const _0x21982c=_0x180cb0;_0xac28ec[_0x21982c(0x1b0)](),_0x85b308(),_0x541129[_0x21982c(0x19a)]();if(netActive&&!_0x5874f9['isBot'])sendNetCmd('ALLY_REJ',{'toId':_0x37e426});spawnEmote(_0x5874f9[_0x21982c(0x109)],_0x5874f9[_0x21982c(0x120)],'❌',_0x5874f9['id']);},_0x541129[_0x180cb0(0x220)](_0x5495f1,_0x4fded3,_0x4566cc),_0x234824[_0x180cb0(0x167)](_0x541129);const _0x513f06=setTimeout(()=>{_0x85b308(),_0x541129['remove']();},0x3a98);_0x4b696b[_0x180cb0(0x169)](_0x37e426,{'row':_0x541129,'timer':_0x513f06});},setInterval(()=>{const _0x112cd0=_0x301479;if(typeof gameState===_0x112cd0(0x16e)||gameState!==_0x112cd0(0x1ea))return;if(gameMode!=='br'||_0x4b696b['size']>=0x2)return;const _0x22532c=typeof getLocalFaction==='function'?getLocalFaction():factionMap[_0x112cd0(0x13a)](0x1);if(!_0x22532c||_0x22532c[_0x112cd0(0x1fe)]===0x0)return;const _0x407f2b=factions[_0x112cd0(0x181)](_0x21926d=>_0x21926d[_0x112cd0(0x175)]&&!_0x21926d[_0x112cd0(0x173)]&&_0x21926d[_0x112cd0(0x1fe)]>0x0&&!_0x22532c[_0x112cd0(0x1ca)]['has'](_0x21926d['id'])&&_0x21926d['teamId']!==_0x22532c['teamId']&&typeof isBorderingTarget===_0x112cd0(0x216)&&isBorderingTarget(_0x22532c,_0x21926d['id']));if(_0x407f2b['length']>0x0&&Math['random']()<0.28){const _0x4aeb67=_0x407f2b[Math['floor'](Math[_0x112cd0(0x208)]()*_0x407f2b['length'])];window['pushIncomingAllianceRequest'](_0x4aeb67['id']);}},0x2134),setInterval(()=>{const _0x1b6515=_0x301479;typeof gameState!=='undefined'&&gameState!=='PLAYING'&&(_0x234824['innerHTML']='',_0x4b696b[_0x1b6515(0x1b6)](),_0x26baf2['clear']());},0x1f4);}();let mouseDown=![],mouseMoved=![],lastMouse={'x':0x0,'y':0x0},lastTouchTime=0x0;canvas['addEventListener']('touchstart',()=>{lastTouchTime=performance['now']();},{'passive':!![]}),canvas['addEventListener']('mousedown',_0x38cfad=>{const _0x3f6cd6=a0_0x1fe86a;if(_0x38cfad['button']!==0x0||performance['now']()-lastTouchTime<0x258)return;mouseDown=!![],mouseMoved=![],lastMouse={'x':_0x38cfad['clientX'],'y':_0x38cfad[_0x3f6cd6(0x21b)]};}),window[a0_0x1fe86a(0x103)]('mousemove',_0x52b2c6=>{const _0x1af87d=a0_0x1fe86a;if(!mouseDown)return;const _0x3bb9de=_0x52b2c6['clientX']-lastMouse['x'],_0x1b5ae3=_0x52b2c6['clientY']-lastMouse['y'];if(Math[_0x1af87d(0x1cc)](_0x3bb9de,_0x1b5ae3)>0x4)mouseMoved=!![];cam['x']+=_0x3bb9de,cam['y']+=_0x1b5ae3,lastMouse={'x':_0x52b2c6[_0x1af87d(0x212)],'y':_0x52b2c6[_0x1af87d(0x21b)]};}),window[a0_0x1fe86a(0x103)](a0_0x1fe86a(0x1e9),_0x101ba4=>{const _0x7cb7e1=a0_0x1fe86a;if(!mouseDown)return;mouseDown=![];if(!mouseMoved&&_0x101ba4['target']===canvas){const _0x905818=screenToMap(_0x101ba4[_0x7cb7e1(0x212)],_0x101ba4['clientY']);if(_0x905818['x']>=0x0&&_0x905818['x']<MAP_W&&_0x905818['y']>=0x0&&_0x905818['y']<MAP_H){if(gameState==='SPAWN'&&mapGrid[_0x905818['y']*MAP_W+_0x905818['x']]===LAND){spawnPoint=_0x905818;if(typeof syncMySpawnToRoom==='function')syncMySpawnToRoom(_0x905818);if(!isOnlineMode)document[_0x7cb7e1(0x1be)](_0x7cb7e1(0x1c7))?.[_0x7cb7e1(0x176)]['remove'](_0x7cb7e1(0x171));}else gameState==='PLAYING'&&handleMapTap(_0x905818['x'],_0x905818['y']);}}}),canvas['addEventListener']('wheel',_0x1ca5f0=>{const _0x56cddd=a0_0x1fe86a;_0x1ca5f0[_0x56cddd(0x184)]();const _0x342c8f=_0x1ca5f0['deltaY']<0x0?1.18:0.85,_0x1fc856=Math['min'](cam[_0x56cddd(0x183)],Math['max'](cam[_0x56cddd(0x186)],cam[_0x56cddd(0x1d5)]*_0x342c8f));cam['x']=_0x1ca5f0['clientX']-(_0x1ca5f0[_0x56cddd(0x212)]-cam['x'])*(_0x1fc856/cam['zoom']),cam['y']=_0x1ca5f0[_0x56cddd(0x21b)]-(_0x1ca5f0[_0x56cddd(0x21b)]-cam['y'])*(_0x1fc856/cam[_0x56cddd(0x1d5)]),cam['zoom']=_0x1fc856;},{'passive':![]}),(function(){const _0x9a2bc6=a0_0x1fe86a,_0x42daeb=window[_0x9a2bc6(0x222)];let _0x42c6bd=0x0;const _0x2cafa1=0x3e8/0x28;window['requestAnimationFrame']=function(_0x35b2de){const _0xc50352=_0x9a2bc6;return _0x42daeb[_0xc50352(0x1d7)](window,function(_0x546315){const _0x25a996=_0xc50352;if(document['hidden']&&!netActive){setTimeout(()=>window['requestAnimationFrame'](_0x35b2de),0xfa);return;}_0x546315-_0x42c6bd>=_0x2cafa1?(_0x42c6bd=_0x546315,_0x35b2de(_0x546315)):window[_0x25a996(0x222)](_0x35b2de);});};}());
+// === game.js: محرك القتال الموحد، التسريع، ونظام التحالف اليدوي ===
+const canvas = document.getElementById('gameCanvas'), ctx = canvas.getContext('2d');
+let cam = { x: 0, y: 0, zoom: 1, minZoom: 0.25, maxZoom: 12 }, gameState = 'MENU', spawnPoint = null;
+let factions = [], factionMap = new Map(), ships = [], emotes = [], previewBotDots = [], growthTickTimer = 0;
+let autoActive = false, autoEndTime = 0, shipCooldown = 0;
+
+const DIFFICULTY_CFG = {
+  easy:    { botGrowthMult: 0.55, aiIntervalMin: 2200, aiIntervalRand: 1500, sendPctMin: 10, sendPctMax: 14, shipChance: 0.25, aggression: 0.35, defendChance: 0.40, targetPlayerBonus: 0 },
+  medium:  { botGrowthMult: 0.80, aiIntervalMin: 1600, aiIntervalRand: 1200, sendPctMin: 12, sendPctMax: 16, shipChance: 0.45, aggression: 0.55, defendChance: 0.60, targetPlayerBonus: 100 },
+  hard:    { botGrowthMult: 1.00, aiIntervalMin: 1100, aiIntervalRand: 900,  sendPctMin: 14, sendPctMax: 18, shipChance: 0.65, aggression: 0.72, defendChance: 0.78, targetPlayerBonus: 300 },
+  vhard:   { botGrowthMult: 1.18, aiIntervalMin: 850,  aiIntervalRand: 700,  sendPctMin: 16, sendPctMax: 21, shipChance: 0.80, aggression: 0.85, defendChance: 0.88, targetPlayerBonus: 550 },
+  extreme: { botGrowthMult: 1.35, aiIntervalMin: 650,  aiIntervalRand: 500,  sendPctMin: 18, sendPctMax: 24, shipChance: 0.92, aggression: 0.95, defendChance: 0.96, targetPlayerBonus: 850 }
+};
+
+const TEAM_PALETTES = {
+  br10: ['#2ecc71', '#27ae60', '#e74c3c', '#c0392b', '#3498db', '#2980b9', '#f1c40f', '#f39c12', '#9b59b6', '#8e44ad', '#1abc9c', '#16a085', '#e67e22', '#d35400', '#e84393', '#fd79a8', '#00cec9', '#0984e3', '#6c5ce7', '#fdcb6e'],
+  teams2: ['#2ecc71', '#e74c3c'], teams3: ['#2ecc71', '#e74c3c', '#3498db'], teams4: ['#2ecc71', '#e74c3c', '#3498db', '#f1c40f'],
+  whiteShades: ['#ffffff', '#f5f6fa', '#dcdde1', '#ecf0f1', '#dfe4ea'],
+  blackShades: ['#1e272e', '#2f3640', '#192a56', '#2c3e50', '#111111']
+};
+const BOT_NAMES = ['Emre', 'Mehmet', 'Burak', 'Kerem', 'Deniz', 'Mert', 'Omar', 'Tariq', 'Zaid', 'Kareem', 'Sami', 'Youssef',   'Olivia', 'Emma', 'Charlotte', 'Amelia', 'Sophia', 'Isabella', 'Ava', 'Mia', 'Evelyn', 'Luna',
+  'Harper', 'Camila', 'Sofia', 'Scarlett', 'Elizabeth', 'Eleanor', 'Emily', 'Chloe', 'Mila', 'Violet',
+  'Penelope', 'Gianna', 'Aria', 'Abigail', 'Ella', 'Avery', 'Hazel', 'Nora', 'Layla', 'Lily',
+  'Aurora', 'Nova', 'Ellie', 'Madison', 'Grace', 'Isla', 'Willow', 'Zoe', 'Riley', 'Stella',
+  'Natalie', 'Zoey', 'Leah', 'Savannah', 'Audrey', 'Brooklyn', 'Bella', 'Claire', 'Skylar', 'Lucy',
+  'Paisley', 'Everly', 'Anna', 'Caroline', 'Genesis', 'Aaliyah', 'Kennedy', 'Maya', 'Naomi', 'Elena',
+  'Liam', 'Noah', 'Oliver', 'James', 'Elijah', 'William', 'Henry', 'Lucas', 'Benjamin', 'Theodore',
+  'Jack', 'Levi', 'Alexander', 'Jackson', 'Mateo', 'Daniel', 'Michael', 'Mason', 'Sebastian', 'Ethan',
+  'Logan', 'Owen', 'Samuel', 'Jacob', 'Asher', 'Aiden', 'John', 'Joseph', 'Wyatt', 'David',
+  'Leo', 'Luke', 'Julian', 'Hudson', 'Grayson', 'Matthew', 'Ezra', 'Gabriel', 'Carter', 'Isaac'
+];
+
+function hexToRgb(hex) {
+  const num = parseInt((hex || '#2ecc71').replace('#', ''), 16);
+  return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+}
+function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; centerCamera(); }
+window.addEventListener('resize', resizeCanvas);
+
+function centerCamera() {
+  const baseFit = Math.min(canvas.width / MAP_W, canvas.height / MAP_H);
+  cam.minZoom = baseFit * 0.65; cam.zoom = baseFit * 1.85;
+  cam.x = (canvas.width - MAP_W * cam.zoom) / 2; cam.y = (canvas.height - MAP_H * cam.zoom) / 2;
+}
+function focusCameraOnSpawn(pt) {
+  if (!pt) return;
+  cam.zoom = Math.min(cam.maxZoom, Math.max(cam.minZoom, 3.2));
+  cam.x = (canvas.width / 2) - (pt.x * cam.zoom); cam.y = (canvas.height / 2) - (pt.y * cam.zoom);
+}
+function getLocalFaction() { return factionMap.get((typeof netActive !== 'undefined' && netActive) ? myFactionId : 1); }
+function addToFrontier(f, idx) { if (f.inFrontier[idx] === 0) { f.inFrontier[idx] = 1; f.frontier.push(idx); } }
+
+function assignTile(f, x, y) {
+  const idx = y * MAP_W + x, prevOwner = ownerGrid[idx];
+  if (prevOwner === f.id) return;
+  if (prevOwner > 0) {
+    const enemy = factionMap.get(prevOwner);
+    if (enemy && enemy.tiles > 0) {
+      enemy.tiles--; enemy.sumX -= x; enemy.sumY -= y; enemy.inFrontier[idx] = 0;
+      enemy.lastAttackerId = f.id; enemy.attackedAt = netActive ? (currentTick * LOCKSTEP_TICK_MS) : performance.now();
+      if (enemy.tiles > 0) { enemy.centerX = enemy.sumX / enemy.tiles; enemy.centerY = enemy.sumY / enemy.tiles; }
+      const dxL = [1, -1, 0, 0], dyL = [0, 0, 1, -1];
+      for (let d = 0; d < 4; d++) {
+        const ex = x + dxL[d], ey = y + dyL[d];
+        if (ex >= 0 && ex < MAP_W && ey >= 0 && ey < MAP_H && ownerGrid[ey * MAP_W + ex] === enemy.id) addToFrontier(enemy, ey * MAP_W + ex);
+      }
+    }
+  }
+  ownerGrid[idx] = f.id; f.tiles++; f.sumX += x; f.sumY += y;
+  f.centerX = f.sumX / f.tiles; f.centerY = f.sumY / f.tiles;
+  addToFrontier(f, idx); markTileDirty(x, y);
+}
+
+function createFaction(id, name, color, teamId, x, y, isBot, isMinor, flagCode = '') {
+  const f = {
+    id, name, color, teamId, rgb: hexToRgb(color), flag: id === 1 && !netActive ? playerFlag : flagCode,
+    troops: isMinor ? (120 + Math.floor(matchRandom() * 100)) : 624, lastGain: 0, tiles: 0,
+    frontier: [], inFrontier: new Uint8Array(MAP_W * MAP_H), attackTroops: 0, targetId: 0,
+    lastAttackerId: 0, attackedAt: 0, allies: new Set(), centerX: x, centerY: y, sumX: 0, sumY: 0,
+    isBot, isMinor, aiActive: false, aiEndTime: 0,
+    aiTimer: isMinor ? (2200 + matchRandom() * 2500) : (600 + matchRandom() * 1000)
+  };
+  factions.push(f); factionMap.set(id, f);
+  const r = isMinor ? 6 : 9;
+  for (let dy = -r; dy <= r; dy++) {
+    for (let dx = -r; dx <= r; dx++) {
+      if (dx * dx + dy * dy <= r * r) {
+        const nx = x + dx, ny = y + dy;
+        if (nx >= 0 && nx < MAP_W && ny >= 0 && ny < MAP_H && mapGrid[ny * MAP_W + nx] === LAND && ownerGrid[ny * MAP_W + nx] === 0) assignTile(f, nx, ny);
+      }
+    }
+  }
+    if (f.tiles === 0) {
+    const fallback = findRandomLand(5);
+    if (fallback) {
+      f.centerX = fallback.x;
+      f.centerY = fallback.y;
+      assignTile(f, fallback.x, fallback.y);
+    }
+  }
+  return f;
+}
+
+function findRandomLand(minDistFromSpawn) {
+  for (let tries = 0; tries < 400; tries++) {
+    const rx = 40 + Math.floor(matchRandom() * (MAP_W - 80)), ry = 40 + Math.floor(matchRandom() * (MAP_H - 80));
+    if (mapGrid[ry * MAP_W + rx] === LAND && ownerGrid[ry * MAP_W + rx] === 0) {
+      if (!spawnPoint || Math.hypot(rx - spawnPoint.x, ry - spawnPoint.y) > minDistFromSpawn) return { x: rx, y: ry };
+    }
+  }
+  return null;
+}
+
+function generatePreviewDots() {
+  previewBotDots = [];
+  for (let i = 0; i < 140; i++) {
+    const rx = 25 + Math.floor(Math.random() * (MAP_W - 50)), ry = 25 + Math.floor(Math.random() * (MAP_H - 50));
+    if (mapGrid[ry * MAP_W + rx] === LAND) previewBotDots.push({ x: rx, y: ry });
+  }
+}
+
+function initBattle(remotePlayers = []) {
+  factions = []; factionMap.clear(); ships = []; emotes = []; ownerGrid.fill(0);
+  shipCooldown = 0; growthTickTimer = 0;
+  if (baseBuf32 && liveBuf32) liveBuf32.set(baseBuf32);
+  dirtyMinX = 0; dirtyMinY = 0; dirtyMaxX = MAP_W - 1; dirtyMaxY = MAP_H - 1; hasDirtyTiles = true;
+
+  const pal = TEAM_PALETTES[gameMode] || null;
+  const savedCol = netActive ? playerColor : (localStorage.getItem('tp_player_color') || playerColor);
+  let pCol = gameMode === 'zombie' ? '#ffffff' : savedCol, pTeam = 1;
+  if (gameMode.startsWith('teams') && pal) {
+    const idx = pal.indexOf(pCol);
+    pTeam = idx >= 0 ? (idx + 1) : 1;
+  }
+
+  createFaction(1, playerName, pCol, pTeam, spawnPoint.x, spawnPoint.y, false, false, playerFlag);
+  let nextId = 2;
+
+  remotePlayers.forEach((rp, idx) => {
+    let rCol = rp.color || '#3498db', rTeam = 2 + idx;
+    if (gameMode === 'zombie') { rTeam = 1; rCol = TEAM_PALETTES.whiteShades[(idx + 1) % 5]; }
+    else if (gameMode.startsWith('teams') && pal) {
+      const tIdx = pal.indexOf(rCol);
+      rTeam = tIdx >= 0 ? (tIdx + 1) : ((idx + 1) % pal.length) + 1;
+      rCol = pal[rTeam - 1];
+    }
+    const pt = rp.spawn || findRandomLand(50);
+    if (pt) createFaction(nextId++, rp.name || 'Player', rCol, rTeam, pt.x, pt.y, false, false, rp.flag || '');
+  });
+
+  const humanCount = 1 + remotePlayers.length;
+  if (gameMode === '1v1') {
+    if (humanCount < 2) {
+      const pt = findRandomLand(200);
+      if (pt) {
+        const bot = createFaction(nextId++, BOT_NAMES[0], '#e74c3c', 2, pt.x, pt.y, true, false);
+        const multMap = { easy: 1.25, medium: 1.6, hard: 2.0, vhard: 2.5, extreme: 3.0 };
+        bot.troops = Math.round(624 * (multMap[difficulty] || 1.6)); bot.aiTimer = 300;
+      }
+    }
+  } else if (gameMode === 'zombie') {
+    for (let i = 0; i < Math.max(0, 8 - humanCount); i++) {
+      const pt = findRandomLand(35);
+      if (pt) createFaction(nextId++, 'Guard ' + (i + 1), TEAM_PALETTES.whiteShades[i % 5], 1, pt.x, pt.y, true, false);
+    }
+    for (let i = 0; i < 14; i++) {
+      const pt = findRandomLand(75);
+      if (pt) createFaction(nextId++, 'Shadow ' + (i + 1), TEAM_PALETTES.blackShades[i % 5], 2, pt.x, pt.y, true, false);
+    }
+  } else if (gameMode.startsWith('teams') && pal) {
+    for (let i = 0; i < Math.max(0, 24 - humanCount); i++) {
+      const tIdx = (i + 1) % pal.length, pt = findRandomLand(50);
+      if (pt) createFaction(nextId++, BOT_NAMES[i % BOT_NAMES.length], pal[tIdx], tIdx + 1, pt.x, pt.y, true, false);
+    }
+  } else {
+    for (let i = 0; i < Math.max(0, 25 - humanCount); i++) {
+      const pt = findRandomLand(55);
+      if (pt) createFaction(nextId++, BOT_NAMES[i % BOT_NAMES.length], TEAM_PALETTES.br10[i % 20], nextId, pt.x, pt.y, true, false);
+    }
+  }
+
+  if (gameMode !== '1v1') {
+    for (let i = 0; i < 140; i++) {
+      const pt = findRandomLand(20);
+      if (pt) createFaction(nextId++, 'Bot', '#7f8c8d', 999 + i, pt.x, pt.y, true, true);
+    }
+  }
+
+  for (let a of factions) {
+    a.allies.clear();
+    for (let b of factions) {
+      if (a.id !== b.id && !a.isMinor && !b.isMinor && a.teamId === b.teamId) a.allies.add(b.id);
+    }
+  }
+  updateMapVisuals();
+}
+
+function beginActualMatch(remotePlayers = []) {
+  document.getElementById('spawn-msg')?.classList.add('hidden');
+  document.getElementById('map-intel-card')?.classList.add('hidden');
+  if (!netActive) initBattle(remotePlayers);
+  gameState = 'PLAYING'; autoActive = false;
+  showBattleControls(true); focusCameraOnSpawn(spawnPoint); updateUI();
+}
+
+function isBorderingTarget(f, targetId) {
+  const dxL = [1, -1, 0, 0], dyL = [0, 0, 1, -1];
+  for (let i = 0; i < f.frontier.length; i++) {
+    const idx = f.frontier[i];
+    if (ownerGrid[idx] !== f.id) continue;
+    const cx = idx % MAP_W, cy = (idx / MAP_W) | 0;
+    for (let d = 0; d < 4; d++) {
+      const nx = cx + dxL[d], ny = cy + dyL[d];
+      if (nx >= 0 && nx < MAP_W && ny >= 0 && ny < MAP_H && mapGrid[ny * MAP_W + nx] === LAND && ownerGrid[ny * MAP_W + nx] === targetId) return true;
+    }
+  }
+  return false;
+}
+
+function getExactCoastalPixel(targetOwnerId, refX, refY) {
+  let bestPt = null, bestDist = Infinity;
+  for (let y = 1; y < MAP_H - 1; y += 2) {
+    for (let x = 1; x < MAP_W - 1; x += 2) {
+      const idx = y * MAP_W + x;
+      if (mapGrid[idx] !== LAND || ownerGrid[idx] !== targetOwnerId) continue;
+      if (mapGrid[idx - 1] === SEA || mapGrid[idx + 1] === SEA || mapGrid[idx - MAP_W] === SEA || mapGrid[idx + MAP_W] === SEA) {
+        const d = Math.hypot(x - refX, y - refY);
+        if (d < bestDist) { bestDist = d; bestPt = { x, y }; }
+      }
+    }
+  }
+  return bestPt;
+}
+
+function getAttackerLaunchCoast(attackerId, targetX, targetY) {
+  let bestCoast = null, bestDist = Infinity;
+  for (let y = 1; y < MAP_H - 1; y += 2) {
+    for (let x = 1; x < MAP_W - 1; x += 2) {
+      const idx = y * MAP_W + x;
+      if (ownerGrid[idx] !== attackerId) continue;
+      if (mapGrid[idx - 1] === SEA || mapGrid[idx + 1] === SEA || mapGrid[idx - MAP_W] === SEA || mapGrid[idx + MAP_W] === SEA) {
+        const d = Math.hypot(x - targetX, y - targetY);
+        if (d < bestDist) { bestDist = d; bestCoast = { x, y }; }
+      }
+    }
+  }
+  return bestCoast;
+}
+
+function spawnEmote(x, y, text, ownerId = 0) {
+  let targetOwner = ownerId;
+  if (!targetOwner) {
+    let bestD = Infinity;
+    for (let f of factions) {
+      if (f.tiles > 0) {
+        const d = Math.hypot(f.centerX - x, f.centerY - y);
+        if (d < bestD) { bestD = d; targetOwner = f.id; }
+      }
+    }
+  }
+  if (targetOwner > 0) emotes = emotes.filter(e => e.ownerId !== targetOwner);
+  emotes.push({ x, y, text, ownerId: targetOwner, born: performance.now() });
+}
+
+function applyFactionAttack(attacker, tx, ty, pct) {
+  if (!attacker || attacker.tiles === 0 || tx < 0 || tx >= MAP_W || ty < 0 || ty >= MAP_H || mapGrid[ty * MAP_W + tx] !== LAND) return;
+  const clickedOwner = ownerGrid[ty * MAP_W + tx];
+  if (clickedOwner === attacker.id) return;
+  const sendAmount = Math.floor(attacker.troops * (pct / 100));
+  if (sendAmount < 2) return;
+
+  if (clickedOwner > 0 && attacker.allies.has(clickedOwner)) {
+    const allyObj = factionMap.get(clickedOwner);
+    if (allyObj && allyObj.teamId !== attacker.teamId) {
+      attacker.allies.delete(clickedOwner); allyObj.allies.delete(attacker.id);
+      spawnEmote(allyObj.centerX, allyObj.centerY, '💔', allyObj.id);
+    } else return;
+  }
+
+  if (isBorderingTarget(attacker, clickedOwner)) {
+    attacker.troops -= sendAmount;
+    if (attacker.targetId === clickedOwner && attacker.attackTroops > 0) attacker.attackTroops += sendAmount;
+    else {
+      if (attacker.attackTroops > 0) attacker.troops += Math.floor(attacker.attackTroops * 0.85);
+      attacker.attackTroops = sendAmount; attacker.targetId = clickedOwner;
+    }
+    return;
+  }
+
+  const targetObj = clickedOwner > 0 ? factionMap.get(clickedOwner) : null;
+  if (targetObj && targetObj.teamId === attacker.teamId) return;
+
+  const landingPt = getExactCoastalPixel(clickedOwner, tx, ty);
+  if (landingPt) {
+    const launchPt = getAttackerLaunchCoast(attacker.id, landingPt.x, landingPt.y);
+    if (launchPt) {
+      attacker.troops -= sendAmount;
+      ships.push({ ownerId: attacker.id, color: attacker.color, troops: sendAmount, x: launchPt.x, y: launchPt.y, tx: landingPt.x, ty: landingPt.y });
+      return;
+    }
+  }
+  if (attacker === getLocalFaction()) spawnEmote(tx, ty, '🚫', attacker.id);
+}
+
+let _audioCtx = null;
+function triggerAttackHaptic(troopCount = 0) {
+  const ms = troopCount > 2000 ? 45 : troopCount > 500 ? 30 : 18;
+  try {
+    if (window.Android && typeof window.Android.vibrate === 'function') window.Android.vibrate(ms);
+    else if (navigator && typeof navigator.vibrate === 'function') navigator.vibrate(ms);
+  } catch (e) {}
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) {
+      if (!_audioCtx) _audioCtx = new AC();
+      if (_audioCtx.state === 'suspended') _audioCtx.resume();
+      const osc = _audioCtx.createOscillator(), gain = _audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(troopCount > 1000 ? 95 : 130, _audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.08, _audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, _audioCtx.currentTime + 0.045);
+      osc.connect(gain); gain.connect(_audioCtx.destination);
+      osc.start(); osc.stop(_audioCtx.currentTime + 0.045);
+    }
+  } catch (e) {}
+}
+
+function executeAttackAt(tx, ty) {
+  const me = getLocalFaction();
+  if (me && me.tiles > 0) {
+    const sendAmt = Math.floor(me.troops * (attackPercent / 100));
+    if (sendAmt >= 2) triggerAttackHaptic(sendAmt);
+  }
+  if (netActive) { sendNetCmd('ATK', { tx, ty, pct: attackPercent }); return; }
+  if (me) applyFactionAttack(me, tx, ty, attackPercent);
+}
+function expandBorders(f) {
+  if (f.attackTroops < 1 || f.tiles === 0) { f.attackTroops = 0; return; }
+  if (f.targetId > 0) {
+    const te = factionMap.get(f.targetId);
+    if (te && te.attackTroops > 0 && te.targetId === f.id) {
+      const clash = Math.min(f.attackTroops, te.attackTroops);
+      f.attackTroops -= clash; te.attackTroops -= clash;
+      if (te.attackTroops <= 0) { te.attackTroops = 0; te.targetId = 0; }
+      if (f.attackTroops <= 0) { f.attackTroops = 0; f.targetId = 0; return; }
+    }
+  }
+
+  let maxSteps = Math.min(Math.ceil(f.attackTroops * 1.15), 220);
+  if (f.targetId > 0) {
+    const enemy = factionMap.get(f.targetId);
+    if (enemy && enemy.tiles > 0) maxSteps = Math.max(2, Math.min(Math.ceil((enemy.tiles / 576) * (f.attackTroops / Math.max(50, enemy.troops * 0.45)) * 1.4), 850));
+  }
+
+  let stepsDone = 0;
+  const dxL = [1, -1, 0, 0], dyL = [0, 0, 1, -1], newFrontier = [];
+  for (let i = 0; i < f.frontier.length; i++) {
+    const idx = f.frontier[i];
+    if (ownerGrid[idx] !== f.id) { f.inFrontier[idx] = 0; continue; }
+    const cx = idx % MAP_W, cy = (idx / MAP_W) | 0;
+    let hasValid = false;
+    for (let d = 0; d < 4; d++) {
+      const nx = cx + dxL[d], ny = cy + dyL[d];
+      if (nx < 0 || nx >= MAP_W || ny < 0 || ny >= MAP_H) continue;
+      const nIdx = ny * MAP_W + nx;
+      if (mapGrid[nIdx] !== LAND) continue;
+      const tOwn = ownerGrid[nIdx];
+      if (tOwn === f.id) continue;
+      hasValid = true;
+      if (stepsDone < maxSteps && f.attackTroops >= 0.4 && ((f.targetId === 0 && tOwn === 0) || (f.targetId > 0 && tOwn === f.targetId))) {
+        if (tOwn === 0) { assignTile(f, nx, ny); f.attackTroops -= 0.42; stepsDone++; }
+        else {
+          const enemy = factionMap.get(tOwn);
+          if (enemy && !f.allies.has(enemy.id) && enemy.teamId !== f.teamId) {
+            const ept = enemy.troops / Math.max(enemy.tiles, 1), cost = Math.max(0.45, ept * 0.55);
+            if (f.attackTroops >= cost) {
+              f.attackTroops -= cost; enemy.troops = Math.max(0, enemy.troops - Math.min(enemy.troops, ept * 0.85));
+              assignTile(f, nx, ny); stepsDone++;
+            } else f.attackTroops = 0;
+          }
+        }
+      }
+    }
+    if (hasValid) newFrontier.push(idx); else f.inFrontier[idx] = 0;
+  }
+  f.frontier = newFrontier;
+  if (stepsDone === 0) { f.troops += Math.floor(f.attackTroops * 0.85); f.attackTroops = 0; f.targetId = 0; }
+}
+
+function runChampionAIForFaction(f) {
+  if (!f || f.tiles === 0 || f.attackTroops > f.troops * 0.18) return;
+  let hasEmpty = false, minorTarget = null, weakestMajor = null;
+  const dxL = [1, -1, 0, 0], dyL = [0, 0, 1, -1];
+
+  for (let i = 0; i < f.frontier.length; i++) {
+    const idx = f.frontier[i];
+    if (ownerGrid[idx] !== f.id) continue;
+    const cx = idx % MAP_W, cy = (idx / MAP_W) | 0;
+    for (let d = 0; d < 4; d++) {
+      const nx = cx + dxL[d], ny = cy + dyL[d];
+      if (nx >= 0 && nx < MAP_W && ny >= 0 && ny < MAP_H && mapGrid[ny * MAP_W + nx] === LAND) {
+        const own = ownerGrid[ny * MAP_W + nx];
+        if (own === 0) hasEmpty = true;
+        else if (own !== f.id) {
+          const enemy = factionMap.get(own);
+          if (enemy && enemy.tiles > 0 && !f.allies.has(own) && enemy.teamId !== f.teamId) {
+            if (enemy.isMinor) { if (!minorTarget || enemy.troops < minorTarget.troops) minorTarget = enemy; }
+            else { if (!weakestMajor || enemy.troops < weakestMajor.troops) weakestMajor = enemy; }
+          }
+        }
+      }
+    }
+  }
+
+  if (hasEmpty && f.troops > 65) { const send = Math.floor(f.troops * 0.19); f.troops -= send; f.attackTroops += send; f.targetId = 0; return; }
+  if (minorTarget && f.troops > minorTarget.troops * 1.8 && f.troops > f.tiles * 7) { const send = Math.floor(f.troops * 0.18); f.troops -= send; f.attackTroops += send; f.targetId = minorTarget.id; return; }
+
+  const activeEnemiesCount = factions.filter(x => x.tiles > 0 && !x.isMinor && x.teamId !== f.teamId).length;
+  if (activeEnemiesCount <= 1 && f.allies.size > 0) f.allies.clear();
+
+  if (weakestMajor) {
+    const maxCap = Math.max(2500, f.tiles * 120);
+    if ((f.troops > weakestMajor.troops * 1.35 && f.troops > f.tiles * 13) || f.troops > maxCap * 0.70) {
+      const send = Math.floor(f.troops * 0.32); f.troops -= send; f.attackTroops += send; f.targetId = weakestMajor.id; return;
+    }
+  }
+
+  const now = netActive ? (currentTick * LOCKSTEP_TICK_MS) : performance.now();
+  if (now > shipCooldown && ships.filter(s => s.ownerId === f.id).length < 2 && f.troops > f.tiles * 14) {
+    const backTarget = findRandomLand(-1); // لا يعتمد على spawnPoint المحلي
+    if (backTarget && ownerGrid[backTarget.y * MAP_W + backTarget.x] !== f.id) {
+      const landingPt = getExactCoastalPixel(ownerGrid[backTarget.y * MAP_W + backTarget.x], backTarget.x, backTarget.y);
+      if (landingPt) {
+        const launchPt = getAttackerLaunchCoast(f.id, landingPt.x, landingPt.y);
+        if (launchPt) {
+          const send = Math.floor(f.troops * 0.16);
+          if (send >= 40) {
+            f.troops -= send;
+            ships.push({ ownerId: f.id, color: f.color, troops: send, x: launchPt.x, y: launchPt.y, tx: landingPt.x, ty: landingPt.y });
+            shipCooldown = now + 3500;
+          }
+        }
+      }
+    }
+  }
+}
+function updateBotAI(f, dt) {
+  if (!f.isBot || f.tiles === 0) return;
+  f.aiTimer -= dt;
+  if (f.aiTimer > 0) return;
+
+  const cfg = DIFFICULTY_CFG[difficulty] || DIFFICULTY_CFG.easy;
+  f.aiTimer = f.isMinor ? (2400 + matchRandom() * 2000) : (cfg.aiIntervalMin + matchRandom() * cfg.aiIntervalRand);
+  if (gameMode === '1v1' && !f.isMinor && f.aiTimer > 600) f.aiTimer = 450;
+
+  const minTroops = f.isMinor ? 95 : 140;
+  if (f.troops < minTroops || f.attackTroops > f.troops * 0.30) return;
+
+  const pctRange = cfg.sendPctMax - cfg.sendPctMin + 1;
+  let pct = f.isMinor ? (6 + Math.floor(matchRandom() * 4)) : (cfg.sendPctMin + Math.floor(matchRandom() * pctRange));
+  if (!f.isMinor && f.troops > f.tiles * 35) pct = Math.max(pct, 25);
+
+  const sendAmount = Math.floor(f.troops * (pct / 100));
+  if (sendAmount < 5) return;
+
+  if (!f.isMinor && f.lastAttackerId > 0 && matchRandom() < cfg.defendChance) {
+    const attacker = factionMap.get(f.lastAttackerId);
+    if (attacker && attacker.tiles > 0 && !f.allies.has(attacker.id) && attacker.teamId !== f.teamId) {
+      f.troops -= sendAmount; f.attackTroops += sendAmount; f.targetId = attacker.id; f.lastAttackerId = 0; return;
+    }
+  }
+
+  const neighbors = new Set();
+  let hasEmpty = false;
+  const dxL = [1, -1, 0, 0], dyL = [0, 0, 1, -1];
+  for (let i = 0; i < f.frontier.length; i += 2) {
+    const idx = f.frontier[i];
+    if (ownerGrid[idx] !== f.id) continue;
+    const cx = idx % MAP_W, cy = (idx / MAP_W) | 0;
+    for (let d = 0; d < 4; d++) {
+      const nx = cx + dxL[d], ny = cy + dyL[d];
+      if (nx >= 0 && nx < MAP_W && ny >= 0 && ny < MAP_H && mapGrid[ny * MAP_W + nx] === LAND) {
+        const own = ownerGrid[ny * MAP_W + nx];
+        if (own === 0) hasEmpty = true; else if (own !== f.id) neighbors.add(own);
+      }
+    }
+  }
+
+  if (hasEmpty) { f.troops -= sendAmount; f.attackTroops += sendAmount; f.targetId = 0; }
+  else if (neighbors.size > 0) {
+    let bestTarget = null, bestScore = -Infinity;
+    neighbors.forEach(nid => {
+      const enemy = factionMap.get(nid);
+      if (enemy && enemy.tiles > 0 && !f.allies.has(nid) && enemy.teamId !== f.teamId) {
+        let score = (f.troops - enemy.troops) + (enemy.isMinor ? 800 : 0);
+        if (!f.isMinor && !enemy.isBot) score += (cfg.targetPlayerBonus || 0);
+        if (score > bestScore) { bestScore = score; bestTarget = enemy; }
+      }
+    });
+    if (bestTarget && (bestTarget.isMinor || f.troops > bestTarget.troops * 1.4 || matchRandom() < cfg.aggression)) {
+      f.troops -= sendAmount; f.attackTroops += sendAmount; f.targetId = bestTarget.id;
+    }
+  } else if (!f.isMinor && !ships.some(s => s.ownerId === f.id) && matchRandom() < cfg.shipChance) {
+    let targetEnemy = null, minD = Infinity;
+    for (let other of factions) {
+      if (other.id === f.id || other.tiles === 0 || other.teamId === f.teamId || f.allies.has(other.id)) continue;
+      const d = Math.hypot(other.centerX - f.centerX, other.centerY - f.centerY);
+      if (d < minD) { minD = d; targetEnemy = other; }
+    }
+    if (targetEnemy) {
+      const landingPt = getExactCoastalPixel(targetEnemy.id, f.centerX, f.centerY);
+      if (landingPt) {
+        const launchPt = getAttackerLaunchCoast(f.id, landingPt.x, landingPt.y);
+        if (launchPt) {
+          f.troops -= sendAmount;
+          ships.push({ ownerId: f.id, color: f.color, troops: sendAmount, x: launchPt.x, y: launchPt.y, tx: landingPt.x, ty: landingPt.y });
+        }
+      }
+    }
+  }
+}
+
+function stepSimulation(dt) {
+  const cfg = DIFFICULTY_CFG[difficulty] || DIFFICULTY_CFG.easy;
+  for (let i = ships.length - 1; i >= 0; i--) {
+    const s = ships[i], dx = s.tx - s.x, dy = s.ty - s.y, dist = Math.hypot(dx, dy);
+    if (dist < 1.8) {
+      const lx = Math.floor(s.tx), ly = Math.floor(s.ty);
+      if (lx >= 0 && lx < MAP_W && ly >= 0 && ly < MAP_H && mapGrid[ly * MAP_W + lx] === LAND) {
+        const f = factionMap.get(s.ownerId);
+        if (f && f.tiles > 0) {
+          const targetOwner = ownerGrid[ly * MAP_W + lx];
+          if (targetOwner === 0) { assignTile(f, lx, ly); f.attackTroops += s.troops; f.targetId = 0; }
+          else if (targetOwner !== f.id) {
+            const enemy = factionMap.get(targetOwner);
+            if (enemy && !f.allies.has(enemy.id) && enemy.teamId !== f.teamId) {
+              assignTile(f, lx, ly); f.attackTroops += s.troops; f.targetId = enemy.id;
+            } else f.troops += s.troops;
+          } else f.troops += s.troops;
+        }
+      }
+      ships.splice(i, 1);
+    } else { const speed = 0.026 * dt; s.x += (dx / dist) * speed; s.y += (dy / dist) * speed; }
+  }
+
+  growthTickTimer += dt;
+  const shouldGrow = growthTickTimer >= 650;
+  if (shouldGrow) growthTickTimer = 0;
+
+  for (let f of factions) {
+    if (f.tiles === 0) continue;
+    if (shouldGrow) {
+      const savingsBonus = f.troops > f.tiles * 12 ? 1.25 : 1.0;
+      const baseGrowth = Math.max(2, Math.floor((f.tiles * 0.14 + f.troops * 0.024) * savingsBonus));
+      let finalGrowth = f.isMinor ? Math.max(1, Math.floor(baseGrowth * 0.35)) : (f.isBot ? Math.max(1, Math.floor(baseGrowth * cfg.botGrowthMult)) : baseGrowth);
+      if (gameMode === 'zombie' && f.isBot && !f.isMinor && f.teamId === 2 && (difficulty === 'easy' || difficulty === 'medium')) finalGrowth = Math.max(1, Math.floor(finalGrowth * 0.92));
+      else if (gameMode === '1v1' && f.isBot && !f.isMinor) {
+        const bonusMap = { easy: 4, medium: 12, hard: 24, vhard: 40, extreme: 60 };
+        finalGrowth += (bonusMap[difficulty] || 12);
+      }
+      const maxCap = Math.max(2500, f.tiles * 120);
+      f.troops = Math.min(f.troops + finalGrowth, maxCap); f.lastGain = finalGrowth;
+    }
+    updateBotAI(f, dt);
+    if (f.attackTroops > 0) expandBorders(f);
+  }
+
+  const me = getLocalFaction();
+  if (me && gameState === 'PLAYING' && typeof endGame === 'function' && (!netActive || currentTick > 40)) {
+    if (me.tiles === 0) { endGame(false); return; }
+    const enemiesLeft = factions.filter(x => x.tiles > 0 && x.id !== me.id && x.teamId !== me.teamId && !me.allies.has(x.id)).length;
+    const myPct = totalLandTiles > 0 ? (me.tiles / totalLandTiles) * 100 : 0;
+    if (enemiesLeft === 0 || myPct >= 99.5) { endGame(true); return; }
+    const maxEnemyPct = totalLandTiles > 0 ? Math.max(0, ...factions.filter(x => x.id !== me.id && x.teamId !== me.teamId && !me.allies.has(x.id)).map(x => (x.tiles / totalLandTiles) * 100)) : 0;
+    if (maxEnemyPct >= 99.5) endGame(false);
+  }
+}
+
+function updateGame(dt) {
+  if (gameState !== 'PLAYING') return;
+  if (!netActive) {
+    if (autoActive) {
+      const rem = Math.ceil((autoEndTime - performance.now()) / 1000);
+      const botBtn = document.getElementById('btn-autopilot');
+      if (rem <= 0) { autoActive = false; if (botBtn) { botBtn.classList.remove('ai-on'); botBtn.textContent = t('aiIdle'); } }
+      else { if (botBtn) { botBtn.classList.add('ai-on'); botBtn.textContent = `${t('aiActive')} (${rem}s)`; } const me = getLocalFaction(); if (me) runChampionAIForFaction(me); }
+    }
+    stepSimulation(dt); return;
+  }
+
+  const nowServer = (typeof getServerNow === 'function') ? getServerNow() : Date.now();
+  const targetTick = Math.max(0, Math.floor((nowServer - matchStartAt) / LOCKSTEP_TICK_MS));
+    const lagTicks = targetTick - currentTick;
+  const maxCatchUp = lagTicks > 80 ? 50 : lagTicks > 25 ? 25 : 8;
+  let catchUp = 0;
+  while (currentTick < targetTick && catchUp < maxCatchUp) {
+    catchUp++;
+    for (const [tKey, cmds] of cmdQueue.entries()) {
+      if (tKey <= currentTick) {
+        for (const c of cmds) {
+          const f = factionMap.get(uidToFactionId.get(c.uid));
+          if (!f) continue;
+          if (c.type === 'ATK') applyFactionAttack(f, c.tx, c.ty, c.pct || 15);
+          else if (c.type === 'BOOST') {
+            const add = Math.floor(f.troops * ((c.pct || 15) / 100));
+            if (f.attackTroops > 0 && add >= 2) { f.troops -= add; f.attackTroops += add; }
+          }
+          else if (c.type === 'CANCEL') {
+            if (f.attackTroops > 0) { f.troops += Math.floor(f.attackTroops * 0.85); f.attackTroops = 0; f.targetId = 0; }
+          }
+          else if (c.type === 'AI') { f.aiActive = Boolean(c.on); f.aiEndTime = c.on ? (currentTick + 1200) : 0; }
+          else if (c.type === 'GIFT') {
+            const toF = factionMap.get(c.toId);
+            if (toF && f.troops > c.amt) { f.troops -= c.amt; toF.troops += c.amt; spawnEmote(toF.centerX, toF.centerY, `💰+${c.amt}`, toF.id); }
+          } else if (c.type === 'ALLY_REQ') {
+            const me = getLocalFaction();
+            if (me && c.toId === me.id && typeof window.pushIncomingAllianceRequest === 'function') {
+              window.pushIncomingAllianceRequest(f.id);
+            }
+          } else if (c.type === 'ALLY_ACC') {
+            const toF = factionMap.get(c.toId);
+            if (toF) {
+              f.allies.add(toF.id); toF.allies.add(f.id);
+              spawnEmote(toF.centerX, toF.centerY, '🤝', toF.id);
+              const me = getLocalFaction();
+              if (me && toF.id === me.id && typeof window.resolveOutgoingAlliance === 'function') {
+                window.resolveOutgoingAlliance(f.name, true);
+              }
+            }
+          } else if (c.type === 'ALLY_REJ') {
+            const toF = factionMap.get(c.toId);
+            const me = getLocalFaction();
+            if (toF && me && toF.id === me.id) {
+              spawnEmote(f.centerX, f.centerY, '❌', f.id);
+              if (typeof window.resolveOutgoingAlliance === 'function') window.resolveOutgoingAlliance(f.name, false);
+            }
+          } else if (c.type === 'EMOTE') spawnEmote(c.x, c.y, c.txt, c.ownerId || f.id);
+        }
+        cmdQueue.delete(tKey);
+      }
+    }
+
+    if (currentTick % 7 === 0) {
+      for (let f of factions) if (!f.isBot && f.aiActive && currentTick < f.aiEndTime) runChampionAIForFaction(f);
+    }
+    const me = getLocalFaction(), botBtn = document.getElementById('btn-autopilot');
+    if (me && botBtn) {
+      if (me.aiActive && currentTick < me.aiEndTime) {
+        const remSec = Math.ceil(((me.aiEndTime - currentTick) * LOCKSTEP_TICK_MS) / 1000);
+        botBtn.classList.add('ai-on'); botBtn.textContent = `${t('aiActive')} (${remSec}s)`;
+      } else { me.aiActive = false; autoActive = false; botBtn.classList.remove('ai-on'); botBtn.textContent = t('aiIdle'); }
+    }
+    stepSimulation(LOCKSTEP_TICK_MS); currentTick++;
+  }
+}
+
+function render() {
+  ctx.fillStyle = '#072540'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.save(); ctx.translate(cam.x, cam.y); ctx.scale(cam.zoom, cam.zoom);
+  ctx.imageSmoothingEnabled = false; ctx.drawImage(mapCanvas, 0, 0);
+
+  if (gameState === 'SPAWN') {
+    for (let d of previewBotDots) { ctx.beginPath(); ctx.arc(d.x, d.y, 2.2, 0, Math.PI * 2); ctx.fillStyle = 'rgba(203,213,225,0.45)'; ctx.fill(); }
+    const pulse = 3.8 + Math.sin(performance.now() * 0.008) * 1.1;
+    if (typeof activeLobbyPlayers !== 'undefined') {
+      activeLobbyPlayers.forEach(rp => {
+        if (rp && rp.spawn) {
+          ctx.beginPath(); ctx.arc(rp.spawn.x, rp.spawn.y, pulse, 0, Math.PI * 2); ctx.fillStyle = 'rgba(250,204,21,0.35)'; ctx.fill();
+          ctx.beginPath(); ctx.arc(rp.spawn.x, rp.spawn.y, 2.8, 0, Math.PI * 2); ctx.fillStyle = '#facc15'; ctx.fill();
+        }
+      });
+    }
+    if (spawnPoint) {
+      ctx.beginPath(); ctx.arc(spawnPoint.x, spawnPoint.y, 4.5, 0, Math.PI * 2); ctx.fillStyle = '#22c55e'; ctx.fill();
+      ctx.lineWidth = 1.2; ctx.strokeStyle = '#fff'; ctx.stroke();
+    }
+  }
+
+  for (let s of ships) {
+    ctx.beginPath(); ctx.arc(s.x, s.y, 2.4, 0, Math.PI * 2); ctx.fillStyle = s.color; ctx.fill();
+    ctx.lineWidth = 0.7; ctx.strokeStyle = '#ffffff'; ctx.stroke();
+  }
+
+  const meId = netActive ? myFactionId : 1;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  for (let f of factions) {
+    if ((f.tiles < 15 && f.id !== meId) || f.tiles === 0) continue;
+    const radius = Math.sqrt(f.tiles / Math.PI);
+    let fontSize = Math.max(3.5, Math.min(radius * 0.28, 58));
+    if (f.id === meId && f.tiles < 60) fontSize = 4.2;
+    if (fontSize * cam.zoom < 7.5 && f.id !== meId) continue;
+
+    const showTag = (f.id === meId || !f.isMinor);
+    const numY = showTag ? f.centerY + fontSize * 0.62 : f.centerY;
+    if (showTag) {
+      const myPower = f.tiles * 10 + f.troops;
+      let isLeader = true;
+      for (let other of factions) { if (other.id !== f.id && other.tiles > 0 && (other.tiles * 10 + other.troops) > myPower) { isLeader = false; break; } }
+      ctx.font = `900 ${fontSize}px sans-serif`;
+      const nameY = f.centerY - fontSize * 0.48;
+      if (cam.zoom > 0.75 || f.id === meId) { ctx.lineWidth = Math.max(0.5, fontSize * 0.14); ctx.strokeStyle = 'rgba(0,0,0,0.85)'; ctx.strokeText(f.name, f.centerX, nameY); }
+      ctx.fillStyle = f.id === meId ? '#ffeaa7' : '#ffffff'; ctx.fillText(f.name, f.centerX, nameY);
+
+      let topOffset = nameY - fontSize * 0.65;
+      if (f.flag && FLAG_IMGS[f.flag]) {
+        const fw = fontSize * 1.45, fh = fontSize * 0.96, fy = topOffset - fh;
+        ctx.drawImage(FLAG_IMGS[f.flag], f.centerX - fw / 2, fy, fw, fh);
+        ctx.lineWidth = 0.35; ctx.strokeStyle = '#000'; ctx.strokeRect(f.centerX - fw / 2, fy, fw, fh);
+        topOffset = fy - fontSize * 0.25;
+      }
+      if (isLeader) { ctx.font = `${Math.max(5.5, fontSize * 1.15)}px sans-serif`; ctx.fillText('👑', f.centerX, topOffset - fontSize * 0.45); }
+    }
+
+    const numFont = fontSize * (showTag ? 0.85 : 1.0);
+    ctx.font = `700 ${numFont}px monospace`;
+    const numStr = formatTroops(f.troops);
+    if (cam.zoom > 0.75 || f.id === meId) { ctx.lineWidth = Math.max(0.45, numFont * 0.14); ctx.strokeStyle = 'rgba(0,0,0,0.85)'; ctx.strokeText(numStr, f.centerX, numY); }
+    ctx.fillStyle = f.id === meId ? '#55efc4' : '#e0f7fa'; ctx.fillText(numStr, f.centerX, numY);
+  }
+
+  const now = performance.now();
+  for (let i = emotes.length - 1; i >= 0; i--) {
+    const em = emotes[i], age = now - em.born;
+    if (age > 10000) { emotes.splice(i, 1); continue; }
+    let drawX = em.x, drawY = em.y, emSize = 11;
+    const owner = em.ownerId ? factionMap.get(em.ownerId) : null;
+    if (owner && owner.tiles > 0) {
+      const radius = Math.sqrt(owner.tiles / Math.PI);
+      let fontSize = Math.max(3.5, Math.min(radius * 0.28, 58));
+      if (owner.id === meId && owner.tiles < 60) fontSize = 4.2;
+      emSize = Math.max(5.5, fontSize * 1.35); drawX = owner.centerX;
+      const nameY = owner.centerY - fontSize * 0.48;
+      let topY = nameY - fontSize * 0.85;
+      if (owner.flag && FLAG_IMGS[owner.flag]) topY -= fontSize * 1.15;
+      drawY = topY - emSize * 0.35;
+    }
+    ctx.globalAlpha = age > 9000 ? 1 - ((age - 9000) / 1000) : 1;
+    ctx.font = `bold ${emSize}px sans-serif`;
+    ctx.lineWidth = Math.max(0.6, emSize * 0.14); ctx.strokeStyle = 'rgba(0,0,0,0.85)'; ctx.strokeText(em.text, drawX, drawY);
+    ctx.fillStyle = '#fff'; ctx.fillText(em.text, drawX, drawY); ctx.globalAlpha = 1;
+  }
+  ctx.restore();
+}
+
+/* === الدوائر العائمة === */
+function buildSignalsGrid(targetX, targetY, targetOwnerId) {
+  const grid = document.createElement('div');
+  grid.className = 'circle-sub-grid hidden-grid';
+  ['🔥', '⚔️', '🛡️', '🏹', '💣', '💥', '⬆️', '⬇️', '⬅️', '➡️','↗️', '↘️',
+'💰','🎯', '🆘'].forEach(sig => {
+    const sb = document.createElement('button');
+    sb.type = 'button'; sb.textContent = sig;
+    sb.style.cssText = 'width:38px;height:38px;border-radius:50%;border:1.5px solid #38bdf8;background:#0f2940;color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;';
+    sb.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (netActive) sendNetCmd('EMOTE', { x: targetX, y: targetY, txt: sig, ownerId: targetOwnerId });
+      else spawnEmote(targetX, targetY, sig, targetOwnerId);
+      document.getElementById('diplo-bar').classList.add('hidden');
+    });
+    grid.appendChild(sb);
+  });
+  return grid;
+}
+
+function openContextMenu(mode, tx, ty, targetId) {
+  const dBar = document.getElementById('diplo-bar'), body = document.getElementById('diplo-dynamic-body'), me = getLocalFaction();
+  if (!dBar || !body || !me) return;
+  body.innerHTML = ''; dBar.classList.remove('hidden');
+  dBar.ontouchstart = dBar.onmousedown = () => {
+    clearTimeout(menuAutoHideTimer);
+    menuAutoHideTimer = setTimeout(() => {
+      dBar.classList.add('hidden');
+      lastTapInfo = { x: -1, y: -1, owner: -1, time: 0 };
+    }, 8000);
+  };
+  dBar._openedAt = performance.now();
+  if (!dBar._guardBound) {
+    dBar._guardBound = true;
+    dBar.addEventListener('click', (e) => {
+      if (performance.now() - (dBar._openedAt || 0) < 260) {
+        e.stopImmediatePropagation();
+        e.preventDefault();
+      }
+    }, true);
+  }
+
+    const sx = Math.min(window.innerWidth - 135, Math.max(135, tx * cam.zoom + cam.x));
+  const rawSy = (ty * cam.zoom + cam.y) - 65;
+  const sy = rawSy < 95 ? (ty * cam.zoom + cam.y) + 65 : rawSy;
+  dBar.style.left = sx + 'px'; dBar.style.top = sy + 'px';
+
+  const mainBtnStyle = 'width:50px;height:50px;border-radius:50%;border:2.5px solid #ffffff;color:#fff;font-size:22px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 5px 14px rgba(0,0,0,0.85);flex-shrink:0;';
+  const subBtnStyle = 'width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.85);color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 3px 8px rgba(0,0,0,0.85);';
+
+  if (mode === 'SELF') {
+    const row = document.createElement('div'); row.className = 'circle-main-row';
+    const tFlags = document.createElement('button'); tFlags.type = 'button'; tFlags.textContent = '🏳️'; tFlags.style.cssText = mainBtnStyle + 'background:#0284c7;';
+    const tFaces = document.createElement('button'); tFaces.type = 'button'; tFaces.textContent = '😊'; tFaces.style.cssText = mainBtnStyle + 'background:#f59e0b;';
+    const pFlags = document.createElement('div'); pFlags.className = 'circle-sub-grid hidden-grid';
+
+    const clr = document.createElement('button'); clr.type = 'button'; clr.textContent = '🧹'; clr.style.cssText = subBtnStyle + 'background:#334155;';
+    clr.addEventListener('click', (e) => {
+      e.stopPropagation(); playerFlag = ''; localStorage.removeItem('tp_player_flag');
+      me.flag = ''; refreshFlagIcons(); updateUI(); dBar.classList.add('hidden');
+    });
+    pFlags.appendChild(clr);
+
+    Object.keys(FLAGS_DATA).forEach(code => {
+      const fb = document.createElement('button'); fb.type = 'button'; fb.style.cssText = subBtnStyle + 'background:#0f2940;';
+      fb.innerHTML = `<img src="${getFlagDataUrl(code)}" style="width:23px;height:15px;border-radius:2px;pointer-events:none;">`;
+      fb.addEventListener('click', (e) => {
+        e.stopPropagation(); playerFlag = code; localStorage.setItem('tp_player_flag', code);
+        me.flag = code; refreshFlagIcons(); updateUI(); dBar.classList.add('hidden');
+      });
+      pFlags.appendChild(fb);
+    });
+
+        const pFaces = document.createElement('div'); pFaces.className = 'circle-sub-grid hidden-grid';
+    pFaces.addEventListener('touchstart', (e) => e.stopPropagation(), { passive: true });
+    pFaces.addEventListener('touchmove', (e) => e.stopPropagation(), { passive: true });
+
+    [
+      '😀', '😂', '😎', '😡', '😭', '😱',
+      '🤔', '🥳', '😈', '💀', '👑', '❤️',
+      '⬆️', '⬇️', '⬅️', '➡️', '↗️', '↘️',
+      '↙️', '↖️', '⚔️', '🛡️', '💰', 'HELP'
+    ].forEach(em => {
+      const eb = document.createElement('button'); eb.type = 'button'; eb.textContent = em;
+      const isTxt = em.length > 2;
+      eb.style.cssText = subBtnStyle + `background:#0f2940;${isTxt ? 'font-size:10.5px;font-weight:900;letter-spacing:-0.5px;color:#fde047;' : ''}`;
+      eb.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (netActive) sendNetCmd('EMOTE', { x: me.centerX, y: me.centerY, txt: em, ownerId: me.id });
+        else spawnEmote(me.centerX, me.centerY, em, me.id);
+        dBar.classList.add('hidden');
+      });
+      pFaces.appendChild(eb);
+    });
+
+
+    tFlags.addEventListener('click', (e) => { e.stopPropagation(); const w = pFlags.classList.contains('hidden-grid'); pFlags.classList.toggle('hidden-grid', !w); pFaces.classList.add('hidden-grid'); });
+    tFaces.addEventListener('click', (e) => { e.stopPropagation(); const w = pFaces.classList.contains('hidden-grid'); pFaces.classList.toggle('hidden-grid', !w); pFlags.classList.add('hidden-grid'); });
+    row.append(tFlags, tFaces); body.append(row, pFlags, pFaces); return;
+  }
+
+  if (mode === 'EMPTY') {
+    const row = document.createElement('div'); row.className = 'circle-main-row';
+    const bAtk = document.createElement('button'); bAtk.type = 'button'; bAtk.textContent = '⚔️'; bAtk.style.cssText = mainBtnStyle + 'background:#22c55e;';
+    bAtk.addEventListener('click', (e) => { e.stopPropagation(); executeAttackAt(tx, ty); dBar.classList.add('hidden'); });
+    row.appendChild(bAtk); body.appendChild(row); return;
+  }
+
+  const target = factionMap.get(targetId);
+  if (!target) return;
+
+  if (mode === 'ENEMY') {
+    const row = document.createElement('div'); row.className = 'circle-main-row';
+    const bAtk = document.createElement('button'); bAtk.type = 'button'; bAtk.textContent = '⚔️'; bAtk.style.cssText = mainBtnStyle + 'background:#dc2626;';
+    bAtk.addEventListener('click', (e) => { e.stopPropagation(); executeAttackAt(tx, ty); dBar.classList.add('hidden'); });
+    const bAlly = document.createElement('button'); bAlly.type = 'button'; bAlly.textContent = '🤝'; bAlly.style.cssText = mainBtnStyle + 'background:#16a34a;';
+    bAlly.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (typeof window.pushOutgoingAllianceRequest === 'function') {
+        window.pushOutgoingAllianceRequest(target.name);
+      }
+      if (netActive && !target.isBot) {
+        sendNetCmd('ALLY_REQ', { toId: target.id });
+      } else {
+        setTimeout(() => {
+          const accepted = (me.troops / (target.troops + 1)) >= 0.65 && Math.random() < 0.75;
+          if (accepted) {
+            if (netActive) sendNetCmd('ALLY_ACC', { toId: target.id });
+            else { me.allies.add(target.id); target.allies.add(me.id); spawnEmote(target.centerX, target.centerY, '🤝', target.id); }
+          } else {
+            spawnEmote(target.centerX, target.centerY, '❌', target.id);
+          }
+          if (typeof window.resolveOutgoingAlliance === 'function') {
+            window.resolveOutgoingAlliance(target.name, accepted);
+          }
+        }, 700);
+      }
+      dBar.classList.add('hidden');
+    });
+    const bSig = document.createElement('button'); bSig.type = 'button'; bSig.textContent = '😊'; bSig.style.cssText = mainBtnStyle + 'background:#f59e0b;';
+    const sigBox = buildSignalsGrid(target.centerX, target.centerY, target.id);
+    bSig.addEventListener('click', (e) => { e.stopPropagation(); sigBox.classList.toggle('hidden-grid'); });
+    row.append(bAtk, bAlly, bSig); body.append(row, sigBox); return;
+  }
+
+  if (mode === 'FRIEND') {
+    const row = document.createElement('div'); row.className = 'circle-main-row';
+    const bSup = document.createElement('button'); bSup.type = 'button'; bSup.textContent = '💰'; bSup.style.cssText = mainBtnStyle + 'background:#d97706;';
+    bSup.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const gift = Math.floor(me.troops * (attackPercent / 100));
+      if (gift >= 5 && me.troops > gift) {
+        if (netActive) sendNetCmd('GIFT', { toId: target.id, amt: gift });
+        else { me.troops -= gift; target.troops += gift; spawnEmote(target.centerX, target.centerY, `💰+${gift}`, target.id); updateUI(); }
+      } else spawnEmote(me.centerX, me.centerY, '⚠️', me.id);
+      dBar.classList.add('hidden');
+    });
+    const bSig = document.createElement('button'); bSig.type = 'button'; bSig.textContent = '😊'; bSig.style.cssText = mainBtnStyle + 'background:#f59e0b;';
+    const sigBox = buildSignalsGrid(target.centerX, target.centerY, target.id);
+    bSig.addEventListener('click', (e) => { e.stopPropagation(); sigBox.classList.toggle('hidden-grid'); });
+    row.append(bSup, bSig);
+    if (target.teamId !== me.teamId) {
+      const bBreak = document.createElement('button'); bBreak.type = 'button'; bBreak.textContent = '💔'; bBreak.style.cssText = mainBtnStyle + 'background:#dc2626;';
+      bBreak.addEventListener('click', (e) => { e.stopPropagation(); executeAttackAt(tx, ty); dBar.classList.add('hidden'); });
+      row.appendChild(bBreak);
+    }
+    body.append(row, sigBox);
+  }
+}
+
+/* === نظام الضغطة الواحدة السريعة وإغلاق الدوائر عند لمس مكان آخر === */
+let menuAutoHideTimer = null;
+let lastTapInfo = { x: -1, y: -1, owner: -1, time: 0 };
+
+  function handleMapTap(tx, ty) {
+  const me = getLocalFaction();
+  if (!me || me.tiles === 0) return;
+
+  const clickedType = mapGrid[ty * MAP_W + tx];
+  const dBar = document.getElementById('diplo-bar');
+  const isMenuOpen = dBar && !dBar.classList.contains('hidden');
+
+  if (clickedType === SEA) {
+    clearTimeout(menuAutoHideTimer);
+    if (isMenuOpen) dBar.classList.add('hidden');
+    lastTapInfo = { x: -1, y: -1, owner: -1, time: 0 };
+    return;
+  }
+
+  const clickedOwner = ownerGrid[ty * MAP_W + tx];
+  const now = performance.now();
+
+  // ضغطتان سريعتان متتاليتان (أقل من 350ms) -> هجوم فوري للأعداء والأراضي الفارغة فقط
+  const isQuickDoubleTap = (now - lastTapInfo.time <= 650) &&
+    (lastTapInfo.owner === clickedOwner) &&
+    (Math.hypot(tx - lastTapInfo.x, ty - lastTapInfo.y) < 120);
+
+  if (isQuickDoubleTap) {
+    clearTimeout(menuAutoHideTimer);
+    if (isMenuOpen) dBar.classList.add('hidden');
+    lastTapInfo = { x: -1, y: -1, owner: -1, time: 0 };
+
+    if (clickedOwner === me.id) return;
+    if (clickedOwner > 0) {
+      const target = factionMap.get(clickedOwner);
+      // لا يحدث شيء عند الضغطتين على أرض حليف أو نفس الفريق
+      if (target && (me.allies.has(clickedOwner) || target.teamId === me.teamId)) {
+        return;
+      }
+    }
+    executeAttackAt(tx, ty);
+    return;
+  }
+
+  // إذا كانت الدوائر العائمة مفتوحة حالياً -> إغلاقها فقط
+  if (isMenuOpen) {
+    clearTimeout(menuAutoHideTimer);
+    dBar.classList.add('hidden');
+    lastTapInfo = { x: tx, y: ty, owner: clickedOwner, time: now };
+    return;
+  }
+
+  // الدوائر مغلقة -> إظهار الدوائر العائمة وإخفاؤها تلقائياً بعد 2.5 ثانية
+  clearTimeout(menuAutoHideTimer);
+  lastTapInfo = { x: tx, y: ty, owner: clickedOwner, time: now };
+
+  if (clickedOwner === me.id) {
+    openContextMenu('SELF', tx, ty, me.id);
+  } else if (clickedOwner === 0) {
+    openContextMenu('EMPTY', tx, ty, 0);
+  } else {
+    const target = factionMap.get(clickedOwner);
+    if (!target) return;
+    const isFriend = me.allies.has(clickedOwner) || target.teamId === me.teamId;
+    openContextMenu(isFriend ? 'FRIEND' : 'ENEMY', tx, ty, clickedOwner);
+  }
+
+  menuAutoHideTimer = setTimeout(() => {
+    const bar = document.getElementById('diplo-bar');
+    if (bar) bar.classList.add('hidden');
+  }, 2500);
+}
+
+
+function screenToMap(sx, sy) {
+  const rect = canvas.getBoundingClientRect();
+  return { x: Math.floor((sx - rect.left - cam.x) / cam.zoom), y: Math.floor((sy - rect.top - cam.y) / cam.zoom) };
+}
+let isDragging = false, lastTouch = { x: 0, y: 0 }, startTouch = { x: 0, y: 0 };
+let initialPinchDist = 0, initialZoom = 1, wasPinching = false;
+
+canvas.addEventListener('touchstart', (e) => {
+  if (e.touches.length === 1) {
+    isDragging = true; wasPinching = false;
+    const t = e.touches.item(0);
+    lastTouch = { x: t.clientX, y: t.clientY };
+    startTouch = { x: t.clientX, y: t.clientY };
+  } else if (e.touches.length === 2) {
+    isDragging = false; wasPinching = true;
+    const t1 = e.touches.item(0), t2 = e.touches.item(1);
+    initialPinchDist = Math.hypot(t1.clientX - t2.clientX, t1.clientY - t2.clientY);
+    initialZoom = cam.zoom;
+  }
+}, { passive: true });
+
+canvas.addEventListener('touchmove', (e) => {
+  e.preventDefault();
+  if (e.touches.length === 1 && isDragging && !wasPinching) {
+    const t = e.touches.item(0);
+    cam.x += t.clientX - lastTouch.x;
+    cam.y += t.clientY - lastTouch.y;
+    lastTouch = { x: t.clientX, y: t.clientY };
+  } else if (e.touches.length === 2) {
+    wasPinching = true;
+    const t1 = e.touches.item(0), t2 = e.touches.item(1);
+    const dist = Math.hypot(t1.clientX - t2.clientX, t1.clientY - t2.clientY);
+    if (initialPinchDist > 10) {
+      const midX = (t1.clientX + t2.clientX) / 2, midY = (t1.clientY + t2.clientY) / 2;
+      const newZoom = Math.min(cam.maxZoom, Math.max(cam.minZoom, initialZoom * (dist / initialPinchDist)));
+      cam.x = midX - (midX - cam.x) * (newZoom / cam.zoom);
+      cam.y = midY - (midY - cam.y) * (newZoom / cam.zoom);
+      cam.zoom = newZoom;
+    }
+  }
+}, { passive: false });
+
+canvas.addEventListener('touchend', (e) => {
+  if (e.touches.length === 0 && !wasPinching) {
+    if (Math.hypot(lastTouch.x - startTouch.x, lastTouch.y - startTouch.y) < 18) {
+      const pos = screenToMap(startTouch.x, startTouch.y);
+      if (pos.x >= 0 && pos.x < MAP_W && pos.y >= 0 && pos.y < MAP_H) {
+        if (gameState === 'SPAWN' && mapGrid[pos.y * MAP_W + pos.x] === LAND) {
+          spawnPoint = pos;
+          if (typeof syncMySpawnToRoom === 'function') syncMySpawnToRoom(pos);
+          if (!isOnlineMode) document.getElementById('btn-start-now')?.classList.remove('hidden');
+        } else if (gameState === 'PLAYING') {
+          handleMapTap(pos.x, pos.y);
+        }
+      }
+    }
+  }
+  if (e.touches.length === 0) { isDragging = false; wasPinching = false; }
+});
+
+document.getElementById('btn-play')?.addEventListener('click', () => {
+  const inp = document.getElementById('inp-name');
+  playerName = (inp && inp.value.trim()) ? inp.value.trim() : 'user';
+  localStorage.setItem('tp_player_name', playerName);
+
+  spawnPoint = null;
+  gameState = 'SPAWN';
+
+  document.getElementById('lobby-screen')?.classList.add('hidden');
+  document.getElementById('lobby-top-bar').style.display = 'none';
+  document.getElementById('btn-match-back').style.display = 'inline-flex';
+
+  showBattleControls(false);
+  document.getElementById('zoom-box')?.classList.remove('hidden');
+  document.getElementById('spawn-msg')?.classList.remove('hidden');
+  document.getElementById('btn-start-now')?.classList.add('hidden');
+
+  if (isOnlineMode) {
+    startMatchFlow();
+  } else {
+    generateMap();
+    generatePreviewDots();
+    centerCamera();
+    updateMapIntelCard();
+  }
+});
+
+document.getElementById('btn-start-now')?.addEventListener('click', () => {
+  if (gameState !== 'SPAWN' || !spawnPoint || isOnlineMode) return;
+  startMatchFlow();
+});
+
+document.getElementById('btn-autopilot')?.addEventListener('click', () => {
+  if (gameState !== 'PLAYING') return;
+  if (netActive) {
+    const me = getLocalFaction();
+    const nextState = !(me && me.aiActive);
+    sendNetCmd('AI', { on: nextState });
+  } else {
+    autoActive = !autoActive;
+    autoEndTime = autoActive ? (performance.now() + 60000) : 0;
+    const botBtn = document.getElementById('btn-autopilot');
+    if (botBtn && !autoActive) {
+      botBtn.classList.remove('ai-on');
+      botBtn.textContent = t('aiIdle');
+    }
+  }
+});
+
+document.getElementById('z-in')?.addEventListener('click', () => {
+  const newZoom = Math.min(cam.maxZoom, cam.zoom * 1.05);
+  cam.x = (canvas.width / 2) - ((canvas.width / 2) - cam.x) * (newZoom / cam.zoom);
+  cam.y = (canvas.height / 2) - ((canvas.height / 2) - cam.y) * (newZoom / cam.zoom);
+  cam.zoom = newZoom;
+});
+
+document.getElementById('z-out')?.addEventListener('click', () => {
+  const newZoom = Math.max(cam.minZoom, cam.zoom / 1.08);
+  cam.x = (canvas.width / 2) - ((canvas.width / 2) - cam.x) * (newZoom / cam.zoom);
+  cam.y = (canvas.height / 2) - ((canvas.height / 2) - cam.y) * (newZoom / cam.zoom);
+  cam.zoom = newZoom;
+});
+
+document.getElementById('btn-pct-plus')?.addEventListener('click', () => { attackPercent = Math.min(100, attackPercent + 5); updateUI(); });
+document.getElementById('btn-pct-minus')?.addEventListener('click', () => { attackPercent = Math.max(5, attackPercent - 5); updateUI(); });
+
+const sTrack = document.getElementById('slider-track');
+if (sTrack) {
+  const updateSliderFromTouch = (clientY) => {
+    const r = sTrack.getBoundingClientRect();
+    const rawPct = Math.round((1 - (clientY - r.top) / r.height) * 100);
+    const clamped = Math.max(1, Math.min(100, rawPct));
+    if (clamped !== attackPercent) { attackPercent = clamped; updateUI(); }
+  };
+  sTrack.addEventListener('touchstart', (e) => { e.stopPropagation(); if (e.touches && e.touches[0]) updateSliderFromTouch(e.touches[0].clientY); }, { passive: true });
+  sTrack.addEventListener('touchmove', (e) => { e.preventDefault(); e.stopPropagation(); if (e.touches && e.touches[0]) updateSliderFromTouch(e.touches[0].clientY); }, { passive: false });
+  sTrack.addEventListener('click', (e) => { e.stopPropagation(); updateSliderFromTouch(e.clientY); });
+}
+
+document.getElementById('atk-cancel-btn')?.addEventListener('click', () => {
+  const me = getLocalFaction();
+  if (netActive) { sendNetCmd('CANCEL'); return; }
+  if (me && me.attackTroops > 0) { me.troops += Math.floor(me.attackTroops * 0.85); me.attackTroops = 0; me.targetId = 0; updateUI(); }
+});
+
+document.getElementById('atk-boost-btn')?.addEventListener('click', () => {
+  const me = getLocalFaction();
+  if (!me || me.tiles === 0 || me.attackTroops <= 0) return;
+  const boostAmt = Math.floor(me.troops * (attackPercent / 100));
+  if (boostAmt < 2) return;
+  triggerAttackHaptic(me.attackTroops + boostAmt);
+  if (netActive) {
+    sendNetCmd('BOOST', { pct: attackPercent });
+  } else {
+    me.troops -= boostAmt; me.attackTroops += boostAmt; updateUI();
+  }
+});
+
+let uiSyncTimer = 0, mapVisualTimer = 0;
+
+setInterval(() => {
+  if (gameState === 'PLAYING') {
+    updateGame(50);
+    mapVisualTimer += 50;
+    if (mapVisualTimer >= 120) {
+      mapVisualTimer = 0;
+      if (!document.hidden) updateMapVisuals();
+    }
+    uiSyncTimer += 50;
+    if (uiSyncTimer >= 250) {
+      uiSyncTimer = 0;
+      if (!document.hidden) updateUI();
+    }
+  }
+}, 50);
+
+function mainLoop() {
+  if (!document.hidden) render();
+  requestAnimationFrame(mainLoop);
+}
+
+if (typeof initUIEvents === 'function') initUIEvents();
+resizeCanvas();
+generateMap();
+generatePreviewDots();
+centerCamera();
+requestAnimationFrame(mainLoop);
+
+// === نظام إشعارات وطلبات التحالف اليدوية (للأونلاين وضد البوتات) ===
+(function setupManualAllianceFeed() {
+  const s = document.createElement('style');
+  s.textContent = `
+    #ew-diplo-feed { position: fixed; right: 8px; bottom: 72px; z-index: 98; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; pointer-events: none; max-width: 82vw; }
+    .ew-feed-row { display: inline-flex; align-items: center; gap: 4px; background: transparent; pointer-events: auto; animation: ewFeedIn 0.18s ease-out; }
+    .ew-feed-text { background: transparent; color: #f8fafc; font-size: 11.5px; font-weight: 800; padding: 2px 4px; text-shadow: 0 1px 3px #000, 0 0 5px #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 56vw; }
+    .ew-accept-pill { background: #16a34a; color: #fff; border: 1px solid #4ade80; border-radius: 4px; padding: 3px 8px; font-size: 11px; font-weight: 800; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.65); white-space: nowrap; }
+    .ew-reject-pill { background: #dc2626; color: #fff; border: 1px solid #f87171; border-radius: 4px; padding: 3px 6px; font-size: 11px; font-weight: 900; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.65); line-height: 1; }
+    @keyframes ewFeedIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  `;
+  document.head.appendChild(s);
+
+  const feedBox = document.createElement('div');
+  feedBox.id = 'ew-diplo-feed';
+  document.body.appendChild(feedBox);
+
+  const pendingIncoming = new Map();
+  const pendingOutgoing = new Map();
+
+  function getTexts() {
+    const l = typeof getLangCode === 'function' ? getLangCode() : 'ar';
+    if (l === 'tr') return { req: 'saldırmazlık paktı talep ediyor.', btn: 'Kabul et', ok: 'Kabul edildi', sent: 'ittifak teklifi gönderildi...', rej: 'Reddedildi' };
+    if (l === 'en') return { req: 'requests a non-aggression pact.', btn: 'Accept', ok: 'Accepted', sent: 'alliance request sent...', rej: 'Declined' };
+    return { req: 'يطلب معاهدة عدم اعتداء', btn: 'قبول', ok: 'تم القبول', sent: 'تم إرسال طلب التحالف...', rej: 'تم الرفض' };
+  }
+
+  function showStatusNotice(text) {
+    const row = document.createElement('div');
+    row.className = 'ew-feed-row';
+    const span = document.createElement('span');
+    span.className = 'ew-feed-text';
+    span.textContent = text;
+    row.appendChild(span);
+    feedBox.appendChild(row);
+    setTimeout(() => row.remove(), 4500);
+  }
+
+  window.pushOutgoingAllianceRequest = function (targetName) {
+    if (pendingOutgoing.has(targetName)) return;
+    const txt = getTexts();
+    const row = document.createElement('div');
+    row.className = 'ew-feed-row';
+    const lbl = document.createElement('span');
+    lbl.className = 'ew-feed-text';
+    lbl.textContent = `${targetName}: ${txt.sent}`;
+    row.appendChild(lbl);
+    feedBox.appendChild(row);
+    const timer = setTimeout(() => { pendingOutgoing.delete(targetName); row.remove(); }, 15000);
+    pendingOutgoing.set(targetName, { row, lbl, timer });
+  };
+
+  window.resolveOutgoingAlliance = function (targetName, isAccepted) {
+    const txt = getTexts();
+    const item = pendingOutgoing.get(targetName);
+    if (item) {
+      clearTimeout(item.timer);
+      pendingOutgoing.delete(targetName);
+      item.lbl.textContent = `${targetName}: ${isAccepted ? txt.ok : txt.rej}`;
+      setTimeout(() => item.row.remove(), 4500);
+    } else if (isAccepted) {
+      showStatusNotice(`${targetName}: ${txt.ok}`);
+    }
+  };
+
+  window.pushIncomingAllianceRequest = function (senderId) {
+    const me = typeof getLocalFaction === 'function' ? getLocalFaction() : factionMap.get(1);
+    const sender = factionMap.get(senderId);
+    if (!me || !sender || sender.tiles === 0 || me.allies.has(senderId) || sender.teamId === me.teamId) return;
+    if (pendingIncoming.has(senderId)) return;
+
+    const txt = getTexts();
+    const row = document.createElement('div');
+    row.className = 'ew-feed-row';
+
+    const lbl = document.createElement('span');
+    lbl.className = 'ew-feed-text';
+    lbl.textContent = `${sender.name} ${txt.req}`;
+
+    const btnAccept = document.createElement('button');
+    btnAccept.type = 'button';
+    btnAccept.className = 'ew-accept-pill';
+    btnAccept.textContent = txt.btn;
+
+    const btnReject = document.createElement('button');
+    btnReject.type = 'button';
+    btnReject.className = 'ew-reject-pill';
+    btnReject.textContent = '✕';
+
+    const cleanup = () => {
+      const item = pendingIncoming.get(senderId);
+      if (item) { clearTimeout(item.timer); pendingIncoming.delete(senderId); }
+    };
+
+    btnAccept.onclick = (e) => {
+      e.stopPropagation();
+      cleanup();
+      btnAccept.remove();
+      btnReject.remove();
+      lbl.textContent = `${sender.name}: ${txt.ok}`;
+      if (netActive) {
+        sendNetCmd('ALLY_ACC', { toId: senderId });
+      } else {
+        me.allies.add(senderId);
+        sender.allies.add(me.id);
+        spawnEmote(sender.centerX, sender.centerY, '🤝', sender.id);
+      }
+      setTimeout(() => row.remove(), 4500);
+    };
+
+    btnReject.onclick = (e) => {
+      e.stopPropagation();
+      cleanup();
+      row.remove();
+      if (netActive && !sender.isBot) sendNetCmd('ALLY_REJ', { toId: senderId });
+      spawnEmote(sender.centerX, sender.centerY, '❌', sender.id);
+    };
+
+    row.append(lbl, btnAccept, btnReject);
+    feedBox.appendChild(row);
+    const timer = setTimeout(() => { cleanup(); row.remove(); }, 15000);
+    pendingIncoming.set(senderId, { row, timer });
+  };
+
+  setInterval(() => {
+    if (typeof gameState === 'undefined' || gameState !== 'PLAYING') return;
+    if (gameMode !== 'br' || pendingIncoming.size >= 2) return;
+    const me = typeof getLocalFaction === 'function' ? getLocalFaction() : factionMap.get(1);
+    if (!me || me.tiles === 0) return;
+
+    const candidates = factions.filter(f =>
+      f.isBot && !f.isMinor && f.tiles > 0 &&
+      !me.allies.has(f.id) && f.teamId !== me.teamId &&
+      typeof isBorderingTarget === 'function' && isBorderingTarget(me, f.id)
+    );
+    if (candidates.length > 0 && Math.random() < 0.28) {
+      const pick = candidates[Math.floor(Math.random() * candidates.length)];
+      window.pushIncomingAllianceRequest(pick.id);
+    }
+  }, 8500);
+
+  setInterval(() => {
+    if (typeof gameState !== 'undefined' && gameState !== 'PLAYING') {
+      feedBox.innerHTML = '';
+      pendingIncoming.clear();
+      pendingOutgoing.clear();
+    }
+  }, 500);
+})();
+
+// === دعم الماوس وعجلة التقريب للابتوب ===
+let mouseDown = false, mouseMoved = false, lastMouse = { x: 0, y: 0 }, lastTouchTime = 0;
+canvas.addEventListener('touchstart', () => { lastTouchTime = performance.now(); }, { passive: true });
+canvas.addEventListener('mousedown', (e) => {
+  if (e.button !== 0 || (performance.now() - lastTouchTime) < 600) return;
+  mouseDown = true; mouseMoved = false;
+  lastMouse = { x: e.clientX, y: e.clientY };
+});
+
+window.addEventListener('mousemove', (e) => {
+  if (!mouseDown) return;
+  const dx = e.clientX - lastMouse.x, dy = e.clientY - lastMouse.y;
+  if (Math.hypot(dx, dy) > 4) mouseMoved = true;
+  cam.x += dx; cam.y += dy;
+  lastMouse = { x: e.clientX, y: e.clientY };
+});
+window.addEventListener('mouseup', (e) => {
+  if (!mouseDown) return;
+  mouseDown = false;
+  if (!mouseMoved && e.target === canvas) {
+    const pos = screenToMap(e.clientX, e.clientY);
+    if (pos.x >= 0 && pos.x < MAP_W && pos.y >= 0 && pos.y < MAP_H) {
+      if (gameState === 'SPAWN' && mapGrid[pos.y * MAP_W + pos.x] === LAND) {
+        spawnPoint = pos;
+        if (typeof syncMySpawnToRoom === 'function') syncMySpawnToRoom(pos);
+        if (!isOnlineMode) document.getElementById('btn-start-now')?.classList.remove('hidden');
+      } else if (gameState === 'PLAYING') {
+        handleMapTap(pos.x, pos.y);
+      }
+    }
+  }
+});
+canvas.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  const factor = e.deltaY < 0 ? 1.18 : 0.85;
+  const newZoom = Math.min(cam.maxZoom, Math.max(cam.minZoom, cam.zoom * factor));
+  cam.x = e.clientX - (e.clientX - cam.x) * (newZoom / cam.zoom);
+  cam.y = e.clientY - (e.clientY - cam.y) * (newZoom / cam.zoom);
+  cam.zoom = newZoom;
+}, { passive: false });
+// === توفير البطارية ومنع سخونة الهاتف ===
+(function() {
+  const origRAF = window.requestAnimationFrame;
+  let lastFrameTime = 0;
+  const minFrameDelay = 1000 / 40; // 40 إطار/ثانية ناعمة وتوفر 33% من البطارية
+
+  window.requestAnimationFrame = function(cb) {
+    return origRAF.call(window, function(now) {
+      // إيقاف الرسم تماماً عند إطفاء الشاشة أو الخروج من اللعبة
+            if (document.hidden && !netActive) {
+        setTimeout(() => window.requestAnimationFrame(cb), 250);
+        return;
+      }
+      if (now - lastFrameTime >= minFrameDelay) {
+        lastFrameTime = now;
+        cb(now);
+      } else {
+        window.requestAnimationFrame(cb);
+      }
+    });
+  };
+})();

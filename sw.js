@@ -1,4 +1,4 @@
-const CACHE_NAME = 'empire-wars-v292';
+const CACHE_NAME = 'empire-wars-v294';
 const ASSETS = [
   './',
   './index.html',
@@ -7,7 +7,8 @@ const ASSETS = [
   './manifest.json',
   './icon.png',
   './launchericon-192x192.png',
-  './privacy.html'
+  './privacy.html',
+  './party.js?v=10'
 ];
 
 self.addEventListener('install', (e) => {
